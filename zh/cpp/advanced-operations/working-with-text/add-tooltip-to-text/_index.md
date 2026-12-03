@@ -1,161 +1,193 @@
 ---
-title: PDF Tooltip using using C++
-linktitle: PDF Tooltip
+title: 在 C++ 中向 PDF 文本添加工具提示
+linktitle: PDF 工具提示
 type: docs
 weight: 20
 url: /zh/cpp/pdf-tooltip/
-description: 了解如何使用 C++ 和 Aspose.PDF 向 PDF 文档中的文本片段添加工具提示
-lastmod: "2021-12-13"
+description: 使用 C++ 表单字段和操作，为搜索到的 PDF 文本添加工具提示，并在悬停时显示隐藏的文本字段。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中创建 PDF 文本工具提示和悬停字段
+Abstract: 使用文本搜索结果在 PDF 文本上定位交互式表单字段。示例设置按钮工具提示，并将显示和隐藏动作附加到只读文本字段。
 ---
 
-## 通过添加不可见按钮向搜索文本添加工具提示
+创建在匹配文本上放置表单字段的 PDF 文本工具提示。这些示例生成一个单页 PDF，保存并重新打开以获取文本边界，然后添加交互式字段。工具提示和悬停行为取决于 PDF 查看器是否支持表单字段和操作。
 
-本文演示了如何在 C++ 中向现有 PDF 文档中的文本添加工具提示。Aspose.PDF 支持通过在 PDF 文件中搜索的文本上添加不可见按钮来创建工具提示。
+## 开始之前
+
+使用 Aspose.PDF for C++ 配置项目，并在可用时应用许可证。代码片段是从提供的示例中改编的独立函数：已移除示例项目的头文件和命名空间限定，同时保留了 PDF 操作。请在每个函数中包含所示的头文件并在你的应用程序中调用它们。需要时，帮助函数已包含在同一代码块中。
+
+将目标 PDF 路径作为 `outputFile` 传入。大多数函数会自行创建文本，不使用 `inputFile`；下面描述了读取文本、图像或字体的例外情况。请确保每个示例中使用的字体可用。
+
+这里使用的主要 API 包括 [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/), [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/), [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/), [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/).
+
+## 文本工具提示
+
+### 为搜索到的文本添加工具提示
+
+在所有页面上搜索生成的文本，并在匹配的矩形上创建 ButtonField 对象。将 AlternateName 设置为短或长的工具提示文本，并将这些字段添加到第 1 页，这是本示例唯一创建的页面。
+
+1. 创建并保存一个包含要搜索短语的单页 PDF。
+1. 重新打开 PDF 并使用 [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) 在文档中查找这两个短语。
+1. 在每个匹配项上创建一个 [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/)，将其 `AlternateName` 设置为工具提示文本，并将这些字段添加到第 1 页。
+1. 将 PDF 保存到 `outputFile`，并使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).。
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Forms;
 
-void AddTooltipToSearchedText() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // 用于输出文件名的字符串
-    String outputFileName("Tooltip_out.pdf");
-
-    // 创建包含文本的示例文档
+void AddToolTipToSearchedText(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>("将鼠标光标移到此处以显示工具提示"));
+    document->get_Pages()->Add()->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display a tooltip")));
+    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display a very long tooltip")));
+    document->Save(outputFile);
+    document->Dispose();
 
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(MakeObject<TextFragment>("将鼠标光标移到此处以显示一个非常长的工具提示"));
-
-    document->Save(outputFileName);
-
-    // 打开包含文本的文档
-    auto document = MakeObject<Document>(outputFileName);
-    // 创建 TextAbsorber 对象以查找所有匹配正则表达式的短语
-    auto absorber = MakeObject<TextFragmentAbsorber>("将鼠标光标移到此处以显示工具提示");
-    // 接受文档页面的吸收器
+    document = MakeObject<Document>(outputFile);
+    auto absorber =
+        MakeObject<TextFragmentAbsorber>(String(u"Move the mouse cursor here to display a tooltip"));
     document->get_Pages()->Accept(absorber);
 
-    // 获取提取的文本片段
-    auto textFragments = absorber->get_TextFragments();
-
-    // 遍历片段
-    for(auto fragment : textFragments)
+    for (auto fragment : absorber->get_TextFragments())
     {
-        // 在文本片段位置创建不可见按钮
-        auto field = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-        // AlternateName 值将作为工具提示由查看器应用程序显示
-        field->set_AlternateName (u"文本的工具提示。");
-        // 将按钮字段添加到文档中
-        document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(field));
+        auto field = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+        field->set_AlternateName(String(u"Tooltip for text."));
+        document->get_Form()->Add(field, 1);
     }
 
-    // 接下来是非常长的工具提示示例
-    absorber = MakeObject<TextFragmentAbsorber>("将鼠标光标移到此处以显示一个非常长的工具提示");
+    absorber = MakeObject<TextFragmentAbsorber>(
+        String(u"Move the mouse cursor here to display a very long tooltip"));
     document->get_Pages()->Accept(absorber);
-    textFragments = absorber->get_TextFragments();
 
-    for(auto fragment : textFragments)
+    for (auto fragment : absorber->get_TextFragments())
     {
-        auto field = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-        // 设置非常长的文本
-        field->set_AlternateName(String("Lorem ipsum dolor sit amet, consectetur adipiscing elit,\
-            sed do eiusmod tempor incididunt ut labore et dolore magna\
-            aliqua. Ut enim ad minim veniam, quis nostrud exercitation\
-            ullamco laboris nisi ut aliquip ex ea commodo consequat.\
-            Duis aute irure dolor in reprehenderit in voluptate velit\
-            esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\
-            occaecat cupidatat non proident, sunt in culpa qui officia\
-            deserunt mollit anim id est laborum."));
-        document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(field));
+        auto field = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+        field->set_AlternateName(String(u"Lorem ipsum dolor sit amet, consectetur adipiscing elit,") +
+                                 String(u" sed do eiusmod tempor incididunt ut labore et dolore magna") +
+                                 String(u" aliqua. Ut enim ad minim veniam, quis nostrud exercitation") +
+                                 String(u" ullamco laboris nisi ut aliquip ex ea commodo consequat.") +
+                                 String(u" Duis aute irure dolor in reprehenderit in voluptate velit") +
+                                 String(u" esse cillum dolore eu fugiat nulla pariatur. Excepteur sint") +
+                                 String(u" occaecat cupidatat non proident, sunt in culpa qui officia") +
+                                 String(u" deserunt mollit anim id est laborum."));
+        document->get_Form()->Add(field, 1);
     }
 
-    // 保存文档
-    document->Save(outputFileName);
-
+    document->Save(outputFile);
+    document->Dispose();
 }
 ```
 
-## 创建一个隐藏文本块并在鼠标悬停时显示
+### 在悬停时显示隐藏的文本块
 
-Aspose.PDF for C++ 实现了一个隐藏动作功能，通过该功能，当鼠标进入/退出某个不可见按钮时，可以显示/隐藏文本字段（或任何其他类型的注释）。为此，使用 Aspose.Pdf.Annotations.HideAction 类为文本块分配隐藏/显示动作。使用以下代码片段在鼠标输入/输出时显示/隐藏文本块。
+搜索生成的短语，并将其第一次匹配用作触发矩形。在第 1 页的 (100, 700, 220, 740) 位置添加一个隐藏的只读 TextBoxField，然后将 HideAction 对象附加到按钮的 OnEnter 和 OnExit 事件，以显示和隐藏该字段。
 
-还请注意，PDF 文档上的动作在各自的阅读器（如 Adobe Reader）中运行良好，但对于其他 PDF 阅读器（如网页浏览器插件）不提供任何保证。我们做了一个简短的调查，发现：
-
-- 在 Internet Explorer v.11.0 中，PDF 文档中隐藏动作的所有实现都运行良好。
-- 在 Opera v.12.14 中，隐藏动作的所有实现也能正常工作，但在第一次打开文档时我们发现了一些响应延迟。
-
-- 只有使用接受字段名称的 HideAction 构造函数的实现才能在 Google Chrome v.61.0 浏览文档时工作；如果在 Google Chrome 中浏览很重要，请使用相应的构造函数：
-
->buttonField.Actions.OnEnter = new HideAction(floatingField.FullName, false);
->buttonField.Actions.OnExit = new HideAction(floatingField.FullName);
+1. 创建并保存一个包含触发短语的单页 PDF。
+1. 重新打开 PDF，使用 [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/), 搜索该短语，并将第一次匹配用作触发矩形。
+1. 在第 1 页添加一个隐藏的只读 [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/)，并在匹配处放置一个 [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/)。
+1. 将 [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/) 对象附加到按钮的 `OnEnter` 和 `OnExit` 事件，以显示和隐藏文本框。
+1. 将 PDF 保存到 `outputFile`，并使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).。
 
 ```cpp
-void CreateHiddenTextBlock() {
+#include <stdexcept>
 
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationFlags.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DefaultAppearance.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TextBoxField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/HideAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <drawing/color.h>
 
-    // 输出文件名的字符串
-    String outputFileName("TextBlock_HideShow_MouseOverOut_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Annotations;
+using Aspose::Pdf::Color;
 
-    // 创建带有文本的示例文档
+void CreateHiddenTextBlock(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    document->get_Pages()->Add()->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display floating text")));
+    document->Save(outputFile);
 
-    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>("将鼠标光标移动到此处以显示浮动文本"));
-    document->Save(outputFileName);
+    document->Dispose();
 
-    // 打开带有文本的文档
-    auto document = MakeObject<Document>(outputFileName);
-
-    // 创建 TextAbsorber 对象以查找所有匹配正则表达式的短语
-    auto absorber = MakeObject<TextFragmentAbsorber>("将鼠标光标移动到此处以显示浮动文本");
-    // 接受文档页面的吸收器
+    document = MakeObject<Document>(outputFile);
+    auto absorber =
+        MakeObject<TextFragmentAbsorber>(String(u"Move the mouse cursor here to display floating text"));
     document->get_Pages()->Accept(absorber);
-    // 获取第一个提取的文本片段
-    auto textFragments = absorber->get_TextFragments();
-    auto fragment = textFragments->idx_get(1);
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
 
-    // 在页面的指定矩形中为浮动文本创建隐藏文本字段
-    auto floatingField = MakeObject<Aspose::Pdf::Forms::TextBoxField>(fragment->get_Page(), MakeObject<Rectangle>(100, 700, 220, 740));
-    // 设置要显示为字段值的文本
-    floatingField->set_Value(u"这是“浮动文本字段”。");
-    // 我们建议在此场景下将字段设置为“只读”
+    auto floatingField = MakeObject<TextBoxField>(
+        fragment->get_Page(), MakeObject<Aspose::Pdf::Rectangle>(100.0, 700.0, 220.0, 740.0, false));
+    floatingField->set_Value(String(u"This is the \"floating text field\"."));
     floatingField->set_ReadOnly(true);
-    // 设置“隐藏”标志以使字段在打开文档时不可见
-    floatingField->set_Flags(floatingField->get_Flags() | Aspose::Pdf::Annotations::AnnotationFlags::Hidden);
+    floatingField->set_Flags(floatingField->get_Flags() | AnnotationFlags::Hidden);
+    floatingField->set_PartialName(String(u"FloatingField_1"));
+    floatingField->set_DefaultAppearance(
+        MakeObject<DefaultAppearance>(String(u"Helv"), 10, System::Drawing::Color::get_Blue()));
+    floatingField->get_Characteristics()->set_Background(System::Drawing::Color::get_Cyan());
+    floatingField->get_Characteristics()->set_Border(System::Drawing::Color::get_Blue());
+    floatingField->set_Border(MakeObject<Border>(floatingField));
+    floatingField->get_Border()->set_Width(1);
+    floatingField->set_Multiline(true);
 
-    // 设置唯一字段名称不是必须的但允许
-    floatingField->set_PartialName (u"FloatingField_1");
+    document->get_Form()->Add(floatingField, 1);
 
-    // 设置字段外观的特征不是必须的但会更好
-    floatingField->set_DefaultAppearance(MakeObject<Aspose::Pdf::Annotations::DefaultAppearance>("Helv", 10, Color::get_Blue()));
-    floatingField->get_Characteristics()->set_Background (System::Drawing::Color::get_LightBlue());
-    floatingField->get_Characteristics()->set_Border (System::Drawing::Color::get_DarkBlue());
-    floatingField->set_Border(MakeObject<Aspose::Pdf::Annotations::Border>(floatingField));
-    floatingField->get_Border()->set_Width (1);
-    floatingField->set_Multiline (true);
+    auto buttonField = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+    buttonField->get_Actions()->set_OnEnter(MakeObject<HideAction>(floatingField, false));
+    buttonField->get_Actions()->set_OnExit(MakeObject<HideAction>(floatingField));
 
-    // 将文本字段添加到文档中
-    document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(floatingField));
-
-    // 在文本片段位置创建不可见按钮
-    auto buttonField = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-    // 为指定字段（注释）和不可见标志创建新的隐藏动作。
-    // （如果您在上面指定了浮动字段的名称，也可以通过名称引用它。）
-    // 在不可见按钮字段上添加鼠标进入/退出动作
-    buttonField->get_Actions()->set_OnEnter(MakeObject<Aspose::Pdf::Annotations::HideAction>(floatingField, false));
-    buttonField->get_Actions()->set_OnExit(MakeObject<Aspose::Pdf::Annotations::HideAction>(floatingField));
-
-    // 将按钮字段添加到文档中
-    document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(buttonField));
-
-    // 保存文档
-    document->Save(outputFileName);
+    document->get_Form()->Add(buttonField, 1);
+    document->Save(outputFile);
+    document->Dispose();
 }
 ```
+
+## 相关文本主题
+
+- [处理文本 ](/pdf/zh/cpp/working-with-text/)
+- [在 C++ 中向 PDF 添加文本 ](/pdf/zh/cpp/add-text-to-pdf-file/)
+- [在 C++ 中使用 FloatingBox 进行 PDF 布局 ](/pdf/zh/cpp/floating-box/)
+- [使用 C++ 替换 PDF 中的文本 ](/pdf/zh/cpp/replace-text-in-pdf/)
+- [在 C++ 中旋转 PDF 文本 ](/pdf/zh/cpp/rotate-text-inside-pdf/)
+- [在 C++ 中搜索并提取 PDF 文本 ](/pdf/zh/cpp/search-and-get-text-from-pdf/)
+- [在 C++ 中格式化 PDF 文本 ](/pdf/zh/cpp/text-formatting-inside-pdf/)
+
+有关其他类型和成员，请参阅 [Aspose.PDF for C++ API reference](https://reference.aspose.com/pdf/cpp/).

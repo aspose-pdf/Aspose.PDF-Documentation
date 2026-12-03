@@ -1,47 +1,36 @@
 ---
-title: 开始使用 C++
-linktitle: 开始使用
+title: 使用 C++ 开始 PDF 创建
+linktitle: 开始
 type: docs
 weight: 30
 url: /zh/cpp/get-started/
-description: 本节介绍工作和使用 DOM API 的基本原则。还展示了使用 C++ 创建 PDF 文档的简单和复杂示例。
-is_node: true
-lastmod: "2021-11-01"
+description: 使用 Aspose.PDF，在 C++ 中开始创建 PDF 文档，示例包括样式化文本、图像放置、段落和表格。
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中创建您的第一个 PDF 文档
+Abstract: 了解 Aspose.PDF for C++ 中的基本文档创建工作流。首先使用带样式的 Hello, world! 文本片段，然后构建包含图像、描述性文本和格式化表格的文档。
+aliases:
+    - "/zh/cpp/basics-of-dom-api/"
+    - "/zh/cpp/how-to-run-other-examples/"
 ---
 
-在本入门部分中，探讨 Aspose.PDF for C++ 库的最基本功能和要求。
+通过构建 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), 添加页面和内容并保存结果来创建 PDF。本节示例介绍了两种添加文本的方法：使用 TextBuilder 放置片段，以及向页面的 Paragraphs 集合添加内容。
 
-要了解有关 Aspose.PDF 的更多信息，请选择适当的部分：
+## 在开始之前
 
-[为什么选择 Aspose.PDF](/pdf/zh/cpp/why-aspose-pdf/) – 描述为什么使用 Aspose 产品可能比使用其他产品更好，例如 Microsoft Office Automation 或 Open XML SDK
+使用 Aspose.PDF for C++ SDK 头文件和库配置您的 C++ 项目。示例使用 SDK 提供的 System 类型。
 
-[安装](/pdf/zh/cpp/installation/) – 提供有关如何安装 Aspose.PDF 的信息
+选择一个可写的输出 PDF 路径。Hello World 示例使用 Times New Roman；复杂示例使用 Arial、Times New Roman 和 Helvetica。确保这些字体在运行环境中可用。对于复杂示例，还需要提供可读取的图像文件。
 
-[系统要求](/pdf/zh/cpp/system-requirements/) – 提供有关系统和开发环境要求的信息
+## 从这些教程开始
 
-[Hello World](/pdf/zh/cpp/hello-world-example/) – 提供有关如何使用 C++ 和 Aspose.PDF 创建简单 PDF 文档的信息
+- [Hello World 示例](/pdf/zh/cpp/hello-world-example/) - 创建一个具有定位和样式文本的 PDF。
+- [创建复杂的 PDF](/pdf/zh/cpp/complex-pdf-example/) - 合并图像、标题、段落和格式化表格。
 
-[如何运行示例](/pdf/zh/cpp/how-to-run-other-examples/) – 描述如何下载和运行示例以及所需的软件要求
+## 继续进行 PDF 处理
 
-[复杂PDF](/pdf/zh/cpp/complex-pdf-example/) – 描述如何使用C++库创建更复杂的文档
-
-[支持的文档格式](/pdf/zh/cpp/supported-file-formats/) – 提供有关支持的格式的信息
-
-[支持的功能](/pdf/zh/cpp/key-features/) – 提供有关在各种格式下加载或保存文档时支持哪些功能的信息
-
-[许可和订阅](/pdf/zh/cpp/licensing/) – 提供有关应用许可证和使用多个Aspose产品的信息
-
-[技术支持](/pdf/zh/cpp/technical-support/) – 本页面为快速和高质量地解决您的任务提供建议
-
-[在Qt中处理PDF文档](/pdf/zh/cpp/work-with-pdf-documents-in-qt/) – 提供有关跨平台应用程序开发框架Qt的信息
-
-[Aspose.PDF DOM API基础](/pdf/zh/cpp/basics-of-dom-api/) – 本节将展示使用DOM的功能，将结构化文档表示为面向对象模型的形式
-### 了解更多关于
-
-- [DOM API 基础](/pdf/zh/cpp/basics-of-dom-api/)
-- ["Hello, World" C++ 示例](/pdf/zh/cpp/hello-world-example/)
-- [复杂 PDF](/pdf/zh/cpp/complex-pdf-example/)
-- [如何运行其他示例](/pdf/zh/cpp/how-to-run-other-examples/)
+- [处理文档 ](/pdf/zh/cpp/working-with-documents/) - 创建、格式化、验证、合并、优化和拆分 PDF。
+- [将文档和图像转换为 PDF](/pdf/zh/cpp/converting/) - 加载其他文件格式并保存 PDF 输出。

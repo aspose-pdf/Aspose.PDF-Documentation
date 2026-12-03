@@ -1,47 +1,52 @@
 ---
-title: 使用C++创建PDF文档
-linktitle: 创建
+title: 以编程方式创建 PDF 文档
+linktitle: 创建 PDF
 type: docs
 weight: 10
 url: /zh/cpp/create-document/
-description: 使用PDF文件的最受欢迎和基本的任务是从头开始创建文档。使用Aspose.PDF for C++库。
-lastmod: "2021-06-05"
+description: 在 C++ 中创建 PDF 文档，添加页面和文本，并使用 Aspose.PDF 保存。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中生成带文本的 PDF 页面
+Abstract: 了解如何使用 Aspose.PDF for C++ 创建 PDF 文档、添加页面并插入 TextFragment。示例将包含 Hello World! 文本的单页文档保存下来。
 ---
 
-**Aspose.PDF for C++** API允许C++应用程序开发人员在其应用程序中嵌入PDF文档处理功能。可以在不需要在底层机器上安装任何其他软件的情况下创建和读取PDF文件。Aspose.PDF for C++可以用于各种C++应用程序类型，如QT、MFC和控制台应用程序。
+以编程方式创建用于报告、发票及其他生成文档的 PDF 文件。
 
-## 如何使用C++创建PDF文件
+## 创建带文本的 PDF
 
-要使用C++创建PDF文件，可以使用以下步骤。
-
-1. 实例化一个[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)对象
-1. 向文档对象添加一个[Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page/) 创建一个[TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment/)对象
-1. 将[TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment/)添加到页面的[Paragraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.paragraphs/)集合中
-1. 保存生成的PDF文档
+1. 创建一个空的 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 使用 [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/) 向文档添加页面。
+1. 创建一个包含 Hello World! 的 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)。
+1. 将文本片段添加到页面的 [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 集合中。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void CreatePDF() {
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 
-    // 文件名的字符串。
-    String filename("sample-new.pdf");
+using namespace System;
 
-    // 初始化文档对象
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CreatePDF(String path_outfile) {
+    // Initialize document object
     auto document = MakeObject<Document>();
-    // 添加页面
+    // Add page
     auto page = document->get_Pages()->Add();
 
-    // 向新页面添加文本
+    // Add text to new page
     auto textFragment = MakeObject<TextFragment>(u"Hello World!");
     page->get_Paragraphs()->Add(textFragment);
 
-    // 保存更新的PDF
-    String outputFileName = _dataDir + filename;
-
-    document->Save(outputFileName);
+    // Save updated PDF
+    document->Save(path_outfile);
 }
 ```

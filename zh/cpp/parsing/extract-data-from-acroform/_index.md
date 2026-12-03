@@ -1,129 +1,185 @@
 ---
-title: 从AcroForm中提取数据
-linktitle: 从AcroForm中提取数据
+title: 在 C++ 中提取 AcroForm 数据
+linktitle: 从 AcroForm 中提取数据
 type: docs
 weight: 50
 url: /zh/cpp/extract-data-from-acroform/
-description: Aspose.PDF使从PDF文件中提取表单字段数据变得容易。了解如何从AcroForms中提取数据并将其保存为XML或FDF格式。
-lastmod: "2021-12-13"
+description: 使用 Aspose.PDF for C++ 读取 PDF 表单字段并将数值导出为 XML、FDF、XFDF 或 JSON 样式的文件。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中读取并导出 PDF 表单字段值
+Abstract: 了解如何使用 Aspose.PDF for C++ 读取 AcroForm 字段名称和值。示例将表单数据导出为 XML、FDF 和 XFDF，并将字段值写入 JSON 样式的文件。
 ---
 
-## 从PDF文档中提取表单字段
+使用 Aspose.PDF for C++ 读取 PDF 表单字段并将值导出为 XML、FDF、XFDF 或 JSON 样式的文件。
 
-Aspose.PDF for C++不仅允许您创建表单字段并填写表单字段，还使从PDF文件中提取表单字段数据或表单字段信息变得容易。
+## 读取字段名称和值
 
-在下面的代码示例中，我们演示了如何遍历PDF中的每个页面以提取有关PDF中所有AcroForms的信息以及表单字段值。此代码示例假设您事先不知道表单字段的名称。
+打印每个表单字段的部分名称和值
+
+1. 打开输入 PDF 作为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 获取文档表单字段。
+1. 遍历字段并读取 PartialName 和 Value。
+1. 打印每个名称和值。
 
 ```cpp
-void ExtractFormFields() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 用于路径名的字符串
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
 
-    // 用于文件名的字符串
-    String infilename("StudentInfoFormElectronic.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
 
-    // 打开文档
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 从所有字段获取值
-    for (auto formField : document->get_Form()->get_Fields()) {
-        std::cout << "Field Name :" << formField->get_PartialName() << std::endl;
-        std::cout << "Value : " << formField->get_Value() << std::endl;
+void ExtractFormFields(System::String inputFile)
+{
+    // Open document
+    auto document = MakeObject<Document>(inputFile);
+
+    // Get values from all fields
+    for (auto& formField : document->get_Form()->get_Fields()) {
+        System::Console::WriteLine(u"Field Name : {0}", formField->get_PartialName());
+        System::Console::WriteLine(u"Value : {0}", formField->get_Value());
     }
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## 从 PDF 文件提取数据到 XML
+## 导出表单数据为 XML
 
-[Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) 类允许您使用 ExportXml 方法将数据从 PDF 文件导出到 XML 文件。为了将数据导出到 XML，您需要创建 Form 类的对象，然后使用 FileStream 对象调用 ExportXml 方法。接下来您应该关闭 FileStream 对象并释放 Form 对象。
+将表单数据写入 XML 输出流。
 
-以下代码片段向您展示了如何将数据导出到 XML 文件。
+1. 从输入文件创建一个 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 外观。
+1. 打开可写的输出流。
+1. 使用流调用 [ExportXml()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)。
+1. 关闭输出流。
 
 ```cpp
-void ExtractFormFieldsToXML() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // 文件名称的字符串
-    String infilename(_dataDir + u"StudentInfoFormElectronic.pdf");
-    String xmlFileName(_dataDir + u"StudentInfoFormElectronic.xml");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
-    auto fdfOutputStream = System::IO::File::OpenWrite(xmlFileName);
+void ExtractFormFieldsToXML(System::String inputFile, System::String outputFile)
+{
 
-    // 导出数据
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
+
+    // Export data
     form->ExportXml(fdfOutputStream);
 
-    // 关闭文件流
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## 从 PDF 文件导出数据到 FDF
+## 导出表单数据到 FDF
 
-[表单](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) 类允许您使用 ExportFdf 方法将数据从 PDF 文件导出到 FDF 文件。为了将数据导出到 FDF，您需要创建 Form 类的对象，然后使用 FileStream 对象调用 ExportFdf 方法。之后，您可以使用 Form 类的 Save 方法保存 PDF 文件。
+将表单数据写入 FDF 输出流。
 
-下面的代码片段展示了如何将数据导出到 FDF 文件。
+1. 从输入文件创建一个 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 外观。
+1. 打开可写的输出流。
+1. 使用流调用 [ExportFdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)。
+1. 关闭输出流。
 
 ```cpp
-void ExtractFormExportFDF() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // 文件名称的字符串
-    String infilename(_dataDir + u"StudentInfoFormElectronic.pdf");
-    String fdfFileName(_dataDir+ u"StudentInfoFormElectronic.fdf");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    //String fdfFileName = Paths.get(_dataDir, "student.xfdf").toString();
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
+void ExtractFormExportFDF(System::String inputFile, System::String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
 
-    auto fdfOutputStream = System::IO::File::OpenWrite(fdfFileName);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
 
-    // 导出数据
+    // Export data
     form->ExportFdf(fdfOutputStream);
 
-    // 关闭文件流
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## 将数据从 PDF 文件导出到 XFDF
+## 导出表单数据到 XFDF
 
-Aspose PDF for C++ 与 [Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) 类允许您使用 ExportXfdf 方法将数据从 PDF 文件导出到 XFDF 文件。为了将数据导出到 XFDF，您需要创建一个 Form 类的对象，然后使用 FileStream 对象调用 ExportXfdf 方法。
+将表单数据写入 XFDF 输出流。
 
-最后，您可以使用 Form 类的 Save 方法保存 PDF 文件。
-
-以下代码片段向您展示如何将数据导出到 XFDF 文件。
+1. 从输入文件创建一个 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 外观。
+1. 打开可写的输出流。
+1. 使用流调用 [ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)。
+1. 关闭输出流。
 
 ```cpp
-void ExtractFormExportXFDF() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名字符串
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // 文件名字符串
-    String infilename("StudentInfoFormElectronic.pdf");
-    String fdfFileName("StudentInfoFormElectronic.xfdf");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    //String fdfFileName = Paths.get(_dataDir, "student.xfdf").toString();
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
+void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
 
-    auto fdfOutputStream = System::IO::File::OpenWrite(fdfFileName);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
 
-    // 导出数据
+    // Export data
     form->ExportXfdf(fdfOutputStream);
 
-    // 关闭文件流
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
+}
+```
+
+## 将字段值导出到 JSON 样式的文件
+
+构建一个将字段名映射到值的对象，并将其写在输入 PDF 旁边。
+
+此帮助程序仅转义反斜杠和引号。包含换行等控制字符的值需要额外的 JSON 转义。该示例会覆盖派生的 JSON 输出路径。
+
+1. 从输入文件创建一个 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 外观。
+1. 读取 FieldNames 并使用 [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 检索每个值。
+1. 使用提供的帮助程序转义反斜杠和引号。
+1. 使用 StringBuilder 构建对象文本。
+1. 将文本保存到 inputFile + .json。
+
+```cpp
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+
+using namespace System;
+using namespace Aspose::Pdf::Facades;
+
+static String escapeJson(String value) {
+    if (value == nullptr) {
+        return String::Empty;
+    }
+    return value
+        .Replace(u"\\", u"\\\\")
+        .Replace(u"\"", u"\\\"");
+}
+
+void ExtractFormFieldsToJSON(System::String inputFile)
+{
+    auto form = MakeObject<Form>(inputFile);
+
+    auto json = MakeObject<System::Text::StringBuilder>();
+    json->Append(u"{\n");
+    auto fieldNames = form->get_FieldNames();
+    for (int i = 0; i < fieldNames->get_Length(); i++) {
+        String fieldName = fieldNames[i];
+        json->Append(u"    \"")
+            ->Append(escapeJson(fieldName))
+            ->Append(u"\": \"")
+            ->Append(escapeJson(form->GetField(fieldName)))
+            ->Append(u"\"");
+        if (i < fieldNames->get_Length() - 1) {
+            json->Append(u",");
+        }
+        json->Append(u"\n");
+    }
+    json->Append(u"}\n");
+    System::IO::File::WriteAllText(inputFile + u".json", json->ToString());
 }
 ```

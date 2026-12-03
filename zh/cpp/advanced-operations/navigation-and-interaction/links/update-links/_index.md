@@ -1,146 +1,152 @@
 ---
-title: 更新 PDF 中的链接
+title: 在 C++ 中更新 PDF 链接
 linktitle: 更新链接
 type: docs
 weight: 20
 url: /zh/cpp/update-links/
-description: 使用 Aspose.PDF for C++ 以编程方式更新 PDF 中的链接。本指南介绍如何更新 PDF 文件中的链接。
-lastmod: "2022-01-31"
+description: 使用 Aspose.PDF for C++ 更改 PDF 链接颜色，重新着色链接区域中的文本，并更新网页目标 URI。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中修改 PDF 链接外观和 URI 目标
+Abstract: 使用 Aspose.PDF for C++ 更新第一页的链接注释颜色、文本外观和 Web 目标。text-color 示例会展开链接矩形，并在生成的区域中搜索文本片段。
 ---
 
-## 更新 PDF 文件中的链接
+这些示例修改第一页上现有的链接。使用包含链接注释的 PDF；URI 更新仅适用于包含 GoToURIAction 的链接。
 
-如在向 PDF 文件中添加超链接中所讨论的，[LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) 类可以在 PDF 文件中添加链接。还有一个类似的类用于从 PDF 文件中获取现有链接。如果需要更新现有链接，请使用此类。要更新现有链接：
+在运行保存文件的示例之前，请配置 Aspose.PDF for C++ SDK 并创建输出目录。代码片段保留了源代码中的 include 语句、函数参数、坐标以及操作设置，省略了项目运行器头文件。
 
-1. 加载 PDF 文件。
-1. 转到 PDF 文件中的特定页面。
-1. 使用 [GoToAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_action) 对象的 Destination 属性指定链接目标。
-1. 目标页面是使用 [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.x_y_z_explicit_destination) 构造函数指定的。
+## 更改链接注释颜色
 
-### 将链接目标设置为同一文档中的页面
+将第 1 页的每个链接注释设置为红色。尽管文件名如此，该示例仅更改颜色；不更改边框宽度或虚线设置。
 
-以下代码片段向您展示了如何更新 PDF 文件中的链接并将其目标设置为文档的第二页。
-
-```cpp
-void SetLinkTargetToAPageInTheSameDocument()
-{
-    String _dataDir("C:\\Samples\\");
-    // 创建 Document 实例
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // 向 PDF 文件的页面集合中添加页面
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // 修改链接：更改链接目标
-    auto goToAction = System::DynamicCast<Aspose::Pdf::Annotations::GoToAction>(link->get_Action());
-
-    // 指定链接对象的目标
-    // 表示显式目标，该目标将页面显示在窗口的左上角坐标（left, top）位置，并将页面内容按 zoom 因子放大。
-    // 第一个参数是目标页码。
-    // 第二个是左坐标
-    // 第三个是顶部坐标
-    // 第四个参数是显示相应页面时的缩放因子。使用 2 表示页面将以 200% 缩放显示
-    goToAction->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(1, 1, 2, 2));
-
-    // 保存更新链接的文档
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-### 将链接目标设置为网址
-
-要更新超链接以指向网址，请实例化 [GoToURIAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_u_r_i_action) 对象并将其传递给 LinkAnnotation 的 Action 属性。以下代码片段显示了如何更新 PDF 文件中的链接并将其目标设置为网址。
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 按 [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) 过滤第 1 页的注释。
+1. 将匹配的对象转换为 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).。
+1. 将注释 [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/set_color/) 设置为红色。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void SetLinkDestinationToWebAddress() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateBorder(System::String inputFile, System::String outputFile)
 {
-    // 加载 PDF 文件
-    String _dataDir("C:\\Samples\\");
-    // 创建 Document 实例
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            linkAnnotation->set_Color(Color::get_Red());
+        }
+    }
 
-    // 将页面添加到 PDF 文件的页面集合中
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // 修改链接：更改链接动作并将目标设置为网址
-    link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToURIAction>("www.aspose.com"));
-
-    // 保存具有更新链接的文档
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### 将链接目标设置为另一个 PDF 文件
+## 更改链接区域的文字颜色
 
-以下代码片段展示了如何更新 PDF 文件中的链接并将其目标设置为另一个 PDF 文件。
+对于页面 1 上的每个链接，将其矩形在每一侧扩展 2 个单位，并将匹配的文本片段设置为红色。代码会直接修改注释的矩形，并可能包含邻近的文本。
 
-```cpp
-void SetLinkTargetToAnotherPDFFile()
-{
-    // 加载 PDF 文件
-    String _dataDir("C:\\Samples\\");
-    // 创建 Document 实例
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // 将页面添加到 PDF 文件的页面集合
-    auto page = document->get_Pages()->idx_get(1);
-    auto linkAnnot = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // 修改链接：更改链接动作并将目标设置为 web 地址
-    auto goToR = System::DynamicCast<Aspose::Pdf::Annotations::GoToRemoteAction>(linkAnnot->get_Action());
-    // 下一行更新目标，不更新文件
-    goToR->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(2, 0, 0, 1.5));
-    // 下一行更新文件
-    goToR->set_File(MakeObject<FileSpecification>(_dataDir + u"input.pdf"));
-
-    // 保存具有更新链接的文档
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-
-### 更新 LinkAnnotation 文本颜色
-
-链接注释不包含文本。相反，文本放置在注释下页面的内容中。因此，要更改文本的颜色，请替换页面文本的颜色，而不是尝试更改注释的颜色。以下代码片段展示了如何在 PDF 文件中更新链接注释的颜色。
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 通过 [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) 获取每个链接注释的矩形。
+1. 通过 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) 属性扩展其坐标。
+1. 创建一个 [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) 并使用 [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) 对其进行限制。
+1. 访问第 1 页并将每个片段的 [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) 前景色设置为红色。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void UpdateLinkAnnotationTextColor() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Text;
+
+void LinkAnnotationUpdateTextColor(System::String inputFile, System::String outputFile)
 {
-    // 加载 PDF 文件
-    String _dataDir("C:\\Samples\\");
-
-    // 创建 Document 实例
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // 向 PDF 文件的页面集合添加页面
-    auto page = document->get_Pages()->idx_get(1);
-
-    for (auto annotation : page->get_Annotations())
-    {
-        if (annotation->get_AnnotationType() == Aspose::Pdf::Annotations::AnnotationType::Link)
-        {
-            // 搜索注释下的文本
-            auto ta = MakeObject<Aspose::Pdf::Text::TextFragmentAbsorber>();
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link) {
+            auto absorber = MakeObject<TextFragmentAbsorber>();
             auto rect = annotation->get_Rect();
-            rect->set_LLX(rect->get_LLX() - 10);
-            rect->set_LLY(rect->get_LLY() - 10);
-            rect->set_URX(rect->get_URX() + 10);
-            rect->set_URY(rect->get_URY() + 10);
-
-            ta->set_TextSearchOptions(MakeObject<Aspose::Pdf::Text::TextSearchOptions>(rect));
-            ta->Visit(page);
-            // 更改文本的颜色。
-            for (auto tf : ta->get_TextFragments())
-            {
-                tf->get_TextState()->set_ForegroundColor(Color::get_Red());
+            rect->set_LLX(rect->get_LLX() - 2);
+            rect->set_LLY(rect->get_LLY() - 2);
+            rect->set_URX(rect->get_URX() + 2);
+            rect->set_URY(rect->get_URY() + 2);
+            absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(rect));
+            absorber->Visit(document->get_Pages()->idx_get(1));
+            for (const auto& textFragment : absorber->get_TextFragments()) {
+                textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
             }
         }
-
     }
-    // 保存更新链接的文档
-    document->Save(_dataDir + u"UpdateLinkTextColor_out.pdf");
+
+    document->Save(outputFile);
+}
+```
+
+## 更新网页链接目标
+
+将第 1 页上现有的 GoToURIAction 目标更改为 https://www.aspose.com.，其他链接操作类型将被跳过。
+
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 在第 1 页筛选 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) 对象。
+1. 检查每个操作是否包含 [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/)。
+1. 将 [URI](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/set_uri/) 设置为替换的 URL。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateWebDestination(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                action->set_URI(u"https://www.aspose.com");
+            }
+        }
+    }
+    document->Save(outputFile);
 }
 ```

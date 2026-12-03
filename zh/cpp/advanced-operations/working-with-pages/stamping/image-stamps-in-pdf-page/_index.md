@@ -1,133 +1,135 @@
 ---
-title: 在PDF中以编程方式添加图片印章
-linktitle: PDF文件中的图片印章
+title: 在 C++ 中向 PDF 添加图像印章
+linktitle: 图像印章
 type: docs
-weight: 10
+weight: 100
 url: /zh/cpp/image-stamps-in-pdf-page/
-description: 使用Aspose.PDF for C++库中的ImageStamp类在PDF文档中添加图片印章。
-lastmod: "2021-12-08"
+description: 使用 Aspose.PDF for C++ 添加带位置、尺寸、旋转、不透明度或质量设置的图像印章，并通过浮动框添加背景图像。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中定位和设置 PDF 图像印章的样式
+Abstract: 学习如何使用 Aspose.PDF for C++ 配置图像印章的位置、尺寸、旋转、不透明度和质量。示例还通过浮动框添加背景图像。
 ---
 
-## 在PDF文件中添加图片印章
+使用 Aspose.PDF for C++ 添加带位置、尺寸、旋转、不透明度或质量设置的图像印章，并通过浮动框添加背景图像。
 
-您可以使用ImageStamp类向PDF文件添加图片印章。ImageStamp类提供了创建基于图片印章所需的属性，例如高度、宽度、不透明度等。
+## 添加定位的图像印章
 
-要添加图片印章：
-
-1. 使用所需属性创建一个[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)对象和一个ImageStamp对象。
-1. 调用[Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page)类的[AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02)方法将印章添加到PDF中。
-
-以下代码片段展示了如何在PDF文件中添加图片印章。
+1. 将输入 PDF 作为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开。
+1. 从 imageFile 创建一个 [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/)。
+1. 设置背景模式、位置、尺寸、旋转和不透明度。
+1. 在第 1 页调用 [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/)。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStamp(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Background(true);
+    imageStamp->set_XIndent(100);
+    imageStamp->set_YIndent(100);
+    imageStamp->set_Height(300);
+    imageStamp->set_Width(300);
+    imageStamp->set_Rotate(Rotation::on270);
+    imageStamp->set_Opacity(0.5);
+
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## 设置 ImageStamp 质量
+
+低质量设置可能影响图像外观。请检查保存的输出。
+
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 从 imageFile 创建一个 [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/)。
+1. 将质量设置为 10。
+1. 在第 1 页调用 [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/)。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStampWithQualityControl(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Quality(10);
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## 添加浮动框背景图像
+
+这将添加基于段落的浮动框，而不是调用 AddStamp()。
+
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 选择第 1 页并创建一个尺寸为 200 x 100 的 [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/)。
+1. 配置位置、对齐方式、文本和边框。
+1. 创建一个 [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) 并将其分配为 BackgroundImage。
+1. 设置背景颜色并将该框添加到页面段落。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
+
+```cpp
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddImageStampToPDFFile()
-{    
-    String _dataDir("C:\\Samples\\");
+void AddImageAsBackgroundInFloatingBox(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // 输入文件名的字符串
-    String inputFileName("AddImageStamp.pdf");
+    auto page = document->get_Pages()->idx_get(1);
+    auto box = MakeObject<FloatingBox>(200.0f, 100.0f);
+    box->set_Left(40);
+    box->set_Top(80);
+    box->set_HorizontalAlignment(HorizontalAlignment::Center);
+    box->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Text in Floating Box"));
+    box->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    String outputFileName("AddImageStamp_out.pdf");
-
-    // 打开文档
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // 创建图像印章
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-    imageStamp->set_Background(true);
-    imageStamp->set_XIndent(100);
-    imageStamp->set_YIndent(100);
-    imageStamp->set_Height(48);
-    imageStamp->set_Width(225);
-    imageStamp->set_Rotate(Rotation::on270);
-    imageStamp->set_Opacity(0.5);
-   
-    // 将印章添加到特定页面    
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
-
-    // 保存输出文档
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## 添加印章时控制图像质量
-
-当将图像作为印章对象添加时，您可以控制图像的质量。 质量属性的 [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) 类用于此目的。它表示图像的质量，以百分比表示（有效值为 0..100）。
-
-```cpp
-void ControlImageQualityWhenAddingStamp() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // 输入文件名的字符串
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("ControlImageQuality_out.pdf");
-
-    // 打开文档
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // 创建图像印章
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    imageStamp->set_Quality(10);
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);    
-    document->Save(_dataDir + u"ControlImageQuality_out.pdf");
-}
-```
-
-## 浮动框中的图像印章作为背景
-
-Aspose.PDF API 允许您在浮动框中添加图像印章作为背景。 FloatingBox 类的 BackgroundImage 属性可用于设置浮动框的背景图像戳记，如以下代码示例所示。
-
-```cpp
-void ImageStampAsBackgroundInFloatingBox() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // 输入文件名称的字符串
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("AddImageStampAsBackgroundInFloatingBox_out.pdf");
-
-    // 实例化 Document 对象
-    auto document = MakeObject<Document>();
-
-    // 向 PDF 文档添加页面
-    auto page = document->get_Pages()->Add();
-
-    // 创建 FloatingBox 对象
-    auto aBox = MakeObject<FloatingBox>(200, 100);
-
-    // 设置 FloatingBox 的左侧位置
-    aBox->set_Left(40);
-    // 设置 FloatingBox 的顶部位置
-    aBox->set_Top(80);
-    // 设置 FloatingBox 的水平对齐
-    aBox->set_HorizontalAlignment(HorizontalAlignment::Center);
-    
-    // 向 FloatingBox 的段落集合中添加文本片段    
-    aBox->get_Paragraphs()->Add(MakeObject<TextFragment>(u"main text"));
-
-    // 设置 FloatingBox 的边框
-    aBox->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-
-    // 添加背景图像
     auto image = MakeObject<Image>();
-    image->set_File(_dataDir + u"aspose-logo.png");
-    aBox->set_BackgroundImage(image);
+    image->set_File(imageFile);
+    box->set_BackgroundImage(image);
+    box->set_BackgroundColor(Color::get_Yellow());
+    page->get_Paragraphs()->Add(box);
 
-    // 设置 FloatingBox 的背景颜色
-    aBox->set_BackgroundColor(Color::get_Yellow());
-
-    // 将 FloatingBox 添加到页面对象的段落集合中
-    page->get_Paragraphs()->Add(aBox);
-    // 保存 PDF 文档
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
