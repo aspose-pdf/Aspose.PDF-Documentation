@@ -415,10 +415,10 @@ Connect a table-of-contents entry to a heading in the document structure.
 
 1. Create a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) and get its [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) with [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
 1. Set the document language with [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Add a TOC page and assign TocInfo.
-1. Create a TOC structure element with [CreateTOCElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) and append it to the root.
+1. Add a table of contents page and assign TocInfo.
+1. Create a table of contents structure element with [CreateTOCElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) and append it to the root.
 1. Add a content page and a level-one heading.
-1. Create a TOC item with [CreateTOCIElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/), add the heading entry to the TOC page, and reference the heading with AddRef().
+1. Create a table of contents item with [CreateTOCIElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/), add the heading entry to the table of contents page, and reference the heading with AddRef().
 1. Save the document with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -467,15 +467,15 @@ void CreatePdfWithTocPage(System::String outputFile)
 
 ## Create a table of contents with nested entries
 
-Link a TOC title to a heading and include subheadings as nested list entries.
+Link a table of contents title to a heading and include subheadings as nested list entries.
 
 1. Create a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) and get its [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) with [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Set the document language and create a TOC page with a visible title.
-1. Create a TOC element and associate the page title with a header using LinkTocPageTitleToHeaderElement().
-1. Add the first heading and its TOC item.
+1. Set the document language and create a table of contents page with a visible title.
+1. Create a table of contents element and associate the page title with a header using LinkTocPageTitleToHeaderElement().
+1. Add the first heading and its table of contents item.
 1. Create a list of subheading entries with [CreateListElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) and [CreateListLIElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Add each subheading to the TOC page and link its entry with AddRef().
-1. Append the list to the first TOC item and add a second heading and TOC item.
+1. Add each subheading to the table of contents page and link its entry with AddRef().
+1. Append the list to the first table of contents item and add a second heading and table of contents item.
 1. Save the document with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
