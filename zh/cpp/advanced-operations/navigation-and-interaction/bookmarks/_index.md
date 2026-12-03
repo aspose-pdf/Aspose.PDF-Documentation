@@ -1,18 +1,20 @@
 ---
-title: 在 PDF 中使用书签与 C++
+title: 在 C++ 中使用 PDF 书签
 linktitle: 书签
 type: docs
 weight: 30
 url: /zh/cpp/bookmarks/
-description: 本节解释如何使用 Aspose.PDF for C++ 添加、删除和获取书签。
-lastmod: "2022-01-31"
+description: 使用 Aspose.PDF for C++ 添加、删除、检查、更新和展开 PDF 书签，并读取它们的页码。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中使用书签组织 PDF 导航
+Abstract: 使用 Aspose.PDF for C++ 管理文档大纲条目。指南涵盖父子层次结构、书签样式和页面目标、删除、更新以及展开显示。
 ---
 
-PDF 书签是阅读 PDF 文件时一个方便且必不可少的工具。它们允许用户快速跳转到 PDF 文档中的其他位置，浏览页面，并快速查看 PDF 的内容，就像目录一样。
-在本节中，您将学习如何：
+书签形成文档大纲树。大纲条目可以定义页面目标或操作，父项可以包含子书签。
 
-- [添加和删除书签](/pdf/zh/cpp/add-and-delete-bookmark/)
-- [获取、更新和展开书签](/pdf/zh/cpp/get-update-and-expand-bookmark/)
+- [添加和删除书签 ](/pdf/zh/cpp/add-and-delete-bookmark/) - 创建书签条目和层次结构或删除现有书签。
+- [获取、更新和展开书签 ](/pdf/zh/cpp/get-update-and-expand-bookmark/) - 检查书签属性和页面目标，更新子项，并展开顶级条目。

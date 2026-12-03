@@ -1,35 +1,51 @@
 ---
-title: 使用C++从PDF文件中删除图像
+title: 在 C++ 中从 PDF 删除图像
 linktitle: 删除图像
 type: docs
 weight: 20
 url: /zh/cpp/delete-images-from-pdf-file/
-description: 本节解释如何使用Aspose.PDF for C++从PDF文件中删除图像。
-lastmod: "2021-12-18"
+description: 使用 Aspose.PDF for C++ 删除 PDF 首页的第一个图像资源。
+lastmod: "2026-12-03"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中从 PDF 删除嵌入的图像资源
+Abstract: 了解如何使用 Aspose.PDF for C++ 删除 PDF 页面中的图像资源。示例会删除第一页的第一张图像并保存修改后的文档。
 ---
 
-要从PDF文件中删除图像：
+使用 Aspose.PDF for C++ 删除 PDF 第 1 页的第一个图像资源。
 
-1. 创建一个[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)对象并打开输入的PDF文件。
-1. 从Document对象的[Pages collection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection)中获取包含图像的页面。
-1. 图像保存在页面的Resources集合中的Images集合中。
-1. 使用Images集合的Delete方法删除图像。
-1. 使用Document对象的Save方法保存输出。
+## 删除第一个图像资源
 
-以下代码片段展示了如何从PDF文件中删除图像。
+PDF 必须包含第 1 页，并且该页上至少有一个图像资源。本示例未遍历每一页或每个图像。
+
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 选择第 1 页并检索其 [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/)。
+1. 对图像集合调用 [Delete(1)](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/)。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存 PDF。
 
 ```cpp
-void WorkingWithImages::DeleteImagesFromPDFFile()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+#include <system/io/file.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void DeleteImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // 打开文档
-    auto document = MakeObject<Document>(_dataDir + u"DeleteImages.pdf");
-
-    // 删除特定图像
+    auto document = MakeObject<Document>(inputFile);
     document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->Delete(1);
-
-    // 保存更新后的PDF文件
-    document->Save(_dataDir + u"DeleteImages_out.pdf");
+    document->Save(outputFile);
 }
 ```

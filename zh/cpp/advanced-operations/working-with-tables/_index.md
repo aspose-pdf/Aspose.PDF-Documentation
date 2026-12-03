@@ -1,25 +1,23 @@
 ---
-title: 使用 C++ 处理 PDF 中的表格
-linktitle: 使用表格
+title: 使用 C++ 在 PDF 中处理表格
+linktitle: 处理表格
 type: docs
 weight: 50
 url: /zh/cpp/working-with-tables/
-description: 本节介绍如何使用 C++ 库添加和提取表格，如何操作和集成表格。
-lastmod: "2021-11-11"
+description: 在 C++ 中创建、提取、更新和删除 PDF 表格，并导入 CSV 数据。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中创建和管理 PDF 表格
+Abstract: 使用 C++ 表格 API 构建 PDF 表格并控制它们在页面上的布局。查找现有 PDF 中的表格以提取文本、更新单元格或删除表格。
 ---
 
-您可能不仅以文本或图像的形式获取数据，还可能是嵌入在报告或电子表格中的数据表，这些表已保存为 PDF 文件。
+使用 Aspose.PDF for C++ 将表格添加到 PDF 报告中，将 CSV 数据转换为 PDF 表格，或处理现有文档中的表格。
 
-当然，您将不得不处理这些表格。
-
-**Aspose.PDF for C++** 允许您在 PDF 文件中高级处理表格。这款理想的工具有助于克服 PDF 的简单性，通过提取实际数据的表格。使用 C++ 库资源，您可以轻松地在现有 PDF 中创建或添加表格，提取表格，与数据源集成表格，并从现有 PDF 中删除表格。
-
-您可以执行以下操作：
-
-- [在现有 PDF 文档中创建或添加表格](/pdf/zh/cpp/add-table-in-existing-pdf-document/) - 在 PDF 文件中创建表格，并结合边框、边距和填充合并列或行。
-- [从现有 PDF 文档中提取表格](/pdf/zh/cpp/extract-table-from-existing-pdf-document/) - 您可以从 PDF 文件中提取表格或将表格边框提取为图像。
-- [操作现有 PDF 中的表格](/pdf/zh/cpp/manipulate-tables-in-existing-pdf/) - 使用 TableAbsorber 操作 PDF 中的表格。
-- [从现有 PDF 中删除表格](/pdf/zh/cpp/remove-tables-from-existing-pdf/) - 从 PDF 文档中删除单个或多个表格。
+- [添加表格 ](/pdf/zh/cpp/add-table-in-existing-pdf-document/) – 创建具有单元格跨越、图像、边框、内边距和重复标题的 PDF 表格。
+- [提取表格 ](/pdf/zh/cpp/extract-table-from-existing-pdf-document/) – 从现有 PDF 中读取表格行、单元格和文本段落。
+- [将表格与数据源集成 ](/pdf/zh/cpp/integrate-table/) – 读取选定的 CSV 列并将表格写入 PDF。
+- [操作表格 ](/pdf/zh/cpp/manipulate-tables-in-existing-pdf/) – 更改单元格文本或替换 PDF 首页上检测到的表格。
+- [删除表格 ](/pdf/zh/cpp/remove-tables-from-existing-pdf/) – 从选定的 PDF 页面中删除第一个检测到的表格或所有检测到的表格。

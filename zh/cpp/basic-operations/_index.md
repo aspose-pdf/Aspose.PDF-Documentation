@@ -1,18 +1,23 @@
 ---
-title: 基本操作与PDF文档
+title: PDF 文档的基本操作
 linktitle: 基本操作
 type: docs
-weight: 40
+weight: 60
 url: /zh/cpp/basic-operations/
-lastmod: "2021-11-01"
-description: 基本操作部分描述了使用Aspose.PDF库打开和保存PDF文档的可能性。
+description: 了解如何使用 Aspose.PDF for C++ 创建、打开、保存、合并、拆分和保护 PDF 文档。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中创建、打开、保存和保护 PDF 文档
+Abstract: 使用 Aspose.PDF for C++ 探索基本的 PDF 工作流，从创建文档到打开和保存现有文件。指南还演示了合并、拆分、加密以及密码管理。
 ---
+Aspose.PDF for C++ 提供了创建 PDF 文件和处理现有文档所需的基本操作。
 
-**基本操作**部分描述了在Aspose.PDF for C++中对PDF文档进行的第一个也是最简单的操作：
-
-* [创建PDF文档](/pdf/zh/cpp/create-document/) - 描述了如何使用C++创建PDF文件。
-* [打开PDF文档](/pdf/zh/cpp/open-pdf-document/) - 描述了如何在C++控制台应用程序中打开PDF文档的各种方式。
-* [保存PDF文档](/pdf/zh/cpp/save-pdf-document/) - 描述了如何将PDF文档保存到文件、流或作为PDF/A（或PDF/X）文档保存的各种方式。
+- [创建 PDF](/pdf/zh/cpp/create-document/) — 创建文档，添加页面，并插入文本。
+- [打开 PDF](/pdf/zh/cpp/open-pdf-document/) — 从文件、流、内存或使用密码加载 PDF。
+- [保存 PDF](/pdf/zh/cpp/save-pdf-document/) — 将更改保存到文件或流，并转换为 PDF/A。
+- [合并 PDF 文件](/pdf/zh/cpp/merge-pdf/) — 将一个文档的页面追加到另一个文档中。
+- [拆分 PDF 文件](/pdf/zh/cpp/split-pdf/) — 将每页导出为单独的 PDF。
+- [加密和解密 PDF 文件](/pdf/zh/cpp/protect-pdf-file/) — 设置权限并管理密码。

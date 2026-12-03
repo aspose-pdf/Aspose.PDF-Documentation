@@ -1,28 +1,24 @@
 ---
-title: 解析PDF文档 C/C++
-linktitle: 解析PDF文档
+title: 解析 PDF 文档
+linktitle: 解析 PDF 文档
 type: docs
-weight: 50
+weight: 80
 url: /zh/cpp/parsing/
-description: 您想从PDF文档中提取数据吗？探索使用Aspose.PDF for C++的各种PDF数据提取方法。
-lastmod: "2021-12-13"
+description: 在 C++ 中从 PDF 文档中提取文本、图像、字体信息、表格、AcroForm 值和矢量图形。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中提取和检查 PDF 内容
+Abstract: 使用 Aspose.PDF for C++ 探索 PDF 解析示例，以提取文本、图像资源、表格数据和 AcroForm 值。本节还涵盖检查文档字体并将矢量图形导出为 SVG。
 ---
 
-## 有没有一个C++库可以从PDF文件中提取文本？
+使用 Aspose.PDF for C++ 解析 PDF 文档，以读取文本、图像资源、字体信息、表格数据、表单值和矢量图形。本节中的示例演示了这些内容类型的提取和检查任务。
 
-这是C++用户和开发者中一个相当常见的问题。
-
-**Aspose.PDF for C++库** - 在C++中解析和提取内容、资源和数据。
-使用Aspose的C++解析PDF文档是一个高效且多功能的PDF内容和元数据解析器和提取器。根据您的需要，您可以使用C++提取表单中的数据、提取图像、从PDF中提取文本和印章。
-
-解析PDF文档是指从PDF文件中提取各种信息的术语。本节涵盖如何：
-
-- [从PDF中提取文本](/pdf/zh/cpp/extract-text-from-pdf/)。 Text Parsing or Extraction 是对现成的 PDF 进行的最流行的操作。您将了解如何从整个文档、特定页面或页面中的特定区域解析文本。
-
-- [从 PDF 中提取图像](/pdf/zh/cpp/extract-images-from-the-pdf-file/)。图像提取与上述针对文本的操作相同，只是针对图像。
-- [从表单中提取数据](/pdf/zh/cpp/extract-data-from-acroform/)。如果您有一堆带有表单的 PDF 文档，可能需要从这些表单中获取数据。本文将帮助您了解如何使用 Aspose.PDF for C++ 提取 AcroForms 数据。
-- [从表格中提取数据](/pdf/zh/cpp/extract-data-from-table-in-pdf/)。以编程方式从 PDF 中提取表格。
-- [使用 C++ 从印章中提取文本](/pdf/zh/cpp/extract-text-from-stamps/)。如果您的 PDF 中有印章文本，可以轻松地从中提取文本。
+- [从 PDF 提取文本 ](/pdf/zh/cpp/extract-text-from-pdf/) — 从文档、页面、区域和注释中提取文本。
+- [提取 PDF 图像 ](/pdf/zh/cpp/extract-images-from-the-pdf-file/) — 使用 Aspose.PDF for C++ 将 PDF 页面中的嵌入图像资源保存为 JPEG，用于 C++。
+- [提取 PDF 字体 ](/pdf/zh/cpp/extract-fonts-from-pdf/) — 使用 Aspose.PDF for C++ 列出 PDF 文档中使用的字体名称，用于 C++。
+- [提取表格数据 ](/pdf/zh/cpp/extract-data-from-table-in-pdf/) — 读取检测到的 PDF 表格，可通过标记区域进行过滤，或使用 Aspose.PDF for C++ 将文档转换为 Excel，用于 C++。
+- [从 AcroForm 提取数据 ](/pdf/zh/cpp/extract-data-from-acroform/) — 读取 PDF 表单字段，并使用 Aspose.PDF for C++ 将值导出为 XML、FDF、XFDF 或 JSON 样式的文件，用于 C++。
+- [从 PDF 提取矢量数据 ](/pdf/zh/cpp/extract-vector-data-from-pdf/) — 检查矢量图形属性，并使用 Aspose.PDF for C++ 将页面或元素图形导出为 SVG，用于 C++。

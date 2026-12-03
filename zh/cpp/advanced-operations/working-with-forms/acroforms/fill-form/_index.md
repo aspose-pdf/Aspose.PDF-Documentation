@@ -1,43 +1,47 @@
 ---
-title: 填写AcroForm
-linktitle: 填写AcroForm
+title: 在 C++ 中填充 PDF 表单字段
+linktitle: 填充 AcroForm
 type: docs
 weight: 20
 url: /zh/cpp/fill-form/
-description: 本节说明如何使用Aspose.PDF for C++在PDF文档中填写表单字段。
-lastmod: "2021-12-01"
+description: 使用 Aspose.PDF for C++ 填充现有 PDF 表单中选定的具名字段。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 使用 C++ 填充具名 AcroForm 字段
+Abstract: 了解如何使用 Aspose.PDF for C++ 中的 Form facade 匹配现有字段名称并分配值。示例填充了四个选定的字段并保存了更新后的 PDF。
 ---
 
-PDF文档是创建表单的最佳且真正首选的文件类型。
+## 填充选定的具名字段
 
-本主题说明如何使用Aspose.PDF for C++填写PDF表单。
+仅填充匹配的字段名称。示例未检查 FillField() 的布尔结果。
 
-Aspose.PDF for C++允许您填写表单字段，从Document对象的Form集合中获取字段。
-
-让我们看看以下示例如何解决此任务：
+1. 为输入 PDF 创建一个 [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 门面。
+1. 准备提供的名称和值，用于名、姓、城市和国家。
+1. 遍历 FieldNames 并匹配这四个目标名称。
+1. 对匹配的字段，在 [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 上调用 [FillField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)。
+1. 将门面保存到 outputFile 并关闭。
 
 ```cpp
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 
-void FillAcroform()
+void FillForm(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // 打开文档
-    auto document = MakeObject<Document>(_dataDir + u"FillFormField.pdf");
-
-    // 获取字段
-    auto textBoxField = System::DynamicCast<Aspose::Pdf::Forms::TextBoxField>(document->get_Form()->idx_get(u"textbox1"));
-
-    // 修改字段值
-    textBoxField->set_Value(u"要填写在字段中的值");
-
-    // 保存更新的文档
-    document->Save(_dataDir + u"FillFormField_out.pdf");
-
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    const String names[] = {u"First Name", u"Last Name", u"City", u"Country"};
+    const String values[] = {u"Alexander_New", u"Greenfield_New", u"Yellowtown_New", u"Redland_New"};
+    for (const auto &fieldName : form->get_FieldNames())
+        for (int i = 0; i < 4; ++i)
+            if (fieldName == names[i])
+                form->FillField(fieldName, values[i]);
+    form->Save(outputFile);
+    form->Close();
 }
 ```
