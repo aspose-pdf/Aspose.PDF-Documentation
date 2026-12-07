@@ -1,459 +1,344 @@
 ---
-title: 格式化 PDF 文档使用 C++
+title: 在 C++ 中格式化 PDF 文档
 linktitle: 格式化 PDF 文档
 type: docs
 weight: 20
 url: /zh/cpp/formatting-pdf-document/
-description: 使用 Aspose.PDF for C++ 创建和格式化 PDF 文档。使用下面的代码片段来解决您的任务。
-lastmod: "2021-11-11"
+description: 使用 Aspose.PDF for C++ 检查并配置 PDF 查看器首选项、字体嵌入、字体子集及打开缩放设置。
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中配置 PDF 查看器首选项、字体和打开缩放
+Abstract: 了解如何使用 Aspose.PDF for C++ 读取和配置 PDF 查看器首选项。 示例还包括字体嵌入、字体子集、默认字体以及文档打开时的缩放。
 ---
 
-## 格式化 PDF 文档
+检查并配置 PDF 查看器首选项、字体嵌入、字体子集以及使用 Aspose.PDF for C++ 打开的缩放比例（适用于 C++）。
 
-### 获取文档窗口和页面显示属性
+## 读取查看器首选项
 
-本主题帮助您了解如何获取文档窗口、查看器应用程序的属性，以及如何显示页面。要设置这些属性，请使用 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 类打开 PDF 文件。现在您可以设置 Document 对象的属性，例如：
-
-- CenterWindow – 在屏幕上居中显示文档窗口。默认值：false。
-- Direction – 阅读顺序。这决定了当页面并排显示时如何布局。默认值：从左到右。
-- DisplayDocTitle – 在文档窗口标题栏中显示文档标题。 默认: false (标题显示)。
-- HideMenuBar – 隐藏或显示文档窗口的菜单栏。默认: false (菜单栏显示)。
-- HideToolBar – 隐藏或显示文档窗口的工具栏。默认: false (工具栏显示)。
-- HideWindowUI – 隐藏或显示文档窗口元素，如滚动条。默认: false (UI元素显示)。
-- NonFullScreenPageMode – 文档在非全屏模式下的显示方式。
-- PageLayout – 页面布局。
-- PageMode – 文档首次打开时的显示方式。选项包括显示缩略图、全屏、显示附件面板。
-
-以下代码片段展示了如何使用[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)类获取属性。
+1. 将输入 PDF 作为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开。
+1. 从 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 读取窗口、方向、页面布局和页面模式属性。
+1. 打印属性值。
 
 ```cpp
-void GetDocumentWindowAndPageDisplayProperties()
-{
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-    // 文件名的字符串。
-    String inputFileName("sample.pdf");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/PageLayout.h>
 
-    // 获取不同的文档属性
-    // 文档窗口的位置 - 默认: false
-    Console::WriteLine(u"CenterWindow : {0}", document->get_CenterWindow());
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-    // 主要阅读顺序；确定页面的位置
-    // 并排显示时 - 默认: L2R
-    Console::WriteLine(u"Direction : {0}", document->get_Direction());
-
-    // 窗口标题栏是否显示文档标题
-    // 如果为false，标题栏显示PDF文件名 - 默认: false
-    Console::WriteLine(u"DisplayDocTitle : {0}", document->get_DisplayDocTitle());
-
-    // 是否调整文档窗口大小以适应
-    // 首次显示的页面大小 - 默认: false
-    Console::WriteLine(u"FitWindow : {0}", document->get_FitWindow());
-
-    // 是否隐藏查看器应用程序的菜单栏 - 默认: false
-    Console::WriteLine(u"HideMenuBar : {0}", document->get_HideMenubar());
-
-    // 是否隐藏查看器应用程序的工具栏 - 默认: false
-    Console::WriteLine(u"HideToolBar : {0}", document->get_HideToolBar());
-
-    // 是否隐藏UI元素，如滚动条
-    // 仅显示页面内容 - 默认: false
-    Console::WriteLine(u"HideWindowUI : {0}", document->get_HideWindowUI());
-
-    // 文档的页面模式。退出全屏模式时如何显示文档。
-    Console::WriteLine(u"NonFullScreenPageMode : {0}", document->get_NonFullScreenPageMode());
-
-    // 页面布局，即单页、一列
-    Console::WriteLine(u"PageLayout : {0}", document->get_PageLayout());
-
-    // 文档打开时的显示方式
-    // 即显示缩略图、全屏、显示附件面板
-    Console::WriteLine(u"pageMode : {0}", document->get_PageMode());
+void GetDocumentWindow(String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    System::Console::WriteLine(u"CenterWindow: {0}", document->get_CenterWindow());
+    System::Console::WriteLine(u"Direction: {0}", document->get_Direction());
+    System::Console::WriteLine(u"DisplayDocTitle: {0}", document->get_DisplayDocTitle());
+    System::Console::WriteLine(u"FitWindow: {0}", document->get_FitWindow());
+    System::Console::WriteLine(u"HideMenuBar: {0}", document->get_HideMenubar());
+    System::Console::WriteLine(u"HideToolBar: {0}", document->get_HideToolBar());
+    System::Console::WriteLine(u"HideWindowUI: {0}", document->get_HideWindowUI());
+    System::Console::WriteLine(u"NonFullScreenPageMode: {0}", document->get_NonFullScreenPageMode());
+    System::Console::WriteLine(u"PageLayout: {0}", document->get_PageLayout());
+    System::Console::WriteLine(u"PageMode: {0}", document->get_PageMode());
 }
 ```
-### 设置文档窗口和页面显示属性
 
-本主题介绍如何设置文档窗口、查看器应用程序和页面显示的属性。要设置这些不同的属性：
+## 设置查看器首选项
 
-1. 使用 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 类打开 PDF 文件。
-1. 设置不同的文档属性：
+PDF 查看器决定如何应用这些显示首选项。
 
-- CenterWindow
-- Direction
-- DisplayDocTitle
-- FitWindow
-- HideMenuBar
-- HideToolBar
-- HideWindowUI
-- NonFullScreenPageMode
-- PageLayout
-- PageMode
-
-1. 使用 Save 方法 [保存](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/#ac082fe8e67b25685fc51d33e804269fa) 更新后的 PDF 文件。
-
-可用的属性有：
-
-- CenterWindow
-- Direction
-- DisplayDocTitle
-- FitWindow
-- HideMenuBar
-- HideToolBar
-- HideWindowUI
-- NonFullScreenPageMode
-- PageLayout
-- PageMode
-
-每个属性在下面的代码中使用和描述。 以下代码片段向您展示如何使用[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)类设置属性。
+1. 将输入的 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 在 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 上设置窗口和界面首选项。
+1. 选择从右到左方向、TwoColumnLeft 布局和 UseThumbs 页面模式。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void SetDocumentWindowAndPageDisplayProperties()
-{
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-    // 文件名的字符串。
-    String inputFileName("sample.pdf");
-    String outputFileName("sample_page_display_properties.pdf");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/PageLayout.h>
+#include <Aspose.PDF.Cpp/Direction.h>
 
-    // 设置不同的文档属性
-    // 指定文档窗口的位置 - 默认值: false
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
+
+void SetDocumentWindow(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
     document->set_CenterWindow(true);
-
-    // 主要阅读顺序；决定页面的位置
-    // 并排显示时 - 默认值: L2R
     document->set_Direction(Direction::R2L);
-
-    // 指定窗口的标题栏是否应显示文档标题
-    // 如果为false，标题栏显示PDF文件名 - 默认值: false
     document->set_DisplayDocTitle(true);
-
-    // 指定是否调整文档窗口的大小以适应
-    // 首次显示的页面的大小 - 默认值: false
     document->set_FitWindow(true);
-
-    // 指定是否隐藏查看器应用程序的菜单栏 - 默认值: false
     document->set_HideMenubar(true);
-
-    // 指定是否隐藏查看器应用程序的工具栏 - 默认值: false
     document->set_HideToolBar(true);
-
-    // 指定是否隐藏UI元素如滚动条
-    // 仅显示页面内容 - 默认值: false
     document->set_HideWindowUI(true);
-
-    // 文档的页面模式。指定在退出全屏模式时如何显示文档。
     document->set_NonFullScreenPageMode(PageMode::UseOC);
-
-    // 指定页面布局，即单页，一列
     document->set_PageLayout(PageLayout::TwoColumnLeft);
-
-    // 指定文档打开时应如何显示
-    // 即显示缩略图，全屏，显示附件面板
     document->set_PageMode(PageMode::UseThumbs);
-
-    // 保存更新后的PDF文件
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
-### 嵌入字体到现有的PDF文件中
 
-PDF阅读器支持[14种核心字体](https://en.wikipedia.org/wiki/PDF#Text)，以便无论文件在哪个平台上显示，文档都可以以相同的方式显示。当PDF包含的字体不是14种核心字体之一时，需要将字体嵌入到PDF文件中以避免字体替换。
+## 在现有 PDF 中嵌入字体
 
-Aspose.PDF for C++支持在现有PDF文件中嵌入字体。您可以嵌入完整字体或字体的子集。要嵌入字体，请使用[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)类打开PDF文件。然后使用[Aspose.Pdf.Text.Font](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.font)类将字体嵌入到PDF文件中。要嵌入完整字体，使用Font类的IsEmbeded属性；要使用字体的子集，使用IsSubset属性。
+在执行环境中提供必要的字体。
 
-{{% alert color="primary" %}}
-
-字体子集仅嵌入使用到的字符，在字体用于短句或标语时非常有用，例如企业字体用于标志但不是正文时。 使用子集可以减少输出 PDF 的文件大小。然而，如果为正文使用自定义字体，请将其完整嵌入。
-
-以下代码片段展示了如何在 PDF 文件中嵌入字体。
-{{% /alert %}}
-
-### 嵌入标准 Type 1 字体
-
-有些 PDF 文档使用来自一个特殊集合的字体，这些字体被称为“标准 Type 1 字体”。这个集合包含 14 种字体，嵌入这种类型的字体需要使用特殊的标志，即 [Aspose.Pdf.Document.EmbedStandardFonts](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a8f1a88eef22e05ee9ee22a79db9cb9f6)。
-
-以下是可以用来获得包含所有嵌入字体的文档的代码片段，包括标准 Type 1 字体：
+1. 打开输入的 PDF 作为一个 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 在 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 上启用 EmbedStandardFonts。
+1. 遍历页面字体资源，并在每个未嵌入的字体上设置 IsEmbedded [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/)。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void EmbeddingStandardType1Fonts()
-{
+#include <system/string.h>
+#include <system/console.h>
 
-    // 用于路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-    // 用于文件名的字符串。
-    String inputFileName("sample.pdf");
-    String outputFileName("embedded-fonts-updated_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-    // 设置文档的 EmbedStandardFonts 属性
+void EmbeddedFonts(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
     document->set_EmbedStandardFonts(true);
-    for (auto page : document->get_Pages())
-    {
-        auto fonts = page->get_Resources()->get_Fonts();
-        if (fonts != nullptr)
-        {
-            for (auto pageFont : fonts)
-            {
-                // 检查字体是否已嵌入
-                if (!pageFont->get_IsEmbedded())
-                {
-                    pageFont->set_IsEmbedded(true);
-                }
+    for (auto& page : document->get_Pages()) {
+        for (auto& pageFont : page->get_Resources()->get_Fonts()) {
+            if (!pageFont->get_IsEmbedded()) {
+                pageFont->set_IsEmbedded(true);
             }
         }
     }
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
-### 创建 PDF 时嵌入字体
 
-如果您需要使用 Adobe Reader 支持的 14 种核心字体以外的任何字体，则必须在生成 Pdf 文件时嵌入字体描述。如果字体信息没有嵌入，Adobe Reader 会从操作系统中获取它（如果它已安装在系统上），或者根据 Pdf 中的字体描述构造一个替代字体。
+## 在新的 PDF 中嵌入字体
 
->请注意，嵌入的字体必须安装在主机上，即在以下代码中 'Univers Condensed' 字体已安装在系统上。
-
-我们使用 Font 类的 IsEmbedded 属性将字体信息嵌入到 Pdf 文件中。将此属性的值设置为 ‘True’ 会将完整的字体文件嵌入到 Pdf 中，知道这会增加 Pdf 文件的大小。以下是可用于将字体信息嵌入到 Pdf 的代码片段。
+1. 创建一个 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 并添加一个页面。
+1. 在 [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/) 中查找 Arial 并在 [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) 上设置 IsEmbedded。
+1. 将字体分配给文本状态并将其应用于文本段。
+1. 将该段添加到 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)，并将该片段添加到页面。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void EmbeddingFontsWhileCreatingPDF()
-{
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-    // 文件名称的字符串。
-    String inputFileName("sample.pdf");
-    String outputFileName("EmbedFontWhileDocCreation_out.pdf");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
 
-    // 在 Pdf 对象中创建一个部分
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
+
+void EmbeddedFontsInNewDocument(String outputFile) {
+    auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
-
-    auto fragment = MakeObject<TextFragment>("");
-    auto segment = MakeObject <TextSegment>(u"This is a sample text using Custom font.");
-
-    auto ts = MakeObject<TextState>();
-
-    ts->set_Font(FontRepository::FindFont(u"Arial"));
-    ts->get_Font()->set_IsEmbedded(true);
-    segment->set_TextState(ts);
+    auto fragment = MakeObject<TextFragment>(u"");
+    auto segment = MakeObject<TextSegment>(u" This is a sample text using Custom font.");
+    auto textState = MakeObject<TextState>();
+    auto font = FontRepository::FindFont(u"Arial");
+    font->set_IsEmbedded(true);
+    textState->set_Font(font);
+    segment->set_TextState(textState);
     fragment->get_Segments()->Add(segment);
     page->get_Paragraphs()->Add(fragment);
-
-    // 保存 PDF 文档
-    document->Save(_dataDir);
+    document->Save(outputFile);
 }
 ```
 
-### 保存 PDF 时设置默认字体名称
+## 设置保存的默认字体
 
-当 PDF 文档中包含的字体在文档本身和设备上不可用时，API 会将这些字体替换为默认字体。当字体可用时（已安装在设备上或嵌入到文档中），输出 PDF 应该具有相同的字体（不应替换为默认字体）。默认字体的值应包含字体的名称（而不是字体文件的路径）。Apose.PDF for C++ 实现了一个功能，可以在将文档保存为 PDF 时设置默认字体名称。以下代码片段可以用来设置默认字体：
+1. 将输入 PDF 作为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开。
+1. 创建 [PdfSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfsaveoptions/) 并将 DefaultFontName 设置为 Arial。
+1. 调用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 并传入输出路径和保存选项。
 
 ```cpp
-void SetDefaultFontNameWhileSavingPDF()
-{
-    // 路径名的字符串。
-    String _dataDir("C:\\Samples\\");
-    // 文件名的字符串。
-    String inputFileName("sample.pdf");
-    String outputFileName("output_out.pdf");
-    String newName("Arial");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PdfSaveOptions.h>
 
-    auto pdfSaveOptions = MakeObject<PdfSaveOptions>();
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-    // 指定默认字体名称
-    pdfSaveOptions->set_DefaultFontName(newName);
-    document->Save(_dataDir + outputFileName, pdfSaveOptions);
+void SetDefaultFont(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    auto saveOptions = MakeObject<PdfSaveOptions>();
+    saveOptions->set_DefaultFontName(u"Arial");
+    document->Save(outputFile, saveOptions);
 }
 ```
 
-### 获取 PDF 文档中的所有字体
+## 列出文档字体
 
-如果您想从 PDF 文档中获取所有字体，可以使用 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 类中提供的 [FontUtilities](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a2e22a508e8baef176dfc34734cf0def9).GetAllFonts() 方法。
-
-请查看以下代码片段，以从现有 PDF 文档中获取所有字体：
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 通过文档字体工具检索所有字体。
+1. 读取每个 [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) 中的 FontName 并打印它。
 
 ```cpp
-void GetAllFontsFromPDFdocument()
-{
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-    // 文件名称的字符串。
-    String inputFileName("sample.pdf");
-    String outputFileName("output_out.pdf");
-    String newName("Arial");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
-    auto fonts = document->get_FontUtilities()->GetAllFonts();
-    for (auto font : fonts)
-    {
-        std::cerr << font->get_FontName() << std::endl;
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
+
+void GetAllFonts(String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    for (auto& font : document->get_FontUtilities()->GetAllFonts()) {
+        System::Console::WriteLine(font->get_FontName());
     }
 }
 ```
 
-### 获取字体替代警告
+## 子集嵌入字体
 
-Aspose.PDF for C++ 提供了一些方法来获取有关字体替代的通知，以处理字体替代情况。 代码片段如下所示如何使用相应的功能。
+在源代码中，备选的 SubsetAllFonts 调用仍然被注释掉。
 
-```cpp
-void GetWarningsForFontSubstitution()
-{
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-
-    // 文件名的字符串。
-    String inputFileName("sample.pdf");
-    String outputFileName("output_out.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-
-    document->FontSubstitution = Aspose::Pdf::Document::FontSubstitutionHandler(OnFontSubstitution);
-}
-```
-
-[OnFontSubstitution](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac776d8736d430532bdaa530a36eb51a0) 方法如下所示。
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 使用 SubsetEmbeddedFontsOnly 通过文档字体实用程序调用 SubsetFonts()。
+1. 保存结果使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)。
 
 ```cpp
-void OnFontSubstitution(Aspose::Pdf::Text::Font &font, Aspose::Pdf::Text::Font& newFont) {
-    std::cout << "Warning: Font " << font.get_FontName() 
-            << " was substituted with another font -> " 
-            << newFont.get_FontName() << std::endl;
-}
-```
+#include <system/string.h>
+#include <system/console.h>
 
-### 使用 FontSubsetStrategy 改进字体嵌入
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/Utilities/FontSubsetStrategy.h>
 
-可以使用 IsSubset 属性将字体作为子集嵌入，但有时您希望将完全嵌入的字体集减少到仅在文档中使用的子集。 [Aspose.Pdf.Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 具有属性 [FontUtilities](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document.i_document_font_utilities/)，其中包含方法 SubsetFonts(FontSubsetStrategy subsetStrategy)。在方法 SubsetFonts() 中，参数 subsetStrategy 有助于调整子集策略。FontSubsetStrategy 支持以下两种字体子集变体。
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-- SubsetAllFonts - 这将对子集中使用的所有字体。
-- SubsetEmbeddedFontsOnly - 这将仅对子集中完全嵌入到文档中的字体。
-
-以下代码片段显示了如何设置 FontSubsetStrategy：
-
-```cpp
-void ImproveFontsEmbeddingUsingFontSubsetStrategy()
-{
-    // 用于路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-
-    // 用于文件名的字符串。
-    String inputFileName("sample.pdf");
-    // 用于文件名的字符串。
-    String outputFileName("sample_out.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-    // 在 SubsetAllFonts 的情况下，所有字体都将作为子集嵌入到文档中。
-    document->get_FontUtilities()->SubsetFonts(FontSubsetStrategy::SubsetAllFonts);
-    // 将为完全嵌入的字体嵌入字体子集，但未嵌入到文档中的字体将不受影响。
+void ImproveFontsEmbedding(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    //document->get_FontUtilities()->SubsetFonts(FontSubsetStrategy::SubsetAllFonts);
     document->get_FontUtilities()->SubsetFonts(FontSubsetStrategy::SubsetEmbeddedFontsOnly);
-    document->Save(_dataDir + outputFileName);
-}
-```
-### 获取和设置 PDF 文件的缩放因子
+    document->Save(outputFile);
 
-有时候，你可能需要设置 PDF 文档的缩放因子。使用 Aspose.PDF for C++，你可以通过 Document 类的 [set_OpenAction(…) 方法](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#abb5c84979077034d06a673409b666e21) 来设置缩放因子的值。
-
-[GoToAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_action/) 类的 Destination 属性允许你获取与 PDF 文件关联的缩放值。同样，它也可以用于设置文件的缩放因子。
-
-#### 设置缩放因子
-
-以下代码片段展示了如何设置 PDF 文件的缩放因子。
-
-```cpp
-void SetZoomFactor() {
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-
-    // 文件名的字符串。
-    String inputFileName("sample.pdf");
-    // 文件名的字符串。
-    String outputFileName("Zoomed_pdf_out.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-    auto action = MakeObject<Aspose::Pdf::Annotations::GoToAction>(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(1, 0, 0, .5));
-
-    document->set_OpenAction(action);
-    // 保存文档
-    document->Save(_dataDir + outputFileName);
 }
 ```
 
-#### 获取缩放因子
+## 设置打开时的缩放
 
-使用 Aspose.PDF for C++ 获取 PDF 文件的缩放因子。
+示例将打开时的缩放比例设置为 50%，并替换现有的打开操作。
 
-以下代码片段显示了如何获取 PDF 文件的缩放因子：
-
-```cpp
-void GetZoomFactor() 
-{
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-
-    // 文件名称的字符串。
-    String inputFileName("sample.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-
-    // 创建 GoToAction 对象
-    auto action = System::DynamicCast<Aspose::Pdf::Annotations::GoToAction>(document->get_OpenAction());
-
-    // 获取 PDF 文件的缩放因子
-    auto zoom = System::DynamicCast<Aspose::Pdf::Annotations::XYZExplicitDestination>(action->get_Destination());
-    Console::WriteLine(zoom->get_Zoom()); // 文档缩放值；
-}
-```
-
-### 设置打印对话框预设属性
-
-Aspose.PDF for C++ 允许设置 PDF 文档的打印对话框预设属性。 它允许您更改PDF文档的DuplexMode属性，该属性默认设置为单面。这可以通过以下两种不同的方法来实现。
+1. 打开输入 PDF 作为一个 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 检查文档至少有一页。
+1. 为第 1 页创建一个 [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/)，缩放比例为 0.5。
+1. 将目标包装在 [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) 中，并将其指定为文档的 OpenAction。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void SettingPrintDialogPresetProperties()
-{
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-    // 文件名的字符串。
-    String outputFileName("SettingPrintDialogPresetProperties.pdf");
+#include <system/string.h>
+#include <system/exceptions.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>();
-    document->get_Pages()->Add();
-    document->set_Duplex(PrintDuplex::DuplexFlipLongEdge);
-    document->Save(_dataDir + outputFileName);
-}
-```
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/Utilities/FontSubsetStrategy.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/XYZExplicitDestination.h>
 
-### 使用PDF内容编辑器设置打印对话框预设属性
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
 
-```cpp
-void SettingPrintDialogPresetPropertiesUsingContentEditor() {
-    // 路径名称的字符串。
-    String _dataDir("C:\\Samples\\");
-
-    // 文件名的字符串。
-    String inputFileName("sample.pdf");
-    String outputFileName("SetPrintDlgPropertiesUsingPdfContentEditor_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    auto contentEditor = MakeObject<Aspose::Pdf::Facades::PdfContentEditor>();
-
-    contentEditor->BindPdf(outputFileName);
-    if ((contentEditor->GetViewerPreference() & Aspose::Pdf::Facades::ViewerPreference::DuplexFlipShortEdge) > 0)
-    {
-    std::cout << "The file has duplex flip short edge" << std::endl;
+void SetZoomFactor(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    if (document->get_Pages()->get_Count() == 0) {
+        throw System::InvalidOperationException(u"Cannot set an opening page on an empty document.");
     }
+    auto action = MakeObject<GoToAction>(MakeObject<XYZExplicitDestination>(1, 0.0, 0.0, 0.5));
+    document->set_OpenAction(action);
+    document->Save(outputFile);
+}
+```
 
-    contentEditor->ChangeViewerPreference(Aspose::Pdf::Facades::ViewerPreference::DuplexFlipShortEdge);
-    contentEditor->Save(_dataDir + outputFileName);
+## 读取打开时的缩放
+
+1. 打开输入 PDF 作为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 将 OpenAction 强制转换为 [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/)。
+1. 将其目标转换为 [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/)。
+1. 如果可用则打印 Zoom，否则打印未设置。
+
+```cpp
+#include <system/string.h>
+#include <system/console.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/Utilities/FontSubsetStrategy.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/XYZExplicitDestination.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
+
+void GetZoomFactor(String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    auto action = System::ExplicitCast<GoToAction>(document->get_OpenAction());
+    if (action == nullptr) {
+        System::Console::WriteLine(u"Zoom: not set");
+        return;
+    }
+    if (action != nullptr) {
+        auto destination = System::ExplicitCast<XYZExplicitDestination>(action->get_Destination());
+        if (destination != nullptr) {
+            System::Console::WriteLine(u"Zoom: {0}", destination->get_Zoom());
+        }
+        else {
+            System::Console::WriteLine(u"Zoom: not set");
+        }
+    }
 }
 ```

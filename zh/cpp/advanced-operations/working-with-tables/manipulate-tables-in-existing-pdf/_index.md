@@ -1,122 +1,126 @@
 ---
-title: 操作现有 PDF 中的表格
+title: 在 C++ 中更新现有 PDF 文档中的表格
 linktitle: 操作表格
 type: docs
 weight: 40
 url: /zh/cpp/manipulate-tables-in-existing-pdf/
-description: 本节涵盖使用 Aspose.PDF for C++ 进行表格修改的各种方法
-lastmod: "2021-11-11"
+description: 在 C++ 中更改单元格文本或替换 PDF 第一页检测到的表格。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中编辑 PDF 表格文本并替换表格
+Abstract: 使用 TableAbsorber 在 PDF 页面上识别表格。更新单元格片段或将检测到的表格替换为新构建的表格。
+aliases:
+    - "/zh/cpp/manipulating-tables/"
 ---
 
-## 操作现有 PDF 中的表格
+## 替换表格单元格中的文本
 
-Aspose.PDF for C++ 允许您快速高效地处理表格，即从头创建表格或添加到现有的 PDF 文档中。
+要更新单个单元格，代码会更改第 1 页检测到的第一个表格左上角单元格中的第二个文本片段，然后保存 PDF。
 
-您还可以将表格与数据库 (DOM) 集成，以根据数据库内容创建动态表格。
-
-[Aspose.PDF.Text.TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table) 类允许您搜索和解析 PDF 文档页面上已存在的简单表格。以下代码片段展示了更新表格中特定单元格内容的步骤。
-
->Headers:
+1. 将输入 PDF 作为 [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开，并选择第 1 页。
+2. 调用 [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) 来查找该页上的表格。
+3. 选择第一个表格、它的第一行以及它的第一个 [`AbsorbedCell`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedcell/)。
+4. 将第二个 [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) 的文本设置为 `New Value`。示例要求该单元格中至少有两个文本片段。
+5. 将 [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 保存到输出 PDF。
 
 ```cpp
-#include <system/date_time.h>
-#include <system/io/file.h>
-#include <system/console.h>
-#include <data/data_table.h>
-#include <data/data_column_collection.h>
-#include <system/type_info.h>
-
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
-#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
-#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
-
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
 #include <Aspose.PDF.Cpp/Text/TextFragment.h>
 #include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <system/collections/list.h>
+#include <stdexcept>
 
-#include <Aspose.PDF.Cpp/Color.h>
-
-#include <Aspose.PDF.Cpp/Table/Table.h>
-#include <Aspose.PDF.Cpp/Table/Row.h>
-#include <Aspose.PDF.Cpp/Table/Rows.h>
-#include <Aspose.PDF.Cpp/Table/Cell.h>
-#include <Aspose.PDF.Cpp/Table/Cells.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
-```
-
->Samples:
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-#include "Table-Manipulate.h"
-
-void ManipulateTables() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // 加载现有的PDF文件
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");
-
-    // 创建TableAbsorber对象以查找表格
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // 用吸收器访问第一页
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // 访问页面上的第一个表格，它们的第一个单元格和其中的文本片段
-    auto fragment = absorber->get_TableList()->idx_get(0)->get_RowList()->idx_get(0)->get_CellList()->idx_get(0)->get_TextFragments()->idx_get(1);
-
-    // 更改单元格中第一个文本片段的文本
-    fragment->set_Text(u"hi world");
-    document->Save(_dataDir + u"ManipulateTable_out.pdf");
+void ReplaceCells(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    auto rows = absorber->get_TableList()->idx_get(0)->get_RowList();
+    if (rows->get_Count() == 0)
+        throw std::runtime_error("The target table has no rows");
+    auto cells = rows->idx_get(0)->get_CellList();
+    if (cells->get_Count() == 0)
+        throw std::runtime_error("The target row has no cells");
+    auto fragments = cells->idx_get(0)->get_TextFragments();
+    if (fragments->get_Count() == 0)
+        throw std::runtime_error("The target cell has no text fragments");
+    fragments->idx_get(1)->set_Text(u"New Value");
+    document->Save(outputFile);
 }
 ```
 
-## 在PDF文档中用新表替换旧表
+## 替换现有表格
 
-如果需要查找特定表格并将其替换为所需的表格，可以使用[TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table)类的Replace()方法来实现。
+一个新建的两行三列表格取代了第 1 页检测到的第一个表格。
 
-以下示例演示了替换 PDF 文档中表格的功能：
+1. 将输入的 PDF 打开为一个 [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 并选择第 1 页。
+2. 调用 [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) 来查找该页上的表格。
+3. 创建一个新的 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)，包含两行三列，并使用默认单元格边框。
+4. 调用 [`TableAbsorber::Replace()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/replace/) 替换检测到的第一个表格，然后保存 PDF。
 
 ```cpp
-void ReplaceOldTable() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <system/collections/list.h>
+#include <stdexcept>
+#include <initializer_list>
 
-    // 加载现有的 PDF 文件
-    auto document = MakeObject<Document>(_dataDir + u"Table_input2.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // 创建 TableAbsorber 对象以查找表格
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // 使用吸收器访问第一页
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // 获取页面上的第一个表格
-    auto table = absorber->get_TableList()->idx_get(0);
-
-    // 创建新表格
-    auto newTable = MakeObject<Table>();
-    newTable->set_ColumnWidths(u"100 100 100");
-    newTable->set_DefaultCellBorder (MakeObject<BorderInfo>(BorderSide::All, 1.0F));
-
-    auto row = newTable->get_Rows()->Add();
-    row->get_Cells()->Add(u"Col 1");
-    row->get_Cells()->Add(u"Col 2");
-    row->get_Cells()->Add(u"Col 3");
-
-    // 用新表替换旧表
-    absorber->Replace(document->get_Pages()->idx_get(1), table, newTable);
-
-    // 保存文档
-    document->Save(_dataDir + u"TableReplaced_out.pdf");
+void ReplaceTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(u"100 100 100");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 1.0f));
+    auto row = table->get_Rows()->Add();
+    for (const auto &text : {u"Col 1", u"Col 2", u"Col 3"})
+        row->get_Cells()->Add(text);
+    row = table->get_Rows()->Add();
+    for (const auto &text : {u"Col 12", u"Col 22", u"Col 32"})
+        row->get_Cells()->Add(text);
+    absorber->Replace(page, absorber->get_TableList()->idx_get(0), table);
+    document->Save(outputFile);
 }
 ```
+
+## 相关的表格主题
+
+- [使用表格 ](/pdf/zh/cpp/working-with-tables/)
+- [添加表格 ](/pdf/zh/cpp/add-table-in-existing-pdf-document/)
+- [提取表格 ](/pdf/zh/cpp/extract-table-from-existing-pdf-document/)
+- [将表格与数据源集成 ](/pdf/zh/cpp/integrate-table/)
+- [删除表格 ](/pdf/zh/cpp/remove-tables-from-existing-pdf/)

@@ -1,48 +1,95 @@
 ---
-title: 从PDF文件中提取链接
+title: 在 C++ 中提取 PDF 链接
 linktitle: 提取链接
 type: docs
 weight: 30
 url: /zh/cpp/extract-links/
-description: 使用C#从PDF中提取链接。本主题向您解释如何使用AnnotationSelector类提取链接。
-lastmod: "2021-06-05"
+description: 使用 Aspose.PDF for C++ 读取链接注释位置，并从 PDF 的第一页中提取 Web 目标 URI。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中读取 PDF 链接矩形区域和 Web 目标
+Abstract: 使用 Aspose.PDF for C++ 检查第一页上的 LinkAnnotation 对象。一个示例打印链接位置，另一个示例筛选 GoToURIAction 对象并打印其 Web 目标。
 ---
 
-## 从PDF文件中提取链接
+这些只读示例检查第一页并打印结果，不会扫描所有页面，也不会保存修改后的 PDF。
 
-链接在PDF文件中表示为注释，因此要提取链接，请提取所有的[LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/)对象。
+在运行这些示例之前，配置 C++ SDK 的 Aspose.PDF for C++。代码片段保留了源头文件、函数参数、坐标和操作设置，省略了项目运行器标头。
 
-1. 创建一个[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)对象。
-1. 获取要提取链接的[Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page)。
-1.
-``` 使用 [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 类从指定页面中提取所有的 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) 对象。
-1. 将 [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 对象传递给 Page 对象的 Accept 方法。
-1. 使用 [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 对象的 Selected 属性将所有选定的链接注释获取到 IList 对象中。
+## 读取链接注释位置
 
-以下代码片段展示了如何从 PDF 文件中提取链接。
+检查第 1 页并打印每个链接注释的页索引和矩形。此示例不提取链接的可见文本。
+
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 遍历第一页的 [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/)。
+1. 按 [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) 过滤并将匹配的对象强制转换为 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/)。
+1. 打印每个 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).的页面索引和矩形。
 
 ```cpp
-void ExtractLinksFromThePDFFile() {
-   
-    // 加载 PDF 文件
-    String _dataDir("C:\\Samples\\");
+#include <iostream>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // 创建 Document 实例
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-    // 将页面添加到 PDF 文件的页面集合中
-    auto page = document->get_Pages()->idx_get(1);
+void ExtractLinkAnnotation(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            std::cout << "Page: " << linkAnnotation->get_PageIndex()
+            << ", location: " << linkAnnotation->get_Rect()->ToString() << std::endl;
+        }
+    }
+}
+```
 
+## 提取网页目标
 
-    auto selector = MakeObject<Aspose::Pdf::Annotations::AnnotationSelector>(MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, Rectangle::get_Trivial()));
-    page->Accept(selector);
-    auto list = selector->get_Selected();
-    for (auto annot : list)
-    {
-        Console::WriteLine(u"Annotation located: {0}", annot->get_Rect());
+检查第 1 页的链接，仅打印操作为 GoToURIAction 的链接，并包括每个 URI 和页面索引。
+
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).打开输入的 PDF。
+1. 过滤第一页的 [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) 中 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) 对象。
+1. 检查并将操作转换为 [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/)。
+1. 打印来自 [get_URI()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/get_uri/) 的 URI 和链接页面索引。
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void ExtractHyperlinks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                std::cout << "Page " << linkAnnotation->get_PageIndex() << ", URI:" << action->get_URI() << std::endl;
+            }
+        }
     }
 }
 ```

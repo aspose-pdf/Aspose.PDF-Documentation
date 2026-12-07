@@ -1,263 +1,231 @@
 ---
-title: 将PDF转换为PDF/A格式
-linktitle: 将PDF转换为PDF/A格式
+title: 在 C++ 中将 PDF 转换为 PDF/A
+linktitle: 将 PDF 转换为 PDF/A
 type: docs
 weight: 100
 url: /zh/cpp/convert-pdf-to-pdfa/
-lastmod: "2021-11-01"
-description: 本主题展示了如何使用Aspose.PDF将PDF文件转换为符合PDF/A标准的PDF文件。
+description: 将 PDF 转换为 PDF/A-1b、PDF/A-3a 或 PDF/A-4，并进行日志记录、字体替换、附件以及自动标记。
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: 使用 C++ 将 PDF 导出为 PDF/A
+Abstract: 创建带有转换报告的 PDF/A 输出，并可选择进行字体替换、附件嵌入或自动标记。另一个示例在不保存转换后 PDF 的情况下验证 PDF/A-1b。
 ---
 
-**Aspose.PDF for C++** 允许您将PDF文件转换为符合<abbr title="Portable Document Format / A">PDF/A</abbr>标准的PDF文件。在此之前，必须对文件进行验证。本文解释了如何进行。
+将 PDF 转换为 PDF/A-1b、PDF/A-3a 或 PDF/A-4，并进行日志记录、字体替换、附件以及自动标记。
 
-{{% alert color="primary" %}}
+在运行这些函数之前，配置 C++ SDK 的 Aspose.PDF for C++。传入已有的输入文件和可写的目标路径；首先创建任何必需的输出目录。每个函数都是独立的示例，其选项不会传递到其他示例。
 
-请注意，我们遵循Adobe Preflight来验证PDF/A的一致性。市场上的所有工具都有自己对PDF/A一致性的“表示”。请参考这篇关于PDF/A验证工具的文章。我们选择Adobe产品来验证Aspose.PDF如何生成PDF文件，因为Adobe在与PDF相关的所有方面都处于核心位置。
+转换示例使用 `ConvertErrorAction::Delete`，它可以移除不符合所选标准的元素。查看转换日志并在依赖其合规性之前验证已保存的 PDF。示例未检查 `Convert()` 的返回值。
 
-{{% /alert %}}
+## 将 PDF 转换为 PDF/A-1b
 
-使用Document类的Convert方法转换文件。 在将PDF转换为符合PDF/A的文件之前，使用Validate方法验证PDF。验证结果存储在XML文件中，然后此结果也传递给Convert方法。您还可以使用ConvertErrorAction枚举指定无法转换的元素的操作。
-## 将PDF文件转换为PDF/A-1b
+转换为 PDF_A_1B，并在输出 PDF 旁边生成一个 .log.xml 转换报告。
 
-以下代码片段展示了如何将PDF文件转换为符合PDF/A-1b的PDF。
-
-```cpp
-void ConverttoPDFA_1b()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // 输入文件名的字符串
-    String infilename("sample.pdf");
-    // 日志文件名的字符串
-    String logfilename("log.xml");
-    // 输出文件名的字符串
-    String outfilename("PDFToPDFA_out.pdf");
-
-    // 打开文档
-    auto document = new Document(_dataDir + infilename);
-
-    // 转换为符合PDF/A的文档
-    // 在转换过程中，也会进行验证
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
-
-    // 保存输出文档
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
-}
-```
-要仅执行验证，请使用以下代码行：
+1. 将输入 PDF 以 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开。
+1. 从 `outputFile` 派生 `.log.xml` 报告路径。
+1. 为 [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) 选择 `PdfFormat::PDF_A_1B` 并使用 `ConvertErrorAction::Delete`。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void ConverttoPDFA_1b_Validation()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // 输入文件名称的字符串
-    String infilename("sample.pdf");
-    // 日志文件名称的字符串
-    String logfilename("log.xml");
-
-    // 打开文档
-    auto document = new Document(_dataDir + infilename);
-
-    // 转换为符合 PDF/A 的文档
-    // 在转换过程中，也会执行验证
-    document->Validate(_dataDir + logfilename, PdfFormat::PDF_A_1B);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfA(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## 将 PDF 文件转换为 PDF/A-3b
+## 替换缺失的字体
 
-Aspose.PDF for C++ 也支持将 PDF 文件转换为 PDF/A-3b 格式的功能。
+尝试查找 AgencyFB。如果它缺失，请在转换为 PDF/A-1b 之前注册一个从 AgencyFB 到 Arial 的 SimpleFontSubstitution。确保已安装 Arial。
+
+1. 使用 [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/) 查找 AgencyFB。如果它缺失，添加一个从 AgencyFB 到 Arial 的 [SimpleFontSubstitution](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/simplefontsubstitution/)。
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 获取转换报告路径并选择 `PdfFormat::PDF_A_1B`。
+1. 调用 [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/)，并使用选定的格式和 `ConvertErrorAction::Delete`。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void ConverttoPDFA_3b()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Exceptions/FontNotFoundException.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/FontSubstitutions/SimpleFontSubstitution.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/FontSubstitutions/FontSubstitutionCollection.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // 输入文件名称的字符串
-    String infilename("sample.pdf");
-    // 日志文件名称的字符串
-    String logfilename("log.xml");
-    // 输入文件名称的字符串
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // 打开文档
-    auto document = new Document(_dataDir + infilename);
-
-    // 转换为符合 PDF/A 的文档
-    // 在转换过程中，也会执行验证
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_3B, ConvertErrorAction::Delete);
-
-    // 保存输出文档
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfAWithFontSubstitution(String inputFile, String outputFile)
+	{
+		try {
+			Aspose::Pdf::Text::FontRepository::FindFont(u"AgencyFB");
+		}
+		catch (FontNotFoundException&) {
+			Aspose::Pdf::Text::FontRepository::get_Substitutions()->Add(MakeObject<Aspose::Pdf::Text::SimpleFontSubstitution>(u"AgencyFB", u"Arial"));
+		}
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## 将PDF文件转换为PDF/A-2u
+## 转换带有附件的 PDF
 
-Aspose.PDF for C++ 还支持将PDF文件转换为PDF/A-2u格式的功能。
+打开 attachmentFile，将其嵌入并使用原始文件名以及描述 Image attachment，然后转换为 PDF_A_3A。保持附件流在保存之前可用。
+
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 获取转换报告路径并将 `attachmentFile` 作为可读取流打开。
+1. 创建一个带有原始附件名称的 [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/)，并将其添加到文档的 [EmbeddedFileCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/embeddedfilecollection/)。
+1. 转换为 `PdfFormat::PDF_A_3A`，并使用 [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/)。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void ConverttoPDFA_2u()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/FileSpecification.h>
+#include <Aspose.PDF.Cpp/EmbeddedFileCollection.h>
+#include <system/io/file.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // 输入文件名的字符串
-    String infilename("sample.pdf");
-    // 日志文件名的字符串
-    String logfilename("log.xml");
-    // 输出文件名的字符串
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // 打开文档
-    auto document = new Document(_dataDir + infilename);
-
-    // 转换为符合PDF/A的文档
-    // 在转换过程中，还会进行验证
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_2U, ConvertErrorAction::Delete);
-
-    // 保存输出文档
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfAWithAttachment(String inputFile, String attachmentFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		auto attachment = System::IO::File::OpenRead(attachmentFile);
+		auto attachmentName = System::IO::Path::GetFileName(attachmentFile);
+		document->get_EmbeddedFiles()->Add(MakeObject<FileSpecification>(attachment, attachmentName, u"Image attachment"));
+		document->Convert(logFile, PdfFormat::PDF_A_3A, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## 将PDF文件转换为PDF/A-3u
+## 启用自动标记
 
-Aspose.PDF for C++ 还支持将PDF文件转换为PDF/A-3u格式的功能。
+为 PDF_A_1B 配置 PdfFormatConversionOptions，启用 AutoTaggingSettings，并在转换前选择 HeadingRecognitionStrategy::Auto。
+
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 使用报告路径、`PDF_A_1B` 和 `ConvertErrorAction::Delete` 创建 [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformatconversionoptions/)。
+1. 创建 [AutoTaggingSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/autotaggingsettings/)，将 `EnableAutoTagging` 设置为 `true`，并选择 `HeadingRecognitionStrategy::Auto`。
+1. 将标记设置分配给转换选项，并将这些选项传递给 [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/)。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void ConverttoPDFA_3u()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/AutoTaggingSettings.h>
+#include <Aspose.PDF.Cpp/PdfToMarkdown/MarkdownOptions/HeadingRecognitionStrategy.h>
+#include <Aspose.PDF.Cpp/PdfFormatConversionOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": 开始" << std::endl;
-    // 路径名的字符串
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // 输入文件名的字符串
-    String infilename("sample.pdf");
-    // 日志文件名的字符串
-    String logfilename("log.xml");
-    // 输出文件名的字符串
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // 打开文档
-    auto document = new Document(_dataDir + infilename);
-
-    // 转换为符合 PDF/A 的文档
-    // 在转换过程中，还会进行验证
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_2U, ConvertErrorAction::Delete);
-
-    // 保存输出文档
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": 完成" << std::endl;
+	void ConvertPdfToPdfAWithAutomaticTagging(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		auto options = MakeObject<PdfFormatConversionOptions>(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		auto tagging = MakeObject<AutoTaggingSettings>();
+		tagging->set_EnableAutoTagging(true);
+		tagging->set_HeadingRecognitionStrategy(HeadingRecognitionStrategy::Auto);
+		options->set_AutoTaggingSettings(tagging);
+		document->Convert(options);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## 将附件添加到 PDF/A 文件
+## 将 PDF 转换为 PDF/A-4
 
-如果您需要将文件附加到符合 PDF/A 的格式，我们建议使用 Aspose.PDF.PdfFormat 枚举中的 PDF_A_3A 值。
+首先转换为 PDF 版本 2.0，然后转换为 PDF_A_4。示例会分别写入 .pdf20.log.xml 和 .log.xml 报告。
 
-PDF/A_3a 是一种格式，提供将任何文件格式作为附件附加到符合 PDF/A 的文件的功能。
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 从 `outputFile` 派生出单独的 `.pdf20.log.xml` 和 `.log.xml` 报告路径。
+1. 为 `PdfFormat::v_2_0` 调用 [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/)，然后为 `PdfFormat::PDF_A_4` 调用，使用 `ConvertErrorAction::Delete` 进行两次调用。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void ConverttoPDFA_AddAttachment()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": 开始" << std::endl;
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // 输入文件名的字符串
-    String infilename("sample.pdf");
-    // 日志文件名的字符串
-    String logfilename("log.xml");
-    // 输出文件名的字符串
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // 打开文档
-    auto document = new Document(_dataDir + infilename);
-
-    // 设置要添加为附件的新文件
-    auto fileSpecification = MakeObject<FileSpecification>(_dataDir + String("aspose-logo.jpg"), String("大型图像文件"));
-    // 将附件添加到文档的附件集合
-    document->get_EmbeddedFiles()->Add(fileSpecification);
-
-    // 转换为符合PDF/A的文档
-    // 在转换过程中，还会进行验证
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_3A, ConvertErrorAction::Delete);
-
-    // 保存输出文档
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": 完成" << std::endl;
+	void ConvertPdfToPdfA4(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(System::IO::Path::ChangeExtension(outputFile, u".pdf20.log.xml"), PdfFormat::v_2_0, ConvertErrorAction::Delete);
+		document->Convert(logFile, PdfFormat::PDF_A_4, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## 使用替代字体替换缺失字体
+## 验证 PDF/A-1b 合规性
 
-根据PDFA标准，字体应嵌入在PDFA文档中。但是，如果字体未嵌入源文档中或不存在于机器上，则PDFA验证会失败。在这种情况下，我们需要用机器上的一些替代字体替换缺失的字体。我们可以在PDF到PDFA转换过程中使用SimpleFontSubsituation方法替换缺失的字体，如下所示。
+调用 Validate() 来验证 PDF_A_1B 并打印其布尔结果。这里 outputFile 是验证报告的路径，而不是 PDF 文件；示例不会修改或保存输入的 PDF。
+
+1. 打开输入的 PDF。
+1. 调用 [Document::Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/)，并使用报告路径和 [PdfFormat](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformat/)::PDF_A_1B。
+1. 打印验证是否成功。
 
 ```cpp
-void ConverttoPDFA_ReplaceFont()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <iostream>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 路径名的字符串
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // 输入文件名的字符串
-    String infilename("sample.pdf");
-    // 日志文件名的字符串
-    String logfilename("log.xml");
-    // 输出文件名的字符串
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // 打开文档
-    auto document = new Document(_dataDir + infilename);
-
-    System::SharedPtr<Aspose::Pdf::Text::Font> originalFont;
-    try
-    {
-        originalFont = FontRepository::FindFont(String("AgencyFB"));
-    }
-    catch (Exception)
-    {
-        // 目标机器上缺少字体
-        auto substitutions = FontRepository::get_Substitutions();
-        auto substitution = MakeObject<SimpleFontSubstitution>(String("AgencyFB"), String("Helvetica"));
-        substitutions->Add(substitution);
-    }
-
-    // 转换为PDF/A兼容文档
-    try {
-        // 在转换过程中，也会进行验证
-        document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
-
-        // 保存输出文档
-        document->Save(_dataDir + outfilename);
-    }
-    catch (Exception ex) {
-        std::cerr << ex->get_Message();
-    }
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ValidatePdfA(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		const bool isValid = document->Validate(outputFile, PdfFormat::PDF_A_1B);
+		std::cout << (isValid ? "Conforms to PDF/A." : "Does not conform to PDF/A.") << std::endl;
+	}
 }
 ```
 
-{{% alert color="primary" %}}
-**尝试在线将 PDF 转换为 PDF/A**
+## 相关转换指南
 
-Aspose.PDF for C++ 为您提供在线免费应用程序 ["PDF to PDF/A-1A"](https://products.aspose.app/pdf/conversion/pdf-to-pdfa1a)，您可以在此尝试调查其功能和工作质量。
-
-[![Aspose.PDF 转换 PDF 为 PDF/A 免费应用](pdf_to_pdfa.png)](https://products.aspose.app/pdf/conversion/pdf-to-pdfa1a)
-{{% /alert %}}
+- [PDF 转换 ](/pdf/zh/cpp/converting/)
+- [删除 PDF/A 合规信息 ](/pdf/zh/cpp/convert-pdfa-to-pdf/)

@@ -1,88 +1,111 @@
 ---
-title: 使用 C++ 保存 PDF 文档
-linktitle: 保存
+title: 以编程方式保存 PDF 文档
+linktitle: 保存 PDF
 type: docs
 weight: 30
 url: /zh/cpp/save-pdf-document/
-description: 学习如何使用 Aspose.PDF for C++ 库保存 PDF 文件。
-lastmod: "2021-11-01"
+description: 使用 Aspose.PDF 在 C++ 中将 PDF 文档保存到文件或流，并将文档转换为 PDF/A-3u。
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中将 PDF 保存到文件或流，并转换为 PDF/A
+Abstract: 了解如何使用 Aspose.PDF for C++ 将 PDF 文档的更改保存到文件或流。另一个示例演示了如何将文档转换并保存为 PDF/A-3u。
 ---
 
-## 保存 PDF 文档到文件系统
+使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 将更改持久化到 PDF。
 
-您可以使用 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 类的 Save 方法将创建或操作的 PDF 文档保存到文件系统。
+## 将 PDF 保存到文件
+
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 使用 [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/) 添加空白页。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 将修改后的文档保存到输出路径。
 
 ```cpp
-void SaveDocument()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+
+
+//Save PDF document
+void SaveDocument(String path_infile, String path_outfile)
 {
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\");
-
-    String originalFileName("SimpleResume.pdf");
-    String modifiedFileName("SimpleResumeModified.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + originalFileName);
-    // 进行一些操作，例如添加新的空白页
+    // String for path name
+    auto document = MakeObject<Document>(path_infile);
+    // make some manipation, i.g add new empty page
     document->get_Pages()->Add();
-    document->Save(_dataDir + modifiedFileName);
+    document->Save(path_outfile);
 }
 ```
 
-## 保存 PDF 文档到流
+## 将 PDF 保存到流
 
-您也可以通过使用 Save 方法的重载将创建或操作的 PDF 文档保存到流。
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 使用 [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/) 添加空白页。
+1. 使用 [System::IO::File::OpenWrite()](https://reference.aspose.com/pdf/cpp/system.io/file/) 打开可写文件流。
+1. 将流传递给 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)。
 
 ```cpp
-void SaveDocumentStream()
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+
+//Save PDF document to stream
+
+void SaveDocumentStream(String path_infile, String path_outfile)
 {
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>(path_infile);
 
-    String originalFileName("SimpleResume.pdf");
-    String modifiedFileName("SimpleResumeModified.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + originalFileName);
-
-    // 进行一些操作，例如添加新的空白页
+    // make some manipation, i.g add new empty page
     document->get_Pages()->Add();
 
-    auto fileStream = System::IO::File::OpenWrite(_dataDir + modifiedFileName);
+    auto fileStream = System::IO::File::OpenWrite(path_outfile);
     document->Save(fileStream);
 }
 ```
 
-## 保存为 PDF/A 或 PDF/X 格式
+## 转换并保存为 PDF/A-3u
 
-PDF/A 是便携文档格式 (PDF) 的 ISO 标准化版本，用于电子文档的归档和长期保存。PDF/A 与 PDF 的不同之处在于它禁止了不适合长期归档的功能，例如字体链接（相对于字体嵌入）和加密。ISO 对 PDF/A 查看器的要求包括颜色管理指南、嵌入字体支持以及用于阅读嵌入注释的用户界面。
-
-PDF/X 是 PDF ISO 标准的一个子集。PDF/X 的目的是促进图形交换，因此它具有一系列不适用于标准 PDF 文件的打印相关要求。
-
-在这两种情况下，使用 Save 方法来存储文档，而文档必须使用 [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.pdf_format_conversion_options) 进行准备。
+1. 将输入 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 使用 [PdfFormat::PDF_A_3U](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformat/) 创建 [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformatconversionoptions/)。
+1. 使用 [Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) 转换文档。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void SaveDocumentAsPDFx()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/PdfFormatConversionOptions.h>
+
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+
+// Save PDF/A or PDF/X format
+
+void SaveDocumentAsPDFx(String path_infile, String path_outfile)
 {
-    // 路径名称的字符串
-    String _dataDir("C:\\Samples\\");
-
-    // 文件名称的字符串
-    String infilename("SimpleResume.pdf");
-    String outfilename("SimpleResume_A3U.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    auto options = new PdfFormatConversionOptions(Aspose::Pdf::PdfFormat::PDF_A_3U);
-    try
-    {
-        document->Convert(options);
-    }
-    catch (const std::exception& e)
-    {
-        std::cerr << e.what();
-    }
-
-    document->Save(_dataDir + outfilename);
+    auto document = MakeObject<Document>(path_infile);
+    auto options = MakeObject<PdfFormatConversionOptions>(Aspose::Pdf::PdfFormat::PDF_A_3U);
+    document->Convert(options);
+    document->Save(path_outfile);
 }
 ```

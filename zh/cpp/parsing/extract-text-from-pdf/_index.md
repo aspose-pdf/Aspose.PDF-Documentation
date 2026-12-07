@@ -1,21 +1,25 @@
 ---
-title: 从 PDF 中提取文本
+title: 在 C++ 中提取 PDF 文本
 linktitle: 从 PDF 中提取文本
 type: docs
 weight: 10
 url: /zh/cpp/extract-text-from-pdf/
-description: Aspose.PDF 允许提取不同种类的信息。本节包含使用 Aspose.PDF 在 C++ 中从 PDF 文档中提取文本的文章。
-lastmod: "2021-06-05"
+description: 使用 Aspose.PDF for C++ 从 PDF 页面、区域、段落、多列布局和注释中提取文本。
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中读取来自页面、区域和注释的 PDF 文本
+Abstract: 使用 Aspose.PDF for C++ 探索 PDF 文档的文本提取示例。选择适用于整个文档、单个页面、段落、矩形区域、多列布局和注释文本的工作流。
+aliases:
+    - "/zh/cpp/extract-paragraph-from-pdf/"
+    - "/zh/cpp/extract-text-from-all-pdf/"
 ---
 
-PDF 文件非常适合在不同平台之间以及不使用相同软件的人之间交换格式化文件，但有时我们需要从 PDF 文件中提取文本以供进一步使用，例如在文本文档、演示文稿等中。
+使用 Aspose.PDF for C++提取 PDF 文档的文本。可选择整篇文档提取、页面区域、多列布局或注释和特殊文本检查。
 
-根据您对单页简单文本提取的需求，或整个文档，或者您可能需要提取特定段落 - 使用 Aspose.PDf for C++ 库，选择最适合您的选项。
-
-## 本节中的文章
-
-- [从 PDF 中提取文本](/pdf/zh/cpp/extract-text-from-all-pdf/)
-- [从 PDF 中提取段落](/pdf/zh/cpp/extract-paragraph-from-pdf/)
+- [基本文本提取 ](/pdf/zh/cpp/basic-text-extraction/) — 使用 Aspose.PDF for C++ 提取所有页面、第一页或检测到的段落的文本。
+- [基于区域的提取 ](/pdf/zh/cpp/region-based-extraction/) — 使用 Aspose.PDF for C++ 从页面矩形提取文本，并检查提供的段落几何示例。
+- [多列 PDF 文本提取 ](/pdf/zh/cpp/text-extraction-from-multi-column-pdf/) — 使用 Aspose.PDF for C++ 探索多列 PDF 布局中文本的字体大小缩小和提取比例设置。
+- [批注和特殊文本 ](/pdf/zh/cpp/annotation-and-special-text/) — 使用 Aspose.PDF for C++ 读取 PDF 中的高亮文本、印章外观文本以及上标或下标标记。

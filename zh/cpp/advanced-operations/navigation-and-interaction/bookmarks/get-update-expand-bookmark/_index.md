@@ -1,224 +1,195 @@
 ---
-title: 获取、更新和扩展书签
-linktitle: 获取、更新和扩展书签
+title: 在 C++ 中获取、更新并展开 PDF 书签
+linktitle: 获取、更新并展开书签
 type: docs
 weight: 20
 url: /zh/cpp/get-update-and-expand-bookmark/
-description: Aspose.PDF for C++ 库允许您在 PDF 文件中获取和更新。
-lastmod: "2022-01-31"
+description: 读取书签标题、样式和页码，更新子书签，并使用 Aspose.PDF for C++ 展开顶级大纲。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 检查 PDF 大纲目标并在 C++ 中更新书签显示
+Abstract: 使用 Aspose.PDF for C++ 读取书签属性和目标页码。示例还会更新第一个子书签，并将文档配置为显示展开的顶层大纲。
 ---
 
-## 获取书签
+使用这些示例检查大纲属性或更改现有书签。更新示例需要一个包含至少一个子项的顶层条目。
 
-[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 对象的 [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) 集合包含了 PDF 文件的所有书签。本文解释了如何从 PDF 文件中获取书签，以及如何获取特定书签所在的页面。
+在运行保存文件的示例之前，配置 C++ SDK 的 Aspose.PDF for C++ 并创建输出目录。代码片段保留源包含、函数参数、坐标和操作设置，省略项目运行器头部。
 
-要获取书签，请遍历 [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) 集合，并在 OutlineItemCollection 中获取每个书签。 The OutlineItemCollection 提供对所有书签属性的访问。以下代码片段显示了如何从 PDF 文件中获取书签。
+## 读取顶层书签
+
+打印每个顶层书签的标题、斜体标志、粗体标志和颜色。
+
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 遍历基于 1 的 [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/) 索引。
+1. 读取并打印 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) 的标题和样式属性。
 
 ```cpp
-void GettingBookmarks() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// 打开文档
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// 遍历所有书签
-
-for (auto outlineItem : pdfDocument->get_Outlines()) {
-
-
-Console::WriteLine(u"标题 :- " + outlineItem->get_Title());
-
-
-Console::WriteLine(u"是否斜体 :- " + outlineItem->get_Italic());
-
-
-Console::WriteLine(u"是否加粗 :- " + outlineItem->get_Bold());
-
-
-Console::WriteLine(u"颜色 :- {0}", outlineItem->get_Color());
-
-}
+void GetBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+    }
 }
 ```
 
-## 获取书签的页码
+## 读取子书签
 
-一旦添加了书签，就可以通过获取与书签对象关联的目标页码来找出它所在的页面。
+打印顶层书签属性以及其直接子项的相同属性。该示例不会递归到更深的层级。
 
-```cpp
-void GettingBookmarksPageNumber() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// 创建 PdfBookmarkEditor
-
-auto bookmarkEditor = MakeObject<Aspose::Pdf::Facades::PdfBookmarkEditor>();
-
-// 打开 PDF 文件
-
-bookmarkEditor->BindPdf(_dataDir + u"UpdateBookmarks.pdf");
-
-// 提取书签
-
-auto bookmarks = bookmarkEditor->ExtractBookmarks();
-
-for (auto bookmark : bookmarks) {
-
-
-String strLevelSeprator("");
-
-
-for (int i = 1; i < bookmark->get_Level(); i++) {
-
-
-
-strLevelSeprator += u"---- ";
-
-
-}
-
-
-Console::WriteLine(u"标题 :- " + strLevelSeprator + bookmark->get_Title());
-
-
-Console::WriteLine(u"页码 :- " + strLevelSeprator + bookmark->get_PageNumber());
-
-
-Console::WriteLine(u"页面动作 :- " + strLevelSeprator + bookmark->get_Action());
-
-}
-}
-```
-## 更新 PDF 文档中的书签
-
-要更新 PDF 文件中的书签，首先通过指定书签的索引从 Document 对象的 OutlineColletion 集合中获取特定的书签。 一旦将书签检索到 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) 对象中，就可以更新其属性，然后使用 Save 方法保存更新的 PDF 文件。 以下代码片段展示了如何在 PDF 文档中更新书签。
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 遍历文档 [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/)。
+1. 读取每个 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) 并打印其标题和样式。
+1. 枚举该项目的直接子项并打印它们的属性。
 
 ```cpp
-void UpdateBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// 打开文档
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// 获取书签对象
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-
-// 更新书签对象
-
-pdfOutline->set_Title(u"Updated Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-// 将目标页面设置为 2
-
-pdfOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// 保存输出
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+void GetChildBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+        int count = outlineItem->get_Count();
+        if (count > 0) {
+            std::cout << "Child Bookmarks" << std::endl;
+            for (int j = 1; j <= outlineItem->get_Count(); j++) {
+                auto childOutlineItem = outlineItem->idx_get(j);
+                std::cout << childOutlineItem->get_Title() << std::endl;
+                std::cout << childOutlineItem->get_Italic() << std::endl;
+                std::cout << childOutlineItem->get_Bold() << std::endl;
+                std::cout << childOutlineItem->get_Color().ToString() << std::endl;
+            }
+        }
+    }
 }
 ```
 
-## 更新 PDF 文档中的子书签
+## 读取书签的页码
 
-要更新子书签：
+使用 PdfBookmarkEditor 提取书签并打印标题、目标页和操作。缩进根据每个书签的层级(Level)构建。
 
-1. 通过首先获取父书签，然后使用适当的索引值获取子书签，从 PDF 文件中检索要更新的子书签。
-2. 使用 Save 方法保存更新后的 PDF 文件。
-
-{{% alert color="primary" %}}
-
-通过指定书签的索引，从 Document 对象的 OutlineCollection 集合中获取书签，然后通过指定此父书签的索引获取子书签。
-
-{{% /alert %}}
-
-以下代码片段向您展示如何更新 PDF 文档中的子书签。
+1. 创建一个 [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) 并绑定输入的 PDF。
+1. 调用 [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/)。
+1. 读取每个 [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/) 的级别、标题、页码和操作并打印它们。
+1. 关闭 [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/)。
 
 ```cpp
-void UpdateChildBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Facades/Bookmark.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfBookmarkEditor.h>
+#include <Aspose.PDF.Cpp/Page.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void GetBookmarkPageNumber(System::String inputFile)
+{
+    auto bookmarkEditor = MakeObject<PdfBookmarkEditor>();
 
-// 打开文档
+    bookmarkEditor->BindPdf(inputFile);
+    for (const auto& bookmark : bookmarkEditor->ExtractBookmarks()) {
+        String levelSeparator = u"";
+        for (int i = 0; i < bookmark->get_Level(); i++) {
+            levelSeparator += u"----";
+        }
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+        std::cout << levelSeparator << " Title: " << bookmark->get_Title() << std::endl;
+        std::cout << levelSeparator << " Page Number: " << bookmark->get_PageNumber() << std::endl;
+        std::cout << levelSeparator << " Page Action: " << bookmark->get_Action() << std::endl;
+    }
 
-// 获取书签对象
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// 获取子书签对象
-
-auto childOutline = pdfOutline->idx_get(1);
-
-
-// 更新书签对象
-
-childOutline->set_Title(u"Updated Outline");
-
-childOutline->set_Italic(true);
-
-childOutline->set_Bold(true);
-
-// 将目标页面设置为 2
-
-childOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// 保存输出
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+    bookmarkEditor->Close();
 }
 ```
 
-## 查看文档时展开书签
+## 更新子书签
 
-书签保存在 Document 对象的 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) 集合中，后者又在 [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) 集合中。然而，我们可能有一个需求，即在查看 PDF 文件时将所有书签展开。
+选择第一个顶层书签的第一个子项，将其重命名为 Updated Outline，并启用粗体和斜体文本。输入必须包含该层级结构。
 
-为了实现此需求，我们可以将每个大纲/书签项的打开状态设置为 Open。下面的代码片段展示了如何在 PDF 文档中将每个书签的打开状态设置为展开。
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 从文档大纲树中获取第一个 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/)。
+1. 使用 [idx_get()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/idx_get/) 选择其第一个子节点。
+1. 设置子标题、斜体标志和粗体标志。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void ExpandedBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-auto doc = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+void UpdateBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto outline = document->get_Outlines()->idx_get(1);
+    auto childOutline = outline->idx_get(1);
+    childOutline->set_Title(u"Updated Outline");
+    childOutline->set_Italic(true);
+    childOutline->set_Bold(true);
 
-// 设置页面查看模式，例如显示缩略图、全屏、显示附件面板
-
-doc->set_PageMode(PageMode::UseOutlines);
-
-// 打印 PDF 文件中书签的总数
-
-Console::WriteLine(doc->get_Outlines()->get_Count());
-
-// 遍历 PDF 文件书签集合中的每个大纲项
-
-for (int counter = 1; counter <= doc->get_Outlines()->get_Count(); counter++) {
-
-// 设置大纲项的打开状态
-
-doc->get_Outlines()->idx_get(counter)->set_Open(true);
-
+    document->Save(outputFile);
 }
+```
 
-// 保存 PDF 文件
+## 展开顶级书签
 
-doc->Save(_dataDir + u"Bookmarks_Expanded.pdf");
+将文档页面模式设置为 UseOutlines，并将每个顶层书签标记为打开。示例未递归地对每个后代设置 Open。
+
+1. 使用 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开输入 PDF。
+1. 将 [Document::set_PageMode()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_pagemode/) 设置为 UseOutlines。
+1. 遍历顶层 [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/)。
+1. 将 [OutlineItemCollection::set_Open()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/set_open/) 设置为 true，以便每个项目。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
+
+```cpp
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExpandedBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->set_PageMode(PageMode::UseOutlines);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto item = document->get_Outlines()->idx_get(i);
+        item->set_Open(true);
+    }
+    document->Save(outputFile);
 }
 ```
