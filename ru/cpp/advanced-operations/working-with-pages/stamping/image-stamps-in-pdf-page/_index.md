@@ -1,133 +1,135 @@
 ---
-title: Добавление штампов изображений в PDF программно
-linktitle: Штампы изображений в PDF файле
+title: "Добавление водяных знаков с изображениями в PDF на C++"
+linktitle: "Штампы с изображением"
 type: docs
-weight: 10
+weight: 100
 url: /ru/cpp/image-stamps-in-pdf-page/
-description: Добавьте штамп изображения в ваш PDF-документ с использованием класса ImageStamp с библиотекой Aspose.PDF для C++.
-lastmod: "2021-12-08"
+description: "Добавьте водяные знаки изображений с настройками позиции, размера, поворота, прозрачности или качества и добавьте фоновое изображение всплывающей коробки с помощью Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Позиционирование и стиль PDF водяных знаков изображений на C++"
+Abstract: "Изучите, как настроить положение, размеры, поворот, прозрачность и качество водяного знака изображения с Aspose.PDF for C++. Примеры также добавляют фоновое изображение через плавающую рамку."
 ---
 
-## Добавление штампа изображения в PDF файл
+Добавьте водяные знаки изображений с настройками позиции, размера, поворота, прозрачности или качества и добавьте фоновое изображение всплывающей коробки с помощью Aspose.PDF for C++.
 
-Вы можете использовать класс ImageStamp для добавления штампа изображения в PDF файл. Класс ImageStamp предоставляет свойства, необходимые для создания штампа на основе изображения, такие как высота, ширина, непрозрачность и так далее.
+## Добавление водяного знака изображения с заданным положением
 
-Чтобы добавить штамп изображения:
-
-1. Создайте объект [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) и объект ImageStamp с использованием необходимых свойств.
-1. Вызовите метод [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) класса [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) для добавления штампа в PDF.
-
-Следующий фрагмент кода показывает, как добавить штамп изображения в PDF файл.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Создайте [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) из imageFile.
+1. Установите режим фона, положение, размеры, поворот и прозрачность.
+1. Вызовите [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) на странице 1.
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStamp(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Background(true);
+    imageStamp->set_XIndent(100);
+    imageStamp->set_YIndent(100);
+    imageStamp->set_Height(300);
+    imageStamp->set_Width(300);
+    imageStamp->set_Rotate(Rotation::on270);
+    imageStamp->set_Opacity(0.5);
+
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Установка качества изображения водяного знака
+
+Низкое качество может повлиять на внешний вид изображения. Проверьте сохраненный результат.
+
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Создайте [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) из imageFile.
+1. Установите качество на 10.
+1. Вызовите [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) на странице 1.
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStampWithQualityControl(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Quality(10);
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Добавление фонового изображения в виде плавающей рамки
+
+Это добавляет плавающую рамку, основанную на абзаце, вместо вызова AddStamp().
+
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Выберите страницу 1 и создайте [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/) размером 200 на 100.
+1. Настройте позицию, выравнивание, текст и границу.
+1. Создайте [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) и назначьте его в качестве BackgroundImage.
+1. Установите цвет фона и добавьте коробку в абзацы страницы.
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddImageStampToPDFFile()
-{    
-    String _dataDir("C:\\Samples\\");
+void AddImageAsBackgroundInFloatingBox(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // Строка для имени входного файла
-    String inputFileName("AddImageStamp.pdf");
+    auto page = document->get_Pages()->idx_get(1);
+    auto box = MakeObject<FloatingBox>(200.0f, 100.0f);
+    box->set_Left(40);
+    box->set_Top(80);
+    box->set_HorizontalAlignment(HorizontalAlignment::Center);
+    box->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Text in Floating Box"));
+    box->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    String outputFileName("AddImageStamp_out.pdf");
-
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Создать штамп изображения
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-    imageStamp->set_Background(true);
-    imageStamp->set_XIndent(100);
-    imageStamp->set_YIndent(100);
-    imageStamp->set_Height(48);
-    imageStamp->set_Width(225);
-    imageStamp->set_Rotate(Rotation::on270);
-    imageStamp->set_Opacity(0.5);
-   
-    // Добавить штамп на определенную страницу    
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
-
-    // Сохранить выходной документ
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Контроль качества изображения при добавлении штампа
-
-При добавлении изображения в качестве объекта штампа, вы можете контролировать качество изображения. Свойство Quality класса [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) используется для этой цели. Оно указывает качество изображения в процентах (допустимые значения от 0 до 100).
-
-```cpp
-void ControlImageQualityWhenAddingStamp() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // Строка для имени входного файла
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("ControlImageQuality_out.pdf");
-
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Создать штамп изображения
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    imageStamp->set_Quality(10);
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);    
-    document->Save(_dataDir + u"ControlImageQuality_out.pdf");
-}
-```
-
-## Штамп изображения как фон в плавающем блоке
-
-Aspose.PDF API позволяет добавить штамп изображения как фон в плавающем блоке. Свойство BackgroundImage класса FloatingBox может использоваться для установки фонового изображения для плавающего блока, как показано в следующем примере кода.
-
-```cpp
-void ImageStampAsBackgroundInFloatingBox() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // Строка для имени входного файла
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("AddImageStampAsBackgroundInFloatingBox_out.pdf");
-
-    // Создание объекта Document
-    auto document = MakeObject<Document>();
-
-    // Добавление страницы в PDF документ
-    auto page = document->get_Pages()->Add();
-
-    // Создание объекта FloatingBox
-    auto aBox = MakeObject<FloatingBox>(200, 100);
-
-    // Установка левой позиции для FloatingBox
-    aBox->set_Left(40);
-    // Установка верхней позиции для FloatingBox
-    aBox->set_Top(80);
-    // Установка горизонтального выравнивания для FloatingBox
-    aBox->set_HorizontalAlignment(HorizontalAlignment::Center);
-    
-    // Добавление текстового фрагмента в коллекцию параграфов FloatingBox    
-    aBox->get_Paragraphs()->Add(MakeObject<TextFragment>(u"main text"));
-
-    // Установка границы для FloatingBox
-    aBox->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-
-    // Добавление фонового изображения
     auto image = MakeObject<Image>();
-    image->set_File(_dataDir + u"aspose-logo.png");
-    aBox->set_BackgroundImage(image);
+    image->set_File(imageFile);
+    box->set_BackgroundImage(image);
+    box->set_BackgroundColor(Color::get_Yellow());
+    page->get_Paragraphs()->Add(box);
 
-    // Установка фонового цвета для FloatingBox
-    aBox->set_BackgroundColor(Color::get_Yellow());
-
-    // Добавление FloatingBox в коллекцию параграфов объекта страницы
-    page->get_Paragraphs()->Add(aBox);
-    // Сохранение PDF документа
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```

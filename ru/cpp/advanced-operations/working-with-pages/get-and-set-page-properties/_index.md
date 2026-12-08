@@ -1,113 +1,154 @@
 ---
-title: Получение и Установка Свойств Страницы
+title: "Проверка свойств страниц PDF на C++"
+linktitle: "Получение и установка свойств страницы"
 type: docs
-weight: 20
+weight: 70
 url: /ru/cpp/get-and-set-page-properties/
-description: Вы можете получить и установить свойства страниц вашего PDF файла, используя библиотеку C++.
-lastmod: "2021-12-09"
+description: "Проверьте количество страниц, границы страниц, поворот и типы цветов, а также вычислите количество страниц в сгенерированном документе перед сохранением с помощью Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Прочитайте PDF Окна страниц, поворот, количество и цвета в C++"
+Abstract: "Изучите, как проверить окна страниц, поворот, количество страниц и типы цветов с помощью Aspose.PDF for C++. Примеры также рассчитывают количество страниц сгенерированного документа перед его сохранением."
 ---
 
-**Aspose.PDF for C++** позволяет читать и устанавливать свойства страниц в PDF файле в ваших приложениях на C++. Этот раздел показывает, как получить количество страниц в PDF файле, получить информацию о свойствах страницы PDF, таких как цвет, установить свойства страницы, получить конкретную страницу PDF файла и т.д.
+Проверьте количество страниц, границы страниц, поворот и типы цветов, а также вычислите количество страниц в сгенерированном документе перед сохранением с помощью Aspose.PDF for C++.
 
-## Получение Количества Страниц в PDF Файле
+## Проверка окон страниц и поворот
 
-При работе с документами часто хочется знать, сколько страниц они содержат. С Aspose.PDF это занимает не более двух строк кода.
+Пример использует структурированные привязки C++17. Для изменений свойств страницы см. руководства по размеру страницы, обрезке и повороту в этом разделе.
 
-Чтобы получить количество страниц в PDF файле:
-
-1. Откройте PDF файл, используя класс [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Затем используйте свойство Count коллекции [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) (из объекта Document), чтобы получить общее количество страниц в документе.
-
-Следующий фрагмент кода показывает, как получить количество страниц PDF-файла.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Выберите первый [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Прочитайте ArtBox, BleedBox, CropBox, MediaBox, TrimBox и Rect.
+1. Выведите размер и координаты каждого [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
+1. Печатать номер страницы и угол поворота.
 
 ```cpp
-void GetNumberOfPages() {
-    // Открыть документ
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("GetNumberofPages.pdf");
+#include <iostream>
+#include <utility>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Получить количество страниц
-    std::cout << "Page Count : " << srcDocument->get_Pages()->get_Count() << std::endl;
+void GetPageProperties(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    const std::pair<const char*, SharedPtr<Rectangle>> boxes[] = {
+        {"ArtBox", page->get_ArtBox()},
+        {"BleedBox", page->get_BleedBox()},
+        {"CropBox", page->get_CropBox()},
+        {"MediaBox", page->get_MediaBox()},
+        {"TrimBox", page->get_TrimBox()},
+        {"Rect", page->get_Rect()},
+    };
+    for (const auto& [name, box] : boxes) {
+        std::cout << name << " : Height=" << box->get_Height()
+        << ",Width=" << box->get_Width()
+        << ",LLX=" << box->get_LLX() << ",LLY=" << box->get_LLY()
+        << ",URX=" << box->get_URX() << ",URY=" << box->get_URY() << std::endl;
+    }
+    std::cout << "Page Number : " << page->get_Number() << std::endl;
+    std::cout << "Rotate : " << static_cast<int>(page->get_Rotate()) << std::endl;
 }
 ```
 
-### Получить количество страниц без сохранения документа
+## Считать количество страниц
 
-Иногда мы создаем PDF-файлы на лету и в процессе создания PDF-файла можем столкнуться с необходимостью (создание оглавления и т.д.) получить количество страниц PDF-файла без сохранения файла на системе или потоке. Итак, для удовлетворения этого требования в классе Document был введен метод [ProcessParagraphs](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a1773e7b6a887eaddd602073e29939a6f). Пожалуйста, обратите внимание на следующий фрагмент кода, который показывает шаги для получения количества страниц без сохранения документа.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Считать количество страниц из [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Печатать количество страниц.
 
 ```cpp
-void GetPageCountWithoutSavingTheDocument() {
-    // Создать экземпляр Document
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void GetPageCount(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    std::cout << "Page Count: " << document->get_Pages()->get_Count() << std::endl;
+}
+```
+
+## Вычислить количество страниц перед сохранением
+
+Это создает документ в памяти и не требует входного PDF или сохранения выходного файла.
+
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
+1. Добавьте 300 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) абзацев.
+1. Вызовите [ProcessParagraphs()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/processparagraphs/) для размещения сгенерированного содержимого.
+1. Прочитайте и распечатать [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) счетчик.
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void GetPageCountWithoutSaving()
+{
     auto document = MakeObject<Document>();
 
-    // Добавить страницу в коллекцию страниц PDF файла
     auto page = document->get_Pages()->Add();
-    // Создать экземпляр цикла
-    for (int i = 0; i < 300; i++)
-        // Добавить TextFragment в коллекцию параграфов объекта страницы
+    for (int i = 0; i < 300; i++) {
         page->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Pages count test"));
-    // Обработать параграфы в PDF файле для получения точного количества страниц
+    }
     document->ProcessParagraphs();
-    // Вывести количество страниц в документе
-    std::cout << "Number of pages in document = " << document->get_Pages()->get_Count();
+    std::cout << "Number of pages in document = " << document->get_Pages()->get_Count() << std::endl;
 }
 ```
 
-## Получить свойства страницы
-### Доступ к свойствам страницы
+## Просмотреть типы цвета страницы
 
-Класс [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) предоставляет все свойства, связанные с конкретной страницей PDF. Все страницы PDF-файлов содержатся в коллекции [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) объекта [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-
-Оттуда можно получить доступ как к отдельным объектам Page, используя их индекс, так и пройтись по коллекции с помощью цикла foreach, чтобы получить все страницы. Как только доступ к отдельной странице получен, мы можем получить ее свойства. Следующий фрагмент кода показывает, как получить свойства страницы.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Пройдите по каждому [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Прочитайте ColorType и сравните его с перечислением [ColorType](https://reference.aspose.com/pdf/cpp/aspose.pdf/colortype/).
+1. Выведите классификацию для каждой страницы.
 
 ```cpp
-void AccessingPageProperties() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/ColorType.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    String _dataDir("C:\\Samples\\");
-    String pdfDocument("GetProperties.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + pdfDocument);
-
-    // Получить конкретную страницу
-    auto pdfPage = document->get_Pages()->idx_get(1);
-    // Получить свойства страницы
-    Console::WriteLine(u"ArtBox : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_ArtBox()->get_Height(), pdfPage->get_ArtBox()->get_Width(),
-        pdfPage->get_ArtBox()->get_LLX(), pdfPage->get_ArtBox()->get_LLY(),
-        pdfPage->get_ArtBox()->get_URX(), pdfPage->get_ArtBox()->get_URY());
-
-    Console::WriteLine(u"->get_BleedBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_BleedBox()->get_Height(), pdfPage->get_BleedBox()->get_Width(),
-        pdfPage->get_BleedBox()->get_LLX(), pdfPage->get_BleedBox()->get_LLY(),
-        pdfPage->get_BleedBox()->get_URX(), pdfPage->get_BleedBox()->get_URY());
-
-    Console::WriteLine(u"get_CropBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_CropBox()->get_Height(), pdfPage->get_CropBox()->get_Width(),
-        pdfPage->get_CropBox()->get_LLX(), pdfPage->get_CropBox()->get_LLY(),
-        pdfPage->get_CropBox()->get_URX(), pdfPage->get_CropBox()->get_URY());
-
-    Console::WriteLine(u"get_MediaBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_MediaBox()->get_Height(), pdfPage->get_MediaBox()->get_Width(),
-        pdfPage->get_MediaBox()->get_LLX(), pdfPage->get_MediaBox()->get_LLY(),
-        pdfPage->get_MediaBox()->get_URX(), pdfPage->get_MediaBox()->get_URY());
-
-    Console::WriteLine(u"get_TrimBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_TrimBox()->get_Height(), pdfPage->get_TrimBox()->get_Width(),
-        pdfPage->get_TrimBox()->get_LLX(), pdfPage->get_TrimBox()->get_LLY(),
-        pdfPage->get_TrimBox()->get_URX(), pdfPage->get_TrimBox()->get_URY());
-
-    Console::WriteLine(u"Rect : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_Rect()->get_Height(), pdfPage->get_Rect()->get_Width(),
-        pdfPage->get_Rect()->get_LLX(), pdfPage->get_Rect()->get_LLY(),
-        pdfPage->get_Rect()->get_URX(), pdfPage->get_Rect()->get_URY());
-
-    Console::WriteLine(u"Page Number : {0}", pdfPage->get_Number());
-    Console::WriteLine(u"Rotate : {0}", pdfPage->get_Rotate());
+void GetPageColorType(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int pageNumber = 1; pageNumber <= document->get_Pages()->get_Count(); ++pageNumber) {
+        auto colorType = document->get_Pages()->idx_get(pageNumber)->get_ColorType();
+        const char* description = "undefined";
+        switch (colorType) {
+            case ColorType::BlackAndWhite: description = "Black and white"; break;
+            case ColorType::Grayscale: description = "Gray Scale"; break;
+            case ColorType::Rgb: description = "RGB"; break;
+            case ColorType::Undefined: break;
+        }
+        std::cout << "Page # " << pageNumber << " is " << description << "." << std::endl;
+    }
 }
 ```

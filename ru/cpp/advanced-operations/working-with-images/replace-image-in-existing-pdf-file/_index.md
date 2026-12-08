@@ -1,34 +1,98 @@
 ---
-title: Замена изображения в существующем PDF файле с использованием C++
-linktitle: Замена изображения
+title: "Замена изображений в PDF в C++"
+linktitle: "Замена изображений"
 type: docs
-weight: 70
+weight: 40
 url: /ru/cpp/replace-image-in-existing-pdf-file/
-description: Этот раздел описывает замену изображения в существующем PDF файле с использованием библиотеки ++.
-lastmod: "2021-12-18"
+description: "Заменить ресурс изображения или первое обнаруженное размещение изображения на первой странице PDF, используя Aspose.PDF for C++."
+lastmod: "2026-12-08"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Обновить ресурсы изображений и их размещения PDF в C++"
+Abstract: "Узнайте, как заменить первый ресурс изображения или первое обнаруженное размещение изображения на странице PDF с помощью Aspose.PDF for C++. Оба примера загружают заменяющий JPEG из входного каталога PDF и сохраняют обновлённый документ."
 ---
 
-Метод Replace коллекции Images позволяет заменить изображение в существующем PDF файле.
+Заменить ресурс изображения или первое обнаруженное размещение изображения на первой странице PDF, используя Aspose.PDF for C++.
 
-Коллекция Images находится в коллекции Resources страницы. Чтобы заменить изображение:
+## Замена ресурса изображения
 
-1. Откройте PDF файл, используя объект Document.
-2. Замените конкретное изображение, сохраните обновленный PDF файл, используя метод Save объекта Document.
+Ввод должен содержать ресурс изображения с индексом 1 на странице 1. Замена ресурса может повлиять на каждое размещение, использующее этот ресурс.
 
-Следующий фрагмент кода показывает, как заменить изображение в PDF файле.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте sample_new.jpg из каталога ввода PDF.
+1. Выберите первую страницу [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) и вызовите [Replace(1, stream)](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Закройте поток замены изображения.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+#include <system/io/file.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Operators;
 
-void ReplaceImage() {
-    String _dataDir("C:\\Samples\\");
+void ReplaceImage(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto stream = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"sample_new.jpg"));
+    document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->Replace(1, stream);
+    document->Save(outputFile);
+    stream->Close();
+}
+```
 
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");
-    // Замените конкретное изображение
-    document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->Replace(1, System::IO::File::OpenRead(u"lovely.jpg"));
-    // Сохраните обновленный PDF файл
-    document->Save(_dataDir + u"output.pdf");
+## Замена первого обнаруженного размещения изображения
+
+Если не найдено размещение, PDF сохраняется без замены. Пример открывает файл замены перед проверкой размещений.
+
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте sample_new.jpg из каталога ввода PDF.
+1. Перейдите к странице 1 с [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Если размещение существует, вызовите [Replace()](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/) для первого [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/) с потоком.
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Закройте поток замены изображения.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+
+#include <system/io/file.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+
+void ReplaceWithAbsorber(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto stream = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"sample_new.jpg"));
+    auto absorber = MakeObject<ImagePlacementAbsorber>();
+    document->get_Pages()->idx_get(1)->Accept(absorber);
+    if (absorber->get_ImagePlacements()->get_Count() > 0)
+        absorber->get_ImagePlacements()->idx_get(1)->Replace(stream);
+    document->Save(outputFile);
+    stream->Close();
 }
 ```

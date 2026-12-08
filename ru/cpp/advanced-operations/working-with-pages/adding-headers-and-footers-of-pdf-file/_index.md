@@ -1,223 +1,318 @@
 ---
-title: Добавление заголовка и нижнего колонтитула в PDF
-linktitle: Добавление заголовка и нижнего колонтитула в PDF
+title: "Добавление колонтитулов в PDF на C++"
+linktitle: "Добавление заголовков и колонтитулов"
 type: docs
-weight: 70
+weight: 20
 url: /ru/cpp/add-headers-and-footers-of-pdf-file/
-description: Aspose.PDF для C++ позволяет добавлять заголовки и нижние колонтитулы в ваш PDF-файл, используя класс TextStamp.
-lastmod: "2021-12-08"
+description: "Добавьте текст, изображения, HTML, LaTeX, таблицы и маркеры номеров страниц в PDF заголовки и подвалы с помощью Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Создайте PDF Заголовки и подвалы с смешанным содержимым в C++"
+Abstract: "Изучите, как добавлять текст, изображения, HTML, LaTeX и содержимое таблиц в PDF заголовки и подвалы с помощью Aspose.PDF for C++. Примеры также демонстрируют маркеры номеров страниц."
 ---
 
-**Aspose.PDF для C++** позволяет добавлять заголовок и нижний колонтитул в ваш существующий PDF-файл. Вы можете добавить изображения или текст в документ PDF. Также попробуйте добавить различные заголовки в один PDF файл с использованием C++.
+Добавьте текст, изображения, HTML, LaTeX, таблицы и маркеры номеров страниц в PDF заголовки и подвалы с помощью Aspose.PDF for C++.
 
-## Добавление текста в заголовок PDF файла
+## Добавление текстовых колонтитулов
 
-Вы можете использовать класс [TextStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text_stamp), чтобы добавить текст в заголовок PDF файла. TextStamp класс предоставляет свойства, необходимые для создания штампа на основе текста, такие как размер шрифта, стиль шрифта и цвет шрифта и т. д. Чтобы добавить текст в заголовок, необходимо создать объект Document и объект TextStamp с использованием необходимых свойств. После этого можно вызвать метод AddStamp страницы, чтобы добавить текст в заголовок PDF.
-
-Необходимо установить свойство TopMargin таким образом, чтобы оно корректировало текст в области заголовка вашего PDF. Также необходимо установить HorizontalAlignment в Center и VerticalAlignment в Top.
-
-Следующий фрагмент кода показывает, как добавить текст в заголовок PDF файла с помощью C++.
-
-```cpp
-void AddingTextInHeaderOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinHeader.pdf");
-    String outputFileName("TextinHeader_out.pdf");
-
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Создать заголовок
-    auto textStamp = MakeObject<TextStamp>(u"Header Text");
-
-    // Установить свойства штампа
-    textStamp->set_TopMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Добавить заголовок на все страницы
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // Сохранить обновленный документ
-    document->Save(_dataDir + outputFileName);
-}
-```
-## Добавление текста в нижний колонтитул PDF файла
-
-Вы можете использовать класс TextStamp для добавления текста в нижний колонтитул PDF файла. Класс TextStamp предоставляет свойства, необходимые для создания штампа на основе текста, такие как размер шрифта, стиль шрифта и цвет шрифта и т. д. Для того чтобы добавить текст в нижний колонтитул, вам нужно создать объект Document и объект TextStamp, используя необходимые свойства. После этого вы можете вызвать метод AddStamp страницы, чтобы добавить текст в нижний колонтитул PDF.
-
-{{% alert color="primary" %}}
-
-Вам нужно установить свойство Bottom Margin таким образом, чтобы оно корректировало текст в области нижнего колонтитула вашего PDF. Также необходимо установить HorizontalAlignment в Center и VerticalAlignment в Bottom
-
-{{% /alert %}}
-
-Следующий фрагмент кода показывает, как добавить текст в нижний колонтитул PDF файла с помощью C++.
+1. Создайте отдельные [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) объекты для заголовка и подножки.
+1. Добавьте [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) в каждый объект.
+1. Установите поля с помощью [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/).
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Назначьте заголовок и нижний колонтитул каждому [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddingTextInFooterOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinFooter.pdf");
-    String outputFileName("TextinFooter_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
 
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Create footer
-    auto textStamp = MakeObject<TextStamp>(u"Footer Text");
-
-    // Set properties of the stamp
-    textStamp->set_BottomMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(HorizontalAlignment::Bottom);
-
-    // Add footer on all pages
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Добавление изображения в заголовок PDF файла
-
-Вы можете использовать класс [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp), чтобы добавить изображение в заголовок PDF файла. Класс Image Stamp предоставляет свойства, необходимые для создания штампа на основе изображения, такие как размер шрифта, стиль шрифта и цвет шрифта и т. д. Для того чтобы добавить изображение в заголовок, вам нужно создать объект Document и объект Image Stamp, используя необходимые свойства. После этого вы можете вызвать метод AddStamp страницы, чтобы добавить изображение в заголовок PDF.
-
-Следующий фрагмент кода показывает, как добавить изображение в заголовок PDF файла с помощью C++.
-
-```cpp
-void AddingImageInHeaderOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinHeader.pdf");
-    String outputFileName("ImageinHeader_out.pdf");
-
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Создать заголовок
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // Установить свойства штампа
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment (VerticalAlignment::Top);
-
-    // Добавить заголовок на все страницы
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // Сохранить обновленный документ
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Добавление изображения в нижний колонтитул PDF-файла
-
-Вы можете использовать класс Image Stamp для добавления изображения в нижний колонтитул PDF-файла. Класс Image Stamp предоставляет свойства, необходимые для создания штампа на основе изображения, такие как размер шрифта, стиль шрифта и цвет шрифта и т.д. Для того чтобы добавить изображение в нижний колонтитул, вам нужно создать объект Document и объект Image Stamp с использованием необходимых свойств. После этого вы можете вызвать метод AddStamp страницы, чтобы добавить изображение в нижний колонтитул PDF.
-
-Вам необходимо установить свойство [BottomMargin](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.stamp#aeab91949cf3eb473018b31a74fed7173) таким образом, чтобы оно регулировало изображение в области нижнего колонтитула вашего PDF. Вам также нужно установить [HorizontalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#aefec9c0bf30ee5e6fb2640e69aed6cd9) в `Center` и [VerticalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#ad4956d03096fc515eaa34319a6bf636a) в `Bottom`.
-
-Следующий фрагмент кода показывает, как добавить изображение в нижний колонтитул PDF-файла с использованием C++.
-
-```cpp
-void AddingImageInFooterOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinFooter.pdf");
-    String outputFileName("ImageinFooter_out.pdf");
-
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Создать заголовок
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // Установить свойства штампа
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Добавить заголовок на все страницы
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // Сохранить обновленный документ
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Добавление различных заголовков в один PDF файл
-
-Мы знаем, что можем добавить TextStamp в раздел Заголовок/Нижний колонтитул документа, используя свойства TopMargin или Bottom Margin, но иногда может возникнуть необходимость добавить несколько заголовков/нижних колонтитулов в один PDF документ. **Aspose.PDF for C++** объясняет, как это сделать.
-
-Для выполнения этого требования мы создадим отдельные объекты TextStamp (количество объектов зависит от количества требуемых заголовков/подвалов) и добавим их в PDF-документ. Мы также можем указать различную информацию о форматировании для каждого объекта штампа. В следующем примере мы создали объект Document и три объекта TextStamp, а затем использовали метод [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) класса Page для добавления текста в раздел заголовка PDF. Следующий фрагмент кода показывает, как добавить изображение в подвал PDF-файла с помощью Aspose.PDF для C++.
-
-```cpp
-void AddingDifferentHeadersInOnePDFFile()
+void AddHeaderAndFooterAsText(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("multiheader.pdf");
-    String outputFileName("multiheader_out.pdf");
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo header"));
 
-    // Открыть исходный документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo footer"));
 
-    // Создать три штампа
-    auto stamp1 = MakeObject<TextStamp>("Header 1");
-    auto stamp2 = MakeObject<TextStamp>("Header 2");
-    auto stamp3 = MakeObject<TextStamp>("Header 3");
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
 
-    // Установить выравнивание штампа (разместить штамп вверху страницы, центрировано по горизонтали)
-    stamp1->set_VerticalAlignment(VerticalAlignment::Top);
-    stamp1->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Указать стиль шрифта как Bold
-    stamp1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    // Установить информацию о цвете текста как красный
-    stamp1->get_TextState()->set_ForegroundColor(Color::get_Red());
-    // Указать размер шрифта как 14
-    stamp1->get_TextState()->set_FontSize(14);
+    auto document = MakeObject<Document>(inputFile);
 
-    // Теперь нам нужно установить вертикальное выравнивание второго объекта штампа как Top
-    stamp2->set_VerticalAlignment(VerticalAlignment::Top);
-    // Установить информацию о горизонтальном выравнивании штампа как центрированную
-    stamp2->set_HorizontalAlignment (HorizontalAlignment::Center);
-    // Установить коэффициент масштабирования для объекта штампа
-    stamp2->set_Zoom(10);
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
 
-    // Установить форматирование третьего объекта штампа
-    // Указать информацию о вертикальном выравнивании объекта штампа как TOP
-    stamp3->set_VerticalAlignment(VerticalAlignment::Top);
-    // Установить информацию о горизонтальном выравнивании объекта штампа как центрированную
-    stamp3->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Установить угол поворота для объекта штампа
-    stamp3->set_RotateAngle(35);
-    // Установить розовый как цвет фона для штампа
-    stamp3->get_TextState()->set_BackgroundColor(Color::get_Pink());
-    // Изменить информацию о шрифте штампа на Verdana
-    stamp3->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+## Добавление изображений заголовков и подножек
 
-    // Первый штамп добавляется на первую страницу;
-    document->get_Pages()->idx_get(1)->AddStamp(stamp1);
-    // Второй штамп добавляется на вторую страницу;
-    document->get_Pages()->idx_get(2)->AddStamp(stamp2);
-    // Третий штамп добавляется на третью страницу.
-    document->get_Pages()->idx_get(3)->AddStamp(stamp3);
+1. Создайте отдельные [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) объекты с помощью imageFile.
+1. Добавьте каждое изображение в [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Установите отступы и назначьте заголовок и подвал для каждого [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-    // Сохранить обновленный документ
-    document->Save(_dataDir + outputFileName);
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsImage(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto headerImage = MakeObject<Image>();
+    headerImage->set_File(imageFile);
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(headerImage);
+
+    auto footerImage = MakeObject<Image>();
+    footerImage->set_File(imageFile);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(footerImage);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        auto margin = MakeObject<MarginInfo>();
+        margin->set_Left(50);
+        header->set_Margin(margin);
+        footer->set_Margin(margin);
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Добавление HTML-заголовков и подвалов
+
+В поставляемом README указано, что этот пример скомпилировался, но при сохранении с SDK 26.7.0 вызвал ошибку HtmlFragment::ConvertToPages. Использование API сохранено; проверьте его с версией SDK, которую используете.
+
+1. Создайте два [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) объекта.
+1. Добавьте [HtmlFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlfragment/) содержимое к каждому и установите отступы.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Назначьте заголовок и нижний колонтитул каждому [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+// Port of AddHeaderFooterExamples.addHeaderAndFooterAsHtml.
+// SDK 26.7.0 throws from HtmlFragment::ConvertToPages when saving this example.
+void AddHeaderAndFooterAsHtml(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"This is an HTML <strong>Header</strong>"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"Powered by <i>Aspose.PDF</i>"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Добавление заголовков и нижних колонтитулов LaTeX
+
+Нижний колонтитул включает предоставленный буквальный год 2025 и интерполирует общее количество страниц. Сохраните или адаптируйте этот примерный контент для вашего документа.
+
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Прочитайте количество страниц.
+1. Создайте объекты [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/), содержащие содержимое [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) для каждой страницы.
+1. Назначьте заголовок и нижний колонтитул [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsLatex(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    int pageCount = document->get_Pages()->get_Count();
+    for (int i = 1; i <= pageCount; i++) {
+        auto header = MakeObject<HeaderFooter>();
+        header->get_Paragraphs()->Add(MakeObject<TeXFragment>(u"This is a LaTeX Header. \\today\\", true));
+
+        auto footer = MakeObject<HeaderFooter>();
+        footer->get_Paragraphs()->Add(MakeObject<TeXFragment>(String::Format(u"\\copyright\\ 2025 My Company -- Page \\thepage\\ is {0}", pageCount), true));
+
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Добавление заголовков и нижних колонтитулов таблицы
+
+Ширина столбцов использует фиксированное значение образца 594 и отступы заголовка или нижнего колонтитула. Отрегулируйте их для разных размеров страниц.
+
+1. Настройте объекты заголовка и нижнего колонтитула [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/), используя Arial из [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
+1. Создайте объекты [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) и добавьте [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) к каждому.
+1. Заполните таблицы текстом заголовка и нижнего колонтитула и задайте отступы.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Назначьте заголовок и нижний колонтитул каждому [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddHeaderAndFooterAsTable(System::String inputFile, System::String outputFile)
+{
+    auto textStateHeader = MakeObject<TextState>();
+    textStateHeader->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateHeader->set_FontSize(12);
+    textStateHeader->set_HorizontalAlignment(HorizontalAlignment::Center);
+
+    auto textStateFooter = MakeObject<TextState>();
+    textStateFooter->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateFooter->set_FontSize(12);
+    textStateFooter->set_HorizontalAlignment(HorizontalAlignment::Left);
+
+    auto header = MakeObject<HeaderFooter>();
+    auto footer = MakeObject<HeaderFooter>();
+
+    auto tableHeader = MakeObject<Table>();
+    tableHeader->set_ColumnWidths(String::Format(u"{0}", 594 - header->get_Margin()->get_Left() - header->get_Margin()->get_Right()));
+    tableHeader->get_Rows()->Add()->get_Cells()->Add(u"This is a Table Header", textStateHeader);
+
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(String::Format(u"{0}", 594 - footer->get_Margin()->get_Left() - footer->get_Margin()->get_Right()));
+    table->get_Rows()->Add()->get_Cells()->Add(u"Powered by Aspose.PDF", textStateFooter);
+
+    header->get_Paragraphs()->Add(tableHeader);
+    footer->get_Paragraphs()->Add(table);
+    footer->get_Margin()->set_Left(150);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Использование плейсхолдеров номеров страниц
+
+1. Создайте [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) объекты.
+1. Добавьте содержимое [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) с использованием $p для номера страницы и $P для общего количества страниц.
+1. Установите отступы.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Назначьте заголовок и нижний колонтитул каждому [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void UsingHeaderAndFooterForPageNumbering(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p from $P"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p / $P"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
 }
 ```

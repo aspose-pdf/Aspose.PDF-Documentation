@@ -1,162 +1,193 @@
 ---
-title: PDF Tooltip использование C++
-linktitle: PDF Tooltip
+title: "Добавление всплывающих подсказок к тексту PDF на C++"
+linktitle: "PDF подсказка"
 type: docs
 weight: 20
 url: /ru/cpp/pdf-tooltip/
-description: Узнайте, как добавить всплывающую подсказку к фрагменту текста в PDF с использованием C++ и Aspose.PDF
-lastmod: "2021-12-13"
+description: "Добавьте подсказки к найденному PDF тексту и отображайте скрытое текстовое поле при наведении с помощью C++ полей формы и действий."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Создайте PDF текстовые подсказки и поля наведения в C++"
+Abstract: "Используйте результаты текстового поиска для размещения интерактивных полей формы поверх PDF текста. Примеры устанавливают подсказки для кнопок и привязывают действия показа и скрытия к текстовому полю только для чтения."
 ---
 
-## Добавление всплывающей подсказки к найденному тексту, добавляя невидимую кнопку
+Создайте PDF текстовые подсказки с полями формы, расположенными над соответствующим текстом. Эти примеры генерируют однотабличный PDF, сохраняют и снова открывают его, чтобы получить границы текста, а затем добавляют интерактивные поля. Поведение подсказки и наведения зависит от поддержки PDF просмотрщиком полей формы и действий.
 
-Эта статья демонстрирует, как добавить всплывающую подсказку к тексту в существующем PDF документе с использованием C++. Aspose.PDF поддерживает создание всплывающих подсказок путем добавления невидимой кнопки над найденным текстом из PDF файла.
+## Перед началом
+
+Настройте проект C++ с Aspose.PDF for C++ и примените вашу лицензию, если она доступна. Примеры являются независимыми функциями, адаптированными из предоставленных примеров: заголовок example-project и квалификация пространства имен были удалены, в то время как операции PDF сохранены. Включите заголовки, показанные с каждой функцией, и вызывайте её из вашего приложения. При необходимости включены вспомогательные функции в том же блоке.
+
+Передайте путь назначения PDF как `outputFile`. Большинство функций создают свой собственный текст и не используют `inputFile`; исключения, которые читают текст, изображения или шрифты, описаны ниже. Убедитесь, что шрифты, указанные в каждом примере, доступны.
+
+Здесь используются основные API: [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/), [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/), [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/), [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/).
+
+## Подсказки текста
+
+### Добавление подсказок к найденному тексту
+
+Найти сгенерированный текст на всех страницах и создать объекты ButtonField над соответствующими прямоугольниками. Установить AlternateName на короткий или длинный текст подсказки и добавить поля на страницу 1, которая является единственной страницей, созданной в этом примере.
+
+1. Создайте и сохранить однотабличный PDF, содержащий фразы для поиска.
+1. Перезапустите PDF и используйте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) для поиска обоих фраз по всему документу.
+1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) над каждым совпадением, установите его `AlternateName` как текст подсказки и добавьте поля на страницу 1.
+1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Forms;
 
-
-void AddTooltipToSearchedText() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // String for output file name
-    String outputFileName("Tooltip_out.pdf");
-
-    // Create sample document with text
+void AddToolTipToSearchedText(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>("Наведите курсор мыши сюда, чтобы отобразить всплывающую подсказку"));
+    document->get_Pages()->Add()->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display a tooltip")));
+    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display a very long tooltip")));
+    document->Save(outputFile);
+    document->Dispose();
 
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(MakeObject<TextFragment>("Наведите курсор мыши сюда, чтобы отобразить очень длинную всплывающую подсказку"));
-
-    document->Save(outputFileName);
-
-    // Open document with text
-    auto document = MakeObject<Document>(outputFileName);
-    // Create TextAbsorber object to find all the phrases matching the regular expression
-    auto absorber = MakeObject<TextFragmentAbsorber>("Наведите курсор мыши сюда, чтобы отобразить всплывающую подсказку");
-    // Accept the absorber for the document pages
+    document = MakeObject<Document>(outputFile);
+    auto absorber =
+        MakeObject<TextFragmentAbsorber>(String(u"Move the mouse cursor here to display a tooltip"));
     document->get_Pages()->Accept(absorber);
 
-    // Get the extracted text fragments
-    auto textFragments = absorber->get_TextFragments();
-
-    // Loop through the fragments
-    for(auto fragment : textFragments)
+    for (auto fragment : absorber->get_TextFragments())
     {
-        // Create invisible button on text fragment position
-        auto field = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-        // AlternateName value will be displayed as tooltip by a viewer application
-        field->set_AlternateName (u"Подсказка для текста.");
-        // Add button field to the document
-        document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(field));
+        auto field = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+        field->set_AlternateName(String(u"Tooltip for text."));
+        document->get_Form()->Add(field, 1);
     }
 
-    // Next will be sapmle of very long tooltip
-    absorber = MakeObject<TextFragmentAbsorber>("Наведите курсор мыши сюда, чтобы отобразить очень длинную всплывающую подсказку");
+    absorber = MakeObject<TextFragmentAbsorber>(
+        String(u"Move the mouse cursor here to display a very long tooltip"));
     document->get_Pages()->Accept(absorber);
-    textFragments = absorber->get_TextFragments();
 
-    for(auto fragment : textFragments)
+    for (auto fragment : absorber->get_TextFragments())
     {
-        auto field = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-        // Set very long text
-        field->set_AlternateName(String("Lorem ipsum dolor sit amet, consectetur adipiscing elit,\
-            sed do eiusmod tempor incididunt ut labore et dolore magna\
-            aliqua. Ut enim ad minim veniam, quis nostrud exercitation\
-            ullamco laboris nisi ut aliquip ex ea commodo consequat.\
-            Duis aute irure dolor in reprehenderit in voluptate velit\
-            esse cillum dolore eu fugiat nulla pariatur. Excepteur sint\
-            occaecat cupidatat non proident, sunt in culpa qui officia\
-            deserunt mollit anim id est laborum."));
-        document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(field));
+        auto field = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+        field->set_AlternateName(String(u"Lorem ipsum dolor sit amet, consectetur adipiscing elit,") +
+                                 String(u" sed do eiusmod tempor incididunt ut labore et dolore magna") +
+                                 String(u" aliqua. Ut enim ad minim veniam, quis nostrud exercitation") +
+                                 String(u" ullamco laboris nisi ut aliquip ex ea commodo consequat.") +
+                                 String(u" Duis aute irure dolor in reprehenderit in voluptate velit") +
+                                 String(u" esse cillum dolore eu fugiat nulla pariatur. Excepteur sint") +
+                                 String(u" occaecat cupidatat non proident, sunt in culpa qui officia") +
+                                 String(u" deserunt mollit anim id est laborum."));
+        document->get_Form()->Add(field, 1);
     }
 
-    // Save document
-    document->Save(outputFileName);
-
+    document->Save(outputFile);
+    document->Dispose();
 }
 ```
 
-## Создание скрытого текстового блока и его отображение при наведении мыши
+### Показывать скрытый текстовый блок при наведении курсора
 
-Aspose.PDF для C++ реализует функцию скрытия действий, с помощью которой вы можете показывать/скрывать текстовое поле (или любой другой тип аннотации) при входе/выходе курсора мыши на невидимую кнопку. Для этого используйте класс Aspose.Pdf.Annotations.HideAction, чтобы назначить действие скрытия/показа текстовому блоку. Используйте следующий фрагмент кода для отображения/скрытия текстового блока при вводе/выводе мыши.
+Найдите сгенерированную фразу и используйте ее первое совпадение в качестве прямоугольника триггера. Добавьте скрытый, только для чтения TextBoxField на страницу 1 в координатах (100, 700, 220, 740), затем прикрепите объекты HideAction к событиям OnEnter и OnExit кнопки, чтобы показывать и скрывать поле.
 
-Также обратите внимание, что действия PDF в документах работают корректно в их соответствующих программах для чтения (таких как Adobe Reader), но не дают никаких гарантий для других программ для чтения PDF (таких как плагины браузера). Мы провели небольшое исследование и обнаружили:
-
-- Все реализации скрытого действия в PDF-документах работают корректно в Internet Explorer v.11.0.
-- Все реализации скрытого действия также работают в Opera v.12.14, но мы заметили некоторую задержку отклика при первом открытии документа.
-
-- Только реализация, использующая конструктор HideAction, принимающий имя поля, работает, если Google Chrome v.61.0 просматривает документ; Пожалуйста, используйте соответствующие конструкторы, если просмотр в Google Chrome имеет значимость:
-
->buttonField.Actions.OnEnter = new HideAction(floatingField.FullName, false);
->buttonField.Actions.OnExit = new HideAction(floatingField.FullName);
+1. Создайте и сохраните однотабличный PDF с триггерной фразой.
+1. Перезапустите PDF, найдите фразу с помощью [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) и используйте первое совпадение в качестве прямоугольника триггера.
+1. Добавьте скрытый, только для чтения [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/) на страницу 1 и разместите [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) над совпадением.
+1. Закрепите объекты [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/) к событиям `OnEnter` и `OnExit` кнопки, чтобы показывать и скрывать текстовое поле.
+1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CreateHiddenTextBlock() {
+#include <stdexcept>
 
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationFlags.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DefaultAppearance.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TextBoxField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/HideAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <drawing/color.h>
 
-    // Строка для имени выходного файла
-    String outputFileName("TextBlock_HideShow_MouseOverOut_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Annotations;
+using Aspose::Pdf::Color;
 
-    // Создаем пример документа с текстом
+void CreateHiddenTextBlock(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    document->get_Pages()->Add()->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display floating text")));
+    document->Save(outputFile);
 
-    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>("Переместите курсор мыши сюда, чтобы отобразить плавающий текст"));
-    document->Save(outputFileName);
+    document->Dispose();
 
-    // Открываем документ с текстом
-    auto document = MakeObject<Document>(outputFileName);
-
-    // Создаем объект TextAbsorber для поиска всех фраз, соответствующих регулярному выражению
-    auto absorber = MakeObject<TextFragmentAbsorber>("Переместите курсор мыши сюда, чтобы отобразить плавающий текст");
-    // Принимаем абсорбер для страниц документа
+    document = MakeObject<Document>(outputFile);
+    auto absorber =
+        MakeObject<TextFragmentAbsorber>(String(u"Move the mouse cursor here to display floating text"));
     document->get_Pages()->Accept(absorber);
-    // Получаем первый извлеченный фрагмент текста
-    auto textFragments = absorber->get_TextFragments();
-    auto fragment = textFragments->idx_get(1);
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
 
-    // Создаем скрытое текстовое поле для плавающего текста в указанном прямоугольнике страницы
-    auto floatingField = MakeObject<Aspose::Pdf::Forms::TextBoxField>(fragment->get_Page(), MakeObject<Rectangle>(100, 700, 220, 740));
-    // Устанавливаем текст, который будет отображаться в качестве значения поля
-    floatingField->set_Value(u"Это \"плавающее текстовое поле\".");
-    // Мы рекомендуем сделать поле 'только для чтения' для этого сценария
+    auto floatingField = MakeObject<TextBoxField>(
+        fragment->get_Page(), MakeObject<Aspose::Pdf::Rectangle>(100.0, 700.0, 220.0, 740.0, false));
+    floatingField->set_Value(String(u"This is the \"floating text field\"."));
     floatingField->set_ReadOnly(true);
-    // Устанавливаем флаг 'скрытый', чтобы поле было невидимым при открытии документа
-    floatingField->set_Flags(floatingField->get_Flags() | Aspose::Pdf::Annotations::AnnotationFlags::Hidden);
+    floatingField->set_Flags(floatingField->get_Flags() | AnnotationFlags::Hidden);
+    floatingField->set_PartialName(String(u"FloatingField_1"));
+    floatingField->set_DefaultAppearance(
+        MakeObject<DefaultAppearance>(String(u"Helv"), 10, System::Drawing::Color::get_Blue()));
+    floatingField->get_Characteristics()->set_Background(System::Drawing::Color::get_Cyan());
+    floatingField->get_Characteristics()->set_Border(System::Drawing::Color::get_Blue());
+    floatingField->set_Border(MakeObject<Border>(floatingField));
+    floatingField->get_Border()->set_Width(1);
+    floatingField->set_Multiline(true);
 
-    // Уникальное имя поля устанавливать не обязательно, но разрешено
-    floatingField->set_PartialName (u"FloatingField_1");
+    document->get_Form()->Add(floatingField, 1);
 
-    // Установка характеристик внешнего вида поля не обязательна, но улучшает его
-    floatingField->set_DefaultAppearance(MakeObject<Aspose::Pdf::Annotations::DefaultAppearance>("Helv", 10, Color::get_Blue()));
-    floatingField->get_Characteristics()->set_Background (System::Drawing::Color::get_LightBlue());
-    floatingField->get_Characteristics()->set_Border (System::Drawing::Color::get_DarkBlue());
-    floatingField->set_Border(MakeObject<Aspose::Pdf::Annotations::Border>(floatingField));
-    floatingField->get_Border()->set_Width (1);
-    floatingField->set_Multiline (true);
+    auto buttonField = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+    buttonField->get_Actions()->set_OnEnter(MakeObject<HideAction>(floatingField, false));
+    buttonField->get_Actions()->set_OnExit(MakeObject<HideAction>(floatingField));
 
-    // Добавляем текстовое поле в документ
-    document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(floatingField));
-
-    // Создаем невидимую кнопку на позиции текстового фрагмента
-    auto buttonField = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-    // Создаем новое действие скрытия для указанного поля (аннотации) и флага невидимости.
-    // (Вы также можете ссылаться на плавающее поле по имени, если указали его выше.)
-    // Добавляем действия на вход/выход мыши в невидимое поле кнопки
-    buttonField->get_Actions()->set_OnEnter(MakeObject<Aspose::Pdf::Annotations::HideAction>(floatingField, false));
-    buttonField->get_Actions()->set_OnExit(MakeObject<Aspose::Pdf::Annotations::HideAction>(floatingField));
-
-    // Добавляем кнопку в документ
-    document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(buttonField));
-
-    // Сохраняем документ
-    document->Save(outputFileName);
+    document->get_Form()->Add(buttonField, 1);
+    document->Save(outputFile);
+    document->Dispose();
 }
 ```
+
+## Связанные темы текста
+
+- [Работа с текстом](/pdf/ru/cpp/working-with-text/)
+- [Добавление текста в PDF на C++](/pdf/ru/cpp/add-text-to-pdf-file/)
+- [Используйте FloatingBox для PDF размещения в C++](/pdf/ru/cpp/floating-box/)
+- [Замените текст в PDF с помощью C++](/pdf/ru/cpp/replace-text-in-pdf/)
+- [Поверните PDF текст в C++](/pdf/ru/cpp/rotate-text-inside-pdf/)
+- [Поиск и извлечение PDF текста на C++](/pdf/ru/cpp/search-and-get-text-from-pdf/)
+- [Форматирование PDF текста на C++](/pdf/ru/cpp/text-formatting-inside-pdf/)
+
+Для дополнительных типов и членов см. [Aspose.PDF для справочника API C++](https://reference.aspose.com/pdf/cpp/).

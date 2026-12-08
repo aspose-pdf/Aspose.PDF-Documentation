@@ -1,255 +1,319 @@
 ---
-linktitle: Конвертировать другие форматы файлов в PDF
+title: "Преобразование других форматов файлов в PDF на C++"
+linktitle: "Преобразование других форматов файлов в PDF"
 type: docs
 weight: 80
 url: /ru/cpp/convert-other-files-to-pdf/
-lastmod: "2021-11-19"
-description: Эта тема показывает, как Aspose.PDF позволяет конвертировать другие форматы файлов в PDF документ.
+description: "Конвертируйте текст, LaTeX, Markdown, PostScript, XPS и XML с помощью XSL-FO-стилей в PDF с использованием Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Генерируйте PDF-файлы из текста, LaTeX, Markdown и XPS на C++"
+Abstract: "Узнайте, как создавать PDF-документы из обычного или предварительно отформатированного текста, LaTeX, Markdown, PostScript, XPS и XML с помощью Aspose.PDF for C++. Примеры охватывают разрывы страниц, пользовательские папки шрифтов PostScript и XML с преобразованием с помощью стиля XSL-FO."
 ---
 
-## Конвертация EPUB в PDF
+Создавайте PDF-документы из текста, метки и форматов описания страниц с помощью Aspose.PDF for C++. Используйте специфичные для формата параметры загрузки для LaTeX, Markdown, PostScript, XPS и XML с помощью стиля XSL-FO, или создавайте PDF абзацы из текстовых файлов.
 
-**Aspose.PDF for C++** позволяет просто конвертировать файлы EPUB в формат PDF.
+## Преобразование обычного текста в PDF
 
-<abbr title="электронное издание">EPUB</abbr> (сокращение от электронное издание) — это бесплатный и открытый стандарт электронных книг от Международного форума цифрового издательства (IDPF). Файлы имеют расширение .epub. EPUB предназначен для контента с возможностью переформатирования, что означает, что EPUB-ридер может оптимизировать текст для конкретного устройства отображения.
+Чтение всего текстового файла и помещение его содержимого в PDF фрагмент текста.
 
-EPUB также поддерживает контент с фиксированной версткой. Формат предназначен как единый формат, который издатели и конверсионные компании могут использовать внутри компании, а также для распространения и продажи. Он заменяет стандарт Open eBook. Версия EPUB 3 также одобрена Book Industry Study Group (BISG), ведущей торговой ассоциацией книжной отрасли для стандартизованных передовых практик, исследований, информации и мероприятий, для упаковки контента.
-
-Этапы конвертации:
-
-1. Создайте [String Class](https://reference.aspose.com/pdf/cpp/class/system.string) для имени пути и имени файла.
-1. Создайте экземпляр класса [EpubLoadOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options).
-1. Создайте экземпляр класса [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) с упоминанием имени исходного файла и опциями.
-1. Загрузите и [Сохраните](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) входной файл.
-
-Следующий фрагмент кода показывает, как конвертировать файлы EPUB в формат PDF с помощью C++.
+1. Чтение входного файла с помощью System::IO::File::ReadAllText().
+1. Создайте пустой [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу с [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Создайте [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/), содержащий текст.
+1. Добавьте фрагмент в коллекцию [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertEPUBtoPDF()
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "EPUB to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("aliceDynamic.epub");
-    String outfilename("epub_test.pdf");
-    auto options = MakeObject<EpubLoadOptions>();
-    try {
-    auto document = MakeObject<Document>(_dataDir + infilename, options);
-    document->Save(_dataDir + outfilename);
-    }
-    catch (System::Exception ex) {
-    std::cerr << ex->get_Message() << std::endl;
-    }
-    std::clog << "EPUB to PDF convert: End" << std::endl;
+void ConvertTextToPDF(String path_infile, String path_outfile)
+{
+	String content = System::IO::File::ReadAllText(path_infile);
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto text = MakeObject<TextFragment>(content);
+	auto paragraphs = page->get_Paragraphs();
+	paragraphs->Add(text);
+	document->Save(path_outfile);
+}
 }
 ```
-{{% alert color="success" %}}
-**Попробуйте конвертировать EPUB в PDF онлайн**
 
-Aspose.PDF для C++ предлагает вам бесплатное онлайн-приложение ["EPUB в PDF"](https://products.aspose.app/pdf/conversion/epub-to-pdf), где вы можете исследовать функциональность и качество работы.
+## Преобразование предварительно отформатированного текста с разделителями страниц
 
-[![Aspose.PDF Конвертация EPUB в PDF с бесплатным приложением](epub.png)](https://products.aspose.app/pdf/conversion/epub-to-pdf)
-{{% /alert %}}
+Обрабатывайте файл текста построчно, используя моноширинный шрифт и явные маркеры форм-фид.
 
-## Конвертация текста в PDF
+Убедитесь, что доступен Courier New. Строка, начинающаяся с форм-фид, рассматривается как маркер раздела страницы; любой другой текст в этой строке не добавляется. В случае такого маркера обработка прекращается, если количество страниц уже превышает 3.
 
-**Aspose.PDF для C++** поддерживает функцию конвертации простого текста и предварительно форматированного текстового файла в формат PDF.
-
-Конвертация текста в PDF означает добавление текстовых фрагментов на страницу PDF. Что касается текстовых файлов, мы имеем дело с 2 типами текста: предварительное форматирование (например, 25 строк с 80 символами в строке) и неформатированный текст (простой текст). В зависимости от наших потребностей, мы можем контролировать это добавление самостоятельно или доверить его алгоритмам библиотеки.
-
-### Конвертация простого текстового файла в PDF
-
-В случае простого текстового файла мы можем использовать следующую технику:
-
-1. Создайте [String Class](https://reference.aspose.com/pdf/cpp/class/system.string) для имени пути и имени файла.
-
-1. Прочитайте исходный текстовый файл с использованием [TextReader](https://reference.aspose.com/pdf/cpp/class/system.i_o.text_reader/.)
-2. Создайте объект [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-3. Добавьте [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) в коллекцию страниц документа.
-4. Создайте новый объект TextFragment и передайте объект TextReader его конструктору.
-5. Добавьте новый текстовый абзац в коллекцию абзацев и передайте объект TextFragment.
-6. Загрузите и [сохраните](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) входной файл.
+1. Читайте входной файл с помощью System::IO::File::ReadAllLines().
+1. Создайте пустой [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу с [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Установите левый и правый отступы и настройте шрифт Courier New 12 пунктов через [PageInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageinfo/).
+1. Проходите по строкам и проверяйте наличие ведущего символа форм-фeed.
+1. При обнаружении маркера форм-фeed добавьте страницу и повторно примените форматирование, с учетом ограничения по количеству страниц в исходнике.
+1. Для остальных строк добавьте [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) на страницу.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertTextToPDF()
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "Text to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample.txt");
-    String outfilename("TextToPDF.pdf");
+void ConvertTextPreformattedToPdf(String path_infile, String path_outfile)
+{
+	// Read the text file as array of string
+	auto lines = System::IO::File::ReadAllLines(path_infile);
 
-    // Read the source text file
-    String content = System::IO::File::ReadAllText(_dataDir + infilename);
+	// Instantiate a Document object by calling its empty constructor
+	auto document = MakeObject<Document>();
 
-    // Instantiate a Document object by calling its empty constructor
-    auto document = MakeObject<Document>();
+	// Add a new page in Pages collection of Document
+	auto page = document->get_Pages()->Add();
 
-    // Add a new page in Pages collection of Document
-    auto page = document->get_Pages()->Add();
+	// Set left and right margins for better presentation
+	page->get_PageInfo()->get_Margin()->set_Left(20);
+	page->get_PageInfo()->get_Margin()->set_Right(10);
+	page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
+	page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
 
-    // Create an instance of TextFragmet and pass the text from reader object to its constructor as argument
-    auto text = MakeObject<TextFragment>(content);
+	for (int index = 0; index < lines->get_Length(); index++)
+	{
+		// check if line contains "form feed" character
+		// see https://en.wikipedia.org/wiki/Page_break
+		auto line = lines->idx_get(index);
+		if (line.StartsWith(u"\x0c"))
+		{
+			if (document->get_Pages()->get_Count() > 3) break;
+			page = document->get_Pages()->Add();
+			// Set left and right margins for better presentation
+			page->get_PageInfo()->get_Margin()->set_Left(20);
+			page->get_PageInfo()->get_Margin()->set_Right(10);
+			page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
+			page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
+		}
+		else
+		{
+			// Create an instance of TextFragment and
+			// pass the line to its constructor as argument
+			auto text = MakeObject<TextFragment>(line);
 
-    // Add a new text paragraph in paragraphs collection and pass the TextFragment object
-    auto paragraphs = page->get_Paragraphs();
-    paragraphs->Add(text);
+			// Add a new text paragraph in paragraphs collection and pass the TextFragment object
+			page->get_Paragraphs()->Add(text);
+		}
+	}
 
-    // Save resultant PDF file
-    document->Save(_dataDir + outfilename);
-    std::clog << "Text to PDF convert: End" << std::endl;
+	// Save resultant PDF file
+	document->Save(path_outfile);
 }
-```
-### Преобразование заранее отформатированного текстового файла в PDF
-
-Преобразование заранее отформатированного текста похоже на обычный текст, но вам необходимо выполнить некоторые дополнительные действия, такие как установка полей, типа и размера шрифта. Очевидно, что шрифт должен быть моноширинным (например, Courier New).
-
-Следуйте этим шагам для преобразования заранее отформатированного текста в PDF с помощью C++:
-
-1. Создайте объект Document, вызвав его пустой конструктор.
-1. Установите левые и правые поля для лучшего представления.
-1. Создайте объект [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) и добавьте новую страницу в коллекцию Pages.
-1. Загрузите и [сохраните](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) входной файл изображения.
-
-```CPP
-void ConvertPreFormattedTextToPdf()
-{
-    std::clog << "Преобразование заранее отформатированного текста в PDF: Начало" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("rfc822.txt");
-    String outfilename("TextToPDF.pdf");
-    // Чтение текстового файла как массива строк
-    auto lines = System::IO::File::ReadAllLines(_dataDir + infilename);
-
-    // Создание объекта Document, вызвав его пустой конструктор
-    auto document = MakeObject<Document>();
-
-    // Добавление новой страницы в коллекцию Pages объекта Document
-    auto page = document->get_Pages()->Add();
-
-    // Установка левых и правых полей для лучшего представления
-    page->get_PageInfo()->get_Margin()->set_Left(20);
-    page->get_PageInfo()->get_Margin()->set_Right(10);
-    page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
-    page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
-
-    for (int index = 0; index < lines->get_Length(); index++)
-    {
-        // проверка, содержит ли строка символ "перевод страницы"
-        // см. https://en.wikipedia.org/wiki/Page_break
-        auto line = lines->idx_get(index);
-        if (line.StartsWith(u"\x0c"))
-        {
-        if (document->get_Pages()->get_Count() > 3) break;
-        page = document->get_Pages()->Add();
-        // Установка левых и правых полей для лучшего представления
-        page->get_PageInfo()->get_Margin()->set_Left(20);
-        page->get_PageInfo()->get_Margin()->set_Right(10);
-        page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
-        page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
-        }
-        else
-        {
-        // Создание экземпляра TextFragment и
-        // передача строки в его конструктор в качестве аргумента
-        auto text = MakeObject<TextFragment>(line);
-
-        // Добавление нового текстового параграфа в коллекцию параграфов и передача объекта TextFragment
-        page->get_Paragraphs()->Add(text);
-        }
-    }
-
-    // Сохранение результирующего PDF-файла
-    document->Save(_dataDir + outfilename);
-    std::clog << "Преобразование заранее отформатированного текста в PDF: Завершено" << std::endl;
 }
 ```
 
-{{% alert color="success" %}}
-**Попробуйте преобразовать ТЕКСТ в PDF онлайн**
+## Преобразование LaTeX в PDF
 
-Aspose.PDF для C++ предлагает вам бесплатное онлайн-приложение ["Text to PDF"](https://products.aspose.app/pdf/conversion/txt-to-pdf), где вы можете попробовать исследовать функциональность и качество его работы.
+Загрузите исходный LaTeX с опциями, специфичными для формата, и сохраните его как PDF.
 
-[![Aspose.PDF Преобразование ТЕКСТА в PDF с бесплатным приложением](text_to_pdf.png)](https://products.aspose.app/pdf/conversion/txt-to-pdf)
-{{% /alert %}}
+1. Создайте [TeXLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/texloadoptions/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с путем к входному файлу и параметрами загрузки.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/TeXLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+	void ConvertLaTeXtoPDF(String path_infile, String path_outfile)
+	{
+		auto options = MakeObject<TeXLoadOptions>();
+		auto document = MakeObject<Document>(path_infile, options);
+		document->Save(path_outfile);
+	}
+}
+```
+
+## Преобразование Markdown в PDF
+
+Загрузить исходный Markdown с опциями, специфичными для формата, и сохранить как PDF.
+
+1. Создайте [MdLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/mdloadoptions/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с путем к входному файлу и параметрами загрузки.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/MdLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ConvertMarkdownToPDF(String path_infile, String path_outfile)
+{
+    auto options = MakeObject<MdLoadOptions>();
+    auto document = MakeObject<Document>(path_infile, options);
+    document->Save(path_outfile);
+}
+```
+
+## Преобразование PostScript в PDF
+
+Загрузить исходный PostScript с опциями, специфичными для формата, и сохранить как PDF.
+
+1. Создайте [PsLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/psloadoptions/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с путем к входному файлу и параметрами загрузки.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PsLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+void ConvertPostscriptToPDF(String path_infile, String path_outfile)
+{
+	auto options = MakeObject<PsLoadOptions>();
+	auto document = MakeObject<Document>(path_infile, options);
+	document->Save(path_outfile);
+}
+}
+```
+
+## Преобразование PostScript с указанием папок шрифтов
+
+При загрузке файла PostScript предоставьте папки поиска шрифтов.
+
+Замените пути к папкам Windows в примере на директории, доступные на вашей системе. Имя исходного файла и функция сохраняют опечатку "avdanced" из предоставленного примера.
+
+1. Создайте [PsLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/psloadoptions/).
+1. Создайте массив, содержащий пути к папкам шрифтов.
+1. Присвойте массив переменной FontsFolders.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) из пути входных данных и параметров.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PsLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+void ConvertPostscriptToPDFAvdanced(String path_infile, String path_outfile)
+{
+	auto options = MakeObject<PsLoadOptions>();
+	auto folders = MakeArray<String>({ String(u"E:\\Samples\\Conversion\\Fonts"), String(u"C:\\tmp\\") });
+
+	options->set_FontsFolders(folders);
+
+	auto document = MakeObject<Document>(path_infile, options);
+	document->Save(path_outfile);
+}
+}
+```
 
 ## Преобразование XPS в PDF
 
-**Aspose.PDF для C++** поддерживает функцию преобразования файлов <abbr title="XML Paper Specification">XPS</abbr> в формат PDF. Ознакомьтесь с этой статьей, чтобы решить ваши задачи.
+Загрузите источник XPS с параметрами, специфичными для формата, и сохраните его как PDF.
 
-Тип файла XPS в первую очередь связан с XML Paper Specification от Microsoft Corporation. XML Paper Specification (XPS), ранее кодовое имя Metro и охватывающее концепцию маркетинга Next Generation Print Path (NGPP), является инициативой Microsoft по интеграции создания и просмотра документов в свою операционную систему Windows.
-
-{{% alert color="primary" %}}
-
-Формат файла в основном представляет собой заархивированный XML-файл, который в первую очередь используется для распространения и хранения. Это очень сложно редактировать и в основном реализовано Microsoft.
-
-{{% /alert %}}
-
-Для конвертации XPS в PDF с помощью Aspose.PDF для C++, мы представили класс под названием [XpsLoadOption](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options), который используется для инициализации объекта [LoadOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options). Позже этот объект передается в качестве аргумента во время инициализации объекта Document и помогает PDF-движку рендеринга определить формат входного документа.
-
-Следующий фрагмент кода показывает процесс конвертации файла XPS в формат PDF с использованием C++.
+1. Создайте [XpsLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/xpsloadoptions/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с путем к входному файлу и параметрами загрузки.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertXPStoPDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/XpsLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "XPS to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample.oxps");
-    String outfilename("XPStoPDF.pdf");
-    auto options = MakeObject<XpsLoadOptions>();
-    try {
-        auto document = MakeObject<Document>(_dataDir + infilename, options);
-        document->Save(_dataDir + outfilename);
-    }
-    catch (System::Exception ex) {
-        std::cerr << ex->get_Message() << std::endl;
-    };
-    std::clog << "XPS to PDF convert: Finish" << std::endl;
-}
-```
-{{% alert color="success" %}}
-**Попробуйте преобразовать формат XPS в PDF онлайн**
-
-Aspose.PDF для C++ предлагает вам бесплатное онлайн-приложение ["XPS to PDF"](https://products.aspose.app/pdf/conversion/xps-to-pdf/), где вы можете попробовать исследовать функциональность и качество его работы.
-
-[![Aspose.PDF Преобразование XPS в PDF с помощью бесплатного приложения](xps_to_pdf.png)](https://products.aspose.app/pdf/conversion/xps-to-pdf/)
-{{% /alert %}}
-
-## Преобразование XML в PDF
-
-Формат XML используется для хранения структурированных данных. Существует несколько способов преобразования <abbr title="Extensible Markup Language">XML</abbr> в PDF в Aspose.PDF.
-
-## Преобразование XSL-FO в PDF
-
-1. Создайте [Класс String](https://reference.aspose.com/pdf/cpp/class/system.string) для имени пути и имени файла.
-1. Создайте экземпляр объекта [XslFoLoadOption](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options).
-1. Установите стратегию обработки ошибок.
-1. Создайте экземпляр объекта [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. [Сохранить](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) входной файл изображения.
-
-```cpp
-void Convert_XSLFO_to_PDF()
-{
-    std::clog << "XSL-FO в PDF конвертация: Начало" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilenameXSL("c:\\samples\\employees.xslt");
-    String infilenameXML("c:\\samples\\employees.xml");
-
-    String outfilename("XMLFOtoPDF.pdf");
-    // Создать объект XslFoLoadOption
-    auto options = new XslFoLoadOptions(infilenameXSL);
-    // Установить стратегию обработки ошибок
-    options->ParsingErrorsHandlingType = XslFoLoadOptions::ParsingErrorsHandlingTypes::ThrowExceptionImmediately;
-    // Создать объект Document
-    auto document = MakeObject<Document>(infilenameXML, options);
-    document->Save(_dataDir + outfilename);
+	void ConvertXPStoPDF(String path_infile, String path_outfile)
+	{
+		auto options = MakeObject<XpsLoadOptions>();
+		auto document = MakeObject<Document>(path_infile, options);
+		document->Save(path_outfile);
+	}
 }
 ```
 
-{{% alert color="success" %}}
-**Попробуйте конвертировать XML в PDF онлайн**
+## Преобразование XML с помощью стиля XSL-FO {#convert-xml-with-an-xsl-fo-stylesheet}
 
-Aspose.PDF для C++ предлагает вам бесплатное приложение онлайн ["XML в PDF"](https://products.aspose.app/pdf/conversion/xml-to-pdf), где вы можете попробовать исследовать функциональность и качество работы.
-[![Aspose.PDF Конвертация XML в PDF с бесплатным приложением](xml_to_pdf.png)](https://products.aspose.app/pdf/conversion/xml-to-pdf)
-{{% /alert %}}
+Загрузите XML с помощью сопутствующего стиля XSLT через XslFoLoadOptions.
+
+Предоставьте как XML, так и соответствующий файл XSLT. Подстановка пути ожидает нижний регистр .xml; ошибки парсинга настраиваются на немедленное выброс исключения.
+
+1. Получите путь к стилю, заменив .xml в пути входных данных на .xslt.
+1. Создайте [XslFoLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/xslfoloadoptions/) с путем к стилю.
+1. Установите ParsingErrorsHandlingType в ThrowExceptionImmediately.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) из пути XML и параметров.
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/XslFoLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+	void ConvertXSLFO_to_PDF(String path_infile, String path_outfile)
+	{
+		String infilenameXSL = path_infile.Replace(u".xml", u".xslt");
+		// Instantiate XslFoLoadOption object
+		auto options = MakeObject<XslFoLoadOptions>(infilenameXSL);
+
+		// Set error handling strategy
+		options->ParsingErrorsHandlingType = XslFoLoadOptions::ParsingErrorsHandlingTypes::ThrowExceptionImmediately;
+		// Create Document object
+		auto document = MakeObject<Document>(path_infile, options);
+		document->Save(path_outfile);
+	}
+}
+```

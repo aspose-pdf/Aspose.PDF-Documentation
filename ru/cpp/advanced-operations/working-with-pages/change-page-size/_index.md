@@ -1,87 +1,117 @@
 ---
-title: Изменение размера страницы PDF программным способом
-linktitle: Изменение размера страницы PDF
+title: "Читать и изменять размер страницы PDF в C++"
+linktitle: "Изменение размера страницы"
 type: docs
-weight: 40
+weight: 30
 url: /ru/cpp/change-page-size/
-description: Измените размер страницы в вашем PDF файле с помощью библиотеки C++.
-lastmod: "2021-12-08"
+description: "Читать размеры страницы PDF, сравнивать прямоугольники с вращением и без него, и установить размер страницы с помощью Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Проверить размеры PDF и установить размер страницы в C++"
+Abstract: "Узнать, как читать размеры страницы PDF и сравнивать прямоугольники страницы с вращением и без него с использованием Aspose.PDF for C++. Пример изменения размера задает размеры первой страницы."
 ---
 
-PDF — это формат статической компоновки для печати, поэтому он стал широко распространён в деловой жизни.
+Читать размеры страницы PDF, сравнивать прямоугольники с вращением и без него, и установить размер страницы с помощью Aspose.PDF for C++.
 
-Однако у вас могут быть задачи, когда нужно изменить размер вашего PDF документа, так как размер страницы больше, чем размер бумаги. Но как?
+## Читать размер первой страницы
 
-Не беспокойтесь. На этой странице вы найдёте способ решить вашу задачу.
-
-Но сначала давайте вспомним, что существует серия размеров страниц.
-
-Существует две серии размеров страниц, широко принятые в мире.
-Конечно, существует много форматов, но есть наиболее часто используемые.
-Первая — это ISO размеры бумаги. Series A4 используется для стандартной печати и канцелярских принадлежностей. Бумага формата Letter используется для плакатов, настенных таблиц и т. д. Соединенные Штаты, Канада и частично Мексика приняли вторую серию размеров страниц, и сегодня они являются единственными индустриальными странами, в которых стандарты ISO на размеры бумаги еще не получили широкого распространения.
-
-Теперь давайте посмотрим, как Aspose.PDF предлагает вам изменить размер страницы с помощью библиотеки C++.
-
-## Изменение размера страницы PDF
-
-Aspose.PDF для C++ позволяет изменить размер страницы PDF с помощью простых строк кода в ваших C++ приложениях. Эта тема объясняет, как обновить/изменить размеры страницы в существующем PDF-файле.
-
-Класс [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) содержит метод SetPageSize(...), который позволяет установить размер страницы. Приведенный ниже фрагмент кода обновляет размеры страницы в несколько простых шагов:
-
-1. Загрузите исходный PDF-файл.
-1. Получите страницы в объект [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. Получите заданную страницу.
-1. Вызовите метод SetPageSize(..), чтобы обновить его размеры.
-1. Вызовите метод Save(..) класса [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document), чтобы создать PDF файл с обновленными размерами страницы.
-
-Следующий фрагмент кода показывает, как изменить размеры страницы PDF на размер A4.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Выберите страницу 1 и вызовите [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) с true.
+1. Выведите ширину и высоту [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
 
 ```cpp
-void ChangePageSize() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("UpdateDimensions.pdf");
-    String outputFileName("UpdateDimensions_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+void GetPageSize(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // Получить конкретную страницу
-    auto pdfPage = document->get_Pages()->idx_get(1);
-
-    // Установить размер страницы как A4 (11.7 x 8.3 дюйма), и в Aspose.Pdf, 1 дюйм = 72 точки
-    // Таким образом, размеры A4 в точках будут (842.4, 597.6)
-    pdfPage->SetPageSize(597.6, 842.4);
-    // Сохранить обновленный документ
-    document->Save(_dataDir + outputFileName);
+    auto rectangle = document->get_Pages()->idx_get(1)->GetPageRect(true);
+    std::cout << rectangle->get_Width() << " : " << rectangle->get_Height() << std::endl;
 }
 ```
 
-## Получение размера страницы PDF
+## Сравнение размера страницы с вращением
 
-Вы можете прочитать размер страницы PDF существующего PDF файла, используя Aspose.PDF для С++. Следующий пример кода показывает, как прочитать размеры страницы PDF с использованием C++.
+Изменение вращения выполняется только в памяти; эта функция не сохраняет PDF.
+
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Установите вращение страницы 1 в on90, используя [Rotation](https://reference.aspose.com/pdf/cpp/aspose.pdf/rotation/).
+1. Вызовите [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) с false и выведите размеры.
+1. Вызовите [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) с true и выведите размеры.
 
 ```cpp
-void GetPDFPageSize() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
 
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("UpdateDimensions.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+void GetPageSizeRotation(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // Получить конкретную страницу
     auto page = document->get_Pages()->idx_get(1);
-
-    // Получить информацию о высоте и ширине страницы
-    Console::WriteLine(u"{0} {1}", page->GetPageRect(true)->get_Width(), page->GetPageRect(true)->get_Height());
-    // Повернуть страницу на 90 градусов
     page->set_Rotate(Rotation::on90);
-    // Получить информацию о высоте и ширине страницы
-    Console::WriteLine(u"{0} {1}", page->GetPageRect(true)->get_Width(), page->GetPageRect(true)->get_Height());
+    auto rectangle = page->GetPageRect(false);
+    std::cout << rectangle->get_Width() << " : " << rectangle->get_Height() << std::endl;
+    rectangle = page->GetPageRect(true);
+    std::cout << rectangle->get_Width() << " : " << rectangle->get_Height() << std::endl;
+}
+```
 
+## Установка размера первой страницы
+
+Размеры указаны в точках PDF. Это изменяет геометрию страницы; оно явно не масштабирует существующее содержимое страницы.
+
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Выберите первый [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) и выведите его размеры page-box.
+1. Вызовите [SetPageSize()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/setpagesize/) с шириной 597.6 и высотой 842.4.
+1. Выведите полученные размеры page-box.
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void SetPageSize(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto page = document->get_Pages()->idx_get(1);
+    std::cout << "Before set" << std::endl;
+    std::cout << "CropBox: " << page->get_CropBox()->get_Width() << " x " << page->get_CropBox()->get_Height() << std::endl;
+    std::cout << "TrimBox: " << page->get_TrimBox()->get_Width() << " x " << page->get_TrimBox()->get_Height() << std::endl;
+    std::cout << "ArtBox: " << page->get_ArtBox()->get_Width() << " x " << page->get_ArtBox()->get_Height() << std::endl;
+    std::cout << "BleedBox: " << page->get_BleedBox()->get_Width() << " x " << page->get_BleedBox()->get_Height() << std::endl;
+    std::cout << "MediaBox: " << page->get_MediaBox()->get_Width() << " x " << page->get_MediaBox()->get_Height() << std::endl;
+    page->SetPageSize(597.6, 842.4);
+    std::cout << "After set" << std::endl;
+    std::cout << "CropBox: " << page->get_CropBox()->get_Width() << " x " << page->get_CropBox()->get_Height() << std::endl;
+    std::cout << "TrimBox: " << page->get_TrimBox()->get_Width() << " x " << page->get_TrimBox()->get_Height() << std::endl;
+    std::cout << "ArtBox: " << page->get_ArtBox()->get_Width() << " x " << page->get_ArtBox()->get_Height() << std::endl;
+    std::cout << "BleedBox: " << page->get_BleedBox()->get_Width() << " x " << page->get_BleedBox()->get_Height() << std::endl;
+    std::cout << "MediaBox: " << page->get_MediaBox()->get_Width() << " x " << page->get_MediaBox()->get_Height() << std::endl;
+    document->Save(outputFile);
 }
 ```

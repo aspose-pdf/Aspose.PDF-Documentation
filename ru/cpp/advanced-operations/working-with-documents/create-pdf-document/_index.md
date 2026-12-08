@@ -1,114 +1,213 @@
 ---
-title: Создание PDF документа
-linktitle: Создать PDF
+title: "Создание документов PDF на C++"
+linktitle: "Создание документов PDF"
 type: docs
 weight: 10
 url: /ru/cpp/create-pdf-document/
-description: Эта статья описывает, как создавать и форматировать PDF документ с использованием Aspose.PDF для C++.
-lastmod: "2021-11-11"
+description: "Создать документы PDF из текста и сделать отсканированные PDF-файлы searchable с помощью Tesseract OCR, используя Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Создать текстовые PDF и поисковые отсканированные документы на C++"
+Abstract: "Узнайте, как создать страницу PDF, содержащую текст с помощью Aspose.PDF for C++. Используйте внешний Tesseract hOCR callback для добавления searchable текста к отсканированному PDF, или отрендерите страницы в изображения и объедините вывод Tesseract PDF."
 ---
 
-Мы всегда ищем способы создания PDF документов и работы с ними в проектах на C++ более точно, аккуратно и эффективно. Наличие простых в использовании функций из библиотеки позволяет нам сосредоточиться больше на работе, и меньше на трудоемких деталях, связанных с созданием PDF, будь то на C++.
+Создать документы PDF из текста и сделать отсканированные PDF searchable с помощью Tesseract OCR, используя Aspose.PDF for C++.
 
-## Генерация PDF с использованием C++
+Приведённые ниже примеры охватывают три рабочего процесса: создание нового документа, добавление OCR‑текста через hOCR callback и восстановление документа из отрендеренных страниц. Каждая функция принимает путь к выходному PDF через `outputFile`. Примеры OCR также принимают существующий PDF через `inputFile`.
 
-Aspose.PDF для C++ API позволяет создавать и читать PDF файлы с использованием C++. API может использоваться в различных приложениях на C++, включая WinForms и другие. В этой статье мы покажем, как использовать Aspose.PDF для C++ API для простого создания и чтения PDF файлов в приложениях на C++.
+## Создание PDF с текстом
 
-### Как создать простой PDF файл
+Следующий пример создает одностраничный PDF, содержащий **Hello World!**. Параметр `outputFile` указывает путь назначения PDF. Новый `Document` не имеет страниц, поэтому добавьте страницу перед добавлением текста.
 
-Чтобы создать PDF файл с использованием C++, можно использовать следующие шаги.
-
-1. Создайте объект класса [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)  
-1. Добавьте объект [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) в коллекцию 'Pages' объекта Document  
-1. Добавьте [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment/) в коллекцию [Paragraphs](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.paragraphs) на странице  
-1. Сохраните полученный PDF документ  
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Добавьте страницу через [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Добавьте [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/), содержащий Hello World!, в абзацы страницы.
+1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <system/console.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void CreateDocument() {
-    // Строка для имени пути.
-    String _dataDir("C:\\Samples\\");
-
-    // Строка для имени файла.
-    String outputFileName("HelloWorld_out.pdf");
-
+void CreateNewDocument(String outputFile) {
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
-
-    // Добавить текст на новую страницу
-    auto text = MakeObject<TextFragment>(u"Hello world!");
-
-    auto paragraphs = page->get_Paragraphs();
-    paragraphs->Add(text);
-
-    // Сохранить обновленный PDF
-    document->Save(_dataDir + outputFileName);
+    page->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Hello World!"));
+    document->Save(outputFile);
 }
 ```
-## Создание PDF-документа с возможностью поиска
 
-Aspose.PDF для C++ позволяет создавать PDF с нуля и изменять существующие. 
-Когда вы добавляете текстовые элементы в PDF, полученный PDF можно искать. Однако, если мы преобразуем изображение, содержащее текст, в PDF-файл, содержимое внутри PDF не подлежит поиску. Однако, как обходной путь, мы можем использовать OCR на полученном файле, чтобы сделать его доступным для поиска. Таким образом, сначала вам нужно установить Tesseract-OCR на вашу систему, и у вас будет консольное приложение tesseract.
+## Создание PDF с возможностью поиска с помощью обратного вызова hOCR
 
-Ниже приведен полный код для выполнения этого требования:
+Установите Tesseract и требуемые языковые данные отдельно. Коллбэк вызывает внешнее OCR‑исполняемое приложение; Aspose.PDF использует его hOCR‑вывод для добавления поискового текста к отсканированному PDF. hOCR содержит распознанный текст и его позицию в изображении.
+
+Установите `tesseractExecutable` в установленный исполняемый файл и `language` в установленный код языка, например `eng`. Установите `tessdata` в ваш каталог language-data. В примере этот путь передаётся Tesseract через `TESSDATA_PREFIX`.
+
+Функция `CreateSearchablePdf` открывает отсканированный PDF и передаёт callback `Document::CallBackGetHocr` в `Convert(callback, true)`. Callback записывает каждый предоставленный образ в временный bitmap и ждёт завершения Tesseract. Его объект очистки удаляет bitmap и файл hOCR, когда callback возвращается или происходит исключение.
+
+1. Укажите путь к исполняемому файлу Tesseract и установленный код языка OCR.
+1. Создайте callback `Document::CallBackGetHocr`, который сохраняет каждый образ как временный bitmap.
+1. Запустите Tesseract для создания hOCR и проверьте его код завершения.
+1. Прочитайте вывод hOCR и очистите временные файлы.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Вызовите [Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) с callback и проверьте возвращённый результат.
+1. Сохраните результат с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CreateSearchableDocument() {
-    // Строка для имени пути.
-    String _dataDir("C:\\Samples\\");
-    // Строка для имени файла.
-    String inputFileName("sample.pdf");
+#include <filesystem>
+#include <functional>
+#include <system/diagnostics/process.h>
+#include <system/diagnostics/process_start_info.h>
+#include <system/diagnostics/process_window_style.h>
+#include <system/console.h>
+#include <system/exceptions.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+#include <drawing/bitmap.h>
+#include <drawing/imaging/image_format.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Devices/PngDevice.h>
+#include <Aspose.PDF.Cpp/Devices/Resolution.h>
 
-    auto document = MakeObject<Document>(inputFileName);
-    bool convertResult = false;
-    try
-    {
-        convertResult = document->Convert(CallBackGetHocr);
-    }
-    catch (Exception ex)
-    {
-        std::cerr << ex->get_Message() << std::endl;
-    }
-    document->Dispose();
-}
+using namespace System;
+using namespace Aspose::Pdf;
 
-static String CallBackGetHocr(System::SharedPtr<System::Drawing::Image> img)
+void CreateSearchablePdf(String inputFile, String outputFile)
 {
-    String tmpFile = System::IO::Path::GetTempFileNameSafe();
+	String tesseractExecutable ( u"C:\\Program Files\\Tesseract-OCR\\tesseract.exe");
+	String language ( u"eng");
 
-    auto bmp = MakeObject<System::Drawing::Bitmap>(img);
+    Document::CallBackGetHocr callback(
+        std::function<String(const SharedPtr<System::Drawing::Image>&)>(
+        [tesseractExecutable, language](const SharedPtr<System::Drawing::Image>& image) {
+            const auto tempFile = System::IO::Path::GetTempFileNameSafe();
+            struct TemporaryFiles {
+                String path;
+                ~TemporaryFiles() {
+                    std::error_code error;
+                    std::filesystem::remove(std::filesystem::path(path.ToWCS()), error);
+                    std::filesystem::remove(std::filesystem::path((path + u".hocr").ToWCS()), error);
+                }
+            } cleanup{tempFile};
+            auto bitmap = MakeObject<System::Drawing::Bitmap>(image);
+            bitmap->Save(tempFile, System::Drawing::Imaging::ImageFormat::get_Bmp());
+            const auto arguments = String::Format(u"\"{0}\" \"{0}\" -l \"{1}\" hocr", tempFile, language);
+            auto info = MakeObject<Diagnostics::ProcessStartInfo>(tesseractExecutable, arguments);
+			const String tessdata(u"C:\\Program Files\\Tesseract-OCR\\tessdata");
+			info->get_EnvironmentVariables()->Add(u"TESSDATA_PREFIX", tessdata);
+            info->set_UseShellExecute(false);
+            info->set_CreateNoWindow(false);
+            info->set_WindowStyle(Diagnostics::ProcessWindowStyle::Normal);
+            auto process = Diagnostics::Process::Start(info);
+            if (process == nullptr) {
+                throw InvalidOperationException(u"Could not start Tesseract.");
+            }
+            process->WaitForExit();
+            if (process->get_ExitCode() != 0) {
+                throw InvalidOperationException(u"Tesseract failed to generate hOCR.");
+            }
+            return System::IO::File::ReadAllText(tempFile + u".hocr");
+        }));
+    auto document = MakeObject<Document>(inputFile);
+    if (!document->Convert(callback, true)) {
+        throw InvalidOperationException(u"Searchable PDF conversion failed.");
+    }
+    document->Save(outputFile);
+}
+```
 
-    bmp->Save(tmpFile, System::Drawing::Imaging::ImageFormat::get_Bmp());
-    String inputFile = String::Format(u"\"{0}\"", tmpFile);
-    String outputFile = String::Format(u"\"{0}\"", tmpFile);
-    String arguments = inputFile + u" " + outputFile + u" -l eng hocr";
-    String tesseractProcessName = u"C:\\Program Files\\Tesseract-OCR\\Tesseract.exe";
+## Создание PDF с возможностью поиска из отрисованных страниц
 
-    auto psi = MakeObject<System::Diagnostics::ProcessStartInfo>(tesseractProcessName, arguments);
-    psi->set_UseShellExecute(true);
-    psi->set_CreateNoWindow(true);
-    psi->set_WindowStyle(System::Diagnostics::ProcessWindowStyle::Hidden);
-    psi->set_WorkingDirectory(System::IO::Path::GetDirectoryName(tesseractProcessName));
+Пример `CreateSearchablePdf2` использует вывод PDF от Tesseract вместо hOCR‑колбэка. Он отрисовывает каждую исходную страницу как PNG‑изображение с разрешением 600 DPI, запускает Tesseract для создания поискового PDF для этого изображения и объединяет полученные PDF‑файлы в порядке страниц. Вывод восстанавливается из отрисованных изображений, поэтому существующие интерактивные элементы и структура документа не сохраняются этим рабочим процессом.
 
-    auto p = MakeObject<System::Diagnostics::Process>(psi);
-    p->Start();
-    p->WaitForExit();
+Установите Tesseract и необходимые языковые данные перед запуском примера. Обновите `tesseractExecutable`, `language` и `tessdata` в соответствии с вашей установкой. Каталог вывода должен уже существовать и быть доступным для записи. Этот пример повторно использует `page.png` и `page.pdf` в этом каталоге; используйте отдельный каталог без файлов с этими именами и избегайте пересекающихся запусков. Временные файлы удаляются после каждого успешного объединения, но могут остаться, если обработка завершится ошибкой.
 
-    auto streamReader = MakeObject<System::IO::StreamReader>(tmpFile + u".hocr");
-    String text = streamReader->ReadToEnd();
-    streamReader->Close();
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Создайте `PngDevice` с разрешением 600 DPI.
+1. Установите пути к временным файлам в каталоге вывода.
+1. Создайте пустой документ для объединённого результата.
+1. Отобразите каждую страницу во временный PNG‑файл и закрыть поток вывода.
+1. Запустите Tesseract с параметром вывода `pdf` и проверить его код выхода.
+1. Объедините сгенерированную страницу PDF в итоговый документ.
+1. Удалите временное изображение и страницу PDF.
+1. Сохраните объединённый поисковый PDF в `outputFile`.
 
-    if (System::IO::File::Exists(tmpFile))
-        System::IO::File::Delete(tmpFile);
-    if (System::IO::File::Exists(tmpFile + u".hocr"))
-        System::IO::File::Delete(tmpFile + u".hocr");
+```cpp
+#include <filesystem>
+#include <functional>
+#include <system/diagnostics/process.h>
+#include <system/diagnostics/process_start_info.h>
+#include <system/diagnostics/process_window_style.h>
+#include <system/console.h>
+#include <system/exceptions.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+#include <drawing/bitmap.h>
+#include <drawing/imaging/image_format.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Devices/PngDevice.h>
+#include <Aspose.PDF.Cpp/Devices/Resolution.h>
 
-    return text;
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CreateSearchablePdf2(String inputFile, String outputFile)
+{
+	String tesseractExecutable ( u"C:\\Program Files\\Tesseract-OCR\\tesseract.exe");
+	String language (u"eng");
+	String tessdata(u"C:\\Program Files\\Tesseract-OCR\\tessdata");
+
+	auto document = MakeObject<Document>(inputFile);
+	auto pngDevice = MakeObject<Aspose::Pdf::Devices::PngDevice>(MakeObject<Aspose::Pdf::Devices::Resolution>(600));
+	String outputDirectory = System::IO::Path::GetDirectoryName(outputFile);
+    String tempImage = System::IO::Path::Combine(outputDirectory, u"page.png");
+    String tempDoc = System::IO::Path::Combine(outputDirectory, u"page");
+    String tempPdf = System::IO::Path::Combine(outputDirectory, u"page.pdf");
+    String tempLog = System::IO::Path::Combine(outputDirectory, u"page.log");
+
+	auto resultDocument = MakeObject<Document>();
+	const auto arguments = String::Format(u"\"{0}\" \"{1}\" -l {2} --tessdata-dir \"{3}\" pdf", tempImage, tempDoc, language, tessdata);
+	System::Console::WriteLine(u"Running Tesseract with arguments: " + arguments);
+	for (const auto& page : document->get_Pages())
+	{
+		auto stream = System::IO::File::OpenWrite(tempImage);
+		pngDevice->Process(page, stream);
+		stream->Close();
+
+		auto info = MakeObject<Diagnostics::ProcessStartInfo>(tesseractExecutable, arguments);
+		info->set_UseShellExecute(false);
+		info->set_CreateNoWindow(true);
+		info->set_WindowStyle(Diagnostics::ProcessWindowStyle::Normal);
+		auto process = Diagnostics::Process::Start(info);
+		if (process == nullptr) {
+		    throw InvalidOperationException(u"Could not start Tesseract.");
+		}
+		process->WaitForExit();
+		if (process->get_ExitCode() != 0) {
+		    throw InvalidOperationException(u"Tesseract failed to generate hOCR.");
+		}
+
+		resultDocument->Merge(MakeArray<String>({ tempPdf }));
+
+		System::IO::File::Delete(tempImage);
+		System::IO::File::Delete(tempPdf);
+	}
+
+	resultDocument->Save(outputFile);
 }
 ```

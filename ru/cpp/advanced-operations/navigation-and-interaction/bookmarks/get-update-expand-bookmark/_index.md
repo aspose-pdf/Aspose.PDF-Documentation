@@ -1,227 +1,195 @@
 ---
-title: Получить, обновить и расширить закладку
-linktitle: Получить, обновить и расширить закладку
+title: "Получить, обновить и развернуть закладки PDF в C++"
+linktitle: "Получить, обновить и развернуть закладку"
 type: docs
 weight: 20
 url: /ru/cpp/get-update-and-expand-bookmark/
-description: Aspose.PDF для библиотеки C++ позволяет вам получать, обновлять в PDF файле с нашим.
-lastmod: "2022-01-31"
+description: "Прочитать названия закладок, стили и номера страниц, обновить дочернюю закладку и развернуть контур верхнего уровня с использованием Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Проверить цели контура PDF и обновить отображение закладок в C\\u002B\\u002B"
+Abstract: "Прочитать свойства закладок и номера страниц назначения с помощью Aspose.PDF for C++. Примеры также обновляют первую дочернюю закладку и настраивают документ для отображения развернутых контуров верхнего уровня."
 ---
 
-## Получить закладки
+Используйте эти примеры для проверки свойств контура или изменения существующих закладок. Пример обновления требует первой записи верхнего уровня как минимум с одним дочерним элементом.
 
-Коллекция [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) объекта [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) содержит все закладки PDF файла. Эта статья объясняет, как получить закладки из PDF файла и как узнать, на какой странице находится конкретная закладка.
+Настройте SDK Aspose.PDF for C++ и создайте выходной каталог перед запуском примеров, сохраняющих файл. Фрагменты кода сохраняют исходные включения, параметры функций, координаты и настройки действий, заголовок запуска проекта опущен.
 
-Чтобы получить закладки, выполните перебор коллекции [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) и получите каждую закладку в OutlineItemCollection. The OutlineItemCollection предоставляет доступ ко всем атрибутам закладки. Следующий фрагмент кода показывает, как получить закладки из PDF файла.
+## Читать закладки верхнего уровня
+
+Печать названия каждой закладки верхнего уровня, флага курсив, флага полужирный и цвета.
+
+1. Откройте входной PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Перебрать индексы [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/), начиная с единицы.
+1. Прочитайте и вывести название [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) и свойства стиля.
 
 ```cpp
-void GettingBookmarks() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// Open document
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Loop through all the bookmarks
-
-for (auto outlineItem : pdfDocument->get_Outlines()) {
-
-
-Console::WriteLine(u"Title :- " + outlineItem->get_Title());
-
-
-Console::WriteLine(u"Is Italic :- " + outlineItem->get_Italic());
-
-
-Console::WriteLine(u"Is Bold :- " + outlineItem->get_Bold());
-
-
-Console::WriteLine(u"Color :- {0}", outlineItem->get_Color());
-
-}
+void GetBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+    }
 }
 ```
 
-## Получение номера страницы закладки
+## Читать дочерние закладки
 
-После добавления закладки вы можете узнать, на какой странице она находится, получив номер страницы назначения, связанный с объектом закладки.
+Печать свойств закладок верхнего уровня и тех же свойств их непосредственных дочерних элементов. В примере нет рекурсии на более глубокие уровни.
 
-```cpp
-void GettingBookmarksPageNumber() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// Create PdfBookmarkEditor
-
-auto bookmarkEditor = MakeObject<Aspose::Pdf::Facades::PdfBookmarkEditor>();
-
-// Open PDF file
-
-bookmarkEditor->BindPdf(_dataDir + u"UpdateBookmarks.pdf");
-
-// Extract bookmarks
-
-auto bookmarks = bookmarkEditor->ExtractBookmarks();
-
-for (auto bookmark : bookmarks) {
-
-
-String strLevelSeprator("");
-
-
-for (int i = 1; i < bookmark->get_Level(); i++) {
-
-
-
-strLevelSeprator += u"---- ";
-
-
-}
-
-
-Console::WriteLine(u"Title :- " + strLevelSeprator + bookmark->get_Title());
-
-
-Console::WriteLine(u"Page Number :- " + strLevelSeprator + bookmark->get_PageNumber());
-
-
-Console::WriteLine(u"Page Action :- " + strLevelSeprator + bookmark->get_Action());
-
-}
-}
-```
-## Обновление закладок в PDF документе
-
-Чтобы обновить закладку в PDF файле, сначала получите конкретную закладку из коллекции OutlineCollection объекта Document, указав индекс закладки. Получив закладку в объект [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection), вы можете обновить её свойства, а затем сохранить обновленный PDF файл, используя метод Save. Примеры кода ниже показывают, как обновить закладки в PDF документе.
+1. Откройте входной PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Переберите документ [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. Прочитайте каждый [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) и выведите его название и стиль.
+1. Перечислите непосредственные дочерние элементы элемента и выведите их свойства.
 
 ```cpp
-void UpdateBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// Открыть документ
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Получить объект закладки
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-
-// Обновить объект закладки
-
-pdfOutline->set_Title(u"Updated Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-// Установить целевую страницу как 2
-
-pdfOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Сохранить результат
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+void GetChildBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+        int count = outlineItem->get_Count();
+        if (count > 0) {
+            std::cout << "Child Bookmarks" << std::endl;
+            for (int j = 1; j <= outlineItem->get_Count(); j++) {
+                auto childOutlineItem = outlineItem->idx_get(j);
+                std::cout << childOutlineItem->get_Title() << std::endl;
+                std::cout << childOutlineItem->get_Italic() << std::endl;
+                std::cout << childOutlineItem->get_Bold() << std::endl;
+                std::cout << childOutlineItem->get_Color().ToString() << std::endl;
+            }
+        }
+    }
 }
 ```
 
-## Обновление дочерних закладок в PDF-документе
+## Чтение номеров страниц закладок
 
-Чтобы обновить дочернюю закладку:
+Использовать PdfBookmarkEditor для извлечения закладок и вывести название, целевую страницу и действие. Отступы формируются из уровня каждой закладки.
 
-1. Извлеките дочернюю закладку, которую вы хотите обновить, из PDF-файла, сначала получив родительскую закладку, а затем дочернюю закладку, используя соответствующие индексные значения.
-1. Сохраните обновленный PDF-файл, используя метод Save.
-
-{{% alert color="primary" %}}
-
-Получите закладку из коллекции OutlineCollection объекта Document, указав индекс закладки, а затем получите дочернюю закладку, указав индекс этой родительской закладки.
-
-{{% /alert %}}
-
-Следующий фрагмент кода показывает, как обновить дочерние закладки в PDF-документе.
+1. Создайте [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) и связать входной PDF.
+1. Вызовите [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/).
+1. Прочитайте каждый уровень [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/), название, номер страницы и действие и выведите их.
+1. Закройте [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/).
 
 ```cpp
-void UpdateChildBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Facades/Bookmark.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfBookmarkEditor.h>
+#include <Aspose.PDF.Cpp/Page.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void GetBookmarkPageNumber(System::String inputFile)
+{
+    auto bookmarkEditor = MakeObject<PdfBookmarkEditor>();
 
-// Open document
+    bookmarkEditor->BindPdf(inputFile);
+    for (const auto& bookmark : bookmarkEditor->ExtractBookmarks()) {
+        String levelSeparator = u"";
+        for (int i = 0; i < bookmark->get_Level(); i++) {
+            levelSeparator += u"----";
+        }
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+        std::cout << levelSeparator << " Title: " << bookmark->get_Title() << std::endl;
+        std::cout << levelSeparator << " Page Number: " << bookmark->get_PageNumber() << std::endl;
+        std::cout << levelSeparator << " Page Action: " << bookmark->get_Action() << std::endl;
+    }
 
-// Get a bookmark object
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// Get child bookmark object
-
-auto childOutline = pdfOutline->idx_get(1);
-
-
-// Update the bookmark object
-
-childOutline->set_Title(u"Updated Outline");
-
-childOutline->set_Italic(true);
-
-childOutline->set_Bold(true);
-
-// Set the target page as 2
-
-childOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Save output
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+    bookmarkEditor->Close();
 }
 ```
 
-## Расширенные закладки при просмотре документа
+## Обновить дочернюю закладку
 
-Закладки хранятся в коллекции [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) объекта Document, которая, в свою очередь, находится в коллекции [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection). Однако у нас может возникнуть необходимость, чтобы все закладки были развернуты при просмотре PDF файла.
+Выбрать первого дочернего элемента первого закладки верхнего уровня, переименовать его в Updated Outline и включить полужирный и курсивный текст. Ввод должен содержать эту иераргию.
 
-Чтобы выполнить это требование, мы можем установить открытый статус для каждого элемента плана/закладки как Open. Следующий фрагмент кода показывает, как установить открытый статус для каждой закладки как развернутой в PDF документе.
+1. Откройте ввод PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Получите первый [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) из дерева структуры документа.
+1. Выберите его первого дочернего элемента с использованием [idx_get()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/idx_get/).
+1. Установите заголовок дочернего элемента, флаг курсив и флаг полужирный.
+1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExpandedBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void UpdateBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto outline = document->get_Outlines()->idx_get(1);
+    auto childOutline = outline->idx_get(1);
+    childOutline->set_Title(u"Updated Outline");
+    childOutline->set_Italic(true);
+    childOutline->set_Bold(true);
 
-
-auto doc = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// установить режим просмотра страницы, т.е. показать миниатюры, полноэкранный режим, показать панель вложений
-
-doc->set_PageMode(PageMode::UseOutlines);
-
-// вывести общее количество закладок в PDF файле
-
-Console::WriteLine(doc->get_Outlines()->get_Count());
-
-// пройти через каждый элемент Outline в коллекции планов PDF файла
-
-for (int counter = 1; counter <= doc->get_Outlines()->get_Count(); counter++) {
-
-
-// установить открытый статус для элемента Outline
-
-
-doc->get_Outlines()->idx_get(counter)->set_Open(true);
-
+    document->Save(outputFile);
 }
+```
 
-// сохранить PDF файл
+## Расширить закладки верхнего уровня
 
-doc->Save(_dataDir + u"Bookmarks_Expanded.pdf");
+Установить режим страницы документа в UseOutlines и пометить каждую закладку верхнего уровня как открытая. Пример не устанавливает Open рекурсивно для всех потомков.
+
+1. Откройте входной PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Установите [Document::set_PageMode()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_pagemode/) в UseOutlines.
+1. Пройтись по верхнему уровню [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/).
+1. Установите [OutlineItemCollection::set_Open()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/set_open/) в значение true для каждого элемента.
+1. Сохраните результат с [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExpandedBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->set_PageMode(PageMode::UseOutlines);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto item = document->get_Outlines()->idx_get(i);
+        item->set_Open(true);
+    }
+    document->Save(outputFile);
 }
 ```

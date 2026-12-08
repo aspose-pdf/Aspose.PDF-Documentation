@@ -1,47 +1,95 @@
 ---
-title: Извлечение ссылок из PDF файла
-linktitle: Извлечение ссылок
+title: "Извлечение ссылок PDF в C++"
+linktitle: "Извлечение ссылок"
 type: docs
 weight: 30
 url: /ru/cpp/extract-links/
-description: Извлечение ссылок из PDF с использованием C#. Эта тема объясняет, как извлечь ссылки с помощью класса AnnotationSelector.
-lastmod: "2021-06-05"
+description: "Прочитать расположения аннотаций ссылок и извлечь URI веб‑назначений с первой страницы PDF, используя Aspose.PDF for C++."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Прочитать прямоугольники ссылок PDF и веб‑назначения в C++"
+Abstract: "Проанализировать объекты LinkAnnotation на первой странице с Aspose.PDF for C++. Один пример выводит расположения ссылок, в то время как другой фильтрует объекты GoToURIAction и выводит их веб‑назначения."
 ---
 
-## Извлечение ссылок из PDF файла
+Эти примеры только для чтения анализируют первую страницу и выводят результаты. Они не сканируют все страницы и не сохраняют изменённый PDF.
 
-Ссылки представлены как аннотации в PDF файле, поэтому для извлечения ссылок извлеките все объекты [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/).
+Настройте SDK Aspose.PDF for C++ перед запуском этих примеров. Фрагменты сохраняют исходные включения, параметры функций, координаты и настройки действий, при этом заголовок запускателя проекта опущен.
 
-1. Создайте объект [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Получите [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page), с которой вы хотите извлечь ссылки.
-1. Используйте класс [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/), чтобы извлечь все объекты [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) с указанной страницы.
-1. Передайте объект [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) методу Accept объекта Page.
-1. Получите все выбранные аннотации ссылок в объект IList, используя свойство Selected объекта [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/).
+## Чтение расположений аннотаций ссылок
 
-Следующий фрагмент кода показывает, как извлечь ссылки из PDF файла.
+Проверить страницу 1 и вывести индекс страницы и прямоугольник каждой аннотации ссылки. Этот пример не извлекает видимый текст ссылки.
+
+1. Откройте входной PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Пройти по первой странице [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) и привести совпадающие объекты к типу [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. Выведите индекс страницы и прямоугольник из каждого [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
 
 ```cpp
-void ExtractLinksFromThePDFFile() {
-   
-    // Загрузите PDF файл
-    String _dataDir("C:\\Samples\\");
+#include <iostream>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // Создайте экземпляр документа
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-    // Добавьте страницу в коллекцию страниц PDF файла
-    auto page = document->get_Pages()->idx_get(1);
+void ExtractLinkAnnotation(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            std::cout << "Page: " << linkAnnotation->get_PageIndex()
+            << ", location: " << linkAnnotation->get_Rect()->ToString() << std::endl;
+        }
+    }
+}
+```
 
+## Извлечение веб‑назначений
 
-    auto selector = MakeObject<Aspose::Pdf::Annotations::AnnotationSelector>(MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, Rectangle::get_Trivial()));
-    page->Accept(selector);
-    auto list = selector->get_Selected();
-    for (auto annot : list)
-    {
-        Console::WriteLine(u"Аннотация расположена: {0}", annot->get_Rect());
+Проверьте ссылки на странице 1 и распечатайте только те, чье действие — GoToURIAction, включая каждый URI и индекс страницы.
+
+1. Откройте входной PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Фильтруйте первые страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) на [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) объекты.
+1. Проверьте и преобразуйте действие в [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/).
+1. Распечатайте URI из [get_URI()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/get_uri/) и индекс страницы ссылки.
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void ExtractHyperlinks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                std::cout << "Page " << linkAnnotation->get_PageIndex() << ", URI:" << action->get_URI() << std::endl;
+            }
+        }
     }
 }
 ```
