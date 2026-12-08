@@ -1,68 +1,47 @@
 ---
-title: Convertir un document PDF
-linktitle: Convertir un document PDF
+title: Converter PDF et d'autres formats de fichiers en C++
+linktitle: Converter le document PDF
 type: docs
-weight: 60
+weight: 70
 url: /fr/cpp/converting/
-lastmod: "2021-11-19"
-description: Cette section contient une description de toutes les options possibles pour convertir des documents PDF en C++ en utilisant la bibliothèque Aspose.PDF.
+description: Converter des fichiers en PDF, exporter des PDF vers des documents et des images, et travailler avec les normes PDF à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Importer et exporter des documents PDF en C++
+Abstract: Choisir les guides pour créer des PDF à partir d’images et d’autres fichiers, ou exporter des PDF vers Word, des classeurs, du HTML, des présentations et des images. Explorer les informations relatives à la conversion, la validation et l’élimination des données de conformité PDF/A, PDF/E et PDF/X.
 ---
 
-La bibliothèque **Aspose.PDF for C++** vous donne la possibilité de convertir des documents PDF en divers formats, ainsi que de convertir d'autres formats en PDF.
+Utiliser Aspose.PDF for C++ afin de créer des documents PDF à partir de fichiers image, texte, balisage et de description de page. Cette section couvre les conversions présentées par les exemples C++ fournis ainsi que l’élimination des données de conformité PDF/A à partir de documents existants.
 
-Notre bibliothèque **Aspose.PDF for C++** vous permet de convertir vos documents PDF avec succès, rapidement et facilement vers les formats les plus populaires et vice versa.
+Les guides ci-dessous couvrent également l'exportation PDF vers des documents modifiables, le contenu web et les images, ainsi que la conversion et la validation standard PDF.
 
-## Comment utiliser Aspose.PDF pour convertir
+## Convertir d'autres formats en PDF
 
-Aspose.PDF prend en charge le plus grand nombre de formats de documents populaires, tant pour le chargement que pour l'enregistrement.
-
-Attirez votre attention sur le fait que la section actuelle décrit uniquement les conversions populaires. Pour une liste complète des formats pris en charge, voir [Formats de fichiers pris en charge par Aspose.PDF](https://docs.aspose.com/pdf/cpp/supported-file-formats/).
-
-Explorez les sections sur la conversion de documents avec des extraits de code.
-
-Les documents Word sont aussi polyvalents que possible et modifiables. Convertir un PDF en Word manuellement est une tâche très chronophage. Cet article vous montrera comment convertir un PDF en Word par programmation en C++.
-
-- [Convertir un PDF en Microsoft Word](/pdf/fr/cpp/convert-pdf-to-word/) - vous pouvez convertir votre document PDF au format Word avec C++
-
-Les formats numériques sont nécessaires non seulement pour rendre les données du tableau plus lisibles, mais aussi pour faciliter l'utilisation du tableau. Bien sûr, si vous devez convertir ces données d'un document PDF en format Excel, utilisez notre bibliothèque Aspose.PDF.
-
-- [Convertir un PDF en Microsoft Excel](/pdf/fr/cpp/convert-pdf-to-excel/) - cette section décrit comment convertir un document PDF en XLSX, ODS, CSV et SpreadSheetML
-
-Le format PowerPoint est utilisé pour créer diverses présentations. Les fichiers PPT contiennent un grand nombre de diapositives ou de pages contenant diverses informations.
-
-- [Convertir un PDF en Microsoft PowerPoint](/pdf/fr/cpp/convert-pdf-to-powerpoint/) - ici, nous parlons de la conversion de PDF en PowerPoint en suivant le processus de conversion
-
-HyperText Markup Language est un langage de description de document hypertexte, un langage standard pour créer des pages web. Avec Aspose.PDF pour C++, vous pouvez facilement convertir des documents HTML.
-
-- [Convertir un fichier PDF au format HTML](/pdf/fr/cpp/convert-pdf-to-html/) - convertissez vos documents PDF en fichiers HTML en tant que pages séparées ou en une seule page
-
-Il existe de nombreux formats d'image qui doivent être convertis en PDF pour différentes raisons. Aspose.PDF permet les formats d'images les plus populaires et vice versa.
-
-- [Convertir des formats d'images en fichier PDF](/pdf/fr/cpp/convert-images-format-to-pdf/) - convertissez différents formats d'images en fichier PDF
-- [Convertir PDF en divers formats d'images](/pdf/fr/cpp/convert-pdf-to-images-format/) - convertissez des pages PDF en images aux formats JPEG, PNG et autres
-
-Cette section inclut des formats tels que : EPUB, Markdown, PCL, XPS, LATex/TeX, Texte et PostScript.
-
-- [Convertir d'autres formats de fichiers en PDF](/pdf/fr/cpp/convert-other-files-to-pdf/) - ce sujet décrit la conversion avec divers formats comme EPUB, XPS, Postscript, texte et autres
-- [Convert PDF file to other formats](/pdf/fr/cpp/convert-pdf-to-other-files/) - ce sujet décrit la manière de convertir un document PDF en divers formats
-
-PDF/A est une version de PDF conçue pour l'archivage à long terme de documents électroniques. Honnêtement, extérieurement, il est très difficile de déterminer s'il s'agit de PDF ou de PDF/A. Pour vérifier ce fichier, des validateurs sont utilisés. Consultez les articles suivants pour une conversion de qualité de PDF en PDF/A et vice versa.
-
-- [Convert PDF to PDF/A formats](/pdf/fr/cpp/convert-pdf-to-pdfa/) - La bibliothèque C++ d'Aspose.PDF offre un moyen facile de convertir PDF en PDF/A
-- [Convert PDF/A to PDF format](/pdf/fr/cpp/convert-pdfa-to-pdf/) - convertir PDF/A en format PDF avec C++ facilement, rapidement et avec une haute qualité
-
-## Essayez de convertir des fichiers PDF en ligne
-
-De plus, vous pouvez vérifier la qualité de la conversion Aspose.PDF et visualiser les résultats sur Internet à l'aide de l'application de conversion Aspose.PDF.
-
-{{% alert color="success" %}}
-**Essayez de convertir des fichiers PDF en ligne**
-
-Vous pouvez essayer la fonctionnalité de conversion en utilisant nos applications Aspose PDF APPS :
+- [Convertir des images en PDF](/pdf/fr/cpp/convert-images-format-to-pdf/) — Convertir les images BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM et SVG en PDF en C++ à l'aide de Aspose.PDF.
+- [Convertir d'autres formats de fichiers en PDF](/pdf/fr/cpp/convert-other-files-to-pdf/) — Convertir du texte, du LaTeX, du Markdown, du PostScript, du XPS et du XML avec des feuilles de style XSL-FO en PDF à l'aide de Aspose.PDF for C++.
+- [Convertir PDF/A en PDF](/pdf/fr/cpp/convert-pdfa-to-pdf/) — Supprimer les informations de conformité PDF/A et enregistrer un document PDF standard en C++ à l'aide de Aspose.PDF.
 
 
-[![Aspose PDF APP](app.png)](https://products.aspose.app/pdf/conversion)
-{{% /alert %}}
+## Convertir PDF en d'autres formats
+
+- [Convertir PDF en document Word](/pdf/fr/cpp/convert-pdf-to-word/) – Exporter des fichiers PDF en DOC ou DOCX, et configurer la reconnaissance optique de caractères, les fins de ligne, la reconnaissance des puces et la résolution des images.
+- [Convertir PDF en feuilles de calcul](/pdf/fr/cpp/convert-pdf-to-excel/) – Exporter des fichiers PDF en XLSX, XLSM, CSV, ODS ou SpreadsheetML, et configurer les options de feuille de calcul et de colonne.
+- [Convertir PDF en HTML](/pdf/fr/cpp/convert-pdf-to-html/) – Exporter des fichiers PDF en HTML, et configurer les dossiers d’images, la découpe des pages, les graphiques SVG, les images d’arrière-plan, la balise du corps, le texte et les couches.
+- [Convertir PDF en images](/pdf/fr/cpp/convert-pdf-to-images/) – Générer les pages PDF au format BMP, GIF, JPEG, PNG ou TIFF multi-page, et exporter des fichiers SVG.
+- [Convertir PDF en PowerPoint](/pdf/fr/cpp/convert-pdf-to-powerpoint/) – Exporter des fichiers PDF en PPTX, avec les paramètres par défaut, des diapositives basées sur des images ou une résolution d’image configurée.
+- [Convertir PDF en autres formats](/pdf/fr/cpp/convert-pdf-to-other-formats/) – Exporter des fichiers PDF en EPUB, TeX, texte, XPS, XML, Markdown et MobiXML.
+
+## Formats d'entrée supplémentaires
+
+- [Convertir des images supplémentaires en PDF](/pdf/fr/cpp/convert-additional-images-to-pdf/) – Créer des fichiers PDF à partir de fichiers GIF et CDR, ou rasteriser des fichiers EMF en PNG avant de les insérer sur une page PDF.
+- [Convertir OFD, EPS et PCL en PDF](/pdf/fr/cpp/convert-additional-files-to-pdf/) – Charger des fichiers OFD, EPS et PCL avec des options spécifiques au format et les enregistrer en tant que PDF.
+
+## normes PDF
+
+- [Convertir le PDF en PDF/A](/pdf/fr/cpp/convert-pdf-to-pdfa/) – Convertir des fichiers PDF en PDF/A-1b, PDF/A-3a ou PDF/A-4 avec journalisation, substitution de polices, pièces jointes et balisage automatique.
+- [Convertir le PDF en PDF/E](/pdf/fr/cpp/convert-pdf-to-pdfe/) – Convertir des fichiers PDF en PDF/E-1 et valider les documents conformément à la norme PDF/E-1.
+- [Convertir PDF en PDF/X](/pdf/fr/cpp/convert-pdf-to-pdfx/) — Convertir des PDF en PDF/X-4 à l’aide d’options de conversion, d’une intention de sortie et d’un profil ICC facultatif.
+- [Convertir PDF/UA en PDF](/pdf/fr/cpp/convert-pdfua-to-pdf/) — Supprimer les informations de conformité PDF/UA d’un document existant et enregistrer le résultat.

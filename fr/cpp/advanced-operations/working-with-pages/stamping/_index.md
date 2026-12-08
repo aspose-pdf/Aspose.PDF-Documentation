@@ -1,20 +1,22 @@
 ---
-title: Stamping avec Aspose.PDF en C++
-linktitle: Stamping
+title: Tamponner les pages PDF en C++
+linktitle: Tamponnage
 type: docs
-weight: 120
+weight: 100
 url: /fr/cpp/stamping/
-description: Cette section décrit comment ajouter des tampons d'image et des tampons de texte à une page PDF.
-lastmod: "2021-06-05"
+description: Ajouter des tampons d’image, de texte, de numéro de page et de page PDF aux pages PDF à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Appliquer les tampons image, texte, page et numéro en C++ avec PDF
+Abstract: Explorer les workflows de tamponnage PDF avec Aspose.PDF for C++. Les guides couvrent les tampons d’image et de texte, la numérotation des pages et l’utilisation du contenu d’une autre page PDF comme tampon.
 ---
 
-Un tampon dans un document PDF est analogue à l'application d'un tampon en caoutchouc sur un document papier. Le tampon dans le fichier PDF donne des informations supplémentaires pour le fichier PDF, telles que la protection du fichier PDF pour être utilisé par d'autres et pour confirmer la sécurité du contenu du fichier PDF. **Aspose.PDF pour C++** permet d'ajouter un tampon d'image ou de texte dans votre document PDF.
+Ajouter des tampons d’image, de texte, de numéro de page et de page PDF aux pages PDF à l’aide de Aspose.PDF for C++.
 
-Consultez les sections suivantes pour apprendre comment ajouter un tampon avec C++ :
-
-- [Ajouter des tampons d'image dans la page PDF](/pdf/fr/cpp/image-stamps-in-pdf-page/) - ajouter un tampon d'image, contrôler la qualité de l'image, tampon d'image comme arrière-plan de votre fichier PDF.
-
-- [Ajouter des tampons de texte dans le fichier PDF](/pdf/fr/cpp/text-stamps-in-the-pdf-file/) - ajouter un tampon de texte, définir l'alignement pour l'objet TextStamp, remplir le texte de contour en tant que tampon dans le fichier PDF.
+- [Timbres d’image](/pdf/fr/cpp/image-stamps-in-pdf-page/) — Ajouter des timbres d’image avec des paramètres de position, de taille, de rotation, d’opacité ou de qualité, et ajouter une image d’arrière-plan de type boîte flottante à l’aide de Aspose.PDF for C++.
+- [Timbres de texte](/pdf/fr/cpp/text-stamps-in-the-pdf-file/) — Ajouter un timbre de texte à une page PDF et configurer sa police, sa couleur, sa position et sa rotation à l’aide de Aspose.PDF for C++.
+- [Timbres de numérotation de page](/pdf/fr/cpp/add-page-number/) — Ajouter un timbre de numéro de page à la première page PDF ou utiliser des timbres en chiffres romains sur toutes les pages à l’aide de Aspose.PDF for C++.
+- [Timbres de page](/pdf/fr/cpp/page-stamps-in-the-pdf-file/) — Utiliser la première page d’un autre PDF comme timbre d’arrière-plan sur la première page d’un PDF cible à l’aide de Aspose.PDF for C++.

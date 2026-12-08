@@ -1,229 +1,173 @@
 ---
-title: Ajouter une Image au PDF en utilisant C++
-linktitle: Ajouter Image
+title: Ajouter des images à PDF en C++
+linktitle: Ajouter des images
 type: docs
 weight: 10
 url: /fr/cpp/add-image-to-existing-pdf-file/
-description: Cette section décrit comment ajouter une image à un fichier PDF existant en utilisant la bibliothèque C++.
-lastmod: "2021-12-18"
+description: Créer des PDF contenant des images à l’aide d’un rectangle de page, d’opérateurs de dessin, de la compression Flate ou d’un texte alternatif avec Aspose.PDF for C++.
+lastmod: "2026-12-07"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Insérer des images dans de nouvelles pages PDF en C++
+Abstract: Découvrez comment créer des pages PDF contenant des images avec Aspose.PDF for C++. Les exemples utilisent des rectangles de page, des opérateurs de dessin, la compression Flate et une tentative d’attribution d’un texte alternatif.
 ---
 
-## Ajouter une Image dans un Fichier PDF Existant
+Créer des PDF contenant des images à l’aide d’un rectangle de page, d’opérateurs de dessin, de la compression Flate ou d’un texte alternatif avec Aspose.PDF for C++.
 
-Chaque page PDF contient des propriétés Resources et Contents. Les ressources peuvent être des images et des formulaires par exemple, tandis que le contenu est représenté par un ensemble d'opérateurs PDF. Chaque opérateur a son nom et argument. Cet exemple utilise des opérateurs pour ajouter une image à un fichier PDF.
+## Ajouter une image à une nouvelle page
 
-Pour ajouter une image à un fichier PDF existant :
+Dans ces quatre exemples, inputFile est un fichier image et la sortie est un nouveau PDF.
 
-- Créez un objet [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) et ouvrez le document PDF d'entrée.
-- Obtenez la page à laquelle vous souhaitez ajouter une image.
-- Ajoutez l'image dans la collection Resources de la page.
-- Utilisez des opérateurs pour placer l'image sur la page :
-- Utilisez l'opérateur [GSave](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_save/) pour sauvegarder l'état graphique actuel.
-
-- Utilisez l'opérateur [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.concatenate_matrix#a40ca09b1fa45560d57a1fd042d3fbe96) pour spécifier où l'image doit être placée.
-- Utilisez l'[opérateur Do](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.do/) pour dessiner l'image sur la page.
-- Enfin, utilisez l'[opérateur GRestore](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_restore/) pour enregistrer l'état graphique mis à jour.
-- Enregistrez le fichier.
-L'extrait de code suivant montre comment ajouter l'image dans un document PDF.
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) et ajouter une page.
+1. Définissez un [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) avec les coordonnées (20, 730, 120, 830).
+1. Appelez [AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) sur le [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) avec le chemin de l’image d’entrée et le rectangle.
+1. Enregistrez le PDF avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Text;
 
-void WorkingWithImages::AddImageToExistingPDF()
+void AddImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Ouvrir le document
-    auto document = MakeObject<Document>(_dataDir + u"AddImage.pdf");
-
-    // Définir les coordonnées
-    int lowerLeftX = 50;
-    int lowerLeftY = 750;
-    int upperRightX = 100;
-    int upperRightY = 800;
-
-    // Obtenez la page à laquelle vous souhaitez ajouter l'image
-    auto page = document->get_Pages()->idx_get(1);
-
-    // Charger l'image dans le flux
-    auto imageStream = System::IO::File::OpenRead(_dataDir + u"logo.png");
-
-    // Ajouter une image à la collection Images des ressources de la page
-    page->get_Resources()->get_Images()->Add(imageStream);
-
-    // Utilisation de l'opérateur GSave : cet opérateur enregistre l'état graphique actuel
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-
-    // Créer des objets Rectangle et Matrix
-    auto rectangle = MakeObject<Rectangle>(lowerLeftX, lowerLeftY, upperRightX, upperRightY);
-
-    auto matrix = MakeObject<Matrix>(
-        MakeArray<double>({
-            rectangle->get_URX() - rectangle->get_LLX(),
-            0,                  0,
-            rectangle->get_URY() - rectangle->get_LLY(),
-            rectangle->get_LLX(), rectangle->get_LLY() }));
-
-    // Utilisation de l'opérateur ConcatenateMatrix (concaténer la matrice) :
-    // définit comment l'image doit être placée
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(matrix));
-    auto ximage = page->get_Resources()->get_Images()->idx_get(page->get_Resources()->get_Images()->get_Count());
-
-    // Utilisation de l'opérateur Do : cet opérateur dessine l'image
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
-
-    // Utilisation de l'opérateur GRestore : cet opérateur restaure l'état graphique
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // Enregistrez le nouveau PDF
-    document->Save(_dataDir + u"updated_document.pdf");
-
-    // Fermer le flux d'image
-    imageStream->Close();
-}
-```
-
-## Ajouter la Référence d'une Image Unique Plusieurs Fois dans un Document PDF
-
-Parfois, nous avons besoin d'utiliser la même image plusieurs fois dans un document PDF. Ajouter une nouvelle instance augmente la taille du document PDF résultant. La méthode [XImageCollection.Add(XImage)](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.x_image/) permet d'ajouter une référence au même objet PDF que l'image originale, ce qui optimise la taille du document PDF.
-
-```cpp
-void WorkingWithImages::AddReferenceOfaSingleImageMultipleTimes() {
-
-    String _dataDir("C:\\Samples\\");
-    auto imageRectangle = MakeObject<Rectangle>(0, 0, 30, 15);
-
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-
-    document->get_Pages()->Add();
-    document->get_Pages()->Add();
-
-    auto imageStream = System::IO::File::OpenRead(_dataDir + u"aspose-logo.png");
-
-    SharedPtr<Aspose::Pdf::XImage> image;
-
-    for (auto page : document->get_Pages()) {
-        auto annotation = MakeObject<Aspose::Pdf::Annotations::WatermarkAnnotation>(page, page->get_Rect());
-        auto form = annotation->get_Appearance()->idx_get(u"N");
-        form->set_BBox(page->get_Rect());
-        String name;
-        if (image != nullptr) {
-            name = form->get_Resources()->get_Images()->Add(imageStream);
-            image = form->get_Resources()->get_Images()->idx_get(name);
-        }
-        else {
-            form->get_Resources()->get_Images()->AddWithName(image);
-        }
-        form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-        form->get_Contents()->Add(
-            MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(
-                MakeObject<Matrix>(imageRectangle->get_Width(), 0, 0, imageRectangle->get_Height(), 0, 0)));
-
-        form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(name));
-        form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-        page->get_Annotations()->Add(annotation, false);
-        imageRectangle = MakeObject<Rectangle>(0, 0, imageRectangle->get_Width() * 1.01, imageRectangle->get_Height() * 1.01);
-    }
-    document->Save(_dataDir + u"AddReferenceOfaSingleImageMultipleTimes_out.pdf");
-}
-```
-
-## Placer une image sur la page et préserver (contrôler) le ratio d'aspect
-
-Si nous ne connaissons pas les dimensions de l'image, il y a une forte probabilité d'obtenir une image déformée sur la page. L'exemple suivant montre l'une des façons d'éviter cela.
-
-```cpp
-void WorkingWithImages::AddingImageAndPreserveAspectRatioIntoPDF() {
-
-    String _dataDir("C:\\Samples\\");
-
-    auto bitmap = System::Drawing::Image::FromFile(_dataDir + u"3410492.jpg");
-
-    int width;
-    int height;
-
-    width = bitmap->get_Width();
-    height = bitmap->get_Height();
-
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
-
-    int scaledWidth = 400;
-    int scaledHeight = scaledWidth * height / width;
-
-    page->AddImage(_dataDir + u"3410492.jpg", new Rectangle(10, 10, scaledWidth, scaledHeight));
-    document->Save(_dataDir + u"sample_image.pdf");
+    page->AddImage(inputFile, MakeObject<Rectangle>(20, 730, 120, 830));
+    document->Save(outputFile);
 }
 ```
 
-## Identifier si l'image dans le PDF est en couleur ou en noir et blanc
+## Dessiner une image avec les opérateurs PDF
 
-Pour réduire la taille de l'image, vous devez la compresser. Avant de pouvoir déterminer le type de compression d'une image, vous devez savoir si elle est en couleur ou en noir et blanc.
+La matrice met l’image à l’échelle de la largeur de la page et la centre verticalement. Une image haute peut dépasser des limites de la page.
 
-Le type de compression appliqué à l'image dépend de l'espace colorimétrique de l'image originale, c'est-à-dire si l'image est en couleur (RGB) alors utilisez la compression JPEG2000, et si elle est en noir et blanc alors utilisez la compression JBIG2 / JBIG2000.
-
-Un fichier PDF peut contenir des éléments de texte, d'image, de graphique, de pièce jointe, d'annotation, etc., et si le fichier PDF source contient des images, nous pouvons déterminer l'espace colorimétrique de l'image et appliquer la compression appropriée pour l'image afin de réduire la taille du fichier PDF.
-
-L'extrait de code suivant montre les étapes pour identifier si l'image à l'intérieur du PDF est en couleur ou en noir et blanc.
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) et ouvrir le flux d’image d’entrée.
+1. Ajoutez une page et définir sa taille à 842 par 595 points.
+1. Ajoutez le flux à [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) et conserver le nom de ressource renvoyé.
+1. Calculer la hauteur d’une image occupant toute la largeur de la page à partir du [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) rapport d’aspect en pixels.
+1. Ajoutez les opérateurs [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/),, [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/),, [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/), et [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) au contenu de la page.
+1. Fermez le flux d’image.
+1. Enregistrez le PDF avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void WorkingWithImages::CheckColors() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
 
-    String _dataDir("C:\\Samples\\");
-    auto document = MakeObject<Document>(_dataDir + u"test4.pdf");
-    try {
-        // itérer à travers toutes les pages du fichier PDF
-        for (auto page : document->get_Pages()) {
-            // créer une instance d'absorbeur de placement d'image
-            auto abs = MakeObject<ImagePlacementAbsorber>();
-            page->Accept(abs);
+#include <system/io/file.h>
 
-            for (auto ia : abs->get_ImagePlacements()) {
-                /* ColorType */
-                auto colorType = ia->get_Image()->GetColorType();
-                switch (colorType) {
-                case ColorType::Grayscale:
-                    Console::WriteLine(u"Image en niveaux de gris");
-                    break;
-                case ColorType::Rgb:
-                    Console::WriteLine(u"Image en couleur");
-                    break;
-                }
-            }
-        }
-    }
-    catch (Exception ex) {
-        Console::WriteLine(u"Erreur de lecture du fichier = {0}", document->get_FileName());
-    }
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void AddUsingOperators(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto stream = System::IO::File::OpenRead(inputFile);
+    auto page = document->get_Pages()->Add();
+    page->SetPageSize(842, 595);
+    auto images = page->get_Resources()->get_Images();
+    auto name = images->Add(stream);
+    auto image = images->idx_get(images->get_Count());
+    double width = page->get_MediaBox()->get_Width();
+    double height = width * image->get_Height() / image->get_Width();
+    page->get_Contents()->Add(MakeObject<GSave>());
+    page->get_Contents()->Add(MakeObject<ConcatenateMatrix>(
+        width, 0, 0, height, 0, (page->get_MediaBox()->get_Height() - height) / 2));
+    page->get_Contents()->Add(MakeObject<Do>(name));
+    page->get_Contents()->Add(MakeObject<GRestore>());
+    stream->Close();
+    document->Save(outputFile);
 }
 ```
-## Contrôler la Qualité de l'Image
 
-Il est possible de contrôler la qualité d'une image qui est ajoutée à un fichier PDF. Utilisez la méthode surchargée [Replace](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.x_image_collection#a698b65051b073f0f4b84b1235889bd72) dans la classe [XImageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.x_image_collection).
+## Ajouter une image avec compression Flate
 
-L'extrait de code suivant démontre comment convertir toutes les images du document en JPEGs qui utilisent 80% de qualité pour la compression.
+La matrice carrée fixe peut modifier le rapport d’aspect affiché d’une image non carrée.
+
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/),, ouvrir le flux d’image et ajouter une page.
+1. Ajoutez l'image à [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) avec [ImageFilterType](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagefiltertype/) défini sur Flate.
+1. Ajoutez [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) et un [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/) redimensionnant l'image à 600 par 600 points.
+1. Dessinez la ressource nommée avec [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) et restaurer l’état graphique avec [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/).
+1. Fermez le flux d’image.
+1. Enregistrez le PDF avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void WorkingWithImages::ControlImageQuality() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageFilterType.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
 
-    String _dataDir("C:\\Samples\\");
+#include <system/io/file.h>
 
-    auto document = MakeObject<Document>(_dataDir + u"sample_with_images.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
 
-    for (auto page : document->get_Pages())
-    {
-        int idx = 1;
-        for (auto image : page->get_Resources()->get_Images())
-        {
-            auto imageStream = MakeObject<System::IO::MemoryStream>();
-            image->Save(imageStream, System::Drawing::Imaging::ImageFormat::get_Jpeg());
-            page->get_Resources()->get_Images()->Replace(idx, imageStream, 80);
-            idx = idx + 1;
-        }
-    }
+void AddWithFlateCompression(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto stream = System::IO::File::OpenRead(inputFile);
+    auto page = document->get_Pages()->Add();
+    auto name = page->get_Resources()->get_Images()->Add(stream, ImageFilterType::Flate);
+    page->get_Contents()->Add(MakeObject<GSave>());
+    page->get_Contents()->Add(MakeObject<ConcatenateMatrix>(600, 0, 0, 600, 0, 0));
+    page->get_Contents()->Add(MakeObject<Do>(name));
+    page->get_Contents()->Add(MakeObject<GRestore>());
+    stream->Close();
+    document->Save(outputFile);
+}
+```
 
-    document->Save(_dataDir + u"sample_with_images_out.pdf");
+## Ajouter un texte alternatif à une image
+
+L’exemple tente de définir du texte alternatif et indique si l’opération a réussi. Il ne valide pas la conformité PDF/UA. Utilisez une version du SDK exposant TrySetAlternativeText().
+
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) et ajoutez une page de taille 842 par 595 points.
+1. Appelez [AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) sur la [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) en utilisant un rectangle couvrant la page.
+1. Sélectionnez la première ressource [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) et appelez [TrySetAlternativeText()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) avec la description et la page.
+1. Affichez le drapeau de succès retourné.
+1. Enregistrez le PDF avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddWithAltText(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    page->SetPageSize(842, 595);
+    page->AddImage(inputFile, MakeObject<Rectangle>(0, 0, 842, 595));
+    bool added = page->get_Resources()->get_Images()->idx_get(1)->TrySetAlternativeText(
+        u"Alternative text for image", page);
+    std::cout << "Alternative text added: " << added << std::endl;
+    document->Save(outputFile);
 }
 ```

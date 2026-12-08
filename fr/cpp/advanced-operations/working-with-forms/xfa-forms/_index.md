@@ -1,108 +1,77 @@
 ---
-title: Travailler avec des formulaires XFA en utilisant C++
+title: Convertir des formulaires XFA en AcroForms en C++
 linktitle: Formulaires XFA
 type: docs
-weight: 20
+weight: 80
 url: /fr/cpp/xfa-forms/
-description: Aspose.PDF pour l'API C++ vous permet de travailler avec des champs XFA et XFA Acroform dans un document PDF. Le Aspose.PDF.Facades.
-lastmod: "2021-12-01"
+description: Converter un formulaire XFA en un AcroForm standard et, éventuellement, ignorer le drapeau NeedsRendering à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Changer le type de formulaire XFA en AcroForm standard en C++
+Abstract: Découvrez comment définir le type de formulaire PDF sur Standard à l’aide de Aspose.PDF for C++. Un deuxième exemple vérifie les indicateurs de rendu XFA avant d’activer IgnoreNeedsRendering et d’enregistrer le document converti.
 ---
 
-Les formulaires XFA sont l'architecture des formulaires XML, une famille de spécifications XML propriétaires qui ont été proposées et développées par JetForm pour améliorer la gestion des formulaires web. Ils peuvent également être utilisés dans des fichiers PDF à partir de la spécification PDF 1.5.
+## Converter un formulaire XFA dynamique
 
-Remplissez les champs XFA avec la classe [Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.form/) par [Aspose.Pdf.Facades](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf.facades).
-
-## Remplir les champs XFA
-
-L'extrait de code suivant vous montre comment remplir les champs dans un formulaire XFA.
+1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenez [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) et définir son type sur [FormType](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/formtype/)::Standard.
+1. Enregistrez le PDF avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-using namespace System;
-using namespace System::Collections::Generic;
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/FormType.h>
 
+using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+
+void ConvertDynamicXfaToAcroform(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Form()->set_Type(FormType::Standard);
+    document->Save(outputFile);
+}
+```
+
+## Convertir en vérifiant l’indicateur de rendu XFA
+
+Revoir les champs convertis et l’apparence de votre entrée, notamment lorsqu’une exigence de rendu est ignorée.
+
+1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenez [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) et vérifiez qu’il n’est pas nul.
+1. Lorsque HasXfa et NeedsRendering sont true, définissez IgnoreNeedsRendering à true.
+1. Définissez Type sur [FormType](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/formtype/)::Standard.
+1. Enregistrez le PDF avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/FormType.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Annotations;
 using namespace Aspose::Pdf::Text;
 
-void FillXFA() {
-    String _dataDir("C:\\Samples\\");
+void ConvertXfaFormWithIgnoreNeedsRendering(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto form = document->get_Form();
 
-    // Charger le formulaire XFA
-    auto document = MakeObject<Document>(_dataDir + u"FillXFAFields.pdf");
+    if (form != nullptr)
+    {
+        if (form->get_HasXfa() && form->get_NeedsRendering())
+        {
+            form->set_IgnoreNeedsRendering(true);
+        }
+        form->set_Type(FormType::Standard);
+    }
 
-    // Obtenir les noms des champs du formulaire XFA
-    auto names = document->get_Form()->get_XFA()->get_FieldNames();
-
-    // Définir les valeurs des champs
-
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(0),u"Champ 0");
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(1),u"Champ 1");
-
-    // Enregistrer le document mis à jour
-    document->Save(_dataDir + u"Filled_XFA_out.pdf");
-}
-```
-
-## Convertir XFA en AcroForm
-
-{{% alert color="primary" %}}
-
-Essayer en ligne
-Vous pouvez vérifier la qualité de la conversion Aspose.PDF et voir les résultats en ligne à ce lien : [products.aspose.app/pdf/xfa/acroform](https://products.aspose.app/pdf/xfa/acroform)
-
-{{% /alert %}}
-
-Les formulaires dynamiques sont basés sur une spécification XML connue sous le nom de XFA, l'« Architecture des formulaires XML ». Les informations sur le formulaire (en ce qui concerne un PDF) sont très vagues - elles spécifient que des champs existent, avec des propriétés et des événements JavaScript, mais ne spécifient aucun rendu.
-
-Actuellement, le PDF prend en charge deux méthodes différentes pour intégrer des données et des formulaires PDF :
-
-- AcroForms (également connus sous le nom de formulaires Acrobat), introduits et inclus dans la spécification de format PDF 1.2.
-- Les formulaires Adobe XML Forms Architecture (XFA), introduits dans la spécification de format PDF 1.5 en tant que fonctionnalité optionnelle (La spécification XFA n'est pas incluse dans la spécification PDF, elle est seulement référencée.)
-
-Nous ne pouvons pas extraire ou manipuler des pages de formulaires XFA, car le contenu du formulaire est généré à l'exécution (lors de la visualisation du formulaire XFA) au sein de l'application essayant d'afficher ou de rendre le formulaire XFA. Aspose.PDF a une fonctionnalité qui permet aux développeurs de convertir des formulaires XFA en AcroForms standard.
-
-```cpp
-void ConvertXFAtoAcroForms() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Charger le formulaire XFA
-    auto document = MakeObject<Document>(_dataDir + u"DynamicXFAToAcroForm.pdf");
-
-    // Définir le type des champs de formulaire comme AcroForm standard
-    document->get_Form()->set_Type(Aspose::Pdf::Forms::FormType::Standard);
-
-    // Enregistrer le PDF résultant
-    document->Save(_dataDir + u"Standard_AcroForm_out.pdf");
-}
-```
-
-## Obtenir les propriétés des champs XFA
-
-Pour accéder aux propriétés des champs, utilisez d'abord Document.Form.XFA.Teamplate pour accéder au modèle de champ. Le code suivant montre les étapes pour obtenir les coordonnées X et Y d'un champ de formulaire XFA.
-
-```cpp
-void GetXFAProprties() {
-
-    String _dataDir("C:\\Samples\\");
-    // Charger le formulaire XFA
-    auto document = MakeObject<Document>(_dataDir + u"GetXFAProperties.pdf");
-
-    auto names = document->get_Form()->get_XFA()->get_FieldNames();
-
-    // Définir les valeurs des champs
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(0), u"Champ 0");
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(0), u"Champ 1");
-
-    // Obtenir la position du champ
-    Console::WriteLine(document->get_Form()->get_XFA()->GetFieldTemplate(names[0])->get_Attributes()->idx_get(u"x")->get_Value());
-
-    // Obtenir la position du champ
-    Console::WriteLine(document->get_Form()->get_XFA()->GetFieldTemplate(names[0])->get_Attributes()->idx_get(u"y")->get_Value());
-
-    // Enregistrer le document mis à jour
-    document->Save(_dataDir + u"Filled_XFA_out.pdf");
+    document->Save(outputFile);
 }
 ```

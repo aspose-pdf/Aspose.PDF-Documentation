@@ -1,441 +1,421 @@
 ---
-title: Convertir divers formats d'images en PDF
+title: Convertir les formats d’image en PDF en C++
 linktitle: Convertir des images en PDF
 type: docs
 weight: 60
 url: /fr/cpp/convert-images-format-to-pdf/
-lastmod: "2021-11-19"
-description: Ce sujet vous montre comment la bibliothèque Aspose.PDF pour C++ permet de convertir divers formats d'images en PDF.
+description: Convertir des images BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM et SVG en PDF en C++ à l’aide de Aspose.PDF.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Créer des PDF à partir d’images raster et vectorielles en C++
+Abstract: Découvrez comment convertir des images BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM et SVG en PDF à l’aide de Aspose.PDF for C++. Les exemples utilisent le positionnement d’image ou des options de chargement spécifiques au format, et illustrent le dimensionnement des pages à partir d’une image JPEG ainsi que l’ajustement de la taille de page à partir d’une image SVG.
 ---
 
-**Aspose.PDF pour C++** vous permet de convertir différents formats d'images en fichiers PDF. Notre bibliothèque démontre des extraits de code pour convertir les formats d'image les plus populaires, tels que - BMP, DICOM, EMF, JPG, PNG, SVG et TIFF.
+Convertissez des fichiers image en documents PDF à l’aide de Aspose.PDF for C++. Ces exemples placent des images sur des pages PDF ou chargent des formats vectoriels à l’aide d’options dédiées. Ils couvrent également l’ajustement de la taille de page pour les SVG ainsi que les dimensions de page dérivées d’un bitmap JPEG.
 
 ## Convertir BMP en PDF
 
-Convertir des fichiers BMP en document PDF en utilisant la bibliothèque **Aspose.PDF pour C++**.
+Placer une image BMP sur une page d’un nouveau document PDF.
 
-Les images <abbr title="Bitmap Image File">BMP</abbr> sont des fichiers ayant une extension. BMP représente des fichiers d'image bitmap utilisés pour stocker des images numériques bitmap. Ces images sont indépendantes de l'adaptateur graphique et sont également appelées format de fichier bitmap indépendant de l'appareil (DIB). Vous pouvez convertir BMP en fichiers PDF avec l'API Aspose.PDF pour C++.  Par conséquent, vous pouvez suivre les étapes suivantes pour convertir des images BMP :
-
-1. Créez une [classe String](https://reference.aspose.com/pdf/cpp/class/system.string) pour le nom du chemin et le nom du fichier.
-1. Une instance d'un nouvel objet Document est créée.
-1. Ajoutez une nouvelle [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) à ce [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Un nouveau BMP Aspose.Pdf est créé.
-1. L'objet BMP Aspose.PDF est initialisé en utilisant le fichier d'entrée.
-1. Aspose.PDF BMP est ajouté à la Page en tant que Paragraphe.
-1. Enfin, enregistrez le fichier PDF de sortie
-
-Ainsi, l'extrait de code suivant suit ces étapes et montre comment convertir BMP en PDF en utilisant C++ :
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) vide et ajouter une page avec [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et définissez sa propriété File sur le chemin de l’image d’entrée.
+1. Ajoutez l’image à la collection [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la page.
+1. Enregistrez le fichier de sortie sous [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertBMPtoPDF() 
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "BMP to PDF convert: Start" << std::endl;
+//Convert BMP to PDF
+void ConvertBMPtoPDF(String path_infile, String path_outfile) {
+	// Open document
+	auto document = MakeObject<Document>();
 
-    // String for path name
-    String _dataDir("C:\\Samples\\Conversion\\");
+	// Add empty page in empty document
+	auto page = document->get_Pages()->Add();
+	auto image = MakeObject<Aspose::Pdf::Image>();
+	image->set_File(path_infile);
 
-    // String for input file name
-    String infilename("sample.bmp");
+	// Add image on a page
+	page->get_Paragraphs()->Add(image);
 
-    // String for input file name
-    String outfilename("ImageToPDF-BMP.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>();
-
-    // Add empty page in empty document
-    auto page = document->get_Pages()->Add();
-    auto image = MakeObject<Aspose::Pdf::Image>();
-    image->set_File(_dataDir + infilename);
-
-    // Add image on a page
-    page->get_Paragraphs()->Add(image);
-
-    // Save output document
-    document->Save(_dataDir + outfilename);
-
-    std::clog << "BMP to PDF convert: Finish" << std::endl;
+	// Save output document
+	document->Save(path_outfile);
 }
-```
-{{% alert color="success" %}}
-**Essayez de convertir BMP en PDF en ligne**
-
-Aspose vous présente une application gratuite en ligne ["BMP to PDF"](https://products.aspose.app/pdf/conversion/bmp-to-pdf/), où vous pouvez essayer d'examiner la fonctionnalité et la qualité de son fonctionnement.
-
-[![Conversion Aspose.PDF BMP en PDF en utilisant l'application gratuite](bmp_to_pdf.png)](https://products.aspose.app/pdf/conversion/bmp-to-pdf/)
-{{% /alert %}}
-
-## Convertir DICOM en PDF
-
-<abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> est le format standard de l'industrie médicale pour la création, le stockage, la transmission et la visualisation d'images médicales numériques et de documents de patients examinés.
-
-**Aspsoe.PDF pour C++** vous permet de convertir des images DICOM et SVG, mais pour des raisons techniques, pour ajouter des images vous devez spécifier le type de fichier à ajouter au PDF :
-
-1. Créez une [Classe String](https://reference.aspose.com/pdf/cpp/class/system.string) pour le nom de chemin et le nom de fichier.
-1.  Instancier l'objet [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Ajouter une [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) à la collection de pages du document.
-1. Aspose.PDF TDicom est ajouté à la Page en tant que Paragraphe.
-1. Charger et [Enregistrer](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) le fichier image d'entrée.
-
-Le code suivant montre comment convertir des fichiers DICOM au format PDF avec Aspose.PDF. Vous devez charger l'image DICOM, placer l'image sur une page dans un fichier PDF et enregistrer le résultat en tant que PDF.
-
-```cpp
-void ConvertDICOMtoPDF()
-{
-    std::clog << "DICOM to PDF convert: Start" << std::endl;
-
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("CR_Anno.dcm");
-    String outfilename("PDFWithDicomImage_out.pdf");
-
-    // Instantiate Document Object
-    auto document = MakeObject<Document>();
-
-    // Add a page to pages collection of document
-    auto page = document->get_Pages()->Add();
-
-    auto image = MakeObject<Aspose::Pdf::Image>();
-    image->set_File(_dataDir + infilename);
-    image->set_FileType(Aspose::Pdf::ImageFileType::Dicom);
-
-    page->get_Paragraphs()->Add(image);
-
-    // Save output as PDF format
-    document->Save(_dataDir + outfilename);
-    std::clog << "DICOM to PDF convert: Finish" << std::endl;
-}
-```
-{{% alert color="success" %}}
-**Essayez de convertir DICOM en PDF en ligne**
-
-Aspose vous présente l'application gratuite en ligne ["DICOM to PDF"](https://products.aspose.app/pdf/conversion/dicom-to-pdf/), où vous pouvez essayer d'explorer la fonctionnalité et la qualité de son fonctionnement.
-
-[![Aspose.PDF Conversion DICOM en PDF avec l'application gratuite](dicom_to_pdf.png)](https://products.aspose.app/pdf/conversion/dicom-to-pdf/)
-{{% /alert %}}
-
-## Convertir EMF en PDF
-
-<abbr title="Enhanced metafile format">EMF</abbr>EMF stocke des images graphiques de manière indépendante du périphérique. Les métadonnées EMF se composent d'enregistrements de longueur variable dans un ordre chronologique qui peuvent restituer l'image stockée après analyse sur n'importe quel périphérique de sortie. Par ailleurs, vous pouvez convertir EMF en image PDF en utilisant les étapes ci-dessous :
-
-1. Créez une [Classe String](https://reference.aspose.com/pdf/cpp/class/system.string) pour le nom de chemin et le nom de fichier.
-1. Une instance d'un nouvel objet Document est créée.
-1. Ajoutez une nouvelle Page à ce [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. A new Aspose.Pdf TIFF is created.  
-1. L'objet Aspose.PDF TIFF est initialisé en utilisant le fichier d'entrée.  
-1. Aspose.PDF TIFF est ajouté à la Page en tant que Paragraphe.  
-1. Charger et [Enregistrer](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) le fichier image d'entrée.  
-
-Moreover, the following code snippet shows how to convert an EMF to PDF with C++ in your code snippet:
-
-```cpp
-void ConvertEMFtoPDF() 
-{
-    std::clog << "EMF to PDF convert: Start" << std::endl;
-
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample.emf");
-    String outfilename("ImageToPDF_emf.pdf");
-
-    auto fileStream = System::IO::File::OpenRead(_dataDir + infilename);
-    auto myimage = MakeObject<System::Drawing::Bitmap>(fileStream);
-
-    auto document = MakeObject<Document>();
-    auto page = document->get_Pages()->Add();
-
-    auto currentImage = MakeObject<System::IO::MemoryStream>();
-    myimage->Save(currentImage, System::Drawing::Imaging::ImageFormat::get_Tiff());
-
-    auto imageht = MakeObject<Aspose::Pdf::Image>();
-    imageht->set_ImageStream(currentImage);
-    page->get_Paragraphs()->Add(imageht);
-
-    document->Save(_dataDir + outfilename);
-
-    std::clog << "EMF to PDF convert: Finish" << std::endl;
-}
-```
-{{% alert color="success" %}}
-**Essayez de convertir EMF en PDF en ligne**
-
-Aspose vous présente l'application en ligne gratuite ["EMF to PDF"](https://products.aspose.app/pdf/conversion/emf-to-pdf/), où vous pouvez essayer d'examiner la fonctionnalité et la qualité de son fonctionnement.
-
-[![Aspose.PDF Conversion EMF en PDF en utilisant l'application gratuite](emf_to_pdf.png)](https://products.aspose.app/pdf/conversion/emf-to-pdf/)
-{{% /alert %}}
-
-## Convertir JPG en PDF
-
-Pas besoin de se demander comment convertir JPG en PDF, car la bibliothèque **Aspose.PDF pour C++** a la meilleure solution.
-
-Vous pouvez très facilement convertir des images JPG en PDF avec Aspose.PDF pour C++ en suivant les étapes :
-
-1. Créez une [Classe String](https://reference.aspose.com/pdf/cpp/class/system.string) pour le chemin et le nom de fichier.
-1. Une instance d'un nouvel objet Document est créée.
-1. Ajoutez une nouvelle Page à ce [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Une nouvelle Aspose::Pdf::Image est créée.
-1. L'objet Image d'Aspose.PDF est initialisé à l'aide du fichier d'entrée.
-1. Aspose.PDF Image est ajouté à la Page en tant que Paragraphe.
-1. Chargez et enregistrez le fichier image d'entrée.
-
-Le code ci-dessous montre comment convertir une image JPG en PDF en utilisant C++ :
-
-```cpp
-void ConvertJPEGtoPDF() 
-{
-    std::clog << "JPEG to PDF convert: Start" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.jpg");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String outfilename("ImageToPDF-JPEG.pdf");
-
-    // Ouvrir le document
-    auto document = MakeObject<Document>();
-
-    // Ajouter une page vide dans un document vide
-    auto page = document->get_Pages()->Add();
-    auto image = MakeObject<Aspose::Pdf::Image>();
-    image->set_File(_dataDir + infilename);
-
-    // Ajouter l'image sur une page
-    page->get_Paragraphs()->Add(image);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outfilename);
-    std::clog << "JPEG to PDF convert: Finish" << std::endl;
 }
 ```
 
-Ensuite, vous pouvez voir comment convertir une image en PDF avec la **même hauteur et largeur de la page**. Nous allons obtenir les dimensions de l'image et, en conséquence, définir les dimensions de page du document PDF avec les étapes suivantes :
+## Convertir JPEG en PDF
 
-1. Charger le fichier image d'entrée
-1. Obtenir la hauteur et la largeur de l'image
-1. Définir la hauteur, la largeur et les marges d'une page
-1. Enregistrer le fichier PDF de sortie
+Placez une image JPEG sur une page d’un nouveau document PDF.
 
-Le code suivant montre comment convertir une image en PDF avec la même hauteur et largeur de page en utilisant C++ :
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) vide et ajouter une page avec [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et définissez sa propriété File sur le chemin de l’image d’entrée.
+1. Ajoutez l’image à la collection [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la page.
+1. Enregistrez le fichier de sortie avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertJPGtoPDF_fitsize() 
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+namespace ConvertingExamples
 {
-    std::clog << "JPEG to PDF convert: Start" << std::endl;
-    // String for path name
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
+	using namespace Aspose::Pdf::Text;
 
-    // String for input file name
-    String infilename("sample.jpg");
+	void ConvertJPEGtoPDF(String path_infile, String path_outfile)
+	{
+		// Open document
+		auto document = MakeObject<Document>();
 
-    // String for input file name
-    String outfilename("ImageToPDF-JPG.pdf");
+		// Add empty page in empty document
+		auto page = document->get_Pages()->Add();
+		auto image = MakeObject<Aspose::Pdf::Image>();
+		image->set_File(path_infile);
 
-    // Open document
-    auto document = MakeObject<Document>();
+		// Add image on a page
+		page->get_Paragraphs()->Add(image);
 
-    // Add empty page in empty document
-    auto page = document->get_Pages()->Add();
-    auto fileStream = System::IO::File::OpenRead(_dataDir + infilename);
-    auto bitMap = MakeObject<System::Drawing::Bitmap>(fileStream);
-
-
-    auto image = MakeObject<Aspose::Pdf::Image>();
-    image->set_File(_dataDir + infilename);
-
-    // Add image on a page
-    page->get_Paragraphs()->Add(image);
-
-    // Set page dimensions and margins
-    page->get_PageInfo()->set_Height(bitMap->get_Height());
-    page->get_PageInfo()->set_Width(bitMap->get_Width());
-    page->get_PageInfo()->get_Margin()->set_Bottom(0);
-    page->get_PageInfo()->get_Margin()->set_Top(0);
-    page->get_PageInfo()->get_Margin()->set_Right(0);
-    page->get_PageInfo()->get_Margin()->set_Left(0);
-    page->get_Paragraphs()->Add(image);
-
-    // Save output document
-    document->Save(_dataDir + outfilename);
-    std::clog << "JPEG to PDF convert: Finish" << std::endl;
+		// Save output document
+		document->Save(path_outfile);
+	}
 }
 ```
-{{% alert color="success" %}}
-**Essayez de convertir JPG en PDF en ligne**
 
-Aspose vous présente une application en ligne gratuite ["JPG to PDF"](https://products.aspose.app/pdf/conversion/jpg-to-pdf/), où vous pouvez essayer d'examiner la fonctionnalité et la qualité de son fonctionnement.
+## Définir les dimensions de page PDF à partir d’un JPEG
 
-[![Aspose.PDF Conversion JPG en PDF en utilisant l'application gratuite](jpg_to_pdf.png)](https://products.aspose.app/pdf/conversion/jpg-to-pdf/)
-{{% /alert %}}
+Utilisez une image bitmap pour obtenir les dimensions du JPEG et configurer la taille de page et les marges de PDF.
+
+La source ajoute le même objet image deux fois ; celui-ci est conservé ci-dessous plutôt que d’être corrigé silencieusement. Examinez la sortie si vous avez besoin d’un seul placement d’image. Les dimensions en pixels du bitmap sont assignées directement aux dimensions de la page PDF ; l’exemple ne calcule pas la taille de la page à partir du DPI de l’image.
+
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) vide et ajouter une page avec [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Ouvrez le fichier image et créer un System::Drawing::Bitmap.
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et ajoutez-le à la collection [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la page.
+1. Définissez la hauteur et la largeur de [PageInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageinfo/) à partir des dimensions du bitmap.
+1. Définissez toutes les marges de page à zéro.
+1. Ajoutez l’image à la collection de paragraphes à nouveau, comme indiqué dans la source fournie.
+1. Enregistrez le fichier de sortie sous [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/io/file.h>
+#include <drawing/bitmap.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+	using namespace Aspose::Pdf::Text;
+
+	void ConvertJPGtoPDF_fitsize(String path_infile, String path_outfile)
+	{
+		// Open document
+		auto document = MakeObject<Document>();
+
+		// Add empty page in empty document
+		auto page = document->get_Pages()->Add();
+		auto fileStream = System::IO::File::OpenRead(path_infile);
+		auto bitMap = MakeObject<System::Drawing::Bitmap>(fileStream);
+
+		auto image = MakeObject<Aspose::Pdf::Image>();
+		image->set_File(path_infile);
+
+		// Add image on a page
+		page->get_Paragraphs()->Add(image);
+
+		// Set page dimensions and margins
+		page->get_PageInfo()->set_Height(bitMap->get_Height());
+		page->get_PageInfo()->set_Width(bitMap->get_Width());
+		page->get_PageInfo()->get_Margin()->set_Bottom(0);
+		page->get_PageInfo()->get_Margin()->set_Top(0);
+		page->get_PageInfo()->get_Margin()->set_Right(0);
+		page->get_PageInfo()->get_Margin()->set_Left(0);
+		page->get_Paragraphs()->Add(image);
+
+		// Save output document
+		document->Save(path_outfile);
+	}
+}
+```
 
 ## Convertir PNG en PDF
 
-**Aspose.PDF pour C++** prend en charge la fonctionnalité de conversion des images PNG au format PDF. Consultez l'extrait de code suivant pour réaliser votre tâche.
+Placez une image PNG sur une page d’un nouveau document PDF.
 
-<abbr title="Portable Network Graphics">PNG</abbr> fait référence à un type de format de fichier d'image matricielle qui utilise une compression sans perte, ce qui le rend populaire parmi ses utilisateurs.
-
-Vous pouvez convertir une image PNG en PDF en suivant les étapes ci-dessous :
-
-1. Créez une [Classe String](https://reference.aspose.com/pdf/cpp/class/system.string) pour le nom du chemin et le nom du fichier.
-1. Une instance d'un nouvel objet Document est créée.
-1. Ajouter une nouvelle page à ce [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Un nouveau PNG Aspose.Pdf est créé.
-1. L'objet PNG Aspose.PDF est initialisé à l'aide du fichier d'entrée.
-1. Le PNG Aspose.PDF est ajouté à la page en tant que paragraphe.
-1. Charger et enregistrer le fichier image d'entrée.
-
-De plus, l'extrait de code ci-dessous montre comment convertir un PNG en PDF dans vos applications C++ :
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) vide et ajouter une page avec [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et définissez sa propriété File sur le chemin de l’image d’entrée.
+1. Ajoutez l'image à la collection [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la page.
+1. Enregistrez le fichier de sortie avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertPNGtoPDF() 
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "PNG to PDF convert: Start" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.png");
-
-    // Chaîne pour le nom du fichier de sortie
-    String outfilename("ImageToPDF-PNG.pdf");
-
-    // Ouvrir le document
-    auto document = MakeObject<Document>();
-
-    // Ajouter une page vide dans le document vide
-    auto page = document->get_Pages()->Add();
-    auto image = MakeObject<Aspose::Pdf::Image>();
-    image->set_File(_dataDir + infilename);
-
-    // Ajouter l'image sur une page
-    page->get_Paragraphs()->Add(image);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outfilename);
-    std::clog << "PNG to PDF convert: Finish" << std::endl;
+void ConvertPNGtoPDF(String path_infile, String path_outfile)
+{
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto image = MakeObject<Aspose::Pdf::Image>();
+	image->set_File(path_infile);
+	page->get_Paragraphs()->Add(image);
+	document->Save(path_outfile);
 }
-```
-{{% alert color="success" %}}
-**Essayez de convertir PNG en PDF en ligne**
-
-Aspose vous présente l'application gratuite en ligne ["PNG to PDF"](https://products.aspose.app/pdf/conversion/png-to-pdf/), où vous pouvez essayer d'examiner la fonctionnalité et la qualité de son fonctionnement.
-
-[![Aspose.PDF Conversion PNG en PDF à l'aide de l'application gratuite](png_to_pdf.png)](https://products.aspose.app/pdf/conversion/png-to-pdf/)
-{{% /alert %}}
-
-## Convertir SVG en PDF
-
-**Aspose.PDF pour C++** explique comment convertir des images SVG en format PDF et comment obtenir les dimensions du fichier source <abbr title="Scalable Vector Graphics">SVG</abbr>.
-
-Les graphiques vectoriels évolutifs (SVG) sont une famille de spécifications d'un format de fichier basé sur XML pour des graphiques vectoriels bidimensionnels, à la fois statiques et dynamiques (interactifs ou animés). La spécification SVG est une norme ouverte qui est en développement par le World Wide Web Consortium (W3C) depuis 1999.
-
-Les images SVG et leurs comportements sont définis dans des fichiers texte XML. Cela signifie qu'ils peuvent être recherchés, indexés, scriptés et, si nécessaire, compressés. En tant que fichiers XML, les images SVG peuvent être créées et éditées avec n'importe quel éditeur de texte, mais il est souvent plus pratique de les créer avec des programmes de dessin tels qu'Inkscape.
-
-1. Créez une [classe String](https://reference.aspose.com/pdf/cpp/class/system.string) pour le nom du chemin et le nom du fichier.
-1. Créez une instance de la classe [`SvgLoadOptions`](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.svg_load_options).
-1. Créez une instance de la [classe Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) avec le nom de fichier source mentionné et les options.
-1. Enregistrez le document avec le nom de fichier souhaité.
-
-Le fragment de code suivant montre le processus de conversion d'un fichier SVG en format PDF avec Aspose.PDF pour C++.
-
-```cpp
-void ConvertSVGtoPDF() 
-{
-    std::clog << "SVG to PDF convert: Start" << std::endl;
-
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample.svg");
-    String outfilename("ImageToPDF-SVG.pdf");
-
-    auto options = MakeObject<SvgLoadOptions>();
-    try {
-    auto document = MakeObject<Document>(_dataDir + infilename, options);
-    document->Save(_dataDir + outfilename);
-    }
-    catch (System::Exception ex) {
-    std::cerr << ex->get_Message() << std::endl;
-    }
-    std::clog << "SVG to PDF convert: Finish" << std::endl;
-}
-```
-Сonsidérer un exemple avec des fonctionnalités avancées :
-
-```cpp
-void ConvertSVGtoPDF_Advanced()
-{
-    std::clog << "Conversion SVG en PDF : Début" << std::endl;
-
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("Sweden-Royal-flag-grand-coa.svg");
-    String outfilename("ImageToPDF-SVG.pdf");
-
-    auto options = MakeObject<SvgLoadOptions>();
-    options->set_AdjustPageSize(true);
-    options->ConversionEngine = SvgLoadOptions::ConversionEngines::NewEngine;
-
-    try {
-    auto document = MakeObject<Document>(_dataDir + infilename, options);
-    document->Save(_dataDir + outfilename);
-    }
-    catch (System::Exception ex) {
-    std::cerr << ex->get_Message() << std::endl;
-    }
-
-    std::clog << "Conversion SVG en PDF : Fin" << std::endl;
 }
 ```
 
-{{% alert color="success" %}}
-**Essayez de convertir le format SVG en PDF en ligne**
+## Convertir EMF en PDF
 
+Placez une image EMF sur une page d’un nouveau document PDF.
 
-Aspose.PDF pour C++ vous présente une application en ligne gratuite ["SVG to PDF"](https://products.aspose.app/pdf/conversion/svg-to-pdf), où vous pouvez essayer d'examiner la fonctionnalité et la qualité avec lesquelles elle fonctionne.
-
-[![Aspose.PDF Conversion SVG to PDF with Free App](svg_to_pdf.png)](https://products.aspose.app/pdf/conversion/svg-to-pdf)
-{{% /alert %}}
-
-## Convertir TIFF en PDF
-
-Le format de fichier **Aspose.PDF** est pris en charge, qu'il s'agisse d'une image <abbr title="Tag Image File Format">TIFF</abbr> à un seul cadre ou à plusieurs cadres. Cela signifie que vous pouvez convertir l'image TIFF en PDF dans vos applications C++.
-
-TIFF ou TIF, Tagged Image File Format, représente des images raster destinées à être utilisées sur une variété d'appareils conformes à cette norme de format de fichier. L'image TIFF peut contenir plusieurs cadres avec différentes images. Le format de fichier Aspose.PDF est également pris en charge, qu'il s'agisse d'une image TIFF à un seul cadre ou à plusieurs cadres. Vous pouvez donc convertir l'image TIFF en PDF dans vos applications C++. Par conséquent, nous allons examiner un exemple de conversion d'une image TIFF multi-pages en document PDF multi-pages avec les étapes ci-dessous :
-
-1. Créer une [Classe String](https://reference.aspose.com/pdf/cpp/class/system.string) pour le chemin d'accès et le nom de fichier.
-1. Un instance d'un nouvel objet Document est créé.
-1. Ajoutez une nouvelle Page à ce [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Un nouveau Aspose.Pdf TIFF est créé.
-1. L'objet Aspose.PDF TIFF est initialisé en utilisant le fichier d'entrée.
-1. Aspose.PDF TIFF est ajouté à la Page en tant que Paragraphe.
-1. Chargez et enregistrez le fichier image d'entrée.
-
-De plus, l'extrait de code suivant montre comment convertir une image TIFF multi-pages ou multi-cadres en PDF avec C++ :
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) vide et ajouter une page avec [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et définissez sa propriété File sur le chemin de l’image d’entrée.
+1. Ajoutez l’image à la collection [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la page.
+1. Enregistrez le fichier de sortie avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertTIFFtoPDF() 
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "TIFF to PDF convert: Start" << std::endl;
+void ConvertEMFtoPDF(String path_infile, String path_outfile)
+{
+	// Open document
+	auto document = MakeObject<Document>();
 
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample.tiff");
-    String outfilename("ImageToPDF-TIFF.pdf");
+	// Add empty page in empty document
+	auto page = document->get_Pages()->Add();
+	auto image = MakeObject<Aspose::Pdf::Image>();
+	image->set_File(path_infile);
 
-    auto fileStream = System::IO::File::OpenRead(_dataDir + infilename);
-    auto myimage = MakeObject<System::Drawing::Bitmap>(fileStream);
+	// Add image on a page
+	page->get_Paragraphs()->Add(image);
 
-    auto document = MakeObject<Document>();
-    auto page = document->get_Pages()->Add();
+	// Save output document
+	document->Save(path_outfile);
+}
+}
+```
 
-    auto currentImage = MakeObject<System::IO::MemoryStream>();
-    myimage->Save(currentImage, System::Drawing::Imaging::ImageFormat::get_Tiff());
+## Convertir le DICOM en PDF {#convert-dicom-to-pdf}
 
-    auto imageht = MakeObject<Aspose::Pdf::Image>();
-    imageht->set_ImageStream(currentImage);
-    page->get_Paragraphs()->Add(imageht);
+Placez une image DICOM sur une page d’un nouveau document PDF.
 
-    document->Save(_dataDir + outfilename);
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) vide et ajouter une page avec [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et définissez sa propriété Fichier sur le chemin DICOM.
+1. Définissez FileType sur ImageFileType::Dicom.
+1. Ajoutez l’image à la collection [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la page.
+1. Enregistrez le fichier de sortie avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-    std::clog << "TIFF to PDF convert: Finish" << std::endl;
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+namespace ConvertingExamples{void ConvertDICOMtoPDF(String path_infile, String path_outfile)
+{
+	// Instantiate Document Object
+	auto document = MakeObject<Document>();
+
+	// Add a page to pages collection of document
+	auto page = document->get_Pages()->Add();
+
+	auto image = MakeObject<Aspose::Pdf::Image>();
+	image->set_File(path_infile);
+	image->set_FileType(Aspose::Pdf::ImageFileType::Dicom);
+
+	page->get_Paragraphs()->Add(image);
+
+	// Save output as PDF format
+	document->Save(path_outfile);
+}
+}
+```
+
+## Convertir TIFF en PDF via un flux
+
+Charger une bitmap TIFF et transmettre ses données d’image à une image PDF via un flux mémoire.
+
+Cet exemple crée une page PDF et n’itére pas sur les trames TIFF. Ce n’est pas un exemple d’export de chaque trame d’un fichier TIFF multipage.
+
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) vide et ajouter une page avec [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Ouvrez le TIFF d'entrée comme un flux lisible et construire un System::Drawing::Bitmap.
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et un System::IO::MemoryStream.
+1. Enregistrez le bitmap dans le flux mémoire à l’aide du codage TIFF.
+1. Définissez l’ImageStream de l’image et ajoutez-la à la collection [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la page.
+1. Enregistrez le fichier de sortie avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/io/file.h>
+#include <system/io/memory_stream.h>
+#include <drawing/bitmap.h>
+#include <drawing/imaging/image_format.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+	void ConvertTIFFtoPDF(String path_infile, String path_outfile)
+	{
+		auto document = MakeObject<Document>();
+		auto page = document->get_Pages()->Add();
+
+		auto fileStream = System::IO::File::OpenRead(path_infile);
+		auto pdfImage = MakeObject<Aspose::Pdf::Image>();
+		auto bitmap = MakeObject<System::Drawing::Bitmap>(fileStream);
+		auto imgStream = MakeObject<System::IO::MemoryStream>();
+		auto imageStream = System::ExplicitCast<System::IO::Stream>(imgStream);
+		bitmap->Save(imageStream, System::Drawing::Imaging::ImageFormat::get_Tiff());
+		pdfImage->set_ImageStream(imageStream);
+		page->get_Paragraphs()->Add(pdfImage);
+		document->Save(path_outfile);
+	}
+}
+```
+
+## Convertir CGM en PDF
+
+Chargez la source CGM avec des options spécifiques au format et enregistrez-la en tant que PDF.
+
+1. Créez [CgmLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/cgmloadoptions/).
+1. Construire un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) avec le chemin du fichier d’entrée et les options de chargement.
+1. Enregistrez le fichier de sortie sous [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/console.h>
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+#include <Aspose.PDF.Cpp/CgmLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+void ConvertCGMtoPDF(String path_infile, String path_outfile)
+{
+	auto options = MakeObject<CgmLoadOptions>();
+	auto document = MakeObject<Document>(path_infile, options);
+	document->Save(path_outfile);
+}
+}
+```
+
+## Convertir SVG en PDF {#convert-svg-to-pdf}
+
+Charger la source SVG avec les options spécifiques au format et l’enregistrer en tant que PDF.
+
+1. Créez [SvgLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/svgloadoptions/).
+1. Construire un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) avec le chemin du fichier d’entrée et les options de chargement.
+1. Enregistrez le fichier de sortie sous [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+
+#include <Aspose.PDF.Cpp/SvgLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+void ConvertSVGtoPDF(String path_infile, String path_outfile)
+{
+	auto options = MakeObject<SvgLoadOptions>();
+	auto document = MakeObject<Document>(path_infile, options);
+	document->Save(path_outfile);
+}
+}
+```
+
+## Convertir SVG avec ajustement de la taille de page
+
+Activer le redimensionnement automatique de la page et sélectionner le moteur de conversion SVG utilisé par l’exemple fourni.
+
+1. Créez [SvgLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/svgloadoptions/).
+1. Définissez AdjustPageSize sur true.
+1. Définissez ConversionEngine sur SvgLoadOptions::ConversionEngines::NewEngine.
+1. Construisez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) à partir du chemin SVG et des options.
+1. Sauvegarder le fichier de sortie sous [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/SvgLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+namespace ConvertingExamples{void ConvertSVGtoPDF_Advanced(String path_infile, String path_outfile)
+{
+	auto options = MakeObject<SvgLoadOptions>();
+	options->set_AdjustPageSize(true);
+	options->ConversionEngine = SvgLoadOptions::ConversionEngines::NewEngine;
+	auto document = MakeObject<Document>(path_infile, options);
+	document->Save(path_outfile);
+}
 }
 ```

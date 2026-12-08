@@ -1,133 +1,135 @@
 ---
-title: Ajouter des tampons d'image dans un PDF par programmation
-linktitle: Tampons d'image dans un fichier PDF
+title: Ajouter des tampons d’image à PDF en C++
+linktitle: Tampons d’image
 type: docs
-weight: 10
+weight: 100
 url: /fr/cpp/image-stamps-in-pdf-page/
-description: Ajoutez le tampon d'image dans votre document PDF en utilisant la classe ImageStamp avec la bibliothèque Aspose.PDF pour C++.
-lastmod: "2021-12-08"
+description: Ajouter des tampons d’image avec des paramètres de position, taille, rotation, opacité ou qualité, et ajouter une image de fond en boîte flottante à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Positionner et styliser les tampons d’image PDF en C++
+Abstract: Découvrez comment configurer la position, les dimensions, la rotation, l’opacité et la qualité des tampons d’image à l’aide de Aspose.PDF for C++. Les exemples permettent également d’ajouter une image de fond via une boîte flottante.
 ---
 
-## Ajouter un tampon d'image dans un fichier PDF
+Ajouter des tampons d’image avec des paramètres de position, taille, rotation, opacité ou qualité, et ajouter une image de fond en boîte flottante à l’aide de Aspose.PDF for C++.
 
-Vous pouvez utiliser la classe ImageStamp pour ajouter un tampon d'image à un fichier PDF. La classe ImageStamp fournit les propriétés nécessaires pour créer un tampon basé sur une image, telles que la hauteur, la largeur, l'opacité, etc.
+## Ajouter un timbre d’image positionné
 
-Pour ajouter un tampon d'image :
-
-1. Créez un objet [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) et un objet ImageStamp en utilisant les propriétés requises.
-1. Appelez la méthode [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) de la classe [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) pour ajouter le tampon au PDF.
-
-Le code suivant montre comment ajouter un tampon d'image dans le fichier PDF.
+1. Ouvrez le fichier PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez un [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) à partir de imageFile.
+1. Définissez le mode d’arrière-plan, la position, les dimensions, la rotation et l’opacité.
+1. Appelez [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) sur la page 1.
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStamp(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Background(true);
+    imageStamp->set_XIndent(100);
+    imageStamp->set_YIndent(100);
+    imageStamp->set_Height(300);
+    imageStamp->set_Width(300);
+    imageStamp->set_Rotate(Rotation::on270);
+    imageStamp->set_Opacity(0.5);
+
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Définir la qualité de l'timpression d'image
+
+Le paramètre de faible qualité peut affecter l'apparence de l'image. Examinez la sortie enregistrée.
+
+1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez un [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) à partir de imageFile.
+1. Définissez la qualité à 10.
+1. Appelez [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) sur la page 1.
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStampWithQualityControl(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Quality(10);
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Ajouter une image d’arrière-plan en boîte flottante
+
+Cela ajoute une boîte flottante basée sur des paragraphes plutôt que d’appeler AddStamp().
+
+1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Sélectionnez la page 1 et créer une [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/) de taille 200 par 100.
+1. Configurez la position, l’alignement, le texte et la bordure.
+1. Créez un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) et attribuez-le comme BackgroundImage.
+1. Définissez la couleur d’arrière-plan et ajoutez la boîte aux paragraphes de la page.
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddImageStampToPDFFile()
-{    
-    String _dataDir("C:\\Samples\\");
+void AddImageAsBackgroundInFloatingBox(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // Chaîne pour le nom du fichier d'entrée
-    String inputFileName("AddImageStamp.pdf");
+    auto page = document->get_Pages()->idx_get(1);
+    auto box = MakeObject<FloatingBox>(200.0f, 100.0f);
+    box->set_Left(40);
+    box->set_Top(80);
+    box->set_HorizontalAlignment(HorizontalAlignment::Center);
+    box->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Text in Floating Box"));
+    box->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    String outputFileName("AddImageStamp_out.pdf");
-
-    // Ouvrir le document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Créer un tampon d'image
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-    imageStamp->set_Background(true);
-    imageStamp->set_XIndent(100);
-    imageStamp->set_YIndent(100);
-    imageStamp->set_Height(48);
-    imageStamp->set_Width(225);
-    imageStamp->set_Rotate(Rotation::on270);
-    imageStamp->set_Opacity(0.5);
-   
-    // Ajouter le tampon à une page particulière    
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Contrôler la qualité de l'image lors de l'ajout de tampon
-
-Lors de l'ajout d'une image en tant qu'objet tampon, vous pouvez contrôler la qualité de l'image. La propriété Quality de la classe [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) est utilisée à cette fin. Elle indique la qualité de l'image en pourcentage (les valeurs valides sont 0..100).
-
-```cpp
-void ControlImageQualityWhenAddingStamp() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("ControlImageQuality_out.pdf");
-
-    // Ouvrir le document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Créer un tampon d'image
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    imageStamp->set_Quality(10);
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);    
-    document->Save(_dataDir + u"ControlImageQuality_out.pdf");
-}
-```
-
-## Tampon d'image comme arrière-plan dans une boîte flottante
-
-L'API Aspose.PDF vous permet d'ajouter un tampon d'image comme arrière-plan dans une boîte flottante. La propriété BackgroundImage de la classe FloatingBox peut être utilisée pour définir l'image de fond d'un bloc flottant comme montré dans l'exemple de code suivant.
-
-```cpp
-void ImageStampAsBackgroundInFloatingBox() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("AddImageStampAsBackgroundInFloatingBox_out.pdf");
-
-    // Instancier l'objet Document
-    auto document = MakeObject<Document>();
-
-    // Ajouter une page au document PDF
-    auto page = document->get_Pages()->Add();
-
-    // Créer l'objet FloatingBox
-    auto aBox = MakeObject<FloatingBox>(200, 100);
-
-    // Définir la position gauche pour le FloatingBox
-    aBox->set_Left(40);
-    // Définir la position supérieure pour le FloatingBox
-    aBox->set_Top(80);
-    // Définir l'alignement horizontal pour le FloatingBox
-    aBox->set_HorizontalAlignment(HorizontalAlignment::Center);
-    
-    // Ajouter un fragment de texte à la collection de paragraphes du FloatingBox    
-    aBox->get_Paragraphs()->Add(MakeObject<TextFragment>(u"main text"));
-
-    // Définir la bordure pour le FloatingBox
-    aBox->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-
-    // Ajouter l'image de fond
     auto image = MakeObject<Image>();
-    image->set_File(_dataDir + u"aspose-logo.png");
-    aBox->set_BackgroundImage(image);
+    image->set_File(imageFile);
+    box->set_BackgroundImage(image);
+    box->set_BackgroundColor(Color::get_Yellow());
+    page->get_Paragraphs()->Add(box);
 
-    // Définir la couleur de fond pour le FloatingBox
-    aBox->set_BackgroundColor(Color::get_Yellow());
-
-    // Ajouter le FloatingBox à la collection de paragraphes de l'objet page
-    page->get_Paragraphs()->Add(aBox);
-    // Enregistrer le document PDF
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```

@@ -1,36 +1,69 @@
 ---
-title: Supprimer des pages PDF par programmation
-linktitle: Supprimer des pages PDF
+title: Supprimer des pages PDF en C++
+linktitle: Supprimer des pages
 type: docs
-weight: 30
+weight: 50
 url: /fr/cpp/delete-pages/
-description: Vous pouvez supprimer des pages de votre fichier PDF en utilisant une bibliothèque C++.
-lastmod: "2021-12-09"
+description: Supprimer une page ou un ensemble sélectionné de pages à partir d’un document PDF à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Supprimer une seule page ou plusieurs pages à partir de fichiers PDF en C++
+Abstract: Découvrez comment supprimer une page PDF unique ou un ensemble sélectionné de pages à l’aide de Aspose.PDF for C++. Enregistrez le document modifié après avoir supprimé les pages spécifiées.
 ---
 
-Vous pouvez supprimer des pages d'un fichier PDF en utilisant Aspose.PDF pour C++. Pour supprimer une page particulière de la collection [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
+Supprimer une page ou un ensemble sélectionné de pages à partir d’un document PDF à l’aide de Aspose.PDF for C++.
 
-## Supprimer une page d'un fichier PDF
+## Supprimer une seule page
 
-1. Appelez la méthode [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a02bb7a96e66ef6e10bcf4930b299b3b7) et spécifiez l'index de la page
-1. Appelez la méthode Save pour enregistrer le fichier PDF mis à jour
-Le code suivant montre comment supprimer une page particulière du fichier PDF en utilisant C++.
+Le PDF d'entrée doit contenir la page 2.
+
+1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Appelez [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) sur [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) pour la page 2.
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void DeletePDFPages() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("DeleteParticularPage.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // Ouvrir le document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Supprimer une page particulière
+void DeletePage(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
     document->get_Pages()->Delete(2);
+    document->Save(outputFile);
+}
+```
 
-    // Enregistrer le PDF mis à jour
-    document->Save(_dataDir + inputFileName);
+## Supprimer plusieurs pages
+
+Le fichier PDF d'entrée doit contenir au moins quatre pages.
+
+1. Ouvrez le fichier PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez un tableau contenant les numéros de page 2, 3 et 4.
+1. Passez le tableau à [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) sur [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/array.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void DeleteBunchPages(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Delete(MakeArray<int32_t>({2, 3, 4}));
+    document->Save(outputFile);
 }
 ```

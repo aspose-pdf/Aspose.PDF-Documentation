@@ -1,20 +1,21 @@
 ---
-title: Sécurisation et signature des documents PDF
-linktitle: Sécurisation et signature dans PDF
+title: Sécuriser et signer des fichiers PDF en C++
+linktitle: Sécurisation et signature
 type: docs
-weight: 150
+weight: 210
 url: /fr/cpp/securing-and-signing/
-description: Cette section décrit les fonctionnalités de l'utilisation d'une signature et de la sécurisation de votre document PDF en utilisant C++
-lastmod: "2021-12-15"
+description: Chiffrement et déchiffrement des PDF, gestion des autorisations de document, signature de fichiers, vérification des signatures et extraction des ressources de signature à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Protéger les fichiers PDF et travailler avec les signatures numériques en C++
+Abstract: Découvrez comment appliquer la protection par mot de passe des PDF et travailler avec les signatures numériques à l’aide de Aspose.PDF for C++. Les guides couvrent la signature, la vérification, les contrôles des certificats, l’extraction des ressources de signature et les limites des exemples de certificat local fournis.
 ---
 
-Aujourd'hui, de plus en plus de documents officiels sont stockés au format PDF. Et il est nécessaire de signer ces documents électroniques. Bien sûr, vous pouvez imprimer votre PDF, le signer, le scanner et le renvoyer à votre ordinateur. Mais il existe une méthode plus nouvelle et plus rapide pour signer un document PDF électronique en utilisant une signature numérique. Une telle opportunité vous est offerte par la bibliothèque **Aspose.PDF for C++**, qui vous fournira la même opportunité.
-
-Dans cet article, vous apprendrez comment ajouter une signature numérique aux fichiers PDF et signer depuis la carte à puce, comment extraire l'image et les informations de signature de votre PDF. Ce sujet montre également comment chiffrer et déchiffrer des documents PDF.
-
-- [Signer numériquement un fichier PDF](/pdf/fr/cpp/digitally-sign-pdf-file/)
-- [Définir les privilèges, crypter et décrypter le fichier PDF](/pdf/fr/cpp/set-privileges-encrypt-and-decrypt-pdf-file/)
-- [Extraire les informations d'image et de signature](/pdf/fr/cpp/extract-image-and-signature-information/)
+- [Chiffrer et déchiffrer les PDF](/pdf/fr/cpp/set-privileges-encrypt-and-decrypt-pdf-file/) — définir les autorisations des PDF, chiffrer ou déchiffrer les documents, modifier les mots de passe et tester les mots de passe candidats fournis à l’aide de Aspose.PDF for C++.
+- [Signature numérique PDF](/pdf/fr/cpp/digitally-sign-pdf-file/) — signer des fichiers PDF à l’aide de signatures PKCS#7 ou détachées et configurer un serveur d’horodatage à l’aide de Aspose.PDF pour le C++.
+- [Vérification des signatures numériques](/pdf/fr/cpp/verify-digital-signatures/) — vérifier les signatures PDF, consulter les résultats de la validation des certificats et inspecter les indicateurs connus de compromission des signatures à l’aide de Aspose.PDF pour le C++.
+- [Extraction des informations de signature](/pdf/fr/cpp/extract-image-and-signature-information/) — lire les détails de l’algorithme de signature, extraire une image d’apparence de signature ou un certificat, et vérifier l’extraction de certificat à l’aide de Aspose.PDF pour le C++.
+- [Certificats locaux et cartes à puce](/pdf/fr/cpp/sign-pdf-document-from-smart-card/) — passer en revue l’assistant de certificats locaux fourni ainsi que le comportement de secours sans signature des exemples de champ de signature et de carte à puce dans Aspose.PDF pour le C++.

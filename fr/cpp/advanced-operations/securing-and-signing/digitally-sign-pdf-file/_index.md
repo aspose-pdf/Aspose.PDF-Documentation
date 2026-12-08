@@ -1,150 +1,178 @@
 ---
-title: Comment signer numériquement un PDF
-linktitle: Signer numériquement un PDF
+title: Signer numériquement des fichiers PDF en C++
+linktitle: Signer numériquement des fichiers PDF
 type: docs
-weight: 10
+weight: 20
 url: /fr/cpp/digitally-sign-pdf-file/
-description: Signez numériquement des documents PDF en utilisant C++. Vérifiez ou validez les PDF signés numériquement en utilisant C++.
-lastmod: "2021-12-15"
+description: Signer des fichiers PDF avec des signatures PKCS#7 ou détachées et configurer un serveur d’horodatage à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Appliquer des signatures PDF numériques et des horodatages en C++
+Abstract: Découvrez comment signer la première page PDF à l’aide de certificats PFX et Aspose.PDF for C++. Les exemples couvrent les signatures PKCS#7, les signatures détachées SHA-256, un exemple ECDSA et les paramètres d’horodatage.
 ---
 
-## Signer un PDF avec des signatures numériques
+## Signer avec PKCS#7
 
-Vous pouvez signer le document PDF pour confirmer son contenu, ou vous pouvez approuver le document avec Aspose.PDF.
-
-Aspose.PDF pour C++ prend en charge la fonctionnalité de signer numériquement les fichiers PDF en utilisant la classe SignatureField. Vous pouvez également certifier un fichier PDF avec un certificat PKCS12. Quelque chose de similaire à [Ajouter des signatures et de la sécurité dans Adobe Acrobat](https://www.adobepress.com/articles/article.asp?p=1272495&seqNum=6).
-
-Utilisez la classe [PdfFileSignature](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_file_signature) pour signer votre PDF.
+1. Ouvrez l'PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez une facade [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) pour le document.
+1. Chargez [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) à partir du fichier PFX avec le mot de passe d'exemple 12345.
+1. Appelez [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) pour la page 1 avec un rectangle de signature visible.
+1. Enregistrez l'PDF signé avec [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
 
 ```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
 using namespace Aspose::Pdf::Facades;
 
-void SecuringAndSigning::SignDocument() {
+namespace SecuringAndSigningExamples {
 
-// Chaîne pour le nom du chemin.
+	void SignDocument(System::String inputFile, System::String outputFile, System::String pfxFile)
+	{
+			auto document = MakeObject<Document>(inputFile);
+			auto signature = MakeObject<PdfFileSignature>(document);
 
-String _dataDir("C:\\Samples\\");
+			auto pkcs = MakeObject<PKCS7>(pfxFile, u"12345");
+			signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+			signature->Save(outputFile);
+	}
 
-
-String inFile = _dataDir + u"DigitallySign.pdf";
-
-String outFile = _dataDir + u"DigitallySign_out.pdf";
-
-
-auto document = MakeObject<Document>(inFile);
-
-
-auto signature = MakeObject<PdfFileSignature>(document);
-
-
-auto pkcs = MakeObject<Aspose::Pdf::Forms::PKCS7>(_dataDir + u"test.pfx", u"Pa$$w0rd2020"); // Utilisez PKCS7/PKCS7Detached
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// objets
-
-System::Drawing::Rectangle rect(300, 100, 400, 200);
-
-signature->Sign(1, true, rect, pkcs);
-
-// Enregistrez le fichier PDF de sortie
-
-signature->Save(outFile);
 }
 ```
 
-## Ajouter un horodatage à la signature numérique
+## Signer avec une signature SHA-256 détachée
 
-### Comment signer numériquement un PDF avec horodatage
-
-Aspose.PDF pour C++ prend en charge la signature numérique du PDF avec un serveur d'horodatage ou un service Web.
-
-Les horodatages sont utilisés pour indiquer la date et l'heure à laquelle vous avez signé le document. L'horodatage fiable prouve que le contenu de vos PDFs existait à un moment spécifique et n'a pas changé depuis lors.
-
-Utilisez la classe [TimestampSettings](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.timestamp_settings) pour ajouter un horodatage de confiance aux signatures numériques ou aux documents.
-
-Veuillez consulter l'extrait de code suivant qui obtient un horodatage et l'ajoute au document PDF :
+1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez une façade [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) pour le document.
+1. Créez [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) à partir du chemin PFX et du mot de passe avec [DigestHashAlgorithm](https://reference.aspose.com/pdf/cpp/aspose.pdf/digesthashalgorithm/)::Sha256.
+1. Appelez [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) pour la page 1 avec le rectangle visible fourni.
+1. Enregistrez le PDF signé avec [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
 
 ```cpp
-void SecuringAndSigning::SignWithTimeStampServer() {
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7Detached.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
 
-// Chaîne pour le nom de chemin.
+namespace SecuringAndSigningExamples {
 
-String _dataDir("C:\\Samples\\");
+void SignDocumentPkcs7Detached(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
 
-auto document = MakeObject<Document>(_dataDir + u"SimpleResume.pdf");
+        auto pkcs = MakeObject<PKCS7Detached>(pfxFile, password, DigestHashAlgorithm::Sha256);
+        signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+        signature->Save(outputFile);
+    }
+}
 
-auto signature = MakeObject<PdfFileSignature>(document);
+}
+```
 
+## Exemple de signature ECDSA
 
-auto pkcs = MakeObject<Aspose::Pdf::Forms::PKCS7>(_dataDir + u"test.pfx", u"Pa$$w0rd2020");
+Le README fourni indique que le SDK 26.7.0 a rejeté l’algorithme 1.2.840.10045.2.1 lors de l’exécution de cet exemple. Les appels sources sont conservés ; confirmez la prise en charge dans votre SDK avant d’utiliser ce flux de travail.
 
+1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez une facade [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) pour le document.
+1. Chargez le PFX ECDSA fourni dans [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) avec SHA-256.
+1. Appelez [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) pour la page 1.
+1. Enregistrez le PDF signé avec [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
 
-auto timestampSettings = MakeObject<TimestampSettings>(u"https://freetsa.org/tsr", String::Empty); // Utilisateur/Mot de passe peuvent
+```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7Detached.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
 
+namespace SecuringAndSigning {
 
+// Port of SecuringAndSigningExamples.signEcdsa.
+void SignEcdsa(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
 
+        auto pkcs = MakeObject<PKCS7Detached>(pfxFile, password, DigestHashAlgorithm::Sha256);
+        signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+        signature->Save(outputFile);
+    }
+}
 
+}
+```
 
+## Signer à l'aide d'un serveur d'horodatage
 
+L'exécution de cet exemple contacte https://freetsa.org/tsr.. Elle nécessite un accès réseau et un service d'horodatage accessible ; les vérifications de génération de documentation ne contactent pas ce service.
 
+1. Ouvrez le PDF d'entrée comme un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez un [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) façade pour le document.
+1. Créez une signature [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) à l'aide du chemin PFX et du mot de passe.
+1. Assigner [TimestampSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/timestampsettings/) à l'aide de l'URL de l'exemple de serveur et de SHA-256.
+1. Appelez [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) pour la page 1 avec la raison, le contact, l’emplacement et le rectangle fournis.
+1. Enregistrez le PDF signé avec [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
 
+```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Signature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TimestampSettings.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
 
+namespace SecuringAndSigningExamples {
 
+void SignWithTimeStampServer(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
 
+        auto pkcs = MakeObject<PKCS7>(pfxFile, password);
+        pkcs->set_TimestampSettings(MakeObject<TimestampSettings>(u"https://freetsa.org/tsr", u"", DigestHashAlgorithm::Sha256));
+        signature->Sign(1, u"Signature Reason", u"Contact", u"Location", true,
+        System::Drawing::Rectangle(100, 100, 200, 100), pkcs);
+        signature->Save(outputFile);
+    }
+}
 
-
-
-
-
-
-
-
-
-
-
-// être omis
-
-pkcs->set_TimestampSettings(timestampSettings);
-
-
-System::Drawing::Rectangle rect(100, 100, 200, 100);
-
-// Créez l'un des trois types de signature
-
-signature->Sign(1, u"Raison de la signature", u"Contact", u"Emplacement", true, rect, pkcs);
-
-// Enregistrez le fichier PDF de sortie
-
-signature->Save(_dataDir + u"DigitallySignWithTimeStamp_out.pdf");
 }
 ```

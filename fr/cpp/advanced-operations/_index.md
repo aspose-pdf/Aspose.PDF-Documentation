@@ -1,30 +1,26 @@
 ---
-title: Opérations avancées pour C++
+title: Opérations avancées
 linktitle: Opérations avancées
 type: docs
-weight: 70
+weight: 90
 url: /fr/cpp/advanced-operations/
-description: Aspose.PDF pour C++ peut effectuer non seulement des tâches simples et faciles mais aussi gérer des fonctions plus complexes. Pour les utilisateurs avancés et les développeurs, la section Avancée détaillera ces fonctionnalités pour vous.
-lastmod: "2022-01-25"
+description: Explorez la gestion de documents, la comparaison de PDF, l'accessibilité, les PDF balisés et les pièces jointes XML de factures en C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Gérez les documents PDF, les pages, l'accessibilité et les factures en C++
+Abstract: Explorez le traitement avancé de PDF avec Aspose.PDF for C++, incluant la gestion des documents et des pages, la comparaison et le contenu balisé. Les guides couvrent également la validation de l'accessibilité et l'intégration de pièces jointes XML de factures.
 ---
 
-**Opérations Avancées** est une section sur la façon de traiter les fichiers PDF existants de manière programmatique, qu'il s'agisse de documents créés avec Aspose.PDF comme discuté dans [Opérations de base](/pdf/fr/cpp/basic-operations), ou de PDFs créés avec Adobe Acrobat, Google Docs, Microsoft Office, Open Office ou tout autre producteur de PDF.
+Cette section couvre les fonctionnalités de traitement de PDF allant au-delà de la création, de l'ouverture et de l'enregistrement basique des documents. Utilisez les guides suivants pour gérer des documents, comparer des fichiers PDF, travailler avec l'accessibilité et la structure logique, et joindre des XML de factures en C++.
 
-Vous apprendrez différentes manières de :
-
-- [Travailler avec des Documents](/pdf/fr/cpp/working-with-documents/) - compresser, diviser et fusionner des documents et effectuer d'autres opérations avec le document entier
-- [Travailler avec des Pages](/pdf/fr/cpp/working-with-pages/) - ajouter, déplacer ou supprimer, rogner des pages, ajouter des filigranes, des tampons
-
-- [Travailler avec du Texte](/pdf/fr/cpp/working-with-text/) - ajouter, formater, rechercher et remplacer du texte dans le PDF
-- [Working with Images](/pdf/fr/cpp/working-with-images/) - insérer, supprimer, extraire une image dans le document
-- [Working with Tables](/pdf/fr/cpp/working-with-tables/) - insérer, décorer un tableau dans un PDF, extraire des données tabulaires
-- [Working with Forms](/pdf/fr/cpp/working-with-forms/) - traiter avec des documents PDF interactifs, ajouter des champs de formulaire, extraire des données
-- [Working with Graphs](/pdf/fr/cpp/graphs/) - manipuler des formes sur la page
-- [Annotations](/pdf/fr/cpp/annotations/) - Les annotations permettent aux utilisateurs d'ajouter du contenu personnalisé sur les pages PDF. Vous pouvez ajouter, supprimer et modifier l'annotation des documents PDF.
-- [Artifacts](/pdf/fr/cpp/artifacts/) - traiter les filigranes et autres objets spéciaux dans le PDF
-- [Metadata in PDFs](/pdf/fr/cpp/pdf-file-metadata/) - obtenir ou définir des métadonnées dans les documents, traiter les données XMP.
-- [Securing and Signing](/pdf/fr/cpp/securing-and-signing/) - protéger et signer votre document PDF par programmation
-- [Operators](/pdf/fr/cpp/operators/) - effectuer des opérations de bas niveau dans le PDF
+- [Travail avec les documents](/pdf/fr/cpp/working-with-documents/) — créer, formater, valider, fusionner, optimiser et diviser des documents, ainsi que gérer les couches PDF.
+- [Travail avec les pages](/pdf/fr/cpp/working-with-pages/) — ajouter, supprimer, extraire, déplacer, redimensionner, roder, recadrer et tamponner des pages, ainsi qu’ajouter des en-têtes et pieds de page.
+- [Travail avec les tableaux](/pdf/fr/cpp/working-with-tables/) — créer, extraire, mettre à jour et supprimer les tableaux PDF, ainsi qu’importer des données CSV.
+- [Travail avec les formulaires](/pdf/fr/cpp/working-with-forms/) — créer et remplir des champs, échanger des données de formulaire, configurer des actions de soumission et convertir des formulaires XFA.
+- [Accessibilité et PDF balisés](/pdf/fr/cpp/accessibility-tagged-pdf/) — créer et inspecter des éléments de structure, configurer des tableaux balisés et valider des documents PDF/UA-1.
+- [Comparaison de documents PDF](/pdf/fr/cpp/compare-pdf-documents/) — comparer des pages ou des fichiers complets et exporter des rapports PDF annotés ou des images de différences au format PNG.
+- [Travail avec ZUGFeRD](/pdf/fr/cpp/working-with-zugferd/) — intégrer le XML d’une facture dans un PDF et convertir le document en PDF/A-3A.
+- [ Traitement des PDF PDF à faible code ](/pdf/fr/cpp/lowcode-pdf-processing/) – convertir, fusionner, linéariser, chiffrer et signer des PDF, extraire du texte, platiner des formulaires et ajouter des tableaux.

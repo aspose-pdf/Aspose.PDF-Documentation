@@ -1,16 +1,21 @@
 ---
-title: Navigation et interaction dans le PDF
+title: PDF de navigation et d’interaction en C++
 linktitle: Navigation et interaction
 type: docs
-weight: 90
+weight: 120
 url: /fr/cpp/navigation-and-interaction/
-description: Cette section décrit les fonctionnalités de travail avec les liens, actions et signets.
-lastmod: "2022-01-25"
+description: Création et gestion des liens, signets, actions et contrôles de navigation dans les documents PDF à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Construction de la navigation PDF à l’aide de liens, de plans et d’actions en C++
+Abstract: Exploration de la navigation et du comportement interactif des documents PDF à l’aide de Aspose.PDF for C++. Les guides couvrent les actions sur les documents et les pages, les hiérarchies de signets ainsi que la création, l’extraction et la mise à jour des liens.
 ---
 
-- [Liens](/pdf/fr/cpp/links/) - vous pouvez facilement créer, mettre à jour et extraire des liens avec C++.
-- [Actions](/pdf/fr/cpp/actions/) - il est possible d'ajouter et d'obtenir, de créer des hyperliens vers des fichiers PDF. De plus, dans cet article, vous apprendrez comment supprimer l'action d'ouverture de document d'un fichier PDF et comment spécifier la page PDF lors de la visualisation d'un document.
-- [Signets](/pdf/fr/cpp/bookmarks/) - les grandes publications incluent généralement une structure de signets qui peut être facilement visualisée et sélectionnée dans le volet des signets, vous permettant de cliquer sur un signet pour accéder à la page ou au chapitre qu'il représente. Le volet des signets est un élément conscient du contenu, et est visible dans la barre latérale uniquement si le document PDF ouvert contient une structure de signets.
+Utilisation des liens pour relier des pages entre elles ou à des ressources externes, des signets pour organiser la navigation dans le document, et des actions pour associer des comportements à des événements du document ou à des contrôles de formulaire. L’exécution des actions dépend du visionneuse PDF ; la génération d’un fichier ne déclenche pas l’exécution des actions intégrées.
+
+- [Liens](/pdf/fr/cpp/links/) – Créer, inspecter et mettre à jour les liens de page et les destinations externes.
+- [Actions](/pdf/fr/cpp/actions/) – Configurer les événements de document et de page, les boutons de navigation, ainsi que les contrôles d’impression, de masquage et d’envoi.
+- [Signets](/pdf/fr/cpp/bookmarks/) – Ajouter, lire, mettre à jour, développer et supprimer les entrées du plan du document.

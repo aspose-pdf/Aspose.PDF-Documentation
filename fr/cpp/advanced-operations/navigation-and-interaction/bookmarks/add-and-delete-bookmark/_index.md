@@ -1,191 +1,143 @@
-```
-title: Ajouter et Supprimer un Signet
-linktitle: Ajouter et Supprimer un Signet
+---
+title: Ajouter et supprimer des signets PDF en C++
+linktitle: Ajouter et supprimer un signet
 type: docs
 weight: 10
 url: /fr/cpp/add-and-delete-bookmark/
-description: Ce sujet explique comment ajouter un signet à un document PDF avec la bibliothèque C++. Vous pouvez également supprimer tous les signets ou des signets particuliers d'un document PDF.
-lastmod: "2022-01-31"
+description: Créer des signets et des hiérarchies de plans parent-enfant, puis supprimer un ou tous les signets à l’aide de Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Créer et supprimer des hiérarchies de signets PDF en C++
+Abstract: Utiliser OutlineItemCollection et OutlineCollection pour ajouter et supprimer des signets PDF. Les exemples créent une destination de page, construisent une hiérarchie parent-enfant et suppriment les signets par titre ou suppriment l’arborescence de plan complète.
 ---
 
-## Ajouter un Signet à un Document PDF
+Les signets PDF sont des entrées dans l’arborescence de plan d’un document. Ces exemples ajoutent un signet pointant vers la page 1, construisent une hiérarchie parent-enfant et suppriment les entrées de plan.
 
-Les signets sont conservés dans la collection [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection/) de l'objet Document, elle-même dans la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/).
+Configurez Aspose.PDF for C++ et créez le répertoire de sortie avant d’exécuter les exemples qui enregistrent un fichier. Les extraits conservent les inclusions sources, les paramètres de fonction, les coordonnées et les paramètres d’action, avec l’en-tête du project runner omis.
 
-Pour ajouter un signet à un PDF :
+## Ajouter un signet
 
-1. Ouvrez un document PDF en utilisant l'objet [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/).
-1. Créez un signet et définissez ses propriétés.
-1.
-``` Ajoutez la collection [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) à la collection Outlines.
+Créer un signet « Test Outline » en gras et en italique, ciblant la page 1.
 
-L'extrait de code suivant vous montre comment ajouter un signet dans un document PDF.
+1. Ouvrez le PDF d’entrée avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez une [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) dans l’arborescence du plan du document.
+1. Définissez son titre, son indicateur d’italique et son indicateur de gras.
+1. Assignez un [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) ciblant la page 1.
+1. Ajoutez l'élément avec [OutlineCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/add/).
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void AddBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto pdfOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfOutline->set_Title(u"Test Outline");
+    pdfOutline->set_Italic(true);
+    pdfOutline->set_Bold(true);
+    pdfOutline->set_Action(MakeObject<GoToAction>(document->get_Pages()->idx_get(1)));
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"AddBookmark.pdf");
-
-
-// Créez un objet signet
-
-auto pdfOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfOutline->set_Title(u"Test Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-
-// Définissez le numéro de page de destination
-
-pdfOutline->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Ajoutez un signet dans la collection d'aperçu du document.
-
-pdfDocument->get_Outlines()->Add(pdfOutline);
-
-
-// Enregistrez le document mis à jour
-
-pdfDocument->Save(_dataDir + u"AddBookmark_out.pdf");
+    document->get_Outlines()->Add(pdfOutline);
+    document->Save(outputFile);
 }
 ```
 
-## Ajouter un Signet Enfant au Document PDF
+## Ajouter un signet enfant
 
-Les signets peuvent être imbriqués, indiquant une relation hiérarchique avec des signets parents et enfants. Cet article explique comment ajouter un signet enfant, c'est-à-dire un signet de deuxième niveau, à un PDF.
+Créez une structure parente avec une structure enfant imbriquée, toutes deux en gras et en italique. Cet exemple construit la hiérarchie sans affecter de destination ni d'action à aucun des éléments.
 
-Pour ajouter un signet enfant à un fichier PDF, ajoutez d'abord un signet parent :
-
-1. Ouvrez un document.
-1. Ajoutez un signet à la [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection/), en définissant ses propriétés.
-1. Ajoutez l'OutlineItemCollection à la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) de l'objet Document.
-
-Le signet enfant est créé de la même manière que le signet parent, expliqué ci-dessus, mais est ajouté à la collection des signets du parent.
-
-Les extraits de code suivants montrent comment ajouter un signet enfant à un document PDF.
+1. Ouvrez le PDF d'entrée avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez des objets parent et enfant [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/).
+1. Définissez leurs titres et styles de texte.
+1. Ajoutez l’enfant au parent avec [OutlineItemCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/add/).
+1. Ajoutez le parent au document [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddChildBookmark() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void AddChildBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto pdfOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfOutline->set_Title(u"Parent Outline");
+    pdfOutline->set_Italic(true);
+    pdfOutline->set_Bold(true);
 
-// Ouvrir le document
+    auto pdfChildOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfChildOutline->set_Title(u"Child Outline");
+    pdfChildOutline->set_Italic(true);
+    pdfChildOutline->set_Bold(true);
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"AddChildBookmark.pdf");
-
-
-// Créer un objet signet parent
-
-auto pdfOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfOutline->set_Title(u"Parent Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-
-// Créer un objet signet enfant
-
-auto pdfChildOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfChildOutline->set_Title(u"Child Outline");
-
-pdfChildOutline->set_Italic(true);
-
-pdfChildOutline->set_Bold(true);
-
-
-// Ajouter le signet enfant dans la collection du signet parent
-
-pdfOutline->Add(pdfChildOutline);
-
-// Ajouter le signet parent dans la collection des signets du document.
-
-pdfDocument->get_Outlines()->Add(pdfOutline);
-
-
-// Sauvegarder le résultat
-
-pdfDocument->Save(_dataDir + u"AddChildBookmark_out.pdf");
-}
-```
-## Supprimer tous les signets d'un document PDF
-
-Tous les signets d'un PDF sont contenus dans la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/). Cet article explique comment supprimer tous les signets d'un fichier PDF.
-
-Pour supprimer tous les signets d'un fichier PDF :
-
-1. Appelez la méthode Delete de la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/).
-1. Enregistrez le fichier modifié à l'aide de la méthode Save de l'objet [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/).
-
-Les extraits de code suivants montrent comment supprimer tous les signets d'un document PDF.
-
-```cpp
-void DeleteAllBookmarksFromPDFDocument() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// Ouvrir le document
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"DeleteAllBookmarks.pdf");
-
-
-// Supprimer tous les signets
-
-pdfDocument->get_Outlines()->Delete();
-
-
-// Enregistrer le fichier mis à jour
-
-pdfDocument->Save(_dataDir + u"DeleteAllBookmarks_out.pdf");
+    pdfOutline->Add(pdfChildOutline);
+    document->get_Outlines()->Add(pdfOutline);
+    document->Save(outputFile);
 }
 ```
 
+## Supprimer un signet par son titre
 
-## Supprimer un signet particulier d'un document PDF
+Supprimer l'entrée de plan nommée « Child Outline » à l'aide de la surcharge basée sur le titre.
 
-[Supprimer tous les pièces jointes du document PDF](https://docs.aspose.com/pdf/cpp/working-with-attachments/) a montré comment supprimer toutes les pièces jointes d'un fichier PDF. Il est également possible de supprimer uniquement des pièces jointes spécifiques.
-
-Pour supprimer un signet particulier d'un fichier PDF :
-
-1. Passez le titre du signet en tant que paramètre à la méthode Delete de la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/).
-2. Ensuite, enregistrez le fichier mis à jour avec la méthode Save de l'objet Document.
-
-La classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) fournit la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/). La méthode [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection#a04f36a1f4f7c4fde3189399eb046a98b) supprime tout signet avec le titre passé à la méthode.
-
-Les extraits de code suivants montrent comment supprimer un signet particulier du document PDF.
+1. Ouvrez le PDF d'entrée avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenez le document [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. Appelez [OutlineCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/delete/) avec Child Outline.
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void DeleteParticularBookmarkPDFDocument() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void DeleteBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Outlines()->Delete(u"Child Outline");
+    document->Save(outputFile);
+}
+```
 
-// Ouvrir le document
+## Supprimer tous les signets
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"DeleteParticularBookmark.pdf");
+Supprimer les entrées de plan du document avec la surcharge Delete() sans argument.
 
+1. Ouvrez le PDF d'entrée avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Appelez [OutlineCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/delete/) sur la collection de plan du document.
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-// Supprimer le signet particulier par titre
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-pdfDocument->get_Outlines()->Delete(u"Child Outline");
+using namespace System;
+using namespace Aspose::Pdf;
 
-
-// Enregistrer le fichier mis à jour
-
-pdfDocument->Save(_dataDir + u"DeleteParticularBookmark_out.pdf");
+void DeleteBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Outlines()->Delete();
+    document->Save(outputFile);
 }
 ```

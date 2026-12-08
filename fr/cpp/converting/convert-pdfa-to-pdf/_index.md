@@ -1,55 +1,47 @@
 ---
-title: Convertir le format PDF/A en PDF
-linktitle: Convertir le format PDF/A en PDF
+title: Convertir PDF/A en PDF standard en C++
+linktitle: Convertir PDF/A en PDF
 type: docs
-weight: 110
+weight: 120
 url: /fr/cpp/convert-pdfa-to-pdf/
-lastmod: "2021-11-19"
-description: Ce sujet vous montre comment Aspose.PDF permet de convertir un fichier PDF/A en document PDF avec la bibliothèque C++.
+description: Supprimer les informations de conformité PDF/A et enregistrer un document PDF standard en C++ à l’aide de Aspose.PDF.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Supprimer les informations de conformité PDF/A et enregistrer des PDF standards en C++
+Abstract: Découvrez comment ouvrir un document PDF/A existant et supprimer ses informations de conformité à l’aide de Aspose.PDF for C++. L’exemple utilise l’API Document pour enregistrer le résultat en tant que PDF standard.
 ---
 
-## Convertir un document PDF/A en PDF
+Utiliser Aspose.PDF for C++ afin de supprimer les informations de conformité PDF/A d’un document PDF/A existant et d’enregistrer le résultat en tant que PDF standard. L’exemple suivant utilise l’API Document plutôt qu’une option de chargement spécifique au format.
 
-Convertir un document PDF/A en PDF signifie supprimer la restriction <abbr title="Portable Document Format Archive">PDF/A</abbr> du document original. La classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) possède la méthode 'RemovePdfaCompliance' pour supprimer l'information de conformité PDF du fichier d'entrée/source. Après [Save](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) le fichier d'entrée.
+## Supprimer les informations de conformité PDF/A
 
-```cpp
-void ConvertPDFAtoPDF()
-{
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
+Ouvrir un document PDF/A et supprimer ses informations de conformité PDF/A avant d’enregistrer.
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
+Cette opération supprime les informations de conformité PDF/A. Elle ne convertit pas le document vers une autre norme PDF d’archivage.
 
-    // Supprimer les informations de conformité PDF/A
-    document->RemovePdfaCompliance();
-
-    // Enregistrer le document mis à jour
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
-}
-```
-
-Cette information est également supprimée si vous apportez des modifications au document (par exemple, ajouter des pages). Dans l'exemple suivant, le document de sortie perd la conformité PDF/A après l'ajout de la page.
+1. Ouvrez le fichier PDF/A d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Appelez [RemovePdfaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfacompliance/).
+1. Enregistrez le fichier de sortie avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertPDFAtoPDFAdvanced()
+#include <Aspose.PDF.Cpp/Document.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    // Adding a new (empty) page removes PDF/A compliance information.
-
-    document->get_Pages()->Add();
-    // Save updated document
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
+	void ConvertPDFAtoPDF(String path_infile, String path_outfile)
+	{
+		auto document = MakeObject<Document>(path_infile);
+		// Remove PDF/A compliance information
+		document->RemovePdfaCompliance();
+		// Save updated document
+		document->Save(path_outfile);
+	}
 }
 ```
