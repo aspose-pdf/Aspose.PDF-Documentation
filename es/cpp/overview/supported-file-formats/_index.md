@@ -14,7 +14,7 @@ AlternativeHeadline: Elija los formatos de conversión de PDF en C++
 Abstract: Explore los formatos de archivo utilizados por los flujos de trabajo de conversión de Aspose.PDF for C++. Las tablas distinguen los formatos de entrada de los destinos de exportación de PDF y enlazan a las guías correspondientes.
 ---
 
-Aspose.PDF for C++ admite la carga de archivos PDF, la conversión de otros formatos a PDF y la exportación de contenido a PDF. Elija la dirección de conversión antes de seleccionar las opciones de cargar o guardar.
+Aspose.PDF for C++ admite la carga de archivos PDF, la conversión de otros formatos a PDF y la exportación de contenido a PDF. Elija la dirección de conversión antes de seleccionar las opciones de carga o de guardado.
 
 ## Crear salida PDF
 
@@ -33,4 +33,4 @@ La [product feature guide](https://products.aspose.com/pdf/cpp/) enumera los flu
 
 El soporte de entrada y salida es una capacidad independiente. Por ejemplo, exportar un PDF a DOCX no implica que un archivo DOCX pueda cargarse en Document.
 
-Consulte la [conversion guide](/pdf/es/cpp/converting/) y la [API Reference](https://reference.aspose.com/pdf/cpp/) para conocer las opciones utilizadas en un flujo de trabajo específico.
+Consulte la [conversion guide](/pdf/es/cpp/converting/) y la [API Reference](https://reference.aspose.com/pdf/cpp/) para conocer las opciones disponibles en un flujo de trabajo específico.
