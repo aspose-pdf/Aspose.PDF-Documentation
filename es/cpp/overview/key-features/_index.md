@@ -11,16 +11,16 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Explore las capacidades nativas de procesamiento de PDF en C++
-Abstract: Utilice Aspose.PDF for C++ para crear documentos, modificar el contenido de las páginas, extraer recursos y configurar funciones interactivas. La API también admite conversión, optimización, cifrado y firmas digitales.
+Abstract: Utilice Aspose.PDF for C++ para crear documentos, modificar el contenido de las páginas, extraer recursos y configurar funciones interactivas. La API también admite la conversión, la optimización, el cifrado y las firmas digitales.
 ---
 
-Aspose.PDF for C++ es una librería nativa de procesamiento de PDF. Las aplicaciones pueden crear y modificar PDF sin necesidad de instalar Adobe Acrobat.
+Aspose.PDF for C++ es una librería nativa para el procesamiento de PDF. Las aplicaciones pueden crear y modificar archivos PDF sin necesidad de instalar Adobe Acrobat.
 
 ## Procesamiento de documentos
 
 - Crear páginas con texto, imágenes, tablas y gráficos vectoriales.
 - Combinar, dividir, extraer, insertar y reorganizar páginas.
-- Optimizar imágenes y recursos del documento.
+- Optimizar las imágenes y los recursos del documento.
 - Leer o actualizar la información del documento y los metadatos XMP.
 
 ## Navegación e interacción
@@ -28,11 +28,11 @@ Aspose.PDF for C++ es una librería nativa de procesamiento de PDF. Las aplicaci
 - Crear enlaces, marcadores y tablas de contenido.
 - Agregar y gestionar anotaciones y adjuntos.
 - Trabajar con formularios interactivos PDF.
-- Aplicar sellos, marcas de agua y otros artefactos de página.
+- Aplicar sellos, marcas de agua y otros elementos de página.
 
 ## Extracción y conversión
 
-Extraer texto e imágenes de PDFs existentes. Convertir archivos de entrada compatibles a PDF o exportar contenido PDF a otros formatos de documento e imagen.
+Extraer texto e imágenes de PDFs existentes. Convertir archivos de entrada compatibles a PDF o exportar contenido de PDF a otros formatos de documento e imagen.
 
 Consulte [Supported File Formats](/pdf/es/cpp/supported-file-formats/) para obtener instrucciones de conversión.
 
