@@ -12,7 +12,7 @@ sitemap:
 TechArticle: true
 AlternativeHeadline: Crea tus primeros documentos PDF en C++
 Abstract: >
-Aprende el flujo de trabajo básico para crear documentos con Aspose.PDF for C++. Comienza con un fragmento de texto estilizado: ¡Hola, mundo!, y luego construye un documento que contenga una imagen, un texto descriptivo y una tabla formateada.
+    Aprende el flujo de trabajo básico para crear documentos con Aspose.PDF for C++. Comienza con un fragmento de texto estilizado: ¡Hola, mundo!, y luego construye un documento que contenga una imagen, un texto descriptivo y una tabla formateada.
 ---
 
 Crea un PDF mediante la construcción de un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/),, agregando páginas y contenido, y guardando el resultado. Los ejemplos de esta sección presentan dos formas de añadir texto: insertar un fragmento con TextBuilder y añadir contenido a la colección Paragraphs de la página.
