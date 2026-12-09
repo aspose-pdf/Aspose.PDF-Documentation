@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Leer y exportar valores de campos de formulario de PDF en C++
-Abstract: Aprenda cómo leer los nombres y valores de campos AcroForm con Aspose.PDF for C++. Los ejemplos exportan datos de formularios a XML, FDF y XFDF, y escriben los valores de los campos en un archivo de estilo JSON.
+Abstract: Aprenda a leer los nombres y valores de los campos AcroForm con Aspose.PDF for C++. Los ejemplos exportan los datos de los formularios a XML, FDF y XFDF, y escriben los valores de los campos en un archivo de estilo en formato JSON.
 ---
 
 Lea los campos de formulario PDF y exporte los valores a XML, FDF, XFDF, o a un archivo de estilo JSON usando Aspose.PDF for C++.
@@ -22,7 +22,7 @@ Imprima el nombre parcial y el valor de cada campo de formulario.
 
 1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Obtenga los campos de formulario del documento.
-1. Itere a través de los campos y lea PartialName y Value.
+1. Itere por los campos y lea PartialName y Value.
 1. Imprima cada nombre y valor.
 
 ```cpp
@@ -48,7 +48,7 @@ void ExtractFormFields(System::String inputFile)
 
 ## Exportar datos del formulario a XML
 
-Escribe los datos del formulario en una corriente de salida XML.
+Escribe los datos del formulario en un flujo de salida XML.
 
 1. Cree una fachada [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) a partir del archivo de entrada.
 1. Abra una corriente de salida escribible.
@@ -137,7 +137,7 @@ Construye un objeto que mapee nombres de campo a valores y escríbelo junto al P
 El asistente solo escapa las barras invertidas y las comillas. Los valores que contienen caracteres de control, como saltos de línea, necesitan un escape JSON adicional. El ejemplo sobrescribe la ruta de salida JSON derivada.
 
 1. Cree una fachada [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) a partir del archivo de entrada.
-1. Lea FieldNames y recupera cada valor con [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Lea FieldNames y recupere cada valor con [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
 1. Escapa las barras invertidas y las comillas usando el asistente proporcionado.
 1. Construye el texto del objeto con StringBuilder.
 1. Guarde el texto en inputFile + .json.
