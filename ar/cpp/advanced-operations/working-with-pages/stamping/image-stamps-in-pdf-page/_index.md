@@ -1,133 +1,135 @@
 ---
-title: إضافة الطوابع الصورية في ملف PDF برمجياً
-linktitle: الطوابع الصورية في ملف PDF
+title: إضافة طوابع الصورة إلى PDF في C++
+linktitle: طوابع الصورة
 type: docs
-weight: 10
+weight: 100
 url: /ar/cpp/image-stamps-in-pdf-page/
-description: أضف الطابع الصوري في وثيقة PDF باستخدام فئة ImageStamp مع مكتبة Aspose.PDF for C++.
-lastmod: "2021-12-08"
+description: إضافة طوابع صورة مع إعدادات الموقع والحجم والدوران والعتامة أو الجودة، وإضافة صورة خلفية بصندوق عائم باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: تحديد الموقع وتنسيق طوابع صورة PDF في C++
+Abstract: تعلم كيفية تكوين موضع ختم الصورة، الأبعاد، الدوران، الشفافية، والجودة باستخدام Aspose.PDF for C++. كما تُضيف الأمثلة صورة خلفية عبر صندوق عائم.
 ---
 
-## إضافة طابع صوري في ملف PDF
+إضافة طوابع صورة مع إعدادات الموقع والحجم والدوران والعتامة أو الجودة، وإضافة صورة خلفية بصندوق عائم باستخدام Aspose.PDF for C++.
 
-يمكنك استخدام فئة ImageStamp لإضافة طابع صوري إلى ملف PDF. توفر فئة ImageStamp الخصائص اللازمة لإنشاء طابع مستند إلى الصورة، مثل الارتفاع، العرض، الشفافية وهكذا.
+## إضافة ختم صورة موضعٍّ
 
-لإضافة طابع صوري:
-
-1. قم بإنشاء كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) وكائن ImageStamp باستخدام الخصائص المطلوبة.
-1. قم باستدعاء طريقة [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) لإضافة الطابع إلى PDF.
-
-يوضح مقتطف الكود التالي كيفية إضافة طابع صوري في ملف PDF.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) من imageFile.
+1. عيّن وضع الخلفية، الموضع، الأبعاد، الدوران، والعتامة.
+1. استدعِ [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) في الصفحة 1.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStamp(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Background(true);
+    imageStamp->set_XIndent(100);
+    imageStamp->set_YIndent(100);
+    imageStamp->set_Height(300);
+    imageStamp->set_Width(300);
+    imageStamp->set_Rotate(Rotation::on270);
+    imageStamp->set_Opacity(0.5);
+
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## تعيين جودة ختم الصورة
+
+يمكن أن تؤثر إعدادات الجودة المنخفضة على مظهر الصورة. راجع الإخراج المحفوظ.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) من imageFile.
+1. عيّن الجودة إلى 10.
+1. استدعِ [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) في الصفحة 1.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStampWithQualityControl(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Quality(10);
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## إضافة صورة خلفية بصندوق عائم
+
+هذا يضيف صندوقًا عائمًا قائمًا على الفقرة بدلاً من استدعاء AddStamp().
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. حدد الصفحة 1 وأنشئ [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/) بحجم 200 في 100.
+1. اضبط الموضع والمحاذاة والنص والحد.
+1. أنشئ [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) وأسندها كـ BackgroundImage.
+1. حدد لون الخلفية وأضف الصندوق إلى فقرات الصفحة.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddImageStampToPDFFile()
-{    
-    String _dataDir("C:\\Samples\\");
+void AddImageAsBackgroundInFloatingBox(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // String for input file name
-    String inputFileName("AddImageStamp.pdf");
+    auto page = document->get_Pages()->idx_get(1);
+    auto box = MakeObject<FloatingBox>(200.0f, 100.0f);
+    box->set_Left(40);
+    box->set_Top(80);
+    box->set_HorizontalAlignment(HorizontalAlignment::Center);
+    box->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Text in Floating Box"));
+    box->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    String outputFileName("AddImageStamp_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Create image stamp
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-    imageStamp->set_Background(true);
-    imageStamp->set_XIndent(100);
-    imageStamp->set_YIndent(100);
-    imageStamp->set_Height(48);
-    imageStamp->set_Width(225);
-    imageStamp->set_Rotate(Rotation::on270);
-    imageStamp->set_Opacity(0.5);
-   
-    // Add stamp to particular page    
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
-
-    // Save output document
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## التحكم في جودة الصورة عند إضافة ختم
-
-عند إضافة صورة ككائن ختم، يمكنك التحكم في جودة الصورة. خاصية الجودة في فئة [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) تُستخدم لهذا الغرض. تشير إلى جودة الصورة بالنسبة المئوية (القيم الصالحة هي 0..100).
-
-```cpp
-void ControlImageQualityWhenAddingStamp() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // String for input file name
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("ControlImageQuality_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Create image stamp
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    imageStamp->set_Quality(10);
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);    
-    document->Save(_dataDir + u"ControlImageQuality_out.pdf");
-}
-```
-
-## ختم الصورة كخلفية في صندوق عائم
-
-تسمح لك Aspose.PDF API بإضافة ختم صورة كخلفية في صندوق عائم. خاصية BackgroundImage لفئة FloatingBox يمكن استخدامها لتعيين ختم صورة الخلفية لصندوق عائم كما هو موضح في نموذج الكود التالي.
-
-```cpp
-void ImageStampAsBackgroundInFloatingBox() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // String for input file name
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("AddImageStampAsBackgroundInFloatingBox_out.pdf");
-
-    // Instantiate Document object
-    auto document = MakeObject<Document>();
-
-    // Add page to PDF document
-    auto page = document->get_Pages()->Add();
-
-    // Create FloatingBox object
-    auto aBox = MakeObject<FloatingBox>(200, 100);
-
-    // Set left position for FloatingBox
-    aBox->set_Left(40);
-    // Set Top position for FloatingBox
-    aBox->set_Top(80);
-    // Set the Horizontal alignment for FloatingBox
-    aBox->set_HorizontalAlignment(HorizontalAlignment::Center);
-    
-    // Add text fragment to paragraphs collection of FloatingBox    
-    aBox->get_Paragraphs()->Add(MakeObject<TextFragment>(u"main text"));
-
-    // Set border for FloatingBox
-    aBox->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-
-    // Add background image
     auto image = MakeObject<Image>();
-    image->set_File(_dataDir + u"aspose-logo.png");
-    aBox->set_BackgroundImage(image);
+    image->set_File(imageFile);
+    box->set_BackgroundImage(image);
+    box->set_BackgroundColor(Color::get_Yellow());
+    page->get_Paragraphs()->Add(box);
 
-    // Set background color for FloatingBox
-    aBox->set_BackgroundColor(Color::get_Yellow());
-
-    // Add FloatingBox to paragraphs collection of page object
-    page->get_Paragraphs()->Add(aBox);
-    // Save the PDF document
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```

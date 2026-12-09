@@ -1,30 +1,26 @@
 ---
-title: العمل مع AcroForms في PDF باستخدام Aspose.PDF لـ C++
+title: العمل مع PDF AcroForms في C++
 linktitle: AcroForms
 type: docs
 weight: 10
 url: /ar/cpp/acroforms/
-description: مع Aspose.PDF لـ C++ يمكنك إنشاء نموذج من البداية، تعبئة حقول النموذج في مستند PDF، استخراج البيانات من النموذج، إضافة أو إزالة الحقول في النموذج الحالي.
-lastmod: "2021-12-01"
+description: إنشاء، تعبئة، قراءة، تعديل، وتبادل بيانات حقول AcroForm باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: إنشاء وإدارة حقول PDF التفاعلية باستخدام C++
+Abstract: تعلم كيفية إنشاء وتعبئة AcroForms باستخدام Aspose.PDF for C++. تغطي الأدلة أيضًا استخراج القيم، تغيير إعدادات الحقول، استيراد وتصدير البيانات، وإضافة عناصر التحكم في الإرسال.
 ---
 
-**AcroForms** هي النماذج الأصلية القابلة للتعبئة في PDF المستندة إلى بنية PDF. النماذج XFA هي نماذج تستند إلى XML مضمّنة في ملف PDF. AcroForms هو نموذج أقدم يرجع تاريخه إلى عام 1998 ولا يزال يُشار إليه كنموذج PDF الكلاسيكي اليوم. بالإضافة إلى إعادة تدفق المحتوى، يمكن لـ AcroForms القيام بكل ما يمكن أن تقوم به نماذج XFA، وأشياء أخرى لا يمكن لـ XFA القيام بها. تمتلك AcroForms قدرات لا توجد في XFA وبالمقابل، تمتلك XFA بعض القدرات التي لا توجد في AcroForms. على سبيل المثال:
+- [إنشاء AcroForm](/pdf/ar/cpp/create-form/) — إنشاء حقول نص، خانة اختيار، خيار، رمز شريطي، وتوقيع غير موقع في مستندات PDF باستخدام Aspose.PDF for C++.
+- [ملء AcroForm](/pdf/ar/cpp/fill-form/) — ملء الحقول المسماة المحددة في نموذج PDF موجود باستخدام Aspose.PDF for C++.
+- [استخراج AcroForm](/pdf/ar/cpp/extract-form/) — قراءة قيم حقول نموذج PDF وتصدير كائن JSON من الاسم إلى القيمة باستخدام Aspose.PDF for C++.
+- [استيراد وتصدير بيانات النموذج](/pdf/ar/cpp/import-export-form-data/) — تصدير واستيراد بيانات نموذج PDF بتنسيقات FDF و XFDF و XML باستخدام Aspose.PDF for C++.
+- [تعديل AcroForm](/pdf/ar/cpp/modifying-form/) — قراءة وتعيين حدود حقول النص، تغيير مظهر الحقل، حذف حقل مسمى، ومسح النص في Form XObjects المحددة باستخدام Aspose.PDF for C++.
+- [نشر النماذج](/pdf/ar/cpp/posting-form/) — إضافة زر إرسال أو تكوين SubmitFormAction صريح في ملف PDF باستخدام Aspose.PDF for C++.
+- [إزالة Form XObjects](/pdf/ar/cpp/remove-form/) — إزالة جميع Form XObjects أو موارد Typewriter المحددة من الصفحة الأولى لملف PDF باستخدام Aspose.PDF for C++.
 
-- تدعم AcroForms مفهوم "القوالب"، مما يسمح بإضافة صفحات إضافية إلى مستند نموذج PDF لدعم تعبئة النموذج بسجلات قاعدة بيانات متعددة.
 
-- يدعم XFA مفهوم إعادة تدفق المستند مما يسمح بتغيير حجم الحقل إذا لزم الأمر لاستيعاب البيانات.
 
-لدراسة أكثر تفصيلاً لإمكانيات العمل مع النماذج، ادرس المقالات التالية في القسم:
-
-- [إنشاء AcroForm](/pdf/ar/cpp/create-form/) - إنشاء نموذج من البداية، إضافة RadioButtonField، TextBoxField، Caption Field باستخدام C++.
-
-- [ملء AcroForm](/pdf/ar/cpp/fill-form/) - لملء حقل نموذج، احصل على الحقل من مجموعة النماذج في كائن Document.
-
-- [استخراج بيانات AcroForm](/pdf/ar/cpp/extract-form/) - الحصول على القيم من جميع الحقول والفردية وغيرها.
-
-- [تعديل AcroForm](/pdf/ar/cpp/modifing-form/) - الحصول على/تعيين FieldLimit، إزالة الحقول في النموذج الموجود، تعيين خط حقل النموذج إلى خط غير خطوط PDF الأساسية الـ 14 باستخدام C++.
-
-- [نشر بيانات AcroForm](/pdf/ar/cpp/posting-acroform-data/) - استيراد وتصدير بيانات النموذج إلى ملف XML.

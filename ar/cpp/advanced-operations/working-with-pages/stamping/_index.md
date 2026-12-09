@@ -1,20 +1,23 @@
 ---
-title: Stamping with Aspose.PDF using C++
-linktitle: Stamping
+title: وضع ختم على صفحات PDF في C++
+linktitle: الختم
 type: docs
-weight: 120
+weight: 100
 url: /ar/cpp/stamping/
-description: يصف هذا القسم كيفية إضافة طوابع الصور والنصوص إلى صفحة PDF.
-lastmod: "2021-06-05"
+description: إضافة صور، نصوص، أرقام صفحات، وختم صفحات PDF إلى صفحات PDF باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: تطبيق خُتم صورة PDF، نص، صفحة، ورقم في C++
+Abstract: استكشف سير عمل خُتم PDF باستخدام Aspose.PDF for C++. تغطي الأدلة خُتم الصور والنصوص، ترقيم الصفحات، واستخدام محتوى صفحة PDF أخرى كختم.
 ---
 
-الطابع في مستند PDF يشبه تطبيق ختم مطاطي على مستند ورقي. الطابع في ملف PDF يعطي معلومات إضافية لملف PDF، مثل حماية ملف PDF من الاستخدام من قبل الآخرين وتأكيد أمان محتويات ملف PDF. يسمح **Aspose.PDF for C++** بإضافة طابع صورة أو نص في مستند PDF الخاص بك.
+إضافة صور، نصوص، أرقام صفحات، وختم صفحات PDF إلى صفحات PDF باستخدام Aspose.PDF for C++.
 
-تحقق من الأقسام التالية لتتعلم كيفية إضافة طابع باستخدام C++:
+- [طوابع الصورة](/pdf/ar/cpp/image-stamps-in-pdf-page/) — إضافة خُتم صور مع الإعدادات الخاصة بالموقع، الحجم، الدوران، الشفافية، أو جودة الصورة، وإضافة صورة خلفية بصندوق عائم باستخدام Aspose.PDF for C++.
+- [طوابع النص](/pdf/ar/cpp/text-stamps-in-the-pdf-file/) — أضف ختم نص إلى صفحة PDF وقم بتكوين الخط واللون والموقع والدوران باستخدام Aspose.PDF for C++.
+- [ختم أرقام الصفحات](/pdf/ar/cpp/add-page-number/) — أضف ختم رقم الصفحة إلى الصفحة الأولى من PDF أو استخدم أختام أرقام رومانية على جميع الصفحات باستخدام Aspose.PDF for C++.
+- [طوابع الصفحات](/pdf/ar/cpp/page-stamps-in-the-pdf-file/) — استخدم الصفحة الأولى من PDF آخر كختم خلفية على الصفحة الأولى من PDF الهدف باستخدام Aspose.PDF for C++.
 
-- [إضافة طوابع الصور في صفحة PDF](/pdf/ar/cpp/image-stamps-in-pdf-page/) - إضافة طابع صورة، التحكم في جودة الصورة، طابع الصورة كخلفية لملف PDF الخاص بك.
-
-- [إضافة طوابع النصوص في ملف PDF](/pdf/ar/cpp/text-stamps-in-the-pdf-file/) - إضافة طابع نص، تحديد محاذاة كائن TextStamp، ملء نص الضربة كطابع في ملف PDF.

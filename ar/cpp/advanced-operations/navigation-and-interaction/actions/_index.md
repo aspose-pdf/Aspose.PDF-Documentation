@@ -1,436 +1,369 @@
 ---
-title: العمل مع الإجراءات في PDF
+title: العمل مع إجراءات PDF في C++
 linktitle: الإجراءات
 type: docs
 weight: 20
 url: /ar/cpp/actions/
-description: يشرح هذا القسم كيفية إضافة إجراءات إلى الوثيقة وحقول النموذج برمجيًا باستخدام C++.
-lastmod: "2022-01-25"
+description: إضافة إجراءات المستند والصفحة، أزرار التنقل، أزرار الطباعة والإخفاء، وإجراءات إرسال النموذج باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: تكوين إجراءات PDF والأزرار التفاعلية في C++
+Abstract: إنشاء مستند PDF وإجراءات الصفحات باستخدام Aspose.PDF for C++. تضيف الأمثلة أيضًا عناصر تحكم التنقل وأزرار للطباعة وإخفاء مربعات الاختيار وإرسال بيانات النموذج.
 ---
 
-## إضافة رابط تشعبي في ملف PDF
+يتم تخزين إجراءات PDF في ملف الإخراج وتشغيلها عندما يتم تفعيلها في عارض يدعم ذلك. تشير أمثلة JavaScript والإرسال إلى خدمة محلية على http://localhost:3000. إضافة أو إزالة إجراءات الصفحات يتطلب ما لا يقل عن ثلاث صفحات إدخال.
 
-تعتبر مستندات PDF وسيلة رائعة لمشاركة المعلومات. فهي سهلة القراءة والتحرير والتوزيع. ومع ذلك، يمكن أن يكون إنشاء الروابط في مستند PDF تحديًا. دعونا نوضح لك كيف.
+قم بتهيئة مجموعة تطوير برامج Aspose.PDF for C++ وإنشاء دليل الإخراج قبل تشغيل الأمثلة التي تحفظ ملفًا. تحتفظ المقاطع البرمجية بملفات التضمين الأصلية، ومعاملات الدالة، والإحداثيات، وإعدادات الإجراء، مع حذف رأس مشغل المشروع.
 
-من الممكن إضافة روابط تشعبية إلى ملفات PDF، إما للسماح للقراء بالتنقل إلى جزء آخر من PDF، أو إلى محتوى خارجي.
+## إضافة إجراءات JavaScript للمستند
 
-على سبيل المثال، قد ترغب في إضافة جدول محتويات قابل للنقر إلى كتبك الإلكترونية، أو الاستشهاد بمصادر خارجية لمقالك، أو التنقل بسرعة بالقارئ إلى صفحة مختلفة على الموقع للحصول على مزيد من المعلومات حول موضوع ما.
+قم بتعيين إجراءات JavaScript للفتح والحفظ والطباعة لملف PDF. على الرغم من اسم الدالة، فإن هذا المثال ينشئ كائنات JavascriptAction بدلاً من كائنات LaunchAction. ستستهدف عناوين URL خدمة محلية على http://localhost:3000.
 
-لإنشاء روابط تشعبية ببضع نقرات، اتبع هذه الخطوات البسيطة:
-
-1. إنشاء كائن فئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. احصل على فئة [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) التي تريد إضافة الرابط إليها.
-1. أنشئ كائن [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) باستخدام كائنات Page و [Rectangle](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.rectangle/). يُستخدم كائن المستطيل لتحديد الموقع على الصفحة حيث يجب إضافة الرابط.
-1. عيّن خاصية Action إلى كائن [GoToURIAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_u_r_i_action) الذي يحدد موقع URI البعيد.
-1. لعرض نص الارتباط التشعبي، أضف سلسلة نصية في موقع مشابه للمكان الذي وُضِع فيه كائن [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation).
-1. لإضافة نص حر:
-
-- قم بإنشاء كائن [FreeTextAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.free_text_annotation). 
- كما يقبل كائنات Page وRectangle كمعامل، لذلك من الممكن توفير نفس القيم كما هو محدد ضد منشئ LinkAnnotation.
-- باستخدام خاصية Contents الخاصة بكائن [FreeTextAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.free_text_annotation)، حدد السلسلة التي يجب عرضها في ملف PDF الناتج.
-- بشكل اختياري، قم بتعيين عرض الحدود لكلا الكائنين [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) وFreeTextAnnotation إلى 0 حتى لا يظهروا في مستند PDF.
-- بمجرد تعريف كائنات [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) و[FreeTextAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.free_text_annotation)، أضف هذه الروابط إلى مجموعة Annotations الخاصة بكائن [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page).
-
-- أخيراً، احفظ ملف PDF المحدث باستخدام طريقة Save الخاصة بكائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-```
-المقتطف البرمجي التالي يوضح لك كيفية إضافة ارتباط تشعبي إلى ملف PDF.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [JavascriptAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/javascriptaction/) لكل سكريبت launchURL.
+1. عيّن المستند [OpenAction](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_openaction/).
+1. عيّن BeforeSaving و BeforePrinting عبر [DocumentActionCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/documentactioncollection/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DocumentActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/JavascriptAction.h>
+#include <Aspose.PDF.Cpp/PageActionCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
 
-void AddHyperlinkInPDFFile() {
-
-String _dataDir("C:\\Samples\\");
-
-// افتح المستند
-
-auto document = MakeObject<Document>(_dataDir + u"AddHyperlink.pdf");
-
-// أنشئ الرابط
-
-auto page = document->get_Pages()->idx_get(1);
-
-// أنشئ كائن LinkAnnotation
-
-auto link = MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, MakeObject<Rectangle>(100, 100, 300, 300));
-
-// أنشئ كائن border لـ LinkAnnotation
-
-auto border = MakeObject<Aspose::Pdf::Annotations::Border>(link);
-
-// تعيين قيمة عرض الحدود إلى 0
-
-border->set_Width(0);
-
-// تعيين الحدود لـ LinkAnnotation
-
-link->set_Border(border);
-
-// تحديد نوع الرابط كـ remote URI
-
-link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToURIAction>("www.aspose.com"));
-
-// إضافة الرابط التشعبي إلى مجموعة التعليقات التوضيحية للصفحة الأولى من ملف PDF
-
-page->get_Annotations()->Add(link);
-
-
-// أنشئ التعليق التوضيحي للنص الحر
-
-auto textAnnotation = MakeObject<Aspose::Pdf::Annotations::FreeTextAnnotation>(
-
-
-page,
-
-
-MakeObject<Rectangle>(100, 100, 300, 300),
-
-
-MakeObject<Aspose::Pdf::Annotations::DefaultAppearance>(
-
-
-
-FontRepository::FindFont(u"TimesNewRoman"), 10, Color::get_Blue()));
-
-
-// السلسلة النصية التي ستضاف كنص حر
-
-textAnnotation->set_Contents(u"Link to Aspose website");
-
-// تعيين الحدود للتعليق التوضيحي للنص الحر
-
-textAnnotation->set_Border(border);
-
-// إضافة التعليق التوضيحي للنص الحر إلى مجموعة التعليقات التوضيحية للصفحة الأولى من المستند
-
-page->get_Annotations()->Add(textAnnotation);
-
-
-// حفظ المستند المحدث
-
-document->Save(_dataDir + u"AddHyperlink_out.pdf");
-
-}
-```
-
-## إنشاء رابط تشعبي للصفحات في نفس ملف PDF
-
-يوفر Aspose.PDF لـ C++ ميزة رائعة لإنشاء ملفات PDF وكذلك التلاعب بها. كما يقدم ميزة إضافة روابط لصفحات PDF ويمكن أن يكون الرابط إما لتوجيه إلى صفحات في ملف PDF آخر، أو عنوان URL على الويب، أو رابط لتشغيل تطبيق أو حتى رابط لصفحات في نفس ملف PDF. لإضافة روابط تشعبية محلية (روابط لصفحات في نفس ملف PDF)، تم إضافة فئة باسم [LocalHyperlink](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.local_hyperlink) إلى مساحة الأسماء Aspose.PDF وهذه الفئة تحتوي على خاصية باسم TargetPageNumber، والتي تُستخدم لتحديد الصفحة المستهدفة/وجهة الرابط التشعبي.
-
-لإضافة الرابط التشعبي المحلي، نحتاج إلى إنشاء TextFragment بحيث يمكن ربط الرابط بـ TextFragment. The [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment) class has a property named Hyperlink which is used to associate LocalHyperlink instance. The following code snippet shows the steps to accomplish this requirement.
-
-```cpp
-void CreateHyperlinkToPagesInSamePDF() {
-
-String _dataDir("C:\\Samples\\");
-
-
-// Create Document instance
-
-auto document = MakeObject<Document>();
-
-
-// Add page to pages collection of PDF file
-
-auto page = document->get_Pages()->Add();
-
-
-// Create Text Fragment instance
-
-auto text = MakeObject<TextFragment>(u"رابط اختبار رقم الصفحة إلى الصفحة 2");
-
-
-// Create local hyperlink instance
-
-auto link = MakeObject<LocalHyperlink>();
-
-
-// Set target page for link instance
-
-link->set_TargetPageNumber(2);
-
-
-// Set TextFragment hyperlink
-
-text->set_Hyperlink(link);
-
-
-// Add text to paragraphs collection of Page
-
-page->get_Paragraphs()->Add(text);
-
-
-// Create new TextFragment instance
-
-text = new TextFragment(u"رابط اختبار رقم الصفحة إلى الصفحة 1");
-
-
-// TextFragment should be added over new page
-
-text->set_IsInNewPage(true);
-
-
-// Create another local hyperlink instance
-
-link = new LocalHyperlink();
-
-
-// Set Target page for second hyperlink
-
-link->set_TargetPageNumber(1);
-
-
-// Set link for second TextFragment
-
-text->set_Hyperlink(link);
-
-
-// Add text to paragraphs collection of page object
-
-page->get_Paragraphs()->Add(text);
-
-
-// Save updated document
-
-document->Save(_dataDir + u"CreateLocalHyperlink_out.pdf");
-}
-```
-## الحصول على وجهة الرابط التشعبي في PDF (URL)
-
-يتم تمثيل الروابط كملاحظات توضيحية في ملف PDF ويمكن إضافتها أو تحديثها أو حذفها. Aspose.PDF for C++ يدعم أيضًا الحصول على الوجهة (URL) للرابط التشعبي في ملف PDF.
-
-للحصول على URL الرابط:
-
-1. إنشاء كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. الحصول على [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) التي تريد استخراج الروابط منها.
-1. استخدام فئة [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) لاستخراج جميع كائنات [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation) من الصفحة المحددة.
-1. تمرير كائن [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) إلى طريقة Accept لكائن [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page). احصل على جميع تعليقات الرابط المحددة في كائن IList باستخدام خاصية Selected لكائن [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/).
-1. أخيرًا، استخراج Action الخاص بـ LinkAnnotation كـ GoToURIAction.
-
-يوضح مقتطف الشيفرة التالي كيفية الحصول على وجهات الارتباط التشعبي (URL) من ملف PDF.
-
-```cpp
-void GetPDFHyperlinkDestination() {
-
-String _dataDir("C:\\Samples\\");
-
-
-auto document = new Document(_dataDir + u"Aspose-app-list.pdf");
-
-// Extract actions
-
-auto page = document->get_Pages()->idx_get(1);
-
-
-auto selector = MakeObject<Aspose::Pdf::Annotations::AnnotationSelector>(
-
-
-MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, Rectangle::get_Trivial()));
-
-page->Accept(selector);
-
-
-auto list = selector->get_Selected();
-
-// Iterate through individual item inside list
-
-if (list->get_Count() == 0)
-
-
-Console::WriteLine(u"No Hyperlinks found...");
-
-else {
-
-
-// Loop through all the bookmarks
-
-
-for (auto annot : list) {
-
-
-
-auto la = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(annot);
-
-
-
-if (la != nullptr) {
-
-
-
-
-auto action = System::DynamicCast<Aspose::Pdf::Annotations::GoToURIAction>(la->get_Action());
-
-
-
-
-// Print the destination URL
-
-
-
-
-Console::WriteLine(u"Destination: " + action->get_URI());
-
-
-
-}
-
-
-}
-
-} // end else
-}
-```
-## الحصول على نص الارتباط التشعبي
-
-يتكون الارتباط التشعبي من جزئين: النص الذي يظهر في المستند، وعنوان URL الوجهة. في بعض الحالات، يكون النص هو ما نحتاجه بدلاً من عنوان URL.
-
-يتم تمثيل النص والتعليقات التوضيحية/الإجراءات في ملف PDF بواسطة كيانات مختلفة. النص الموجود على الصفحة هو مجرد مجموعة من الكلمات والأحرف، بينما تضيف التعليقات التوضيحية بعض التفاعلية مثل تلك الموجودة في الارتباط التشعبي.
-
-للعثور على محتوى URL، تحتاج إلى العمل مع كل من التعليقات التوضيحية والنص. كائن [Annotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation) لا يحتوي على النص بحد ذاته ولكنه يقع تحت النص في الصفحة. لذا للحصول على النص، تقدم التعليقات التوضيحية حدود URL، بينما يعطي كائن النص محتويات URL. يرجى الاطلاع على مقتطف الشيفرة التالي.
-
-```cpp
-  void GetHyperlinkText() {
-
-String _dataDir("C:\\Samples\\");
-
-auto document = MakeObject<Document>(_dataDir + u"aspose-app-list.pdf");
-
-// Extract actions
-
-auto page = document->get_Pages()->idx_get(1);
-
-
-for (auto annot : page->get_Annotations()) {
-
-
-auto la = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(annot);
-
-
-if (la != nullptr) {
-
-
-
-// Print the URL of each Link Annotation
-
-
-
-auto action = System::DynamicCast<Aspose::Pdf::Annotations::GoToURIAction>(la->get_Action());
-
-
-
-Console::WriteLine(u"URI: " + action->get_URI());
-
-
-
-
-auto absorber = MakeObject<TextAbsorber>();
-
-
-
-absorber->get_TextSearchOptions()->set_LimitToPageBounds(true);
-
-
-
-absorber->get_TextSearchOptions()->set_Rectangle(annot->get_Rect());
-
-
-
-page->Accept(absorber);
-
-
-
-String extractedText = absorber->get_Text();
-
-
-
-// Print the text associated with hyperlink
-
-
-
-Console::WriteLine(extractedText);
-
-
-}
-
-}
-}
-```
-
-## إزالة إجراء فتح المستند من ملف PDF
-
-[كيفية تحديد صفحة PDF عند عرض المستند](#how-to-specify-pdf-page-when-viewing-document) يشرح كيفية إرشاد المستند ليفتح على صفحة مختلفة عن الأولى. عند تجميع عدة مستندات، وإذا كان لأحدها أو أكثر إجراء GoTo محدد، فمن المحتمل أنك ترغب في إزالته. على سبيل المثال، عند دمج مستندين وكان للثاني إجراء GoTo يأخذك إلى الصفحة الثانية، فإن المستند الناتج سيفتح على الصفحة الثانية من المستند الثاني بدلاً من الصفحة الأولى من المستند المُدمج. لتجنب هذا السلوك، قم بإزالة أمر فتح الإجراء.
-
-لإزالة إجراء فتح:
-
-1. قم بتعيين خاصية [OpenAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a24b876bb6bee957feac48ac8031dc28e) لكائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) إلى null.
-1. احفظ ملف PDF المحدث باستخدام طريقة Save الخاصة بكائن Document.
-
-يوضح مقتطف الشيفرة التالي كيفية إزالة إجراء فتح المستند من ملف PDF.
-
-```cpp
-void RemoveDocumentOpenActionFromPDFFile()
+void AddLaunchActions(System::String inputFile, System::String outputFile)
 {
+    auto document = MakeObject<Document>(inputFile);
+    document->set_OpenAction(MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/open');"));
+    document->get_Actions()->set_BeforeSaving(
+    MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/save');"));
+    document->get_Actions()->set_BeforePrinting(
+    MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/print');"));
 
-String _dataDir("C:\\Samples\\");
-
-// فتح المستند
-
-auto document = new Document(_dataDir + u"RemoveOpenAction.pdf");
-
-// إزالة إجراء فتح المستند
-
-document->set_OpenAction(nullptr);
-
-
-// حفظ المستند المحدث
-
-document->Save(_dataDir + u"RemoveOpenAction_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## كيفية تحديد صفحة PDF عند عرض المستند {#how-to-specify-pdf-page-when-viewing-document}
+## إضافة إجراءات فتح وإغلاق الصفحة
 
-عند عرض ملفات PDF في عارض PDF مثل Adobe Reader، تفتح الملفات عادةً في الصفحة الأولى. ومع ذلك، من الممكن ضبط الملف ليفتح في صفحة مختلفة.
+يتطلب ما لا يقل عن ثلاث صفحات وتكوين الإجراءات على الصفحة 3. فتح تلك الصفحة يستخدم GoToAction مع وجهة XYZ؛ إغلاقها يستدعي عنوان URL محلي عبر JavaScript.
 
-تسمح لك فئة 'XYZExplicitDestination' بتحديد صفحة في ملف PDF التي ترغب في فتحها. عند تمرير قيمة كائن GoToAction إلى خاصية OpenAction لفئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)، يفتح المستند في الصفحة المحددة مقابل كائن XYZExplicitDestination. يوضح مقتطف الشيفرة التالي كيفية تحديد صفحة كإجراء فتح المستند.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. تحقق من [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) احسب وأرجع إذا كان أقل من ثلاثة.
+1. حدد الصفحة 3 وأنشئ a [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) مع [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/) عند التكبير 1.
+1. عيّن OnOpen و OnClose عبر [PageActionCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void HowToSpecifyPDFPageWhenViewingDocument()
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DocumentActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/JavascriptAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/XYZExplicitDestination.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageActionCollection.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void AddPageActions(System::String inputFile, System::String outputFile)
 {
+    auto document = MakeObject<Document>(inputFile);
+    if (document->get_Pages()->get_Count() < 3) {
+        std::cout << "Error: The document does not have at least 3 pages." << std::endl;
+        return;
+    }
 
-String _dataDir("C:\\Samples\\");
+    auto page = document->get_Pages()->idx_get(3);
+    auto action = MakeObject<GoToAction>(page);
+    action->set_Destination(MakeObject<XYZExplicitDestination>(page, 0, page->get_PageInfo()->get_Height(), 1));
+    page->get_Actions()->set_OnOpen(action);
+    page->get_Actions()->set_OnClose(
+    MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/page/3');"));
 
-// تحميل ملف PDF
+    document->Save(outputFile);
+}
+```
 
-auto document = new Document(_dataDir + u"SpecifyPageWhenViewing.pdf");
+## إزالة إجراءات الصفحة
 
-// الحصول على مثيل الصفحة الثانية من المستند
+قم بإزالة الإجراءات المرفقة بالصفحة 3. إذا كان PDF يحتوي على أقل من ثلاث صفحات، اطبع رسالة وعُد دون الحفظ.
 
-auto page2 = document->get_Pages()->idx_get(2);
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. تحقق من [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) عدد.
+1. حدد الصفحة 3 واتصل [PageActionCollection::RemoveActions()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/removeactions/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-// إنشاء المتغير لضبط عامل التكبير للصفحة المستهدفة
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DocumentActionCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageActionCollection.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-double zoom = 1;
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-// إنشاء مثيل GoToAction
+void RemovePageActions(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    if (document->get_Pages()->get_Count() < 3) {
+        std::cout << "Error: The document does not have at least 3 pages." << std::endl;
+        return;
+    }
 
-auto action = MakeObject<Aspose::Pdf::Annotations::GoToAction>(page2);
+    auto page = document->get_Pages()->idx_get(3);
+    page->get_Actions()->RemoveActions();
 
-// الانتقال إلى الصفحة 2
+    document->Save(outputFile);
+}
+```
 
-action->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(page2, 0, page2->get_Rect()->get_Height(), zoom));
+## إضافة أزرار تنقل الصفحات
 
-// ضبط إجراء فتح المستند
+أضف أزرار "الصفحة الأولى"، "الصفحة السابقة"، "الصفحة التالية"، و"الصفحة الأخيرة" إلى كل صفحة. تكون أزرار "الصفحة الأولى" و"الصفحة السابقة" للقراءة فقط في الصفحة الأولى؛ وتكون أزرار "الصفحة التالية" و"الصفحة الأخيرة" للقراءة فقط في الصفحة الأخيرة.
 
-document->set_OpenAction(action);
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مرّ على المستند [Pages](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_pages/).
+1. أنشئ أربعة [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) الكائنات على كل صفحة وتكوين تسمياتهم ومظهرهم.
+1. عيّن ReadOnly على حدود المستند عبر [Field](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/field/) الخصائص.
+1. عيّن [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) الكائنات المقابلة [PredefinedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/predefinedaction/) القيم.
+1. أضف الحقول باستخدام [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-// حفظ المستند المحدث
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/NamedAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/PredefinedAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
 
-document->Save(_dataDir + u"goto2page_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddNavigationButtons(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    int totalPages = document->get_Pages()->get_Count();
+
+    for (const auto& page : document->get_Pages()) {
+        auto firstPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(10, 10, 110, 40, true));
+        firstPageButton->set_PartialName(u"First Page");
+        firstPageButton->set_Value(u"First Page");
+        firstPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        firstPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        firstPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == 1);
+        firstPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::FirstPage));
+        document->get_Form()->Add(System::StaticCast<Field>(firstPageButton));
+
+        auto previousPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(120, 10, 220, 40, true));
+        previousPageButton->set_PartialName(u"Previous Page");
+        previousPageButton->set_Value(u"Previous Page");
+        previousPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        previousPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        previousPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == 1);
+        previousPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::PrevPage));
+        document->get_Form()->Add(System::StaticCast<Field>(previousPageButton));
+
+        auto nextPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(230, 10, 330, 40, true));
+        nextPageButton->set_PartialName(u"Next Page");
+        nextPageButton->set_Value(u"Next Page");
+        nextPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        nextPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        nextPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == totalPages);
+        nextPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::NextPage));
+        document->get_Form()->Add(System::StaticCast<Field>(nextPageButton));
+
+        auto lastPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(340, 10, 440, 40, true));
+        lastPageButton->set_PartialName(u"Last Page");
+        lastPageButton->set_Value(u"Last Page");
+        lastPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        lastPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        lastPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == totalPages);
+        lastPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::LastPage));
+        document->get_Form()->Add(System::StaticCast<Field>(lastPageButton));
+    }
+
+    document->Save(outputFile);
+}
+```
+
+## إضافة زر طباعة
+
+إنشاء زر طباعة على الصفحة 1 بحد وحدة واحدة وإجراء مسمى File_Print.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) في الصفحة 1.
+1. عيّن [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) مع File_Print إلى حدث تحرير زر الفأرة.
+1. اضبط [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/) وأضف الحقل من خلال [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/NamedAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/PredefinedAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddNamedActionPrint(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+
+    auto rect = MakeObject<Rectangle>(10, 10, 100, 40, true);
+    auto printButton = MakeObject<ButtonField>(page, rect);
+    printButton->set_PartialName(u"printButton");
+    printButton->set_Value(u"Print");
+    printButton->get_Actions()->set_OnReleaseMouseBtn(
+    MakeObject<NamedAction>(PredefinedAction::File_Print));
+
+    auto border = MakeObject<Border>(printButton);
+    border->set_Width(1);
+    printButton->set_Border(border);
+
+    document->get_Form()->Add(printButton, 1);
+    document->Save(outputFile);
+}
+```
+
+## إضافة زرًا لإخفاء مربعات الاختيار
+
+قم بجمع حقول مربعات الاختيار وإنشاء زر إخفاء مربعات الاختيار في الصفحة 1. يستخدم الزر HideAction، رغم أن اسم الدالة المصدر يتضمن NamedAction.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. اجمع الـ [CheckboxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/checkboxfield/) كائنات من النموذج.
+1. أنشئ [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) في الصفحة 1.
+1. عيّن [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/) استهداف التعليقات المجمعة التي تم تعيين علم الإخفاء لها إلى true.
+1. أضف الزر مع [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/collections/list.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/CheckboxField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/HideAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddNamedActionHide(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto checkboxes = MakeObject<System::Collections::Generic::List<SharedPtr<Annotation>>>();
+    for (const auto& field : document->get_Form()) {
+        if (System::ExplicitCast<CheckboxField>(field)) {
+            checkboxes->Add(System::ExplicitCast<WidgetAnnotation>(field));
+        }
+    }
+
+    auto rect = MakeObject<Rectangle>(10, 410, 140, 440, true);
+    auto hideButton = MakeObject<ButtonField>(document->get_Pages()->idx_get(1), rect);
+    hideButton->set_PartialName(u"HideButton");
+    hideButton->set_Value(u"Hide Checkboxes");
+	auto checkboxArray = checkboxes->ToArray();
+	auto hideAction = MakeObject<HideAction>(checkboxArray, true);
+    hideButton->get_Actions()->set_OnReleaseMouseBtn(hideAction);
+
+    document->get_Form()->Add(hideButton, 1);
+    document->Save(outputFile);
+}
+```
+
+## إضافة زر إرسال النموذج
+
+إضافة زر إرسال مستهدف http://localhost:3000/submit. الإجراء يجمع بين علمي ExportFormat و SubmitCoordinates. إنشاء هذا PDF لا يرسل أي بيانات.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [SubmitFormAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/submitformaction/).
+1. اضبط عنوان URL [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/) وقم بتعيينه للإجراء.
+1. عيّن العلامات على [SubmitFormAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/submitformaction/).
+1. أنشئ [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/), قم بتعيين الإجراء إلى حدث الإصدار الخاص به، وسجله باستخدام [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/FileSpecification.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/SubmitFormAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddSubmitAction(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto submitAction = MakeObject<SubmitFormAction>();
+    auto submitUrl = MakeObject<FileSpecification>();
+    submitUrl->set_FileSystem(u"URL");
+    submitUrl->set_Name(u"http://localhost:8080/submit");
+    submitAction->set_Url(submitUrl);
+    submitAction->set_Flags(SubmitFormAction::ExportFormat | SubmitFormAction::SubmitCoordinates);
+
+    auto rect = MakeObject<Rectangle>(10, 10, 100, 40, true);
+    auto submitButton = MakeObject<ButtonField>(document->get_Pages()->idx_get(1), rect);
+    submitButton->set_PartialName(u"SubmitButton");
+    submitButton->set_Value(u"Submit");
+    submitButton->get_Actions()->set_OnReleaseMouseBtn(submitAction);
+
+    document->get_Form()->Add(submitButton, 1);
+    document->Save(outputFile);
 }
 ```

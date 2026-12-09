@@ -1,567 +1,886 @@
 ---
-title: إنشاء أو إضافة جدول في PDF
-linktitle: إنشاء أو إضافة جدول
+title: إضافة جداول إلى PDF باستخدام C++
+linktitle: إضافة جداول
 type: docs
 weight: 10
-url: /ar/cpp/add-table-in-existing-pdf-document/
-description: Aspose.PDF for C++ هي مكتبة تُستخدم لإنشاء وقراءة وتحرير الجداول في PDF. باستخدام هذه المكتبة، يمكنك تقسيم جدول على صفحة PDF باستخدام C++.
-lastmod: "2021-11-11"
+url: /ar/cpp/adding-tables/
+description: إنشاء جداول PDF مع امتدادات الخلايا، والصور، والحدود، والمسافات الداخلية، وتكرار رؤوس الجداول في C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: إنشاء وتنسيق جداول PDF في C++
+Abstract: أنشئ جداولًا بخلايا منسقة، وصور، وقطع LaTeX. تحكم في حجم الأعمدة، وفواصل الصفحات، والصفوف أو الأعمدة المتكررة.
 ---
 
-## إنشاء جدول باستخدام C++
+## إنشاء جداول أساسية
 
-الجداول مهمة عند العمل مع مستندات PDF. فهي توفر ميزات رائعة لعرض المعلومات بطريقة منظمة.
+### إنشاء جدول
 
-الجداول في مستند PDF تنظم البيانات في صفوف وأعمدة بطريقة منظمة. يتيح لك Aspose.PDF for C++ API إضافة الجداول إلى مستند PDF، وإضافة الصفوف والأعمدة إليه في تطبيقات C++ الخاصة بك. تُستخدم فئة [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table/) لإضافة جدول إلى المستند. يمكن اتباع الخطوات التالية لإضافة جدول إلى مستند PDF باستخدام C++.
+ملف PDF المُولَّد يحتوي على جدول من ثلاث أعمدة يتضمن عشرة صفوف من نص عينة.
 
-### إضافة جدول في مستند PDF موجود
-
-لإضافة جدول إلى ملف PDF موجود باستخدام Aspose.PDF for C++، اتبع الخطوات التالية:
-
-
-1. تحميل الملف المصدر.
-1. تهيئة جدول وتعيين أعمدته وصفوفه.
-1. ضبط إعدادات الجدول (قمنا بتعيين الحدود).
-1. ملء الجدول.
-1. إضافة الجدول إلى صفحة.
-1. حفظ الملف.
-
-توضح مقتطفات الشيفرة التالية كيفية إضافة نص في ملف PDF موجود.
-
->العناوين
+1. أنشئ [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), أضف صفحة، وأنشئ [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/).
+2. استخدم [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) لضبط حدود رمادية فاتحة للجدول وخلاياه.
+3. أضف 10 صفوف مع ثلاث خلايا نصية لكل منها عبر [`Rows`](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) و [`Cells`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/).
+4. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
 
 ```cpp
-#include <system/date_time.h>
-#include <system/io/file.h>
-#include <system/console.h>
-#include <data/data_table.h>
-#include <data/data_column_collection.h>
-#include <system/type_info.h>
-
+#include <Aspose.PDF.Cpp/Color.h>
 #include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
-#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
-#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
-#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
-#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
-#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
-#include <Aspose.PDF.Cpp/Generator/GraphInfo.h>
-#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
-#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
-#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
-#include <Aspose.PDF.Cpp/Generator/Image.h>
-#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
-
-#include <Aspose.PDF.Cpp/Text/TextFragment.h>
-
-#include <Aspose.PDF.Cpp/Color.h>
-
-#include <Aspose.PDF.Cpp/Table/Table.h>
-#include <Aspose.PDF.Cpp/Table/Row.h>
-#include <Aspose.PDF.Cpp/Table/Rows.h>
 #include <Aspose.PDF.Cpp/Table/Cell.h>
 #include <Aspose.PDF.Cpp/Table/Cells.h>
-```
-```
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
->عينة
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
 
-void AddingTableInExistingPDFDocument() {
-    
-    String _dataDir("C:\\Samples\\");
-    
-    // تحميل مستند PDF المصدر
-    auto document = MakeObject<Document>(_dataDir + u"AddTable.pdf");
-    
-    // تهيئة مثيل جديد للجدول
+void CreateTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    
-    // تعيين لون حدود الجدول كـ LightGray
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-    // تعيين الحدود لخلايا الجدول
-    table->set_DefaultCellBorder (MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-
-    // إنشاء حلقة لإضافة 10 صفوف
-    for (int row_count = 1; row_count < 10; row_count++)
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    for (int rowCount = 0; rowCount < 10; rowCount++)
     {
-        // إضافة صف إلى الجدول
         auto row = table->get_Rows()->Add();
-        // إضافة خلايا الجدول
-        row->get_Cells()->Add(String::Format(u"عمود ({0}, 1)", row_count));
-        row->get_Cells()->Add(String::Format(u"عمود ({0}, 2)", row_count));
-        row->get_Cells()->Add(String::Format(u"عمود ({0}, 3)", row_count));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-
-    // إضافة كائن الجدول إلى الصفحة الأولى من المستند المدخل
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    
-    // حفظ المستند المحدث الذي يحتوي على كائن الجدول
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-### دمج الأعمدة والصفوف في الجداول
+### إضافة صورة إلى خلية جدول
 
-يقدم Aspose.PDF for C++ خاصية [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) لدمج الأعمدة في الجدول وخاصية [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) لدمج الصفوف.
+جدول من عمودين يعرض مسار ملف المصدر إلى جانب معاينة صورة بحجم 50×50 نقطة.
 
-نستخدم خاصية [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) أو [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) على كائن [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell) الذي ينشئ خلية الجدول. بعد تطبيق الخصائص المطلوبة يمكن إضافة الخلية التي تم إنشاؤها إلى الجدول.
+1. أنشئ عمودين [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) وأضف صفًا.
+2. ضع مسار صورة الإدخال في الخلية الأولى كـ [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+3. حمّل الملف إلى [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/), اضبط عرضه وارتفاعه إلى 50 نقطة، وأضفه إلى فقرات الخلية الثانية.
+4. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
 
 ```cpp
-void AddTable_RowColSpan()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
 
-    // Load source PDF document
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add();
-
-    // Initializes a new instance of the Table
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // Set the table border color as LightGray
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Color::get_Black()));
-        // Set the border for table cells
-    table->set_DefaultCellBorder(
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, .5f, 
-            Color::get_Black()));
-    
+    table->set_ColumnWidths(u"200 100");
 
-    // Add 1st row to table
+    auto row = table->get_Rows()->Add();
+    row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(inputFile));
+    auto image = MakeObject<Image>();
+    image->set_File(inputFile);
+    image->set_FixWidth(50);
+    image->set_FixHeight(50);
+    row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+
+}
+```
+
+### إضافة صور SVG إلى جدول
+
+قم بإنشاء كتالوج SVG في ملف PDF عن طريق إعطاء كل ملف صفه الخاص مع المسار ومعاينة.
+
+1. مرّر الدليل الذي يحتوي على ملفات SVG الثلاثة المُسماة كمسار الإدخال.
+2. أنشئ عمودين [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) وأضف صفًا لكل ملف.
+3. أضف مسار الملف إلى الخلية الأولى و [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) مع الـ `Svg` نوع الملف والأبعاد الثابتة إلى الخلية الثانية.
+4. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <system/io/path.h>
+#include <vector>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddSvgImage(String inputFile, String outputFile)
+{
+    std::vector<String> imageFiles;
+    for (const auto &name : {u"genetic-algorithm-svgrepo-com.svg", u"genetic-research-svgrepo-com.svg",
+                             u"gene-structure-svgrepo-com.svg"})
+        imageFiles.push_back(System::IO::Path::Combine(inputFile, name));
+
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(u"200 100");
+    for (const auto &imageFile : imageFiles)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(imageFile));
+        auto image = MakeObject<Image>();
+        image->set_FileType(ImageFileType::Svg);
+        image->set_File(imageFile);
+        image->set_FixWidth(50);
+        image->set_FixHeight(50);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### مد الصفوف والأعمدة
+
+خلية واحدة تمتد عبر عمودين، والأخرى تمتد عبر صفين، لتظهر الطريقتين لدمج الخلايا.
+
+1. أنشئ [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) مع خمسة صفوف وتخطيط بأربع أعمدة.
+2. استخدم [`Cell::set_ColSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_colspan/) لتمتد عبر عمودين في الصف الثاني.
+3. استخدم [`Cell::set_RowSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_rowspan/) لتغطية الصف الرابع والخامس وتخطي العمود المشغول عند ملء الصف الخامس.
+4. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRowspanOrColspan(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+
     auto row1 = table->get_Rows()->Add();
     for (int cellCount = 1; cellCount < 5; cellCount++)
     {
-        // Add table cells
-        row1->get_Cells()->Add(String::Format(u"اختبار 1 {0}", cellCount));
+        row1->get_Cells()->Add(String(u"Test 1") + String::Format(u"{0}", cellCount));
     }
 
-    // Add 2nd row to table
     auto row2 = table->get_Rows()->Add();
-    row2->get_Cells()->Add(u"اختبار 2 1");
-    auto cell = row2->get_Cells()->Add(u"اختبار 2 2");
+    row2->get_Cells()->Add(u"Test 2 1");
+    auto cell = row2->get_Cells()->Add(u"Test 2 2");
     cell->set_ColSpan(2);
-    row2->get_Cells()->Add(u"اختبار 2 4");
+    row2->get_Cells()->Add(u"Test 2 4");
 
-    // Add 3rd row to table
     auto row3 = table->get_Rows()->Add();
-    row3->get_Cells()->Add(u"اختبار 3 1");
-    row3->get_Cells()->Add(u"اختبار 3 2");
-    row3->get_Cells()->Add(u"اختبار 3 3");
-    row3->get_Cells()->Add(u"اختبار 3 4");
+    row3->get_Cells()->Add(u"Test 3 1");
+    row3->get_Cells()->Add(u"Test 3 2");
+    row3->get_Cells()->Add(u"Test 3 3");
+    row3->get_Cells()->Add(u"Test 3 4");
 
-    // Add 4th row to table
     auto row4 = table->get_Rows()->Add();
-    row4->get_Cells()->Add(u"اختبار 4 1");
-    cell = row4->get_Cells()->Add(u"اختبار 4 2");
-    cell->set_RowSpan (2);
-    row4->get_Cells()->Add(u"اختبار 4 3");
-    row4->get_Cells()->Add(u"اختبار 4 4");
+    row4->get_Cells()->Add(u"Test 4 1");
+    cell = row4->get_Cells()->Add(u"Test 4 2");
+    cell->set_RowSpan(2);
+    row4->get_Cells()->Add(u"Test 4 3");
+    row4->get_Cells()->Add(u"Test 4 4");
 
-
-    // Add 5th row to table
     auto row5 = table->get_Rows()->Add();
-    row5->get_Cells()->Add(u"اختبار 5 1");
-    row5->get_Cells()->Add(u"اختبار 5 3");
-    row5->get_Cells()->Add(u"اختبار 5 4");
+    row5->get_Cells()->Add(u"Test 5 1");
+    row5->get_Cells()->Add(u"Test 5 3");
+    row5->get_Cells()->Add(u"Test 5 4");
 
-    // Add table object to first page of input document
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-
-    // Save updated document containing table object
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-نتيجة تنفيذ الشيفرة أدناه هي الجدول الموضح في الصورة التالية:
+### تطبيق حدود على الجداول والخلايا
 
-![عرض توضيحي لـ ColSpan وRowSpan](colspan_rowspan.png)
+حد خارجي أكثر سمكًا يحيط بشبكة الخلايا، وتعرض خلية واحدة نصها مع تعطيل الالتفاف.
 
-## العمل مع الحدود والهوامش والحشوات
-
-لاحظ أنه يدعم أيضًا وظيفة تعيين الحدود، الهوامش وحشوات الخلايا للجدول، دعونا نفهم أولاً مفهوم الحدود، الهوامش والحشوات، والتي يتم تقديمها في الرسم البياني أدناه:
-
-![الحدود، الهوامش والحشوات](set-border-style-margins-and-padding-of-table_1.png)
-
-تحقق من الرسم بالتفصيل. يظهر أن حدود الجدول، الصفوف، والخلايا تتداخل. باستخدام Aspose.PDF for C++ يمكن أن يحتوي الجدول على هوامش ويمكن تقليص الخلايا. لتعيين هوامش الخلية، يجب علينا تعيين حشوة الخلية.
-
-## الحدود
-
-لتعيين حدود كائنات [الجدول](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table)، [الصف](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.row) و[الخلية](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell)، استخدم خصائص Table.Border، Row.Border وCell.Border. حدود الخلايا يمكن تعيينها أيضًا باستخدام خاصية [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) أو خاصية DefaultCellBorder لفئة Row. جميع الخصائص المتعلقة بالحدود التي تم مناقشتها أعلاه يتم تعيينها على مثيل لفئة Row، والتي يتم إنشاؤها عن طريق استدعاء المُنشئ الخاص بها. تحتوي فئة Row على العديد من التحميلات الزائدة التي تأخذ تقريبًا جميع المعلمات المطلوبة لتخصيص الحدود.
-
-## الهوامش أو الحشو
-
-يمكن إدارة حشو الخلايا باستخدام خاصية [DefaultCellPadding](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#ac64196de6dfed7550c3278892ed9dbe0) لفئة Table. جميع الخصائص المتعلقة بالحشو يتم تعيينها إلى مثيل لفئة [MarginInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.margin_info/) التي تأخذ معلومات حول المعلمات `Left`، `Right`، `Top` و `Bottom` لإنشاء هوامش مخصصة.
-
-![الهامش والحدود في جدول PDF](margin-border.png)
+1. أنشئ عمود ثلاثي [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) وأضفه إلى الصفحة.
+2. استخدم [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) لتعيين حد خارجي بسُمك نقطة واحدة وحدف خلية افتراضي بسُمك 0.1 نقطة.
+3. عيّن حشو الخلية الافتراضي باستخدام [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), ملء صفين، وتعطيل التفاف النص في الخلية الثالثة من الصف الأول [`Cell`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/).
+4. احفظ [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) إلى ملف PDF الناتج.
 
 ```cpp
-void AddTable_MergingPadding() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // إنشاء كائن الوثيقة عن طريق استدعاء منشئها الفارغ
+void AddBorders(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // إنشاء كائن الجدول
-    auto tab1 = MakeObject<Table>();
-    // إضافة الجدول في مجموعة الفقرات للقسم المطلوب
-    page->get_Paragraphs()->Add(tab1);
-    // تعيين عرض الأعمدة للجدول
-    tab1->set_ColumnWidths (u"50 50 50");
-    // تعيين الحدود الافتراضية للخلية باستخدام كائن BorderInfo
-    tab1->set_DefaultCellBorder (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 0.1F));
-    // تعيين حدود الجدول باستخدام كائن BorderInfo مخصص آخر
-    tab1->set_Border (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // إنشاء كائن MarginInfo وتعيين الهوامش اليسرى، السفلى، اليمنى والعليا له
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top (5.0f);
-    margin->set_Left (5.0f);
-    margin->set_Right (5.0f);
-    margin->set_Bottom (5.0f);
-
-    // تعيين الحشو الافتراضي للخلية إلى كائن MarginInfo
-    tab1->set_DefaultCellPadding (margin);
-    // إنشاء الصفوف في الجدول ثم الخلايا في الصفوف
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add();
-
-    auto mytext = MakeObject<Aspose::Pdf::Text::TextFragment>(u"col3 with large text string");
-        
-    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(mytext);
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
     row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
-    
 
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // حفظ ملف Pdf
-    document->Save(_dataDir + u"MarginsOrPadding_out.pdf");
+    document->Save(outputFile);
 }
 ```
-لإنشاء جدول بزوايا مستديرة، استخدم فئة [BorderInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info) القيمة [RoundedBorderRadius](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info#a6a2bed69dd034fba9ce439dcbe1fd3de) وقم بتعيين نمط زاوية الجدول إلى مستدير.
+
+## تخطيط الجدول وتحديد الحجم
+
+### ضبط هوامش الجدول وتعبئة الخلايا
+
+تتحكم هوامش الجدول في المسافة حول الجدول، بينما يحدد حشو الخلية المسافة بين حدود الخلية ومحتوياتها.
+
+1. أنشئ عمود ثلاثي [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) مع حدود خارجية وحدود الخلايا.
+2. استخدم [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/) لتعيين هامش الجدول الخارجي وحشو الخلية الافتراضي بشكل مستقل.
+3. املأ صفين، عطل الالتفاف في الخلية الثالثة للصف الأول، واحفظ ملف PDF.
 
 ```cpp
-void AddTable_RoundedBorderRadius()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddMarginsOrPadding(String inputFile, String outputFile)
 {
-    // مسار دليل المستندات.
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 10, 5, 15));
+    table->set_Margin(MakeObject<MarginInfo>(3, 3, 3, 3));
 
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
+    auto row1 = table->get_Rows()->Add();
+    row1->get_Cells()->Add(u"col1");
+    row1->get_Cells()->Add(u"col2");
+    row1->get_Cells()->Add();
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
+    row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
 
-    auto graph = MakeObject<GraphInfo>();
-    graph->set_Color(Color::get_Red());
-    // إنشاء كائن BorderInfo فارغ
-    auto bInfo = MakeObject<BorderInfo>(BorderSide::All, graph);
-
-    // تعيين الحدود كحد مستدير حيث نصف القطر المستدير هو 15
-    bInfo->set_RoundedBorderRadius(15);
-    // تعيين نمط زاوية الجدول كمستدير.
-    tab1->set_CornerStyle (Aspose::Pdf::BorderCornerStyle::Round);
-    // تعيين معلومات حدود الجدول
-    tab1->set_Border(bInfo);
+    auto row2 = table->get_Rows()->Add();
+    row2->get_Cells()->Add(u"item1");
+    row2->get_Cells()->Add(u"item2");
+    row2->get_Cells()->Add(u"item3");
+    document->Save(outputFile);
 }
 ```
 
-### خاصية AutoFitToWindow في تعداد ColumnAdjustmentType
+### ملاءمة الأعمدة للعرض المتاح
+
+يضبط حجم الأعمدة التلقائي جدول الأعمدة الثلاثة ليتناسب مع عرض الصفحة المتاح.
+
+1. أضف ثلاثة أعمدة [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) إلى صفحة وتحديد عرض الأعمدة الأولية.
+2. اضبط [`ColumnAdjustment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/columnadjustment/) الوضع إلى `AutoFitToWindow`.
+3. اضبط الحدود والمسافات الداخلية، واملأ صفين، واحفظ ملف PDF.
 
 ```cpp
-void AddTable_AutoFitToWindow() {
-    
-    // المسار إلى دليل المستندات.
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // إنشاء كائن Pdf عن طريق استدعاء المنشئ الفارغ
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AutoFit(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToWindow);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // إنشاء القسم في كائن Pdf
-    auto sec1 = document->get_Pages()->Add();
-
-    // إنشاء كائن الجدول
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
-    // إضافة الجدول في مجموعة الفقرات للقسم المطلوب
-    sec1->get_Paragraphs()->Add(tab1);
-
-    // تعيين عرض الأعمدة في الجدول
-    tab1->set_ColumnWidths (u"50 50 50");
-    tab1->set_ColumnAdjustment (ColumnAdjustment::AutoFitToWindow);
-
-    // تعيين حدود الخلية الافتراضية باستخدام كائن BorderInfo
-    tab1->set_DefaultCellBorder(MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 0.1F));
-
-    // تعيين حدود الجدول باستخدام كائن BorderInfo مخصص آخر
-    tab1->set_Border (MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // إنشاء كائن MarginInfo وتعيين الهوامش اليسرى والسفلية واليمنى والعلوية
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top(5.0f);
-    margin->set_Left(5.0f);
-    margin->set_Right(5.0f);
-    margin->set_Bottom(5.0f);
-
-    // تعيين حشو الخلية الافتراضي إلى كائن MarginInfo
-    tab1->set_DefaultCellPadding(margin);
-
-    // إنشاء صفوف في الجدول ثم خلايا في الصفوف
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add(u"col3");
-
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // حفظ المستند المحدث الذي يحتوي على كائن الجدول
-    document->Save(_dataDir + u"AutoFitToWindow_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### الحصول على عرض الجدول
+### دمج العناوين المدمجة مع الأعمدة المتكررة
 
-هناك مهام تحتاج فيها إلى الحصول ديناميكيًا على عرض الجدول. تحتوي فئة [Aspose.PDF.Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) على طريقة [GetWidth] (https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#a3361cc8d4af87eec2e3da616c474ac1c) لهذا الغرض. على سبيل المثال، لم تقم بتعيين عرض أعمدة الجدول بشكل صريح، ولم تقم بتعيين [ColumnAdjustment] (https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#afc01382935026dd569c96d77d09dc3a4) إلى AutoFitToContent. في هذه الحالة، يمكنك الحصول على عرض الجدول التالي.
+الخلايا العنوانية الملونة تمتد عبر عدة أعمدة في جدول عريض حيث يتم تكرار العمودين الأولين عند الانقسام.
 
-```cpp
-void GetTableWidth() {
-    // إنشاء مستند جديد
-    auto document = MakeObject<Document>();
-    
-    // إضافة صفحة في المستند
-    auto page = document->get_Pages()->Add();
-
-    // تهيئة جدول جديد
-    auto table = MakeObject<Table>();
-    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
-    
-    // إضافة صف في الجدول
-    auto row = table->get_Rows()->Add();
-
-    // إضافة خلية في الجدول
-    auto cell = row->get_Cells()->Add(u"Cell 1 text");
-    cell = row->get_Cells()->Add(u"Cell 2 text");
-    // الحصول على عرض الجدول
-    Console::WriteLine(table->GetWidth());
-}
-```
-
-## إضافة صورة SVG إلى خلية جدول
-
-يسمح Aspose.PDF لـ C++ بإضافة خلايا الجدول إلى ملف PDF. عند إنشاء جدول، يمكنك إضافة نص أو صور إلى الخلايا. بالإضافة إلى ذلك، يوفر الـ API ميزة لتحويل ملفات SVG إلى PDF. باستخدام مزيج من هذه الوظائف، من الممكن تحميل صورة SVG وإضافتها إلى خلية جدول.
-
-يُظهر المقتطف البرمجي التالي الخطوات اللازمة لإنشاء جدول وإضافة صورة SVG إلى خلية جدول.
+1. أضف [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) إلى الصفحة، قم بتكوين الانقسام العمودي، واضبط العمودين الأولين للتكرار.
+2. عيّن الافتراضي [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) للخلايا وبناء عنوان يحتوي على خلايا ملونة تمتد عبر عمودين أو ثلاثة أعمدة.
+3. أضف ثلاث صفوف تحتوي كل منها على 17 خلية واحفظ ملف PDF.
 
 ```cpp
-void InsertSVGObject() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddTableHideBorders(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Instantiate Document object
     auto document = MakeObject<Document>();
-    // Create an image instance
-    auto img = MakeObject<Aspose::Pdf::Image>();
-
-    // Set image type as SVG
-    img->set_FileType(Aspose::Pdf::ImageFileType::Svg);
-    // Path for source file
-    img->set_File (_dataDir + u"SVGToPDF.svg");
-    // Set width for image instance
-    img->set_FixWidth (50);
-    // Set height for image instance
-    img->set_FixHeight(50);
-    // Create table instance
-    auto table = MakeObject<Aspose::Pdf::Table>();
-    // Set width for table cells
-    table->set_ColumnWidths (u"100 100");
-    // Create row object and add it to table instance
-    auto row = table->get_Rows()->Add();
-    // Create cell object and add it to row instance
-    auto cell = row->get_Cells()->Add();
-    // Add textfragment to paragraphs collection of cell object
-    cell->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"First cell"));
-    // Add another cell to row object
-    cell = row->get_Cells()->Add();
-    // Add SVG image to paragraphs collection of recently added cell instance
-    cell->get_Paragraphs()->Add(img);
-    // Create page object and add it to pages collection of document instance
     auto page = document->get_Pages()->Add();
-    // Add table to paragraphs collection of page object
-    page->get_Paragraphs()->Add(table);    
-    // Save PDF file
-    document->Save(_dataDir + u"AddSVGObject_out.pdf");
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All));
+    table->set_RepeatingColumnsCount(2);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    auto cell = row->get_Cells()->Add(u"header 1");
+    cell->set_ColSpan(2);
+    cell->set_BackgroundColor(Color::get_LightGray());
+    row->get_Cells()->Add(u"header 3");
+    auto cell2 = row->get_Cells()->Add(u"header 4");
+    cell2->set_ColSpan(2);
+    cell2->set_BackgroundColor(Color::get_LightBlue());
+    row->get_Cells()->Add(u"header 6");
+    auto cell3 = row->get_Cells()->Add(u"header 7");
+    cell3->set_ColSpan(2);
+    cell3->set_BackgroundColor(Color::get_LightGreen());
+    auto cell4 = row->get_Cells()->Add(u"header 9");
+    cell4->set_ColSpan(3);
+    cell4->set_BackgroundColor(Color::get_LightCoral());
+    for (int i = 12; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 0; rowCounter < 3; rowCounter++)
+    {
+        auto row1 = table->get_Rows()->Add();
+        for (int i = 1; i < 18; i++)
+        {
+            row1->get_Cells()->Add(String(u"col ") + String::Format(u"{0}", rowCounter) + String(u", ") +
+                                   String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
 }
 ```
 
-## استخدام علامات HTML داخل الجدول
+### تدوير زوايا الجدول
 
-بالنسبة لبعض المهام، ستحتاج إلى استيراد محتوى قاعدة البيانات مع بعض علامات HTML ثم استيراد المحتوى إلى كائن الجدول. عند استيراد المحتوى، يجب عرض علامات HTML داخل مستند PDF.
+يقوم نصف قطر بقيمة 15 نقطة بتدوير الزوايا الخارجية لجدول PDF.
 
-في مقتطف الشيفرة التالي، يمكنك تعيين لون حدود الجدول، وتعيين الحدود لخلايا الجدول. بعد ذلك، ستقوم بإنشاء حلقة لإضافة 10 صفوف. أضف كائن الجدول إلى الصفحة الأولى من مستند الإدخال واحفظ المستند المحدث.
+1. أنشئ [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) و قم بتكوين [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) بنصف قطر زاوية قدره 15 نقطة.
+2. اضبط نمط زاوية الجدول إلى `Round` وتعيين الحد.
+3. أضف 10 صفوف تتكون كل منها من ثلاث خلايا، واربط الجدول بالصفحة، ثم احفظ ملف PDF.
 
 ```cpp
-void AddHTMLFragmentToTableCell() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");    
-    // Initializes a new instance of the Table
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CreateTableWithRoundCorner(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // Set the table border color as LightGray
-    table->set_Border(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // set the border for table cells
-    table->set_DefaultCellBorder(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // create a loop to add 10 rows       
-    for (int row_count = 1; row_count < 10; row_count++) {
-        SmartPtr<Cell> cell;
-        // add row to table
+    auto borderInfo = MakeObject<BorderInfo>(BorderSide::All);
+    borderInfo->set_RoundedBorderRadius(15);
+    table->set_CornerStyle(BorderCornerStyle::Round);
+    table->set_Border(borderInfo);
+    for (int rowCount = 0; rowCount < 10; rowCount++)
+    {
         auto row = table->get_Rows()->Add();
-        // add table cells
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <strong>({0}, 1)</strong>", row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <span style='color:red'>({0}, 2)</span>",row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <span style='text-decoration: underline'>([0}, 3)</span>", row_count)));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-    // Add table object to first page of input document
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    // Save updated document containing table object
-    document->Save(_dataDir + u"AddHTMLObject_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-## إدراج فاصل صفحة بين صفوف الجدول
+## إضافة محتوى منسق إلى الخلايا
 
-عادةً، عند إنشاء جدول داخل ملف PDF، يمتد الجدول إلى الصفحات التالية عندما يصل إلى هامش الجدول السفلي. ولكن قد يكون لدينا متطلب لإجبار إدراج فاصل صفحة عندما يتم إضافة عدد معين من الصفوف إلى الجدول. يُظهر المقتطف البرمجي التالي الخطوات لإدراج فاصل صفحة أثناء إضافة 10 صفوف إلى الجدول.
+### إضافة مقاطع LaTeX إلى الخلايا
 
-يُظهر المقتطف البرمجي التالي الخطوات لإدراج فاصل صفحة عندما يتم إضافة 10 صفوف إلى الجدول.
+تظهر مقاطع LaTeX داخل خلايا جدول PDF الذي تم إنشاؤه.
+
+1. أنشئ [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) مع حدود خارجية وخلايا باللون الرمادي الفاتح.
+2. أضف تسعة صفوف وأدخل [`TeXFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) في كل من الخلايا الثلاث لعرض النص المنسق.
+3. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
 
 ```cpp
-void InsertPageBreak() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // Instantiate Document instance
-    auto document = MakeObject<Document>();
-    
-    // Add page to pages collection of PDF file
-    auto page = document->get_Pages()->Add();
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Create table instance
-    auto tab = MakeObject<Table>();
-
-    // Set border style for table
-    tab->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // Set default border style for table with border color as Red
-    tab->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // Specify table columsn widht
-    tab->set_ColumnWidths(u"100 100");
-
-    // Create a loop to add 200 rows for table
-    for (int counter = 0; counter <= 200; counter++) {
-        auto row = MakeObject<Row>();
-        tab->get_Rows()->Add(row);
-        auto cell1 = MakeObject<Cell>();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 0", counter)));
-        row->get_Cells()->Add(cell1);
-
-        auto cell2 = new Cell();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 1", counter)));
-        row->get_Cells()->Add(cell2);
-        // When 10 rows are added, render new row in new page
-        if (counter % 10 == 0 && counter != 0)
-            row->set_IsInNewPage(true);
-    }
-    // Add table to paragraphs collection of PDF file
-    page->get_Paragraphs()->Add(tab);
-
-    // Save the PDF document
-    document->Save(_dataDir + u"InsertPageBreak_out.pdf");
+void AddLatexFragments(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto table = MakeObject<Table>();
+	table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	for (int rowCount = 1; rowCount < 10; rowCount++)
+	{
+		auto row = table->get_Rows()->Add();
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\mathbf{(") + String::Format(u"{0}", rowCount) + String(u", 1)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(
+			MakeObject<TeXFragment>(String(u"Column \\tiny{(") +String::Format(u"{0}", rowCount) + String(u", 2)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\underline{(") + String::Format(u"{0}", rowCount) + String(u", 3)}$")));
+	}
+	page->get_Paragraphs()->Add(table);
+	document->Save(outputFile);
 }
 ```
 
-## عرض جدول في صفحة جديدة
+## التحكم في ترقيم صفحات الجدول
 
-افتراضيًا، يتم إضافة الفقرات إلى مجموعة الفقرات في كائن الصفحة. ومع ذلك، من الممكن عرض جدول في صفحة جديدة بدلاً من العرض مباشرة بعد الكائن على مستوى الفقرة المضاف سابقًا في الصفحة.
+### بدء صفوف الجدول المحددة في صفحة جديدة
 
-### مثال: كيفية عرض جدول في صفحة جديدة باستخدام C++
+تبدأ الصفوف المختارة في جدول ذو عمودين في صفحة جديدة.
 
-لعرض الجدول في صفحة جديدة، استخدم خاصية [IsInNewPage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph#a614946048d22afb9dce4cd42346c7561) في فئة [BaseParagraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph).
-يظهر مقطع الكود التالي كيفية ذلك.
+1. أنشئ عمودين [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) مع حدود حمراء.
+2. املأ 201 صفًا واستدعِ [`Row::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/set_isinnewpage/) في مؤشرات الصف 10، 20، وهكذا حتى 200.
+3. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
 
 ```cpp
-void RenderTableOnNewPage()
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void InsertPageBreak(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>();
-    auto pageInfo = document->get_PageInfo();
-    auto marginInfo = pageInfo->get_Margin();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_ColumnWidths(u"100 100");
+    for (int counter = 0; counter < 201; counter++)
+    {
+        auto row = MakeObject<Row>();
+        table->get_Rows()->Add(row);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 0")));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 1")));
+        if (counter % 10 == 0 && counter != 0)
+        {
+            row->set_IsInNewPage(true);
+        }
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
 
-    marginInfo->set_Left (37);
-    marginInfo->set_Right (37);
-    marginInfo->set_Top (37);
-    marginInfo->set_Bottom (37);
+### بدء جدولًا ثانياً في صفحة جديدة
 
-    pageInfo->set_IsLandscape(true);
+في ملف PDF المناظر الطبيعية، يبدأ الجدول الثاني على صفحة جديدة.
 
-    auto table = MakeObject<Aspose::Pdf::Table>();
+1. اضبط [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) الصفحة افتراضيًا أفقية مع هوامش 37 نقطة وتضيف صفحة.
+2. أضف عمودين [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) مع 120 صفًا ثابت الارتفاع، ثم أنشئ جدولًا ثانيًا بـ 10 صفوف.
+3. استدعِ [`BaseParagraph::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/set_isinnewpage/) في الجدول الثاني، أضفه إلى مجموعة الفقرات نفسها، واحفظ ملف PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddTableOnNewPage(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    document->get_PageInfo()->get_Margin()->set_Left(37);
+    document->get_PageInfo()->get_Margin()->set_Right(37);
+    document->get_PageInfo()->get_Margin()->set_Top(37);
+    document->get_PageInfo()->get_Margin()->set_Bottom(37);
+    document->get_PageInfo()->set_IsLandscape(true);
+
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
     table->set_ColumnWidths(u"50 100");
-    // Added page.
-    auto curPage = document->get_Pages()->Add();
-    for (int i = 1; i <= 120; i++)
+    for (int i = 1; i < 121; i++)
     {
         auto row = table->get_Rows()->Add();
         row->set_FixedRowHeight(15);
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Content 1"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"HHHHH"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 1"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 2"));
     }
-    auto paragraphs = curPage->get_Paragraphs();
-    paragraphs->Add(table);
+    page->get_Paragraphs()->Add(table);
 
-    //-------------------------------------
-
-    auto document = MakeObject<Document>();
-    auto table1 = MakeObject<Aspose::Pdf::Table>();
+    auto table1 = MakeObject<Table>();
     table1->set_ColumnWidths(u"100 100");
-
-    String _dataDir("C:\\Samples\\");
-
-    for (int i = 1; i <= 10; i++)
+    for (int i = 1; i < 11; i++)
     {
         auto row = table1->get_Rows()->Add();
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAAAAAA"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAGGGGGG"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 3"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 4"));
     }
-    
-    table1->set_IsInNewPage (true);
-    // I want to keep table 1 to next page please...
-    paragraphs->Add(table1);
-    
-    document->Save(_dataDir + u"IsNewPageProperty_Test_out.pdf");
+    table1->set_IsInNewPage(true);
+    page->get_Paragraphs()->Add(table1);
+    document->Save(outputFile);
 }
 ```
+
+### تكرار صفوف العنوان عبر الصفحات
+
+الصفّان الأولان يعملان كعناوين رأسية ويتكرران في كل صفحة متابعة.
+
+1. اضبط [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) وضعية الإيقاف إلى `Vertical` وقم بتكوين الصفين الأولين لتكرارهما.
+2. استخدم [`TextState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) لتنسيق الصفوف المتكررة بخط Times New Roman أحمر بحجم 12 نقطة. تأكد من أن الخط متاح في بيئة التشغيل.
+3. أضف صفين عنوانيين بألوان خلفية مختلفة، ثم أضف 100 صف بيانات.
+4. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddRepeatingRows(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_RepeatingRowsCount(2);
+    auto textState = MakeObject<TextState>();
+    textState->set_FontSize(12);
+    textState->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    textState->set_ForegroundColor(Color::get_Red());
+    table->set_RepeatingRowsStyle(textState);
+    table->set_ColumnWidths(u"100 100 100");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1, Color::get_Black()));
+
+    auto headerRow1 = table->get_Rows()->Add();
+    headerRow1->get_Cells()->Add(u"Header 1-1");
+    headerRow1->get_Cells()->Add(u"Header 1-2");
+    headerRow1->get_Cells()->Add(u"Header 1-3");
+    for (auto cell : headerRow1->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    auto headerRow2 = table->get_Rows()->Add();
+    headerRow2->get_Cells()->Add(u"Header 2-1");
+    headerRow2->get_Cells()->Add(u"Header 2-2");
+    headerRow2->get_Cells()->Add(u"Header 2-3");
+    for (auto cell : headerRow2->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightBlue());
+    }
+    for (int i = 1; i < 101; i++)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-1"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-2"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-3"));
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### تكرار الأعمدة عندما ينقسم الجدول أفقياً
+
+عند تقسيم الجدول الواسع إلى أقسام على صفحة A5 أفقية، تتكرر الأعمدة المُكوَّنة.
+
+1. أضف صفحة A5 أفقية وأنشئ [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) مع الـ `VerticalInSamePage` وضع الإيقاف.
+2. استخدم `AutoFitToContent` واضبط الأعمدة الخمسة الأولى لتكرارها.
+3. املأ 17 عمودًا عبر صف الرأس وخمسة صفوف بيانات، وظلل الأعمدة المتكررة، واحفظ ملف PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/PageSize.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRepeatingColumns(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    page->SetPageSize(PageSize::get_A5()->get_Height(), PageSize::get_A5()->get_Width());
+    auto border = MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray());
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::VerticalInSamePage);
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
+    table->set_RepeatingColumnsCount(5);
+    table->set_Border(border);
+    table->set_DefaultCellBorder(border);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    for (int i = 1; i < 6; i++)
+    {
+        auto cell = row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    for (int i = 6; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 1; rowCounter < 6; rowCounter++)
+    {
+        row = table->get_Rows()->Add();
+        for (int i = 1; i < 6; i++)
+        {
+            auto cell = row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) +
+                                              String(u",") + String::Format(u"{0}", i));
+            cell->set_BackgroundColor(Color::get_LightGray());
+        }
+        for (int i = 6; i < 18; i++)
+        {
+            row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) + String(u",") +
+                                  String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
+}
+```
+
+### تدوير النص داخل خلايا الجدول
+
+أربعة خلايا متجاورة تعرض نصًا مُتمركزًا بزاوية 0، 90، 180، و270 درجة.
+
+1. أنشئ مع حدود [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) وأضف واحد [`Row`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/) بحد أدنى للارتفاع قدره 200 نقطة.
+2. أضف أربع خلايا وضعها في الوسط a [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) في كل واحدة.
+3. اضبط [`TextFragmentState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/) الدوران إلى 0، 90، 180، و 270 درجة على التوالي.
+4. أضف الجدول إلى الصفحة [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) جمع وحفظ ملف PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RotatedTextTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    auto row = table->get_Rows()->Add();
+    row->set_MinRowHeight(200);
+    for (int cellCount = 0; cellCount < 4; cellCount++)
+    {
+        auto cell = row->get_Cells()->Add();
+        auto textFragment =
+            MakeObject<TextFragment>(String(u"Cell 1 ") + String::Format(u"{0}", (cellCount - 1)));
+        textFragment->get_TextState()->set_Rotation(90 * cellCount);
+        textFragment->set_HorizontalAlignment(HorizontalAlignment::Center);
+        cell->get_Paragraphs()->Add(textFragment);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+## مواضيع الجدول ذات الصلة
+
+- [العمل مع الجداول](/pdf/ar/cpp/working-with-tables/)
+- [استخراج الجداول](/pdf/ar/cpp/extracting-table/)
+- [دمج الجداول مع مصادر البيانات](/pdf/ar/cpp/integrate-table/)
+- [معالجة الجداول](/pdf/ar/cpp/manipulating-tables/)
+- [إزالة الجداول](/pdf/ar/cpp/removing-tables/)

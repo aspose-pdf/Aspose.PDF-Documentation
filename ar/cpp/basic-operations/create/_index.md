@@ -1,48 +1,52 @@
 ---
-title: إنشاء مستند PDF باستخدام C++
-linktitle: إنشاء
+title: إنشاء مستند PDF برمجيًا
+linktitle: إنشاء PDF
 type: docs
 weight: 10
 url: /ar/cpp/create-document/
-description: المهمة الأكثر شيوعًا وأساسًا في العمل مع ملف PDF هي إنشاء مستند من البداية. استخدم مكتبة Aspose.PDF for C++.
-lastmod: "2021-06-05"
+description: إنشاء مستند PDF بلغة C++, إضافة صفحة ونص، وحفظه باستخدام Aspose.PDF.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: إنشاء صفحة PDF بنص في C++
+Abstract: تعلم كيفية إنشاء مستند PDF، إضافة صفحة، وإدراج TextFragment باستخدام Aspose.PDF for C++. المثال يحفظ مستندًا بصفحة واحدة يحتوي على نص Hello World!
 ---
 
-**Aspose.PDF for C++** API تمكن مطوري تطبيقات C++ من تضمين وظائف معالجة مستندات PDF في تطبيقاتهم. يمكن استخدامها لإنشاء وقراءة ملفات PDF دون الحاجة إلى أي برامج أخرى مثبتة على الجهاز الأساسي. يمكن استخدام Aspose.PDF for C++ في مجموعة متنوعة من أنواع تطبيقات C++ مثل QT وMFC وتطبيقات الكونسول.
+إنشاء ملفات PDF برمجيًا للتقارير والفواتير وغيرها من المستندات التي يتم توليدها.
 
-## كيفية إنشاء ملف PDF باستخدام C++
+## إنشاء PDF بنص
 
-لإنشاء ملف PDF باستخدام C++، يمكن استخدام الخطوات التالية.
-
-1. إنشاء كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)
-1. إضافة [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page/) إلى كائن المستند
-1.  إنشاء كائن [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment/)
-1. إضافة [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment/) إلى مجموعة [Paragraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.paragraphs/) في الصفحة
-1. حفظ مستند PDF الناتج
+1. أنشئ كائنًا فارغًا من الفئة [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أضف صفحة إلى المستند مع [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. أنشئ [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) تحتوي على Hello World!.
+1. أضف مقطع النص إلى مجموعة [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) للصفحة.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CreatePDF() {
-    // سلسلة لمسار الاسم.
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 
-    // سلسلة لاسم الملف.
-    String filename("sample-new.pdf");
+using namespace System;
 
-    // تهيئة كائن المستند
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CreatePDF(String path_outfile) {
+    // Initialize document object
     auto document = MakeObject<Document>();
-    // إضافة صفحة
+    // Add page
     auto page = document->get_Pages()->Add();
 
-    // إضافة نص إلى الصفحة الجديدة
+    // Add text to new page
     auto textFragment = MakeObject<TextFragment>(u"Hello World!");
     page->get_Paragraphs()->Add(textFragment);
 
-    // حفظ ملف PDF المحدث
-    String outputFileName = _dataDir + filename;
-
-    document->Save(outputFileName);
+    // Save updated PDF
+    document->Save(path_outfile);
 }
 ```

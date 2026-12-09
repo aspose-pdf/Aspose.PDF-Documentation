@@ -1,95 +1,94 @@
 ---
-title: إزالة الجداول من ملف PDF موجود
+title: إزالة الجداول من وثائق PDF الموجودة في C++
 linktitle: إزالة الجداول
 type: docs
 weight: 50
-url: /ar/cpp/remove-tables-from-existing-pdf/
-description: يصف هذا القسم كيفية إزالة الجدول من مستند PDF.
-lastmod: "2021-11-11"
+url: /ar/cpp/removing-tables/
+description: إزالة الجدول المكتشف أولاً أو جميع الجداول المكتشفة من صفحة PDF مختارة في C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: حذف جداول PDF المكتشفة باستخدام TableAbsorber في C++
+Abstract: العثور على الجداول في صفحة PDF مختارة وإزالة واحدة أو جميع الجداول المكتشفة. كلا المثالين يعالجان الصفحة الأولى.
 ---
 
-Aspose.PDF لـ C++ يسمح لك بإدراج وإنشاء جدول داخل مستند PDF أثناء إنشائه من الصفر أو يمكنك أيضًا إضافة كائن الجدول في أي مستند PDF موجود. ولكن قد يكون لديك متطلب لـ [معالجة الجداول في PDF موجود](https://docs.aspose.com/pdf/cpp/manipulate-tables-in-existing-pdf/) حيث يمكنك تحديث المحتويات في خلايا الجدول الموجودة. أيضًا، قد تصادف متطلبًا لإزالة كائنات الجدول من مستندات PDF الموجودة.
+## إزالة الجدول الأول من صفحة
 
-من أجل إزالة الجداول، نحتاج إلى استخدام فئة [TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table) للحصول على الجداول في PDF الموجود ثم استدعاء طريقة 'Remove'.
+بعد اكتشاف الجداول على الصفحة 1، يزيل الكود الأول منها ويحفظ ملف PDF المعدل.
 
-## إزالة الجدول من مستند PDF
-
-لقد أضفنا وظيفة جديدة وهي. [Remove](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.table_absorber#ace39006d8f44c9cb776ee26281a1cbb3) إلى الفصل الحالي TableAbsorber من أجل إزالة الجدول من مستند PDF. بمجرد أن يجد الماص الجداول على الصفحة بنجاح، يصبح قادرًا على إزالتها. يرجى التحقق من مقتطف الكود التالي الذي يوضح كيفية إزالة جدول من مستند PDF:
-
->العناوين:
+1. افتح ملف PDF المدخل كـ [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وحدد الصفحة 1.
+2. استدعِ [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) للعثور على الجداول في تلك الصفحة.
+3. استدعِ [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) مع أول جدول مكتشف وحفظ ملف PDF.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
 #include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
-```
+#include <system/collections/list.h>
+#include <stdexcept>
 
->أمثلة:
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-void RemoveTable() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // تحميل مستند PDF المصدر
-    auto document = MakeObject<Document>(_dataDir + u"Table_input.pdf");
-
-    // إنشاء كائن TableAbsorber للعثور على الجداول
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // زيارة الصفحة الأولى باستخدام الماص
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // الحصول على الجدول الأول في الصفحة
-    auto table = absorber->get_TableList()->idx_get(0);
-
-    // إزالة الجدول
-    absorber->Remove(table);
-
-    // حفظ PDF
-    document->Save(_dataDir + u"Table_out.pdf");
+void RemoveOneTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    absorber->Remove(absorber->get_TableList()->idx_get(0));
+    document->Save(outputFile);
 }
 ```
-## إزالة جداول متعددة من مستند PDF
 
-ستكون بعض المهام مرتبطة بالعمل مع عدة جداول في مستند pdf واحد. وستحتاج إلى حذف عدة جداول منه. لإزالة جداول متعددة من مستند PDF، استخدم مقتطف الشيفرة التالي:
+## إزالة جميع الجداول المكتشفة من صفحة
+
+لإزالة الجداول المكتشفة من الصفحة 1، يقوم الكود بإزالة كل واحدة منها ويقوم بحفظ ملف PDF المحدث.
+
+1. افتح ملف PDF المدخل كـ [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وحدد الصفحة 1.
+2. استدعِ [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) للعثور على الجداول في تلك الصفحة.
+3. انسخ المكتشف [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) الكائنات إلى متجه قبل إزالتها.
+4. استدعِ [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) لكل جدول تم نسخه واحفظ ملف PDF.
 
 ```cpp
-void RemoveMultipleTables() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <system/collections/list.h>
+#include <vector>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // تحميل مستند PDF موجود
-    auto document = MakeObject<Document>(_dataDir + u"Table_input2.pdf");
-
-    // إنشاء كائن TableAbsorber للعثور على الجداول
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // زيارة الصفحة الأولى مع الماص
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // الحصول على نسخة من مجموعة الجداول
-    auto tables = absorber->get_TableList();
-
-
-    // التكرار عبر نسخة المجموعة وإزالة الجداول
-    for(auto table : tables)
-    absorber->Remove(table);
-
-    // حفظ المستند
-    document->Save(_dataDir + u"Table2_out.pdf");
+void RemoveAllTables(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    std::vector<SharedPtr<AbsorbedTable>> tables;
+    for (auto table : absorber->get_TableList())
+        tables.push_back(table);
+    for (auto table : tables)
+        absorber->Remove(table);
+    document->Save(outputFile);
 }
 ```
 
-{{% alert color="primary" %}}
+## مواضيع الجدول ذات الصلة
 
-يرجى أخذ بعين الاعتبار أن إزالة أو استبدال الجدول يغير مجموعة TableList. {{% /alert %}}
-
-لذلك، في حالة إزالة/استبدال الجداول في حلقة، فإن نسخ مجموعة TableList أمر ضروري.
+- [العمل مع الجداول](/pdf/ar/cpp/working-with-tables/)
+- [إضافة جداول](/pdf/ar/cpp/adding-tables/)
+- [استخراج الجداول](/pdf/ar/cpp/extracting-table/)
+- [دمج الجداول مع مصادر البيانات](/pdf/ar/cpp/integrate-table/)
+- [معالجة الجداول](/pdf/ar/cpp/manipulating-tables/)

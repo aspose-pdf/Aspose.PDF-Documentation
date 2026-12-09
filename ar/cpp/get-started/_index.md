@@ -1,47 +1,33 @@
 ---
-title: ابدأ مع C++
+title: ابدأ إنشاء ملفات PDF في C++
 linktitle: ابدأ
 type: docs
 weight: 30
 url: /ar/cpp/get-started/
-description: يصف هذا القسم المبادئ الأساسية للعمل واستخدام DOM API. كما يعرض أمثلة بسيطة ومعقدة لإنشاء مستند PDF باستخدام C++.
-is_node: true
-lastmod: "2021-11-01"
+description: ابدأ إنشاء مستندات PDF بلغة C++ مع أمثلة للنص المنسق، وضع الصور، الفقرات، والجداول باستخدام Aspose.PDF.
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: أنشئ مستندات PDF الأولى لك في C++
+Abstract: تعلم سير عمل إنشاء المستندات الأساسي في Aspose.PDF for C++. ابدأ بمقطع نصي منسق "Hello, world!"، ثم أنشئ مستندًا يحتوي على صورة، نص وصفي، وجدول منسق.
 ---
 
-استكشف الميزات والمتطلبات الأساسية لمكتبة Aspose.PDF لـ C++ في قسم البدء هذا.
+أنشئ ملف PDF عن طريق بناء [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), إضافة صفحات ومحتوى، وحفظ النتيجة. توضح الأمثلة في هذا القسم طريقتين لإضافة نص: وضع جزء باستخدام TextBuilder وإضافة محتوى إلى مجموعة Paragraphs الخاصة بالصفحة.
 
-لمعرفة المزيد عن Aspose.PDF، اختر القسم المناسب:
+## قبل أن تبدأ
 
-[لماذا Aspose.PDF](/pdf/ar/cpp/why-aspose-pdf/) – يصف الأسباب التي قد تجعل استخدام منتجات Aspose أفضل من استخدام المنتجات الأخرى، مثل Microsoft Office Automation أو Open XML SDK
+قم بتكوين مشروع C++ الخاص بك باستخدام رؤوس ومكتبات Aspose.PDF for C++ SDK. تستخدم الأمثلة أنواع System الموردة مع SDK.
 
-[التثبيت](/pdf/ar/cpp/installation/) – يوفر معلومات حول كيفية تثبيت Aspose.PDF
+اختر مسار PDF قابل للكتابة كإخراج. يستخدم مثال Hello World خط Times New Roman؛ بينما يستخدم المثال المعقد خطوط Arial و Times New Roman و Helvetica. احرص على إتاحة هذه الخطوط في بيئة التنفيذ. بالنسبة للمثال المعقد، زوِّد أيضاً بملف صورة قابل للقراءة.
 
-[متطلبات النظام](/pdf/ar/cpp/system-requirements/) – يوفر معلومات حول متطلبات النظام وبيئة التطوير
+## دروس البدء
 
-[مرحبا بالعالم](/pdf/ar/cpp/hello-world-example/) – يوفر معلومات حول كيفية إنشاء مستند PDF بسيط باستخدام C++ و Aspose.PDF
+- [مثال Hello World](/pdf/ar/cpp/hello-world-example/) - إنشاء PDF بنص موضعّ ومُنسّق.
+- [إنشاء ملف PDF معقّد](/pdf/ar/cpp/complex-pdf-example/) - دمج صورة، عنوان، فقرة، وجدول منسق.
 
-[How to Run the Examples](/pdf/ar/cpp/how-to-run-other-examples/) – يصف كيفية تنزيل وتشغيل الأمثلة وما هي المتطلبات البرمجية اللازمة
+## متابعة معالجة PDF
 
-[Complex PDF](/pdf/ar/cpp/complex-pdf-example/) – يصف كيفية إنشاء مستند أكثر تعقيدًا باستخدام مكتبة C++
-
-[Supported Document Formats](/pdf/ar/cpp/supported-file-formats/) – يقدم معلومات حول التنسيقات المدعومة
-
-[Supported Features](/pdf/ar/cpp/key-features/) – يقدم معلومات عن الميزات المدعومة عند تحميل أو حفظ مستند في تنسيقات مختلفة
-
-[Licensing and Subscription](/pdf/ar/cpp/licensing/) – يقدم معلومات حول تطبيق الترخيص واستخدام منتجات Aspose المتعددة
-
-[Technical Support](/pdf/ar/cpp/technical-support/) – تقدم هذه الصفحة توصيات لحل مهامك بسرعة وجودة
-
-[Work with PDF Documents in Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/) – يقدم معلومات حول إطار تطوير التطبيقات عبر الأنظمة الأساسية Qt
-
-[Basics of Aspose.PDF DOM API](/pdf/ar/cpp/basics-of-dom-api/) – ستوضح لك هذه القسم ميزات العمل مع DOM، شكل عرض المستندات المهيكلة كنموذج موجه نحو الكائنات
-### تعرف على المزيد حول
-
-- [أساسيات واجهة برمجة تطبيقات DOM](/pdf/ar/cpp/basics-of-dom-api/)
-- ["مرحبا، عالم" مثال C++](/pdf/ar/cpp/hello-world-example/)
-- [ملف PDF معقد](/pdf/ar/cpp/complex-pdf-example/)
-- [كيفية تشغيل أمثلة أخرى](/pdf/ar/cpp/how-to-run-other-examples/)
+- [العمل مع المستندات](/pdf/ar/cpp/working-with-documents/) - إنشاء، تنسيق، التحقق، دمج، تحسين، وتقسيم ملفات PDF.
+- [تحويل المستندات والصور إلى PDF](/pdf/ar/cpp/converting/) - تحميل صيغ ملفات أخرى وحفظ مخرجات PDF.

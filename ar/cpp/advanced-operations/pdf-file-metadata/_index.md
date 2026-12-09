@@ -1,105 +1,158 @@
 ---
-title: بيانات التعريف لملف PDF
+title: العمل مع بيانات تعريف ملف PDF في C++
+linktitle: بيانات تعريف ملف PDF
 type: docs
-weight: 20
+weight: 200
 url: /ar/cpp/pdf-file-metadata/
+description: قراءة وتحديث معلومات مستند PDF، وتسجيل بادئات مساحة أسماء XMP، وتعيين قيم XMP باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: الحصول على وتعيين خصائص مستند PDF وبيانات تعريف XMP في C++
+Abstract: تعلم كيفية قراءة وتحديث حقول معلومات PDF مثل المؤلف، العنوان، الكلمات المفتاحية، التواريخ، وغيرها باستخدام Aspose.PDF for C++. كما تقوم الأمثلة بتسجيل بادئة مساحة اسم XMP وإضافة قيم الطابع الزمني والسلاسل عبر XmpValue.
 ---
 
-## الحصول على/تعيين معلومات ملف PDF
+تغطي هذه الصفحة الأمثلة الأربعة المقدمة لقراءة معلومات الملف، وتسجيل بادئة مساحة اسم XMP، وتحديث الخصائص القياسية، وإضافة قيم XMP.
 
-من أجل الحصول على معلومات محددة لملف PDF، تحتاج أولاً إلى استدعاء **get_Info()** من فئة Document. بمجرد استرجاع كائن DocumentInfo، يمكنك الحصول على قيم الخصائص الفردية. علاوة على ذلك، يمكنك أيضًا تعيين الخصائص باستخدام الطرق المقابلة لفئة DocumentInfo. يوضح مقطع الشفرة التالي كيفية الحصول على/تعيين معلومات ملف PDF باستخدام Aspose.PDF لـ C++:
+استخدام [DocumentInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/documentinfo/) لحقول مثل المؤلف، العنوان، الموضوع، الكلمات المفتاحية، والتواريخ. استخدم [Metadata](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) لخصائص XMP وتغليف قيم C++ في [XmpValue](https://reference.aspose.com/pdf/cpp/aspose.pdf/xmpvalue/).
 
-{{% alert color="primary" %}}
+قم بتكوين مشروعك لتضمين وربط Aspose.PDF for C++، وزود ملف PDF إدخال، وأنشئ دلائل الإخراج قبل استدعاء الأمثلة. تقتصر المقاطع على إهمال تضمين ملف pdf-file-metadata.h الخاص بالمشروع. تقوم دالة القراءة بطباعة المعلومات دون حفظ ملف؛ كل دالة كتابة تقبل مسار الإخراج الخاص بها.
 
-يرجى ملاحظة أنه لا يمكنك تعيين قيم ضد الحقول **Application** و **Producer**، لأن Aspose Ltd. و Aspose.PDF لـ C++ x.x.x ستظهر ضد هذه الحقول.
+## احصل على معلومات ملف PDF
 
-{{% /alert %}}
+اقرأ معلومات المستند القياسية وطبع القيم دون تعديل ملف PDF.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. انتقل إلى خاصته [DocumentInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/documentinfo/) من خلال get_Info().
+1. اقرأ Author و CreationDate و Keywords و ModDate و Subject و Title.
+1. اطبع القيم إلى وحدة التحكم.
 
 ```cpp
-void WorkingWithPDFMetadata::GetPDFFileInformation()
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocumentInfo.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void PdfFileMetadataExamples:: GetPdfFileInformation(System::String inputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // افتح المستند
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"GetFileInfo.pdf");
-    // احصل على معلومات المستند
-    auto docInfo = pdfDocument->get_Info();
-    // اعرض معلومات المستند
-    Console::WriteLine(u"Author: {0}", docInfo->get_Author());
-    Console::WriteLine(u"Creation Date: {0}", docInfo->get_CreationDate());
-    Console::WriteLine(u"Keywords: {0}", docInfo->get_Keywords());
-    Console::WriteLine(u"Modify Date: {0}", docInfo->get_ModDate());
-    Console::WriteLine(u"Subject: {0}", docInfo->get_Subject());
-    Console::WriteLine(u"Title: {0}", docInfo->get_Title());
+    auto document = MakeObject<Document>(inputFile);
+    auto docInfo = document->get_Info();
+
+    std::cout << "Author: " << docInfo->get_Author() << std::endl;
+    std::cout << "Creation Date: " << docInfo->get_CreationDate().ToString() << std::endl;
+    std::cout << "Keywords: " << docInfo->get_Keywords() << std::endl;
+    std::cout << "Modify Date: " << docInfo->get_ModDate().ToString() << std::endl;
+    std::cout << "Subject: " << docInfo->get_Subject() << std::endl;
+    std::cout << "Title: " << docInfo->get_Title() << std::endl;
 }
+```
 
-void WorkingWithPDFMetadata::SetPDFFileInformation()
+## تعيين بيانات XMP الوصفية باستخدام بادئة مساحة الاسم
+
+سجّل بادئة xmp لمساحة الاسم Adobe XMP وأضف طابع تعديل زمني.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. الوصول [Metadata](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) واستدعي [RegisterNamespaceUri()](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) مع بادئة xmp ومسار URI للمساحة الاسمية.
+1. احصل على الحالي [DateTimeOffset](https://reference.aspose.com/pdf/cpp/system/datetimeoffset/) وقم بتنسيقه باستخدام تنسيق round-trip o.
+1. لف الطابع الزمني المنسق داخل [XmpValue](https://reference.aspose.com/pdf/cpp/aspose.pdf/xmpvalue/) واستدعي [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) لـ xmp:ModifyDate.
+1. احفظ ملف PDF المحدث باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <iostream>
+#include <system/date_time_offset.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Metadata.h>
+#include <Aspose.PDF.Cpp/Data/XMP/XmpValue.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void PdfFileMetadataExamples:: SetPrefixMetadata(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // افتح المستند
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"SetFileInfo.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Metadata()->RegisterNamespaceUri(u"xmp", u"http://ns.adobe.com/xap/1.0/");
+    document->get_Metadata()->Add(u"xmp:ModifyDate", MakeObject<XmpValue>(DateTimeOffset::get_Now().ToString(u"o")));
+    document->Save(outputFile);
 
-    // حدد معلومات المستند
-    auto docInfo = MakeObject<DocumentInfo>(pdfDocument);
+    std::cout << "Prefix metadata saved to " << outputFile << std::endl;
+}
+```
+
+## تعيين معلومات ملف PDF
+
+قم بتحديث حقول معلومات المستند واحفظ ملف PDF منفصل كإخراج.
+
+يعين المثال الوقت الحالي لكل من CreationDate و ModDate، مستبدلاً أي تاريخ إنشاء موجود. قم بتعديل هذه الإسنادات إذا كنت بحاجة إلى الاحتفاظ بالتاريخ الأصلي.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) والوصول إلى [DocumentInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/documentinfo/).
+1. احصل على الوقت الحالي باستخدام [DateTime::get_Now()](https://reference.aspose.com/pdf/cpp/system/datetime/).
+1. عيّن المؤلف، CreationDate، Keywords، ModDate، Subject، والعنوان.
+1. عيّن Producer و Creator.
+1. احفظ PDF باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) وطباعة مسار الإخراج.
+
+```cpp
+#include <iostream>
+#include <system/date_time.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocumentInfo.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void PdfFileMetadataExamples:: SetFileInformation(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto docInfo = document->get_Info();
+    auto now = DateTime::get_Now();
 
     docInfo->set_Author(u"Aspose");
-    docInfo->set_CreationDate(DateTime::get_Now());
-    docInfo->set_Keywords (u"Aspose.Pdf, DOM, API");
-    docInfo->set_ModDate (DateTime::get_Now());
-    docInfo->set_Subject (u"PDF Information");
-    docInfo->set_Title (u"Setting PDF Document Information");
+    docInfo->set_CreationDate(now);
+    docInfo->set_Keywords(u"Aspose.Pdf, DOM, API");
+    docInfo->set_ModDate(now);
+    docInfo->set_Subject(u"PDF Information");
+    docInfo->set_Title(u"Setting PDF Document Information");
+    docInfo->set_Producer(u"Custom producer");
+    docInfo->set_Creator(u"Custom creator");
+    document->Save(outputFile);
 
-    // احفظ المستند الناتج
-    pdfDocument->Save(_dataDir + u"SetFileInfo_out.pdf");
+    std::cout << "File information saved to " << outputFile << std::endl;
 }
 ```
-```
 
-## الحصول على/تعيين بيانات XMP التعريفية من ملف PDF
+## تعيين قيم خصائص XMP
 
-يسمح لك Aspose.PDF for C++ بالوصول إلى البيانات التعريفية XMP لملف PDF وكذلك تعيينها. للحصول على/تعيين البيانات التعريفية لملف PDF:
+إضافة تاريخ إنشاء العينة، والاسم المستعار، والخاصية المخصصة إلى بيانات تعريف PDF.
 
-1. أنشئ كائن Document وافتح ملف PDF المطلوب.
-2. احصل على/عين البيانات التعريفية للملف باستخدام الطرق المناسبة.
+يحتفظ المثال باسم xmp:CustomProperty المقدم. اعتبره بيانات تطبيق عينة بدلاً من خاصية XMP قياسية.
 
-يوضح لك مقطع الشيفرة التالي كيفية الحصول على/تعيين البيانات التعريفية من ملف PDF.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. الوصول [Metadata](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) من خلال get_Metadata().
+1. تغليف الحالي [DateTimeOffset](https://reference.aspose.com/pdf/cpp/system/datetimeoffset/) سلسلة round-trip في [XmpValue](https://reference.aspose.com/pdf/cpp/aspose.pdf/xmpvalue/) وأضف xmp:CreateDate.
+1. أضف xmp:Nickname و xmp:CustomProperty باستخدام [XmpValue](https://reference.aspose.com/pdf/cpp/aspose.pdf/xmpvalue/) سلاسل.
+1. احفظ ملف PDF المحدث باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) وطباعة مسار الإخراج.
 
 ```cpp
-void WorkingWithPDFMetadata::GetXMPMetadata()
+#include <iostream>
+#include <system/date_time_offset.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Metadata.h>
+#include <Aspose.PDF.Cpp/Data/XMP/XmpValue.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void PdfFileMetadataExamples:: SetXmpMetadata(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // افتح المستند
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"GetXMPMetadata.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Metadata()->Add(u"xmp:CreateDate", MakeObject<XmpValue>(DateTimeOffset::get_Now().ToString(u"o")));
+    document->get_Metadata()->Add(u"xmp:Nickname", MakeObject<XmpValue>(u"Nickname"));
+    document->get_Metadata()->Add(u"xmp:CustomProperty", MakeObject<XmpValue>(u"Custom Value"));
+    document->Save(outputFile);
 
-    // احصل على الخصائص
-    Console::WriteLine(pdfDocument->get_Metadata()->idx_get(u"xmp:CreateDate"));
-    Console::WriteLine(pdfDocument->get_Metadata()->idx_get(u"xmp:Nickname"));
-    Console::WriteLine(pdfDocument->get_Metadata()->idx_get(u"xmp:CustomProperty"));
-}
-
-void WorkingWithPDFMetadata::SetXMPMetadata()
-{
-    String _dataDir("C:\\Samples\\");
-    // افتح المستند
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"SetXMPMetadata.pdf");
-
-    // عين الخصائص
-    pdfDocument->get_Metadata()->idx_set(u"xmp:CreateDate", MakeObject<XmpValue>(DateTime::get_Now()));
-    pdfDocument->get_Metadata()->idx_set(u"xmp:Nickname", MakeObject<XmpValue>(u"Nickname"));
-    pdfDocument->get_Metadata()->idx_set(u"xmp:CustomProperty", MakeObject<XmpValue>(u"Custom Value"));
-
-    // احفظ المستند
-    pdfDocument->Save(_dataDir + u"SetXMPMetadata_out.pdf");
-}
-
-void WorkingWithPDFMetadata::InsertMetadataWithPrefix()
-{
-    String _dataDir("C:\\Samples\\");
-    // افتح المستند
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"SetXMPMetadata.pdf");
-    pdfDocument->get_Metadata()->RegisterNamespaceUri(u"xmp", u"http:// Ns.adobe.com/xap/1.0/"); // تم إزالة بادئة xmlns
-    pdfDocument->get_Metadata()->idx_set(u"xmp:ModifyDate", MakeObject<XmpValue>(DateTime::get_Now()));
-
-    // احفظ المستند
-    pdfDocument->Save(_dataDir + u"SetPrefixMetadata_out.pdf");
+    std::cout << "XMP metadata saved to " << outputFile << std::endl;
 }
 ```

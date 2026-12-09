@@ -1,431 +1,615 @@
 ---
-title: Replace Text in PDF using C++
-linktitle: Replace Text in PDF
+title: استبدال النص في PDF باستخدام C++
+linktitle: استبدال النص
 type: docs
 weight: 40
 url: /ar/cpp/replace-text-in-pdf/
-description: تعرف على المزيد حول الطرق المختلفة لاستبدال النص وإزالته من PDF. تسمح Aspose.PDF باستبدال النص في منطقة معينة أو باستخدام تعبير عادي.
-lastmod: "2021-12-13"
+description: استبدال نص PDF والخطوط، وضبط تخطيط الاستبدال، وإزالة النص من المستندات أو الصفحات أو المناطق باستخدام C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "monthly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: ابحث، استبدل، غيّر الحجم، وأزل نص PDF في C++
+Abstract: قم بتعديل محتوى PDF الحالي باستخدام TextFragmentAbsorber و TextReplaceOptions. تغطي الأمثلة الاستبدال على مستوى المستند والبدلالات الإقليمية، وتغييرات الخط، وتلاؤم الاستبدال، وإزالة النص الظاهر أو غير الظاهر.
 ---
 
-أحيانًا تظهر مهمة لتصحيح أو استبدال النص في مستند PDF. محاولة القيام بذلك يدويًا ستكون مهمة شاقة، لذا إليك الحل لهذه المشكلة.
+استخدم TextFragmentAbsorber لتحديد نص PDF الموجود وتحديث المقاطع المطابقة. قم بتكوين خيارات الاستبدال عندما يحتاج النص الجديد إلى ملاءمة مستطيل مختلف. تعمل هذه الأمثلة على محتوى النص بدلاً من النص المضمن في الصور الممسوحة ضوئياً.
 
-بصراحة، تحرير ملف PDF ليس مهمة سهلة. لذلك، ستكون الحالة التي تحتاج فيها إلى العثور على كلمة واستبدالها بأخرى أثناء تحرير ملف PDF صعبة للغاية لأنها ستستغرق وقتًا طويلاً للقيام بها. بالإضافة إلى ذلك، قد تواجه العديد من المشاكل مع مخرجاتك، مثل التنسيق أو الخطوط المكسورة. إذا كنت تريد العثور على النص واستبداله بسهولة في ملفات PDF، نوصي باستخدام برنامج مكتبة Aspose.Pdf لأنه سينجز المهمة في دقائق.
+## قبل أن تبدأ
 
-في هذه المقالة، سنوضح لك كيفية العثور على النص واستبداله بنجاح في ملفات PDF الخاصة بك باستخدام Aspose.PDF لـ C++.
+قم بتكوين مشروع C++ باستخدام Aspose.PDF for C++ وتطبيق الترخيص الخاص بك إذا كان متاحًا. المقاطع البرمجية هي وظائف مستقلة تم تعديلها من الأمثلة المرفقة: تم إزالة رأس المشروع المثال وتأهيل مساحة الاسم، بينما تم الحفاظ على عمليات PDF. قم بتضمين رؤوس الملفات الموضحة مع كل وظيفة واستدعها من تطبيقك. وظائف المساعدة، عند الحاجة، مدرجة في نفس الكتلة.
 
-## استبدال النص في جميع صفحات مستند PDF
+مرّر مسار PDF الموجود كـ `inputFile`. الأمثلة التي تصل إلى الصفحة 2 تتطلب صفحتين على الأقل. مرّر مسار PDF الوجهة كـ `outputFile`.
 
-{{% alert color="primary" %}}
+واجهات برمجة التطبيقات الرئيسية المستخدمة هنا هي [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/), [TextReplaceOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/), [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/), [TextEditOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/texteditoptions/), [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
 
-يمكنك محاولة العثور على النص واستبداله في المستند باستخدام Aspose.PDF والحصول على النتائج عبر الإنترنت في هذا [الرابط](https://products.aspose.app/pdf/redaction)
+## استبدال النص
 
-{{% /alert %}}
+### استبدال النص على جميع الصفحات
 
-من أجل استبدال النص في جميع صفحات مستند PDF، تحتاج أولاً إلى استخدام TextFragmentAbsorber للعثور على العبارة المحددة التي تريد استبدالها. بعد ذلك، تحتاج إلى المرور عبر جميع TextFragments لاستبدال النص وتغيير أي خصائص أخرى. بمجرد القيام بذلك، تحتاج فقط إلى حفظ ملف PDF الناتج باستخدام طريقة Save لكائن Document. يوضح لك مقطع الشيفرة التالي كيفية استبدال النص في جميع صفحات مستند PDF.
+ابحث في كل صفحة عن العبارة الحرفية PDF واستبدل كل مطابقة بـ pdf، ثم احفظ المستند المعدّل.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وأنشئ [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) للعبارة الحرفية `PDF`.
+1. انتقل جميع الصفحات واضبط نص كل تطابق إلى `pdf`.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void ReplaceTextOnAllPages() {
+void ReplaceTextOnAllPages(String inputFile, String outputFile)
+{
+    String searchPhrase = String(u"PDF");
+    String replacePhrase = String(u"pdf");
 
-    String _dataDir("C:\\Samples\\");
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto absorber = MakeObject<TextFragmentAbsorber>(searchPhrase);
+        document->get_Pages()->Accept(absorber);
 
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+        for (auto fragment : absorber->get_TextFragments())
+        {
+            fragment->set_Text(replacePhrase);
+        }
 
-    // Create TextAbsorber object to find all instances of the input search phrase
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("Web");
+        document->Save(outputFile);
+    }
+}
+```
 
-    // Accept the absorber for first page of document
-    document->get_Pages()->Accept(textFragmentAbsorber);
+### استبدال النص في منطقة الصفحة
 
-    // Get the extracted text fragments into collection
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
+في الصفحة 1 فقط، قـم بتقييد البحث عن doc إلى المستطيل (300, 442, 500, 742) واستبدل المطابقات بـ DOC.
 
-    // Loop through the fragments
-    for (auto textFragment : textFragmentCollection) {
-        // Update text and other properties
-        textFragment->set_Text(u"World Wide Web");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وأنشئ [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) لكل `doc`.
+1. استخدم [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) لتحديد البحث إلى (300, 442, 500, 742) على الصفحة 1.
+1. عيّن نص كل جزء متطابق إلى `DOC`.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextInParticularPageRegion(String inputFile, String outputFile)
+{
+    String searchPhrase = String(u"doc");
+    String replacePhrase = String(u"DOC");
+
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto absorber = MakeObject<TextFragmentAbsorber>(searchPhrase);
+        absorber->get_TextSearchOptions()->set_LimitToPageBounds(true);
+        absorber->get_TextSearchOptions()->set_Rectangle(
+            MakeObject<Aspose::Pdf::Rectangle>(300, 442, 500, 742, true));
+        document->get_Pages()->idx_get(1)->Accept(absorber);
+
+        for (auto fragment : absorber->get_TextFragments())
+        {
+            fragment->set_Text(replacePhrase);
+        }
+
+        document->Save(outputFile);
+    }
+}
+```
+
+### ضبط عرض الاستبدال دون تعيين حجم الخط
+
+خذ القطعة الأولى في الصفحة 1، حرك الحافة اليسرى للمستطيل إلى الداخل بمقدار 50 نقطة والحافة اليمنى إلى الداخل بمقدار 50 نقطة، وكرر نصها. المثال يستخدم AdjustSpaceWidth ولا يغيّر حجم الخط صراحةً.
+
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) واستخدم [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) للحصول على أول مقطع نصي في الصفحة 1.
+1. حرك الطرفين الأفقيين لمستطيله إلى الداخل بمقدار 50 نقطة.
+1. عيّن المستطيل و [AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) في خيارات الاستبدال، ثم استبدل نص الجزء بنسختين منه.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndShiftWithoutChangingFontSize(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    auto rectangle = fragment->get_Rectangle();
+    rectangle->set_LLX(rectangle->get_LLX() + 50);
+    rectangle->set_URX(rectangle->get_URX() - 50);
+    fragment->get_ReplaceOptions()->set_Rectangle(rectangle);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### استخدام مستطيل استبدال قائم على الصفحة
+
+خذ القطعة الأولى في الصفحة 1 وقم بتعيين مستطيل استبدال مشتق من MediaBox الصفحة مع هوامش 20 نقطة من اليسار واليمين والأعلى. كرّر نص القطعة واستخدم AdjustSpaceWidth.
+
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وحدد الجزء النصي الأول في الصفحة 1.
+1. أنشئ مستطيلًا من الصفحة [MediaBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) مع هوامش 20 نقطة على اليسار واليمين والأعلى.
+1. عيّن المستطيل و [AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) في خيارات الاستبدال، ثم ضاعف نص الجزء.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndShiftParagraph(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    auto mediaBox = document->get_Pages()->idx_get(1)->get_MediaBox();
+    auto rectangle = MakeObject<Aspose::Pdf::Rectangle>(
+        mediaBox->get_LLX() + 20, mediaBox->get_LLY(),
+        mediaBox->get_URX() - 20, mediaBox->get_URY() - 20);
+    fragment->get_ReplaceOptions()->set_Rectangle(rectangle);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### تحجيم النص البديل لملء المستطيل
+
+خذ الجزء الأول في الصفحة 1، اضبط مستطيل الاستبدال إلى (100, 300, 512, 692)، وكرّر النص. استخدم ScaleToFill مع AdjustSpaceWidth.
+
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وحدد الجزء النصي الأول في الصفحة 1.
+1. عيّن حدود الاستبدال إلى (100, 300, 512, 692) واختر [AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) و `ScaleToFill`.
+1. استبدل نص الم fragment بنسختين منه.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndExpandFont(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    fragment->get_ReplaceOptions()->set_Rectangle(
+        MakeObject<Aspose::Pdf::Rectangle>(100, 300, 512, 692, true));
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->get_ReplaceOptions()->set_FontSizeAdjustmentAction(
+        TextReplaceOptions::FontSizeAdjustment::ScaleToFill);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### قلّص النص البديل ليناسب
+
+خذ الجزء الأول في الصفحة 1 واحتفظ بالمستطيل الأصلي كحدود الاستبدال. قم بتكرار نصه ودمج ShrinkToFit مع AdjustSpaceWidth. كل مثال للجزء الأول يرمي استثناءً إذا كانت الصفحة لا تحتوي على أي أجزاء نصية.
+
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وحدد الجزء النصي الأول في الصفحة 1.
+1. استخدم المستطيل الأصلي للمقطع كحدود الاستبدال وحدد [ShrinkToFit](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) و `AdjustSpaceWidth`.
+1. استبدل نص الم fragment بنسختين منه.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndFitTextIntoRectangle(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    fragment->get_ReplaceOptions()->set_Rectangle(fragment->get_Rectangle());
+    fragment->get_ReplaceOptions()->set_FontSizeAdjustmentAction(
+        TextReplaceOptions::FontSizeAdjustment::ShrinkToFit);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### استبدل العنصر النائب واضبط نمطه
+
+ابحث في جميع الصفحات عن العنصر النائب الحرفي [Long_placeholder_Long_placeholder] واستبدله بـ John Smith, South Development Studio. اضبط الخط Calibri بحجم 12 نقطة ولون النص أزرق بحري. التنفيذ المقدم لا يحدد صراحةً إعادة تدفق الفقرة أو تعديل الاستبدال.
+
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) و ابحث في جميع الصفحات عن العنصر النائب الحرفي `[Long_placeholder_Long_placeholder]`.
+1. استبدل كل مطابقة بـ جون سميث، استوديو South Development.
+1. عيّن النص البديل إلى خط Calibri بحجم 12 نقطة باللون البحري.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AutomaticallyRearrangePageContents(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>(String(u"[Long_placeholder_Long_placeholder]"));
+    document->get_Pages()->Accept(absorber);
+
+    for (auto textFragment : absorber->get_TextFragments())
+    {
+        textFragment->set_Text(String(u"John Smith, South Development Studio"));
+        textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Calibri")));
         textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
+        textFragment->get_TextState()->set_ForegroundColor(Color::get_Navy());
     }
-    // Save the updated PDF file
-    document->Save(_dataDir + u"Updated_Text.pdf");
+
+    document->Save(outputFile);
 }
 ```
 
-## استبدال النص في منطقة معينة من الصفحة
+### استبدال التطابقات في التعبير العادي
 
-لكي نستبدل النص في منطقة معينة من الصفحة، أولاً، نحتاج إلى إنشاء كائن TextFragmentAbsorber، وتحديد منطقة الصفحة باستخدام خاصية TextSearchOptions.Rectangle ثم تكرار جميع TextFragments لاستبدال النص. بمجرد الانتهاء من هذه العمليات، نحتاج فقط إلى حفظ ملف PDF الناتج باستخدام طريقة Save لكائن Document. يوضح لك مقطع الشيفرة التالي كيفية استبدال النص في جميع صفحات مستند PDF.
+في الصفحة 1، ابحث عن القيم التي تتطابق مع أربعة أرقام، شرطة، وأربعة أرقام. استبدلها بـ ABC1-2XZY وطبّق خط Verdana، اللون الأزرق للنص، وخلفية خضراء فاتحة.
+
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وتمكين البحث باستخدام التعبير النمطي لأربعة أرقام، شرطة، وأربعة أرقام أخرى.
+1. انتقل إلى الصفحة 1 واستبدل كل تطابق بـ `ABC1-2XZY`.
+1. طبق Verdana، لون أمامي أزرق، وخلفية خضراء فاتحة على كل استبدال.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ReplaceTextInParticularRegion() {
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <system/text/regularexpressions/regex.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // تحميل ملف PDF
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+void ReplaceTextBasedOnRegex(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>(
+        MakeObject<System::Text::RegularExpressions::Regex>(String(u"\\d{4}-\\d{4}")));
+    absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(true));
+    document->get_Pages()->idx_get(1)->Accept(absorber);
 
-    // إنشاء كائن TextFragment Absorber
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("PDF");
-
-    // البحث عن النص داخل حدود الصفحة
-    textFragmentAbsorber->get_TextSearchOptions()->set_LimitToPageBounds(true);
-
-    // تحديد منطقة الصفحة لخيارات البحث عن النص
-    textFragmentAbsorber->get_TextSearchOptions()->set_Rectangle(new Rectangle(100, 700, 400, 770));
-
-    // البحث عن النص من الصفحة الأولى لملف PDF
-    document->get_Pages()->idx_get(1)->Accept(textFragmentAbsorber);
-
-    // تكرار من خلال كل TextFragment
-    for (auto tf : textFragmentAbsorber->get_TextFragments()) {
-        // استبدال النص بـ "---"
-        tf->set_Text(u"---");
+    for (auto fragment : absorber->get_TextFragments())
+    {
+        fragment->set_Text(String(u"ABC1-2XZY"));
+        fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Verdana")));
+        fragment->get_TextState()->set_FontSize(12);
+        fragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
+        fragment->get_TextState()->set_BackgroundColor(Color::get_LightGreen());
     }
 
-    // حفظ ملف PDF المحدث
-    document->Save(_dataDir + u"Updated_Text.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## استبدال النص بناءً على تعبير عادي
+## استبدال الخطوط وإزالة الخطوط غير المستخدمة
 
-إذا كنت ترغب في استبدال بعض العبارات بناءً على تعبير عادي، يجب أولاً العثور على جميع العبارات التي تطابق ذلك التعبير العادي باستخدام TextFragmentAbsorber. سوف تحتاج إلى تمرير التعبير العادي كمعامل إلى منشئ TextFragmentAbsorber. تحتاج أيضًا إلى إنشاء كائن TextSearchOptions الذي يحدد ما إذا كان يتم استخدام التعبير العادي أم لا. بمجرد الحصول على العبارات المطابقة في TextFragments، تحتاج إلى التكرار عبر جميع هذه العبارات وتحديثها حسب الحاجة. أخيرًا، تحتاج إلى حفظ ملف PDF المحدث باستخدام طريقة الحفظ (Save) لكائن الوثيقة (Document). يوضح لك مقطع الكود التالي كيفية استبدال النص بناءً على تعبير عادي.
+### استبدال خط محدد
 
-```cpp
-void ReplaceTextWithRegularExpression() {
+ابحث في جميع الصفحات وقم بتغيير المقاطع التي يكون اسم الخط فيها يساوي Arial-BoldMT إلى Verdana فقط.
 
-    String _dataDir("C:\\Samples\\");
-
-    // تحميل ملف PDF
-    auto document = MakeObject<Document>(_dataDir + u"Sample.pdf");
-    // إنشاء كائن TextAbsorber للعثور على جميع أمثلة عبارة البحث المدخلة
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("\\d{4}-\\d{4}");
-    // مثل 1999-2000
-
-    // تعيين خيار البحث عن النص لتحديد استخدام التعبير العادي
-    auto textSearchOptions = new TextSearchOptions(true);
-    textFragmentAbsorber->set_TextSearchOptions(textSearchOptions);
-
-    // قبول الماصة للصفحة الأولى من الوثيقة
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // الحصول على الشظايا النصية المستخرجة في المجموعة
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // التكرار عبر الشظايا
-    for (auto textFragment : textFragmentCollection) {
-        // تحديث النص وخصائص أخرى
-        textFragment->set_Text(u"ABCD-EFGH");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
-        textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
-    }
-
-    // حفظ ملف PDF المحدث
-    document->Save(_dataDir + u"Updated_Text.pdf");
-}
-```
-
-## استبدال الخطوط في ملف PDF موجود
-
-يدعم Aspose.PDF لـ C++ القدرة على استبدال النص في مستند PDF. ومع ذلك، في بعض الأحيان تكون لديك متطلبات لاستبدال الخط المستخدم داخل مستند PDF فقط. لذلك بدلاً من استبدال النص، يتم استبدال الخط المستخدم فقط. يقبل أحد التحميلات الزائدة لمنشئ TextFragmentAbsorber كائن TextEditOptions كحجة ويمكننا استخدام قيمة RemoveUnusedFonts من تعداد TextEditOptions.FontReplace لتحقيق متطلباتنا. يوضح مقطع الشيفرة التالي كيفية استبدال الخط داخل مستند PDF.
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وجمع مقاطع النص من جميع الصفحات.
+1. تحقق من اسم الخط لكل جزء وعيّن Verdana للأجزاء باستخدام `Arial-BoldMT`.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ReplaceFonts() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
 
-    // إنشاء كائن Document
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // البحث عن شظايا النص وتعيين خيار التحرير كإزالة الخطوط غير المستخدمة
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>(
-        MakeObject<TextEditOptions>(TextEditOptions::FontReplace::RemoveUnusedFonts));
+void ReplaceFonts(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    document->get_Pages()->Accept(absorber);
 
-    // قبول الماص لجميع صفحات المستند
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // التنقل عبر جميع شظايا النص
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-    for (auto textFragment : textFragmentCollection) {
-        String fontName = textFragment->get_TextState()->get_Font()->get_FontName();
-        // إذا كان اسم الخط ArialMT، استبدل اسم الخط بـ Arial
-        if (fontName.Equals(u"ArialMT")) {
-            textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
+    for (auto fragment : absorber->get_TextFragments())
+    {
+        if (String(u"Arial-BoldMT") == fragment->get_TextState()->get_Font()->get_FontName())
+        {
+            fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Verdana")));
         }
     }
 
-    // حفظ ملف PDF المحدث
-    document->Save(_dataDir + u"Updated_Text.pdf");
+    document->Save(outputFile);
 }
 ```
 
-في مقطع الشيفرة التالي، سترى كيفية استخدام خط غير إنجليزي عند استبدال النص:
+### استبدال الخطوط وإزالة الموارد غير المستخدمة
+
+إنشاء TextEditOptions مع RemoveUnusedFonts، زيارة جميع الصفحات، وتغيير خط كل جزء تم العثور عليه إلى Times New Roman. هذا المثال يستبدل الخطوط أيضًا؛ إنه ليس مجرد عملية تنظيف موارد.
+
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وأنشئ [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) مع [TextEditOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/texteditoptions/) تعيين لإزالة الخطوط غير المستخدمة.
+1. انتقل كل صفحة واضبط الخط لكل جزء تم جمعه إلى Times New Roman.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void UseNonEnglishFontWhenReplacingText() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextEditOptions.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // إنشاء كائن Document
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+void RemoveUnusedFonts(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<TextEditOptions>(TextEditOptions::FontReplace::RemoveUnusedFonts);
+    auto absorber = MakeObject<TextFragmentAbsorber>(options);
+    document->get_Pages()->Accept(absorber);
 
-    // دعنا نقوم بتغيير كل كلمة "PDF" إلى نص ياباني معين بخط محدد
-    // MSGothic الذي قد يكون مثبتًا في نظام التشغيل
-    // أيضًا، قد يكون خطًا آخر يدعم الرموز الهيروغليفية
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("PDF");
-
-    // إنشاء مثيل لخيارات البحث عن النص
-    auto searchOptions = MakeObject<TextSearchOptions>(true);
-    textFragmentAbsorber->set_TextSearchOptions(searchOptions);
-
-    // قبول الماصة لجميع صفحات المستند
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // الحصول على الأجزاء النصية المستخرجة في مجموعة
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // حلقة عبر الأجزاء
-    for (auto textFragment : textFragmentCollection) {
-        // تحديث النص وخصائص أخرى
-        textFragment->set_Text(u"ファイル");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"TakaoMincho"));
-        textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
+    for (auto textFragment : absorber->get_TextFragments())
+    {
+        textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     }
-    // حفظ المستند المحدث
-    document->Save(_dataDir + u"Japanese_Text.pdf");
+
+    document->Save(outputFile);
 }
 ```
 
-## يجب أن تقوم استبدال النص بإعادة ترتيب محتويات الصفحة تلقائيًا
+## إزالة النص
 
-يدعم Aspose.PDF لـ C++ العثور على النص واستبداله داخل ملف PDF. ومع ذلك، مؤخرًا، واجه بعض العملاء مشاكل عند استبدال النص، حيث يتم استبدال TextFragment معين بمحتوى أصغر ويظهر بعض الفراغ الإضافي في ملف PDF الناتج، أو إذا تم استبدال TextFragment بسلسلة أطول، فإن الكلمات تتداخل مع محتوى الصفحة الحالي. لذلك، كان من الضروري تقديم آلية تقوم، بعد استبدال النص داخل مستند PDF، بإعادة ترتيب محتوياته.
+### إزالة النص من المستند
 
-لتلبية السيناريوهات المذكورة أعلاه، تم تحسين Aspose.PDF لـ C++ بحيث لا تحدث مثل هذه المشاكل عند استبدال النص داخل ملف PDF. يوضح مقطع الكود التالي كيفية استبدال النص داخل ملف PDF ويجب إعادة ترتيب محتويات الصفحة تلقائيًا.
+استدعِ RemoveAllText مع المستند لإزالة محتوى النص عبر جميع الصفحات، ثم احفظ النتيجة.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مرّر المستند إلى [RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/) لإزالة النص من جميع الصفحات.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void RearrangeContent() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
 
-    // Instantiate Document object
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Create TextFragment Absorber object with regular expression
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("[PDF,Web]");
-
-    auto textSearchOptions = MakeObject<TextSearchOptions>(true);
-    textFragmentAbsorber->set_TextSearchOptions(textSearchOptions);
-
-    // You also can specify the ReplaceAdjustment.WholeWordsHyphenation option to
-    // wrap text on the next or current line if the current line becomes too long or
-    // short after replacement:
-    //textFragmentAbsorber->get_TextReplaceOptions()->set_ReplaceAdjustmentAction(TextReplaceOptions::ReplaceAdjustment::WholeWordsHyphenation);
-
-    // Accept the absorber for all pages of document
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // Get the extracted text fragments into collection
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // Replace each TextFragment
-    for (auto textFragment : textFragmentCollection) {
-        // Set font of text fragment being replaced
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-        // Set font size
-        textFragment->get_TextState()->set_FontSize(10);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
-        // Replace the text with larger string than placeholder
-        textFragment->set_Text(u"This is a larger string for the testing of this feature");
-    }
-    // Save resultant PDF
-    document->Save(_dataDir + u"RearrangeContentsUsingTextReplacement_out.pdf");
+void RemoveAllTextUsingAbsorber1(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document);
+    document->Save(outputFile);
 }
 ```
 
-## تصيير الرموز القابلة للاستبدال أثناء إنشاء PDF
+### إزالة النص من صفحة واحدة
 
-الرموز القابلة للاستبدال هي رموز خاصة في سلسلة نصية يمكن استبدالها بالمحتوى المقابل في وقت التشغيل. الرموز القابلة للاستبدال المدعومة حاليًا بواسطة نموذج كائن المستند الجديد في مساحة الأسماء Aspose.PDF هي `$P`, `$p,` `\n`, `\r`. يتم استخدام `$p` و `$P` للتعامل مع ترقيم الصفحات في وقت التشغيل. يتم استبدال `$p` برقم الصفحة التي توجد فيها الفئة الحالية للفقرات. يتم استبدال `$P` بالعدد الإجمالي للصفحات في المستند. عند إضافة `TextFragment` إلى مجموعة الفقرات في مستندات PDF، فإنه لا يدعم تغذية السطر داخل النص. ومع ذلك، لإضافة نص مع تغذية السطر، يرجى استخدام `TextFragment` مع `TextParagraph`:
+استدعِ RemoveAllText للصفحة 1 فقط. الصفحات الأخرى لا تُمرَّر إلى طريقة الإزالة.
 
-- استخدم "\r\n" أو Environment.NewLine في TextFragment بدلاً من "\n" واحد؛
-- قم بإنشاء كائن TextParagraph. سيضيف نصًا مع تقسيم السطر؛
-- أضف TextFragment مع TextParagraph.AppendLine؛
-- أضف TextParagraph مع TextBuilder.AppendParagraph.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) واسترجع الصفحة 1.
+1. مرّر تلك الصفحة إلى [RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/).
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-## الرموز القابلة للاستبدال في منطقة الرأس/التذييل
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
 
-يمكن أيضًا وضع الرمز القابل للاستبدال داخل قسم الرأس/التذييل في ملف PDF. راجع مقتطف الشيفرة التالي لمعرفة كيفية إضافة رمز قابل للاستبدال إلى قسم التذييل.
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-```csharp
-void ReplaceableSymbolsInHeaderFooterArea() {
+void RemoveAllTextUsingAbsorber2(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document->get_Pages()->idx_get(1));
+    document->Save(outputFile);
+}
+```
 
-    auto document = MakeObject<Document>();
-    auto page = doc.getPages().add();
+### إزالة النص من منطقة الصفحة
 
-    auto marginInfo = MakeObject<MarginInfo>();
-    marginInfo->set_Top(90);
-    marginInfo->set_Bottom(50);
-    marginInfo->set_Left(50);
-    marginInfo->set_Right(50);
+إزالة النص من المستطيل (10, 200, 120, 600) في الصفحة 1. المثال لا يزيل كل محتوى الصفحة ولا يعالج صفحات أخرى.
 
-    // Assign the marginInfo instance to Margin property of PageInfo
-    page.getPageInfo()->set_Margin(marginInfo);
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) واسترجع الصفحة 1.
+1. مرّر الصفحة 1 والمستطيل (10, 200, 120, 600) إلى [RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/).
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-    auto hfFirst = MakeObject<HeaderFooter>();
-    page->set_Header(hfFirst);
-    hfFirst->get_Margin()->set_Left(50);
-    hfFirst->get_Margin()->set_Right(50);
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
 
-    // Instantiate a Text paragraph that will store the content to show as header
-    auto t1 = MakeObject<TextFragment>("عنوان التقرير");
-    t1->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-    t1->get_TextState()->set_FontSize(16);
-    t1->get_TextState()->set_ForegroundColor(Color::get_Black());
-    t1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    t1->get_TextState()->set_HorizontalAlignment(HorizontalAlignment::Center);
-    t1->get_TextState()->set_LineSpacing(5.0f);
-    hfFirst->get_Paragraphs()->Add(t1);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    auto t2 = MakeObject<TextFragment>("اسم التقرير");
-    t2->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-    t2->get_TextState()->set_ForegroundColor(Color::get_Black());
-    t2->get_TextState()->set_HorizontalAlignment(HorizontalAlignment::Center);
-    t2->get_TextState()->set_LineSpacing(5.0f);
-    t2->get_TextState()->set_FontSize(12);
-    hfFirst->get_Paragraphs()->Add(t2);
+void RemoveAllTextUsingAbsorber3(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document->get_Pages()->idx_get(1),
+                            MakeObject<Aspose::Pdf::Rectangle>(10, 200, 120, 600, true));
+    document->Save(outputFile);
+}
+```
 
-    // Create a HeaderFooter object for the section
-    auto hfFoot = MakeObject<HeaderFooter>();
+### إزالة مقاطع النص غير المرئية
 
-    // Set the HeaderFooter object to odd & even footer
-    page->set_Footer(hfFoot);
-    hfFoot->get_Margin()->set_Left(50);
-    hfFoot->get_Margin()->set_Right(50);
+قم بزيارة جميع الصفحات مع ضبط تعديل الاستبدال على None. اضبط نص المقطع إلى String::Empty فقط عندما تكون علامة TextState::Invisible صحيحة. هذا لا يستهدف كل شكل ممكن للمحتوى المخفي.
 
-    // Add a text paragraph containing current page number of total number of pages
-    auto t3 = MakeObject<TextFragment>("تم إنشاؤه في تاريخ الاختبار");
-    auto t4 = MakeObject<TextFragment>("اسم التقرير ");
-    auto t5 = MakeObject<TextFragment>("الصفحة $p من $P");
+1. افتح PDF كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) و قم بتكوين [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) مع تعيين تعديل الاستبدال إلى `None`.
+1. انتقل كل صفحة وتفقد كل جزء [Invisible](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/) علم.
+1. عيّن نص المقاطع المحدَّدة كغير مرئية إلى `String::Empty`.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-    // Instantiate a table object
-    auto tab2 = MakeObject<Table>();
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
 
-    // Add the table in paragraphs collection of the desired section
-    hfFoot->get_Paragraphs()->Add(tab2);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Set with column widths of the table
-    tab2->set_ColumnWidths(u"165 172 165");
+void RemoveHiddenText(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto textAbsorber = MakeObject<TextFragmentAbsorber>();
+    textAbsorber->set_TextReplaceOptions(
+        MakeObject<TextReplaceOptions>(TextReplaceOptions::ReplaceAdjustment::None));
+    document->get_Pages()->Accept(textAbsorber);
 
-    // Create rows in the table and then cells in the rows
-    auto row3 = tab2->get_Rows()->Add();
-
-    row3->get_Cells()->Add();
-    row3->get_Cells()->Add();
-    row3->get_Cells()->Add();
-
-    // Set the vertical allignment of the text as center alligned
-    row3->get_Cells()->idx_get(0)->set_Alignment(HorizontalAlignment::Left);
-    row3->get_Cells()->idx_get(1)->set_Alignment(HorizontalAlignment::Center);
-    row3->get_Cells()->idx_get(2)->set_Alignment(HorizontalAlignment::Right);
-
-    row3->get_Cells()->idx_get(0)->get_Paragraphs()->Add(t3);
-    row3->get_Cells()->idx_get(1)->get_Paragraphs()->Add(t4);
-    row3->get_Cells()->idx_get(2)->get_Paragraphs()->Add(t5);
-
-    auto table = MakeObject<Table>();
-
-    table->set_ColumnWidths(u"33% 33% 34%");
-    table->set_DefaultCellPadding(new MarginInfo());
-    table->get_DefaultCellPadding()->set_Top(10);
-    table->get_DefaultCellPadding()->set_Bottom(10);
-
-    // Add the table in paragraphs collection of the desired section
-    page.getParagraphs().add(table);
-
-    // Set default cell border using BorderInfo object
-    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
-
-    // Set table border using another customized BorderInfo object
-    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1.0f));
-
-    table->set_RepeatingRowsCount(1);
-
-    // Create rows in the table and then cells in the rows
-    auto row1 = table->get_Rows()->Add();
-
-    row1->get_Cells()->Add(u"عمود1");
-    row1->get_Cells()->Add(u"عمود2");
-    row1->get_Cells()->Add(u"عمود3");
-
-    String CRLF ("\r\n");
-
-    for (int i = 0; i <= 10; i++) {
-        auto row = table->get_Rows()->Add();
-        row->set_IsRowBroken(true);
-        for (int c = 0; c <= 2; c++) {
-            SharedPtr<Cell> c1;
-            if (c == 2)
-                c1 = row->get_Cells()->Add(
-                    u"Aspose.Total for C++ هو تجميع لكل مكون Java تقدمه Aspose. يتم تجميعه على أساس"
-                    + CRLF
-                    + u"يومي لضمان احتوائه على أحدث الإصدارات من كل مكون Java لدينا. "
-                    + CRLF
-                    + u"يومي لضمان احتوائه على أحدث الإصدارات من كل مكون Java لدينا. "
-                    + CRLF
-                    + u"باستخدام Aspose.Total for C++ يمكن للمطورين إنشاء مجموعة واسعة من التطبيقات.");
-            else
-                c1 = row->get_Cells()->Add(u"عنصر1" + c);
-            c1->set_Margin(new MarginInfo());
-            c1->get_Margin()->set_Left(30);
-            c1->get_Margin()->set_Top(10);
-            c1->get_Margin()->set_Bottom(10);
+    for (auto &fragment : textAbsorber->get_TextFragments())
+    {
+        if (fragment->get_TextState()->get_Invisible())
+        {
+            fragment->set_Text(String::Empty);
         }
     }
 
-    _dataDir = _dataDir + "ReplaceableSymbolsInHeaderFooter_out.pdf";
-    doc.save(_dataDir);
+    document->Save(outputFile);
 }
 ```
 
-## إزالة كل النص من مستند PDF
+## مواضيع النص ذات الصلة
 
-### إزالة كل النص باستخدام المشغلين
+- [العمل مع النص](/pdf/ar/cpp/working-with-text/)
+- [إضافة نص إلى PDF باستخدام C++](/pdf/ar/cpp/add-text-to-pdf-file/)
+- [إضافة تلميحات إلى نص PDF في C++](/pdf/ar/cpp/pdf-tooltip/)
+- [استخدم FloatingBox لتخطيط PDF في C++](/pdf/ar/cpp/floating-box/)
+- [تدوير نص PDF في C++](/pdf/ar/cpp/rotate-text-inside-pdf/)
+- [البحث واستخراج نص PDF في C++](/pdf/ar/cpp/search-and-get-text-from-pdf/)
+- [تنسيق نص PDF في C++](/pdf/ar/cpp/text-formatting-inside-pdf/)
 
-في بعض عمليات النص، تحتاج إلى إزالة كل النص من مستند PDF، وللقيام بذلك، تحتاج عادةً إلى تعيين النص الموجود كقيمة سلسلة فارغة. الحقيقة هي أن تغيير النص لمجموعة من أجزاء النص يسبب عددًا من العمليات للتحقق وضبط موضع النص. وهي مطلوبة في نصوص تحرير النص. تكمن الصعوبة في حقيقة أنك لا تستطيع تحديد عدد أجزاء النص التي سيتم حذفها في النص حيث يتم معالجتها في الحلقة.
-
-لذلك، نوصي باستخدام نهج مختلف لسيناريو إزالة كل النص من صفحات PDF.
-
-يوضح مقتطف التعليمات البرمجية التالي كيفية حل هذه المهمة بسرعة.
-
-```cpp
-void RemoveAllTextUsingOperators() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // افتح المستند
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-
-    // قم بالمرور على كل صفحات مستند PDF
-    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
-        auto page = document->get_Pages()->idx_get(i);
-        auto operatorSelector = MakeObject<OperatorSelector>(MakeObject<Aspose::Pdf::Operators::TextShowOperator>());
-        // حدد كل النص على الصفحة
-        page->get_Contents()->Accept(operatorSelector);
-        // حذف كل النص
-        page->get_Contents()->Delete(operatorSelector->get_Selected());
-    }
-    // حفظ المستند
-    document->Save(_dataDir + u"RemoveAllText_out.pdf");
-}
-```
+لأنواع وأعضاء إضافية، راجع [مرجع API لـ Aspose.PDF for C++](https://reference.aspose.com/pdf/cpp/).

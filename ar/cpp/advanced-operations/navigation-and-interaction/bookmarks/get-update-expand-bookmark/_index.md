@@ -1,224 +1,195 @@
 ---
-title: احصل على إشارة مرجعية، قم بتحديثها وقم بتوسيعها
-linktitle: احصل على إشارة مرجعية، قم بتحديثها وقم بتوسيعها
+title: الحصول على علامات PDF وتحديثها وتوسيعها في C++
+linktitle: الحصول على علامة مرجعية وتحديثها وتوسيعها
 type: docs
 weight: 20
 url: /ar/cpp/get-update-and-expand-bookmark/
-description: مكتبة Aspose.PDF لـ C++ تتيح لك الحصول على تحديث في ملف PDF لدينا.
-lastmod: "2022-01-31"
+description: قراءة عناوين العلامات المرجعية، الأنماط، وأرقام الصفحات، تحديث علامة مرجعية فرعية، وتوسيع المخططات ذات المستوى الأعلى باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: فحص أهداف مخطط PDF وتحديث عرض العلامة المرجعية في C++
+Abstract: قراءة خصائص الإشارة المرجعية وأرقام صفحات الوجهة باستخدام Aspose.PDF for C++. كما تقوم الأمثلة أيضًا بتحديث الإشارة المرجعية الفرعية الأولى وتكوين المستند لعرض المخططات العلوية الموسعة.
 ---
 
-## الحصول على الإشارات المرجعية
+استخدم هذه الأمثلة لتفقد خصائص المخطط أو لتغيير الإشارات المرجعية الموجودة. يتطلب مثال التحديث مدخلاً أوليًا من المستوى الأعلى يحتوي على فرع واحد على الأقل.
 
-تحتوي مجموعة [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) الخاصة بكائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) على جميع الإشارات المرجعية لملف PDF. يشرح هذا المقال كيفية الحصول على الإشارات المرجعية من ملف PDF، وكيفية معرفة أي صفحة تكون الإشارة المرجعية عليها.
+قم بتهيئة مجموعة تطوير برامج Aspose.PDF for C++ وإنشاء دليل الإخراج قبل تشغيل الأمثلة التي تحفظ ملفًا. تحتفظ المقاطع البرمجية بملفات التضمين الأصلية، ومعاملات الدالة، والإحداثيات، وإعدادات الإجراء، مع حذف رأس مشغل المشروع.
 
-للحصول على الإشارات المرجعية، قم بالتكرار خلال مجموعة [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) واحصل على كل إشارة مرجعية في مجموعة OutlineItemCollection. The OutlineItemCollection توفر الوصول إلى جميع سمات العلامة المرجعية. يوضح لك مقتطف الشيفرة التالي كيفية الحصول على العلامات المرجعية من ملف PDF.
+## قراءة الإشارات المرجعية على المستوى الأعلى
+
+طباعة عنوان كل إشارة مرجعية على المستوى الأعلى، وعلم الإمالة، وعلم الخط العريض، واللون.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مرّ على القيم ذات القاعدة الواحدة [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/) الفهارس.
+1. اقرأ وطباعة [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) خصائص العنوان والنمط.
 
 ```cpp
-void GettingBookmarks() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// افتح المستند
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// قم بالتكرار عبر جميع العلامات المرجعية
-
-for (auto outlineItem : pdfDocument->get_Outlines()) {
-
-
-Console::WriteLine(u"العنوان :- " + outlineItem->get_Title());
-
-
-Console::WriteLine(u"مائل :- " + outlineItem->get_Italic());
-
-
-Console::WriteLine(u"عريض :- " + outlineItem->get_Bold());
-
-
-Console::WriteLine(u"اللون :- {0}", outlineItem->get_Color());
-
-}
+void GetBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+    }
 }
 ```
 
-## الحصول على رقم صفحة العلامة المرجعية
+## قراءة العلامات الفرعية
 
-بمجرد إضافة علامة مرجعية يمكنك معرفة الصفحة التي توجد بها عن طريق الحصول على رقم الصفحة المرتبطة بجسم العلامة المرجعية.
+طباعة خصائص الإشارة المرجعية العليا والخصائص نفسها لأبنائها المباشرين. المثال لا يتعمق إلى مستويات أعمق.
 
-```cpp
-void GettingBookmarksPageNumber() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// إنشاء PdfBookmarkEditor
-
-auto bookmarkEditor = MakeObject<Aspose::Pdf::Facades::PdfBookmarkEditor>();
-
-// فتح ملف PDF
-
-bookmarkEditor->BindPdf(_dataDir + u"UpdateBookmarks.pdf");
-
-// استخراج العلامات المرجعية
-
-auto bookmarks = bookmarkEditor->ExtractBookmarks();
-
-for (auto bookmark : bookmarks) {
-
-
-String strLevelSeprator("");
-
-
-for (int i = 1; i < bookmark->get_Level(); i++) {
-
-
-
-strLevelSeprator += u"---- ";
-
-
-}
-
-
-Console::WriteLine(u"العنوان :- " + strLevelSeprator + bookmark->get_Title());
-
-
-Console::WriteLine(u"رقم الصفحة :- " + strLevelSeprator + bookmark->get_PageNumber());
-
-
-Console::WriteLine(u"إجراء الصفحة :- " + strLevelSeprator + bookmark->get_Action());
-
-}
-}
-```
-## تحديث العلامات المرجعية في مستند PDF
-
-لتحديث علامة مرجعية في ملف PDF، أولاً، احصل على العلامة المرجعية المحددة من مجموعة OutlineColletion لكائن Document عن طريق تحديد فهرس العلامة المرجعية. بمجرد استرجاع العلامة المرجعية في كائن [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection)، يمكنك تحديث خصائصها ثم حفظ ملف PDF المحدث باستخدام طريقة Save. توضح مقاطع الشيفرة التالية كيفية تحديث العلامات المرجعية في مستند PDF.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مرّ على المستند [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. اقرأ كل [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) وطباعة عنوانه والنمط.
+1. قُم بتعداد الأطفال الفوريين للعنصر وطباعة خصائصهم.
 
 ```cpp
-void UpdateBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// فتح المستند
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// احصل على كائن العلامة المرجعية
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-
-// تحديث كائن العلامة المرجعية
-
-pdfOutline->set_Title(u"Updated Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-// تعيين الصفحة المستهدفة كصفحة 2
-
-pdfOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// حفظ الناتج
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+void GetChildBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+        int count = outlineItem->get_Count();
+        if (count > 0) {
+            std::cout << "Child Bookmarks" << std::endl;
+            for (int j = 1; j <= outlineItem->get_Count(); j++) {
+                auto childOutlineItem = outlineItem->idx_get(j);
+                std::cout << childOutlineItem->get_Title() << std::endl;
+                std::cout << childOutlineItem->get_Italic() << std::endl;
+                std::cout << childOutlineItem->get_Bold() << std::endl;
+                std::cout << childOutlineItem->get_Color().ToString() << std::endl;
+            }
+        }
+    }
 }
 ```
 
-## تحديث الإشارات المرجعية الفرعية في مستند PDF
+## قراءة أرقام صفحات العلامة المرجعية
 
-لتحديث إشارة مرجعية فرعية:
+استخدم PdfBookmarkEditor لاستخراج العلامات المرجعية وطباعة العنوان والصفحة المستهدفة والإجراء. يتم بناء المسافة البادئة من مستوى كل علامة مرجعية.
 
-1. استرجع الإشارة المرجعية الفرعية التي ترغب في تحديثها من ملف PDF من خلال الحصول أولاً على الإشارة المرجعية الرئيسية ثم الإشارة المرجعية الفرعية باستخدام القيم المناسبة للفهرس.
-2. احفظ الملف المحدث باستخدام طريقة الحفظ.
-
-{{% alert color="primary" %}}
-
-احصل على إشارة مرجعية من مجموعة OutlineCollection لكائن المستند عن طريق تحديد فهرس الإشارة المرجعية، ثم احصل على الإشارة المرجعية الفرعية عن طريق تحديد فهرس هذه الإشارة المرجعية الرئيسية.
-
-{{% /alert %}}
-
-يوضح لك مقطع الشيفرة التالي كيفية تحديث الإشارات المرجعية الفرعية في مستند PDF.
+1. أنشئ [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) وربط ملف PDF الإدخال.
+1. استدعِ [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/).
+1. اقرأ كل [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/) المستوى، العنوان، رقم الصفحة، والإجراء وطباعتها.
+1. أغلق [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/).
 
 ```cpp
-void UpdateChildBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Facades/Bookmark.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfBookmarkEditor.h>
+#include <Aspose.PDF.Cpp/Page.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void GetBookmarkPageNumber(System::String inputFile)
+{
+    auto bookmarkEditor = MakeObject<PdfBookmarkEditor>();
 
-// افتح المستند
+    bookmarkEditor->BindPdf(inputFile);
+    for (const auto& bookmark : bookmarkEditor->ExtractBookmarks()) {
+        String levelSeparator = u"";
+        for (int i = 0; i < bookmark->get_Level(); i++) {
+            levelSeparator += u"----";
+        }
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+        std::cout << levelSeparator << " Title: " << bookmark->get_Title() << std::endl;
+        std::cout << levelSeparator << " Page Number: " << bookmark->get_PageNumber() << std::endl;
+        std::cout << levelSeparator << " Page Action: " << bookmark->get_Action() << std::endl;
+    }
 
-// احصل على كائن الإشارة المرجعية
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// احصل على كائن الإشارة المرجعية الفرعية
-
-auto childOutline = pdfOutline->idx_get(1);
-
-
-// قم بتحديث كائن الإشارة المرجعية
-
-childOutline->set_Title(u"Updated Outline");
-
-childOutline->set_Italic(true);
-
-childOutline->set_Bold(true);
-
-// حدد الصفحة المستهدفة كصفحة 2
-
-childOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// احفظ الناتج
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+    bookmarkEditor->Close();
 }
 ```
 
-## الإشارات المرجعية الموسعة عند عرض المستند
+## تحديث إشارة مرجعية فرعية
 
-تُحفظ الإشارات المرجعية في مجموعة [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) الخاصة بكائن المستند، وهي نفسها في مجموعة [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection). ومع ذلك، قد نحتاج إلى أن تكون جميع الإشارات المرجعية موسعة عند عرض ملف PDF.
+حدد العنصر الفرعي الأول للعلامة المرجعية الأولى على المستوى العلوي، وأعد تسميته إلى "مخطط محدث"، ومكّن النص العريض والمائل. يجب أن يحتوي الإدخال على تلك التسلسل الهرمي.
 
-من أجل تحقيق هذا المتطلب، يمكننا تعيين حالة الفتح لكل عنصر مخطط/إشارة مرجعية كـ Open. يوضح المقتطف البرمجي التالي كيفية تعيين حالة الفتح لكل إشارة مرجعية كموسعة في مستند PDF.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. احصل على الأول [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) من شجرة مخطط الوثيقة.
+1. حدد العنصر الفرعي الأول له باستخدام [idx_get()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/idx_get/).
+1. اضبط عنوان العنصر الفرعي، وعلم الإمالة، وعلم الغامق.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExpandedBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-auto doc = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+void UpdateBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto outline = document->get_Outlines()->idx_get(1);
+    auto childOutline = outline->idx_get(1);
+    childOutline->set_Title(u"Updated Outline");
+    childOutline->set_Italic(true);
+    childOutline->set_Bold(true);
 
-// تعيين وضع عرض الصفحة أي عرض الصور المصغرة، ملء الشاشة، عرض لوحة المرفقات
-
-doc->set_PageMode(PageMode::UseOutlines);
-
-// طباعة العدد الإجمالي للإشارات المرجعية في ملف PDF
-
-Console::WriteLine(doc->get_Outlines()->get_Count());
-
-// الانتقال عبر كل عنصر مخطط في مجموعة المخططات لملف PDF
-
-for (int counter = 1; counter <= doc->get_Outlines()->get_Count(); counter++) {
-
-// تعيين حالة الفتح لعنصر المخطط
-
-doc->get_Outlines()->idx_get(counter)->set_Open(true);
-
+    document->Save(outputFile);
 }
+```
 
-// حفظ ملف PDF
+## توسيع العلامات المرجعية من المستوى الأعلى
 
-doc->Save(_dataDir + u"Bookmarks_Expanded.pdf");
+قم بتعيين وضع صفحة المستند إلى UseOutlines وضع علامة فتح على كل إشارة مرجعية من المستوى العلوي. لا يقوم المثال بتعيين Open بشكل متكرر على كل سليل.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. اضبط [Document::set_PageMode()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_pagemode/) إلى UseOutlines.
+1. مرّ على المستوى الأعلى [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/).
+1. اضبط [OutlineItemCollection::set_Open()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/set_open/) إلى true لكل عنصر.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExpandedBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->set_PageMode(PageMode::UseOutlines);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto item = document->get_Outlines()->idx_get(i);
+        item->set_Open(true);
+    }
+    document->Save(outputFile);
 }
 ```

@@ -1,224 +1,318 @@
 ---
-title: إضافة رأس وتذييل إلى PDF
-linktitle: إضافة رأس وتذييل إلى PDF
+title: إضافة رؤوس وتذييلات PDF في C++
+linktitle: إضافة رؤوس وتذييلات
 type: docs
-weight: 70
+weight: 20
 url: /ar/cpp/add-headers-and-footers-of-pdf-file/
-description: Aspose.PDF for C++ يسمح لك بإضافة رؤوس وتذييلات إلى ملف PDF الخاص بك باستخدام فئة TextStamp.
-lastmod: "2021-12-08"
+description: إضافة نصوص، صور، HTML، LaTeX، جداول، وعلامات نائبة لأرقام الصفحات إلى رؤوس وتذييلات PDF باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: إنشاء رؤوس وتذييلات PDF بمحتوى مختلط في C++
+Abstract: تعلم كيفية إضافة النص، الصورة، HTML، LaTeX، ومحتوى الجداول إلى رؤوس وتذييلات PDF باستخدام Aspose.PDF for C++. كما تُظهر الأمثلة أيضًا عناصر نائبة لأرقام الصفحات.
 ---
 
-**Aspose.PDF for C++** يسمح لك بإضافة رأس وتذييل في ملف PDF الموجود لديك. يمكنك إضافة صور أو نص إلى مستند PDF. حاول أيضًا إضافة رؤوس مختلفة في ملف PDF واحد باستخدام C++.
+إضافة نصوص، صور، HTML، LaTeX، جداول، وعلامات نائبة لأرقام الصفحات إلى رؤوس وتذييلات PDF باستخدام Aspose.PDF for C++.
 
-## إضافة نص في رأس ملف PDF
+## إضافة رؤوس وتذييلات النص
 
-يمكنك استخدام فئة [TextStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text_stamp) لإضافة نص في رأس ملف PDF. 
-توفر فئة TextStamp الخصائص اللازمة لإنشاء ختم نصي مثل حجم الخط ونمط الخط ولون الخط وما إلى ذلك. لإضافة نص في الرأس، تحتاج إلى إنشاء كائن Document وكائن TextStamp باستخدام الخصائص المطلوبة. بعد ذلك، يمكنك استدعاء طريقة AddStamp للصفحة لإضافة النص في رأس ملف PDF.
-
-تحتاج إلى تعيين خاصية TopMargin بطريقة تجعلها تضبط النص في منطقة الرأس من ملف PDF الخاص بك. تحتاج أيضًا إلى تعيين HorizontalAlignment إلى Center و VerticalAlignment إلى Top.
-
-يوضح لك مقتطف الشيفرة التالي كيفية إضافة نص في رأس ملف PDF باستخدام C++.
-
-```cpp
-void AddingTextInHeaderOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinHeader.pdf");
-    String outputFileName("TextinHeader_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Create header
-    auto textStamp = MakeObject<TextStamp>(u"Header Text");
-
-    // Set properties of the stamp
-    textStamp->set_TopMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Add header on all pages
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
-}
-```
-## إضافة نص في تذييل ملف PDF
-
-يمكنك استخدام فئة TextStamp لإضافة نص في تذييل ملف PDF. توفر فئة TextStamp الخصائص اللازمة لإنشاء ختم يعتمد على النص مثل حجم الخط، نمط الخط، ولون الخط إلخ. لإضافة نص في التذييل، تحتاج إلى إنشاء كائن Document وكائن TextStamp باستخدام الخصائص المطلوبة. بعد ذلك، يمكنك استدعاء طريقة AddStamp للصفحة لإضافة النص في تذييل ملف الـ PDF.
-
-{{% alert color="primary" %}}
-
-تحتاج إلى ضبط خاصية الحافة السفلية بحيث تضبط النص في منطقة التذييل لملف PDF الخاص بك. كما تحتاج إلى ضبط المحاذاة الأفقية إلى الوسط والمحاذاة الرأسية إلى الأسفل
-
-{{% /alert %}}
-
-يظهر لك المثال التالي كيفية إضافة نص في تذييل ملف PDF باستخدام C++.
+1. أنشئ منفصل [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) الكائنات للترويسة والتذييل.
+1. أضف [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) إلى كل كائن.
+1. اضبط الهوامش باستخدام [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/).
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. عيّن الرأس والتذييل لكل [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddingTextInFooterOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinFooter.pdf");
-    String outputFileName("TextinFooter_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
 
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // إنشاء تذييل
-    auto textStamp = MakeObject<TextStamp>(u"Footer Text");
-
-    // ضبط خصائص الختم
-    textStamp->set_BottomMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Bottom);
-
-    // إضافة التذييل على جميع الصفحات
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## إضافة صورة في رأس ملف PDF
-
-يمكنك استخدام فئة [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) لإضافة صورة في رأس ملف PDF. توفر فئة ختم الصورة الخصائص اللازمة لإنشاء ختم يعتمد على الصورة مثل حجم الخط، نمط الخط، ولون الخط إلخ. لإضافة صورة في الرأس، تحتاج إلى إنشاء كائن Document وكائن Image Stamp باستخدام الخصائص المطلوبة. بعد ذلك، يمكنك استدعاء طريقة AddStamp للصفحة لإضافة الصورة في رأس ملف PDF.
-
-يوضح لك مقتطف الشفرة التالي كيفية إضافة صورة في رأس ملف PDF باستخدام C++.
-
-```cpp
-void AddingImageInHeaderOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinHeader.pdf");
-    String outputFileName("ImageinHeader_out.pdf");
-
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // إنشاء الرأس
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // تعيين خصائص الختم
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment (VerticalAlignment::Top);
-
-    // إضافة الرأس في جميع الصفحات
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## إضافة صورة في تذييل ملف PDF
-
-يمكنك استخدام فئة Image Stamp لإضافة صورة في تذييل ملف PDF. توفر فئة Image Stamp الخصائص اللازمة لإنشاء ختم يعتمد على الصورة مثل حجم الخط، نمط الخط، ولون الخط وغيرها. لإضافة صورة في التذييل، تحتاج إلى إنشاء كائن Document وكائن Image Stamp باستخدام الخصائص المطلوبة. بعد ذلك، يمكنك استدعاء طريقة AddStamp للصفحة لإضافة الصورة في تذييل ملف PDF.
-
-تحتاج إلى تعيين خاصية [BottomMargin](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.stamp#aeab91949cf3eb473018b31a74fed7173) بطريقة تضبط الصورة في منطقة التذييل لملف PDF. كما تحتاج إلى تعيين [HorizontalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#aefec9c0bf30ee5e6fb2640e69aed6cd9) إلى `Center` و [VerticalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#ad4956d03096fc515eaa34319a6bf636a) إلى `Bottom`.
-
-يُظهر لك مقتطف الشيفرة التالي كيفية إضافة صورة في تذييل ملف PDF باستخدام C++.
-
-```cpp
-void AddingImageInFooterOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinFooter.pdf");
-    String outputFileName("ImageinFooter_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Create header
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // Set properties of the stamp
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Add header on all pages
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## إضافة رؤوس مختلفة في ملف PDF واحد
-
-نعلم أنه يمكننا إضافة نص في قسم الترويسة/الذيل للوثيقة باستخدام خصائص الهامش العلوي أو الهامش السفلي، ولكن في بعض الأحيان قد يكون لدينا متطلبات لإضافة ترويسات/ذيول متعددة في وثيقة PDF واحدة. **Aspose.PDF for C++** يشرح كيفية القيام بذلك.
-
-من أجل تحقيق هذا المتطلب، سنقوم بإنشاء كائنات TextStamp فردية (عدد الكائنات يعتمد على عدد الرؤوس/التذييلات المطلوبة) وسنضيفها إلى مستند PDF. يمكننا أيضًا تحديد معلومات تنسيق مختلفة لكل كائن ختم فردي. في المثال التالي، قمنا بإنشاء كائن Document وثلاثة كائنات TextStamp ثم استخدمنا طريقة [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) من الصفحة لإضافة النص في قسم الرأس من PDF. يوضح لك مقطع الكود التالي كيفية إضافة صورة في تذييل ملف PDF باستخدام Aspose.PDF لـ C++.
-
-```cpp
-void AddingDifferentHeadersInOnePDFFile()
+void AddHeaderAndFooterAsText(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("multiheader.pdf");
-    String outputFileName("multiheader_out.pdf");
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo header"));
 
-    // Open source document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo footer"));
 
-    // Create three stamps
-    auto stamp1 = MakeObject<TextStamp>("Header 1");
-    auto stamp2 = MakeObject<TextStamp>("Header 2");
-    auto stamp3 = MakeObject<TextStamp>("Header 3");
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
 
-    // Set stamp alignment (place stamp on page top, centered horiznotally)
-    stamp1->set_VerticalAlignment(VerticalAlignment::Top);
-    stamp1->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Specify the font style as Bold
-    stamp1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    // Set the text fore ground color information as red
-    stamp1->get_TextState()->set_ForegroundColor(Color::get_Red());
-    // Specify the font size as 14
-    stamp1->get_TextState()->set_FontSize(14);
+    auto document = MakeObject<Document>(inputFile);
 
-    // Now we need to set the vertical alignment of 2nd stamp object as Top
-    stamp2->set_VerticalAlignment(VerticalAlignment::Top);
-    // Set Horizontal alignment information for stamp as Center aligned
-    stamp2->set_HorizontalAlignment (HorizontalAlignment::Center);
-    // Set the zooming factor for stamp object
-    stamp2->set_Zoom(10);
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
 
-    // Set the formatting of 3rd stamp object
-    // Specify the Vertical alignment information for stamp object as TOP
-    stamp3->set_VerticalAlignment(VerticalAlignment::Top);
-    // Set the Horizontal alignment inforamtion for stamp object as Center aligned
-    stamp3->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Set the rotation angle for stamp object
-    stamp3->set_RotateAngle(35);
-    // Set pink as background color for stamp
-    stamp3->get_TextState()->set_BackgroundColor(Color::get_Pink());
-    // Change the font face information for stamp to Verdana
-    stamp3->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+## إضافة رؤوس وتذييلات الصور
 
-    // First stamp is added on first page;
-    document->get_Pages()->idx_get(1)->AddStamp(stamp1);
-    // Second stamp is added on second page;
-    document->get_Pages()->idx_get(2)->AddStamp(stamp2);
-    // Third stamp is added on third page.
-    document->get_Pages()->idx_get(3)->AddStamp(stamp3);
+1. أنشئ منفصل [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) الكائنات باستخدام imageFile.
+1. أضف كل صورة إلى [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. اضبط الهوامش وتعيين الرأس والتذييل لكل [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsImage(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto headerImage = MakeObject<Image>();
+    headerImage->set_File(imageFile);
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(headerImage);
+
+    auto footerImage = MakeObject<Image>();
+    footerImage->set_File(imageFile);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(footerImage);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        auto margin = MakeObject<MarginInfo>();
+        margin->set_Left(50);
+        header->set_Margin(margin);
+        footer->set_Margin(margin);
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## إضافة رؤوس وتذييلات HTML
+
+تقارير README المرفقة أن هذا المثال تم تجميعه لكنه ألقى استثناءً من HtmlFragment::ConvertToPages أثناء الحفظ باستخدام SDK 26.7.0. تم الحفاظ على استخدام API؛ تحقق من ذلك باستخدام إصدار SDK الذي تستخدمه.
+
+1. أنشئ اثنين [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) الكائنات.
+1. أضف [HtmlFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlfragment/) المحتوى لكل وضبط الهوامش.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. عيّن الرأس والتذييل لكل [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+// Port of AddHeaderFooterExamples.addHeaderAndFooterAsHtml.
+// SDK 26.7.0 throws from HtmlFragment::ConvertToPages when saving this example.
+void AddHeaderAndFooterAsHtml(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"This is an HTML <strong>Header</strong>"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"Powered by <i>Aspose.PDF</i>"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## إضافة رؤوس وتذييلات LaTeX
+
+يتضمن التذييل السنة الحرفية المقدمة 2025 ويُدخل عدد الصفحات الكلي. احفظ أو عدّل هذا المحتوى النموذجي لمستندك.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. اقرأ عدد الصفحات.
+1. أنشئ [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) الكائنات التي تحتوي [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) المحتوى لكل صفحة.
+1. اضبط الرأس والتذييل إلى [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsLatex(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    int pageCount = document->get_Pages()->get_Count();
+    for (int i = 1; i <= pageCount; i++) {
+        auto header = MakeObject<HeaderFooter>();
+        header->get_Paragraphs()->Add(MakeObject<TeXFragment>(u"This is a LaTeX Header. \\today\\", true));
+
+        auto footer = MakeObject<HeaderFooter>();
+        footer->get_Paragraphs()->Add(MakeObject<TeXFragment>(String::Format(u"\\copyright\\ 2025 My Company -- Page \\thepage\\ is {0}", pageCount), true));
+
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## إضافة رؤوس وتذييلات الجداول
+
+تستخدم أعمدة العرض القيمة الثابتة 594 للعينة وهوامش الرأس أو التذييل. قم بضبطها لأحجام صفحات مختلفة.
+
+1. اضبط الرأس والتذييل [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) الكائنات باستخدام Arial من [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
+1. أنشئ [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) الكائنات وأضف [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) لكل.
+1. املأ الجداول بنص الرأس وتذييل الصفحة واضبط الهوامش.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. عيّن الرأس والتذييل لكل [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddHeaderAndFooterAsTable(System::String inputFile, System::String outputFile)
+{
+    auto textStateHeader = MakeObject<TextState>();
+    textStateHeader->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateHeader->set_FontSize(12);
+    textStateHeader->set_HorizontalAlignment(HorizontalAlignment::Center);
+
+    auto textStateFooter = MakeObject<TextState>();
+    textStateFooter->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateFooter->set_FontSize(12);
+    textStateFooter->set_HorizontalAlignment(HorizontalAlignment::Left);
+
+    auto header = MakeObject<HeaderFooter>();
+    auto footer = MakeObject<HeaderFooter>();
+
+    auto tableHeader = MakeObject<Table>();
+    tableHeader->set_ColumnWidths(String::Format(u"{0}", 594 - header->get_Margin()->get_Left() - header->get_Margin()->get_Right()));
+    tableHeader->get_Rows()->Add()->get_Cells()->Add(u"This is a Table Header", textStateHeader);
+
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(String::Format(u"{0}", 594 - footer->get_Margin()->get_Left() - footer->get_Margin()->get_Right()));
+    table->get_Rows()->Add()->get_Cells()->Add(u"Powered by Aspose.PDF", textStateFooter);
+
+    header->get_Paragraphs()->Add(tableHeader);
+    footer->get_Paragraphs()->Add(table);
+    footer->get_Margin()->set_Left(150);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## استخدام عناصر النائب لرقم الصفحة
+
+1. أنشئ [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) الكائنات.
+1. أضف [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) المحتوى يستخدم $p لرقم الصفحة و $P لإجمالي عدد الصفحات.
+1. اضبط الهوامش.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. عيّن الرأس والتذييل لكل [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void UsingHeaderAndFooterForPageNumbering(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p from $P"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p / $P"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
 }
 ```

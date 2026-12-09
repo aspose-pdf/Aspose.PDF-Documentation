@@ -1,54 +1,81 @@
 ---
-title: Aspose.PDF С++ Example
-linktitle: Hello World Example
+title: إنشاء ملف PDF Hello World بلغة C++
+linktitle: مثال Hello World
 type: docs
-weight: 40
+weight: 20
 url: /ar/cpp/hello-world-example/
-description: تعرض هذه الصفحة كيفية استخدام البرمجة البسيطة لإنشاء مستند PDF يحتوي على النص - Hello World.
-lastmod: "2021-11-01"
+description: تعلم كيف تنشئ ملف PDF بلغة C++ باستخدام Aspose.PDF، وتضيف نصًا منسقًا “Hello, world!” عند إحداثيات دقيقة، ثم تحفظ المستند.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: مثال نص PDF خطوة بخطوة بلغة C++
+Abstract: إنشاء صفحة PDF وإضافة TextFragment منسق عند إحداثيات صريحة باستخدام Aspose.PDF for C++. يطبق المثال خط Times New Roman بحجم 12 نقطة، نص أصفر، وخلفية زرقاء قبل حفظ المستند.
 ---
 
-يتم استخدام مثال "Hello World" تقليديًا لتقديم ميزات لغة البرمجة أو البرنامج بحالة استخدام بسيطة.
+يوضح هذا البرنامج التعليمي كيفية إنشاء مستند PDF بلغة C++ باستخدام Aspose.PDF for C++. ينشئ المثال الكامل صفحة، ويضيف النص “Hello, world!” عند الإحداثيات (100, 600)، ويطبق خط Times New Roman بحجم 12 نقطة، ويحفظ النتيجة كملف PDF.
 
-Aspose.PDF لـ C++ هو واجهة برمجة تطبيقات غنية بالميزات تتيح للمطورين تضمين قدرات إنشاء وتعديل وتحويل مستندات PDF في تطبيقات C++ الخاصة بهم. يدعم العمل مع العديد من تنسيقات الملفات الشهيرة بما في ذلك PDF وXFA وTXT وHTML وPCL وXML وXPS وEPUB وTEX وتنسيقات ملفات الصور. في هذه المقالة، نقوم بإنشاء مستند PDF يحتوي على النص "Hello World!". بعد تثبيت Aspose.PDF لـ C++ في بيئتك، يمكنك تنفيذ عينة الكود أدناه لمعرفة كيفية عمل Aspose.PDF API.
+استخدم هذا المثال كنقطة انطلاق لإنشاء ملفات PDF في تطبيقات سطح المكتب، وحدة التحكم، والخوادم. كما يوضح سير العمل الأساسي لتحديد موضع النص وتغيير خصائص الخط والخلفية.
 
-يتبع مقطع الكود أدناه هذه الخطوات:
+## المتطلبات المسبقة
 
-1.
-``` أنشئ [فئة سلسلة](https://reference.aspose.com/pdf/cpp/class/system.string) لاسم المسار واسم الملف.  
-1. أنشئ كائن [وثيقة](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document). في هذه الخطوة، سننشئ وثيقة PDF فارغة مع بعض البيانات الوصفية ولكن بدون صفحات.  
-1. أضف [صفحة](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) إلى كائن الوثيقة. الآن، سيكون لدى وثيقتنا صفحة واحدة.  
-1. [احفظ](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/#ac082fe8e67b25685fc51d33e804269fa) وثيقة PDF الناتجة  
+- أضف ملفات الترويسة والمكتبات من حزمة تطوير Aspose.PDF for C++ إلى مشروع C++.
+- اجعل خط Times New Roman متاحًا في البيئة التي يعمل فيها التطبيق.
+- جهّز مسار ملف قابل للكتابة لإخراج ملف PDF.
 
-شفرة البرنامج التالية عبارة عن برنامج Hello World لعرض عمل Aspose.PDF لـ C++ API.
+لمزيد من تعليمات إعداد المشروع، راجع [تثبيت Aspose.PDF for C++](/pdf/ar/cpp/installation/).
+
+## إنشاء PDF
+
+تنفّذ الدالة `SimpleExample` الخطوات التالية:
+
+1. أنشئ كائنًا من الفئة [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أضف صفحة جديدة باستدعاء [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. أنشئ كائنًا من الفئة [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) يحتوي على النص "Hello, world!".
+1. حدّد موضع مقطع النص عند الإحداثيات (100, 600) باستخدام [Position](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/position/).
+1. اضبط حجم الخط إلى 12 وابحث عن Times New Roman باستخدام [FontRepository::FindFont()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/findfont/) في [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/).
+1. اضبط لون الخلفية على الأزرق ولون النص على الأصفر باستخدام [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf/color/).
+1. أنشئ كائنًا من الفئة [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/) للصفحة وألحق النص بـ [AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
+1. احفظ المستند في `outputFile` مع [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+## مثال كود C++
 
 ```cpp
-void ExampleSimple()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void SimpleExample(String outputFile)
 {
-    // مخزن للاحتفاظ بالمسار المدمج.
-    String outputFileName;
-
-    // سلسلة لاسم المسار.
-    String _dataDir("C:\\Samples\\");
-
-    // سلسلة لاسم الملف.
-    String filename("HelloWorld_out.pdf");
-
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
-
-    // أضف نصًا إلى الصفحة الجديدة
-    auto text = MakeObject<TextFragment>(u"Hello world!");
-
-    auto paragraphs = page->get_Paragraphs();
-    paragraphs->Add(text);
-
-    // احفظ PDF المحدث
-    outputFileName = _dataDir + filename;
-
-    document->Save(outputFileName);
+    auto text = MakeObject<TextFragment>(u"Hello, world!");
+    text->set_Position(MakeObject<Position>(100, 600));
+    text->get_TextState()->set_FontSize(12);
+    text->get_TextState()->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    text->get_TextState()->set_BackgroundColor(Color::get_Blue());
+    text->get_TextState()->set_ForegroundColor(Color::get_Yellow());
+    MakeObject<TextBuilder>(page)->AppendText(text);
+    document->Save(outputFile);
 }
 ```
+
+## تشغيل والتحقق
+
+مرّر مسار إخراج قابل للكتابة إلى `SimpleExample(outputFile)`, شغِّل التطبيق، وافتح ملف PDF المُولَّد. تأكَّد من ظهور \"Hello, world!\" في الموقع المطلوب وأن ألوان النص والخلفية تتطابق مع القيم المُكوَّنة.
+
+## الخطوات التالية
+
+- [إنشاء ملف PDF بصورة ونص وجدول](/pdf/ar/cpp/complex-pdf-example/) عن طريق دمج أنواع محتوى متعددة في مستند واحد.
+- [إنشاء مستندات PDF بلغة C++](/pdf/ar/cpp/working-with-documents/) لاستكشاف خيارات إضافية لإنشاء المستندات.

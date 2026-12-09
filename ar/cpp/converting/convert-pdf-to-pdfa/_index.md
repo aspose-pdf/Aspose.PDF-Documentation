@@ -1,265 +1,232 @@
 ---
-title: تحويل PDF إلى تنسيقات PDF/A
-linktitle: تحويل PDF إلى تنسيقات PDF/A
+title: تحويل PDF إلى PDF/A في C++
+linktitle: تحويل PDF إلى PDF/A
 type: docs
 weight: 100
 url: /ar/cpp/convert-pdf-to-pdfa/
-lastmod: "2021-11-01"
-description: يوضح لك هذا الموضوع كيف يسمح Aspose.PDF بتحويل ملف PDF إلى ملف PDF متوافق مع PDF/A.
+description: تحويل ملفات PDF إلى PDF/A-1b أو PDF/A-3a أو PDF/A-4 مع التسجيل، استبدال الخطوط، المرفقات، والوسم التلقائي.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: تصدير PDF إلى PDF/A باستخدام C++
+Abstract: إنشاء مخرجات PDF/A مع تقارير التحويل واستبدال الخطوط الاختياري أو تضمين المرفقات أو الوسم التلقائي. مثال منفصل يتحقق من صحة PDF/A-1b دون حفظ ملف PDF محول.
 ---
 
-**Aspose.PDF for C++** يسمح لك بتحويل ملف PDF إلى ملف متوافق مع <abbr title="Portable Document Format / A">PDF/A</abbr>. قبل القيام بذلك، يجب التحقق من صحة الملف. يوضح هذا الموضوع كيفية القيام بذلك.
+تحويل ملفات PDF إلى PDF/A-1b أو PDF/A-3a أو PDF/A-4 مع التسجيل، استبدال الخطوط، المرفقات، والوسم التلقائي.
 
-{{% alert color="primary" %}}
+قم بتكوين Aspose.PDF for C++ SDK قبل تشغيل هذه الدوال. مرّر ملف إدخال موجود ومسار وجهة قابل للكتابة؛ أنشئ أي أدلة إخراج مطلوبة أولاً. كل دالة هي مثال مستقل، ولا تنتقل خياراتها إلى أمثلة أخرى.
 
-يرجى ملاحظة أننا نتبع Adobe Preflight للتحقق من توافق PDF/A. كل الأدوات في السوق لديها "تمثيلها" الخاص لتوافق PDF/A. يرجى مراجعة هذه المقالة حول أدوات التحقق من صحة PDF/A كمرجع. اخترنا منتجات Adobe للتحقق من كيفية إنتاج Aspose.PDF لملفات PDF لأن Adobe في مركز كل ما يتعلق بـ PDF.
+أمثلة التحويل تستخدم `ConvertErrorAction::Delete`, التي يمكنها إزالة العناصر التي لا يمكن أن تتوافق مع المعيار المحدد. راجع سجل التحويل وتحقق من صحة ملف PDF المحفوظ قبل الاعتماد على التوافق الخاص به. لا تتحقق الأمثلة من قيمة الإرجاع ل `Convert()`.
 
-{{% /alert %}}
+## تحويل PDF إلى PDF/A-1b
 
-قم بتحويل الملف باستخدام طريقة التحويل الخاصة بفئة Document. قبل تحويل ملف PDF إلى ملف متوافق مع PDF/A، قم بالتحقق من صحة ملف PDF باستخدام طريقة Validate. يتم تخزين نتيجة التحقق في ملف XML ثم يتم تمرير هذه النتيجة أيضًا إلى طريقة Convert. يمكنك أيضًا تحديد الإجراء للعناصر التي لا يمكن تحويلها باستخدام التعداد ConvertErrorAction.
-## تحويل ملف PDF إلى PDF/A-1b
+حوّل إلى PDF_A_1B واكتب تقرير تحويل .log.xml بجانب ملف PDF الناتج.
 
-يوضح مقطع الشيفرة التالي كيفية تحويل ملفات PDF إلى PDF متوافق مع PDF/A-1b.
-
-```cpp
-void ConverttoPDFA_1b()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // String for path name
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // String for input file name
-    String infilename("sample.pdf");
-    // String for log file name
-    String logfilename("log.xml");
-    // String for input file name
-    String outfilename("PDFToPDFA_out.pdf");
-
-    // Open document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convert to PDF/A compliant document
-    // During conversion process, the validation is also performed
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
-
-    // Save output document
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
-}
-```
-لإجراء التحقق فقط، استخدم السطر التالي من الكود:
+1. افتح ملف PDF الإدخال كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استنتج `.log.xml` مسار التقرير من `outputFile`.
+1. اختر `PdfFormat::PDF_A_1B` لكل [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) واستخدم `ConvertErrorAction::Delete`.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_1b_Validation()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String for path name
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String for input file name
-    String infilename("sample.pdf");
-    // String for log file name
-    String logfilename("log.xml");
-
-    // Open document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convert to PDF/A compliant document
-    // During conversion process, the validation is also performed
-    document->Validate(_dataDir + logfilename, PdfFormat::PDF_A_1B);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfA(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## تحويل ملف PDF إلى PDF/A-3b
+## استبدال خط مفقود
 
-Aspose.PDF لـ C++ يدعم أيضًا ميزة تحويل ملف PDF إلى تنسيق PDF/A-3b.
+حاول العثور على AgencyFB. إذا كان مفقودًا، سجِّل SimpleFontSubstitution من AgencyFB إلى Arial قبل التحويل إلى PDF/A-1b. تأكد من تثبيت Arial.
+
+1. ابحث عن AgencyFB باستخدام [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/). إذا كان مفقودًا، أضف a [SimpleFontSubstitution](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/simplefontsubstitution/) من AgencyFB إلى Arial.
+1. افتح ملف PDF الإدخال كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استخرج مسار تقرير التحويل واختر `PdfFormat::PDF_A_1B`.
+1. استدعِ [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) مع الصيغة المحددة و `ConvertErrorAction::Delete`.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_3b()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Exceptions/FontNotFoundException.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/FontSubstitutions/SimpleFontSubstitution.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/FontSubstitutions/FontSubstitutionCollection.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String for path name
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String for input file name
-    String infilename("sample.pdf");
-    // String for log file name
-    String logfilename("log.xml");
-    // String for input file name
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // Open document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convert to PDF/A compliant document
-    // During conversion process, the validation is also performed
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_3B, ConvertErrorAction::Delete);
-
-    // Save output document
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfAWithFontSubstitution(String inputFile, String outputFile)
+	{
+		try {
+			Aspose::Pdf::Text::FontRepository::FindFont(u"AgencyFB");
+		}
+		catch (FontNotFoundException&) {
+			Aspose::Pdf::Text::FontRepository::get_Substitutions()->Add(MakeObject<Aspose::Pdf::Text::SimpleFontSubstitution>(u"AgencyFB", u"Arial"));
+		}
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## تحويل ملف PDF إلى PDF/A-2u
+## تحويل PDF مع مرفق
 
-يدعم Aspose.PDF for C++ أيضًا ميزة تحويل ملف PDF إلى تنسيق PDF/A-2u.
+افتح attachmentFile، قم بتضمينه باستخدام اسمه الأصلي ووصف Image attachment، ثم حوّله إلى PDF_A_3A. حافظ على تدفق المرفق متاحًا حتى الحفظ.
+
+1. افتح ملف PDF الإدخال كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استخرج مسار تقرير التحويل وفتحه `attachmentFile` كتيار قابل للقراءة.
+1. أنشئ [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/) مع اسم المرفق الأصلي وأضفه إلى المستند [EmbeddedFileCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/embeddedfilecollection/).
+1. حوّل إلى `PdfFormat::PDF_A_3A` مع [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_2u()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/FileSpecification.h>
+#include <Aspose.PDF.Cpp/EmbeddedFileCollection.h>
+#include <system/io/file.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // سلسلة لمسار الاسم
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // سلسلة لاسم الملف المدخل
-     String infilename("sample.pdf");
-    // سلسلة لاسم ملف السجل
-    String logfilename("log.xml");
-    // سلسلة لاسم الملف الناتج
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // فتح المستند
-    auto document = new Document(_dataDir + infilename);
-
-    // تحويل إلى مستند متوافق مع PDF/A
-    // أثناء عملية التحويل، يتم أيضًا إجراء التحقق
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_2U, ConvertErrorAction::Delete);
-
-    // حفظ المستند الناتج
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfAWithAttachment(String inputFile, String attachmentFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		auto attachment = System::IO::File::OpenRead(attachmentFile);
+		auto attachmentName = System::IO::Path::GetFileName(attachmentFile);
+		document->get_EmbeddedFiles()->Add(MakeObject<FileSpecification>(attachment, attachmentName, u"Image attachment"));
+		document->Convert(logFile, PdfFormat::PDF_A_3A, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## تحويل ملف PDF إلى PDF/A-3u
+## تمكين العلامات التلقائية
 
-يدعم Aspose.PDF for C++ أيضًا ميزة تحويل ملف PDF إلى تنسيق PDF/A-3u.
+قم بتكوين PdfFormatConversionOptions لـ PDF_A_1B، وفعّل AutoTaggingSettings، واختر HeadingRecognitionStrategy::Auto قبل التحويل.
+
+1. افتح ملف PDF الإدخال كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformatconversionoptions/) مع مسار التقرير, `PDF_A_1B`, و `ConvertErrorAction::Delete`.
+1. أنشئ [AutoTaggingSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/autotaggingsettings/), مجموعة `EnableAutoTagging` إلى `true`, واختيار `HeadingRecognitionStrategy::Auto`.
+1. اضبط إعدادات العلامات إلى خيارات التحويل ومرّر الخيارات إلى [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_3u()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/AutoTaggingSettings.h>
+#include <Aspose.PDF.Cpp/PdfToMarkdown/MarkdownOptions/HeadingRecognitionStrategy.h>
+#include <Aspose.PDF.Cpp/PdfFormatConversionOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": ابدأ" << std::endl;
-    // سلسلة لاسم المسار
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // سلسلة لاسم الملف المدخل
-    String infilename("sample.pdf");
-    // سلسلة لاسم ملف السجل
-    String logfilename("log.xml");
-    // سلسلة لاسم الملف المدخل
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // فتح المستند
-    auto document = new Document(_dataDir + infilename);
-
-    // تحويل إلى مستند متوافق مع PDF/A
-    // أثناء عملية التحويل، يتم أيضًا إجراء التحقق
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_2U, ConvertErrorAction::Delete);
-
-    // حفظ المستند الناتج
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": انتهاء" << std::endl;
+	void ConvertPdfToPdfAWithAutomaticTagging(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		auto options = MakeObject<PdfFormatConversionOptions>(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		auto tagging = MakeObject<AutoTaggingSettings>();
+		tagging->set_EnableAutoTagging(true);
+		tagging->set_HeadingRecognitionStrategy(HeadingRecognitionStrategy::Auto);
+		options->set_AutoTaggingSettings(tagging);
+		document->Convert(options);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## إضافة مرفق إلى ملف PDF/A
+## تحويل PDF إلى PDF/A-4
 
-في حالة كان لديك متطلب لإرفاق ملفات بتنسيق التوافق PDF/A، فإننا نوصي باستخدام القيمة PDF_A_3A من تعداد Aspose.PDF.PdfFormat.
+تحويل أولاً إلى إصدار PDF 2.0 ثم إلى PDF_A_4. المثال يكتب تقارير منفصلة .pdf20.log.xml و .log.xml.
 
-PDF/A_3a هو التنسيق الذي يوفر ميزة إرفاق أي تنسيق ملف كملف مرفق إلى ملف متوافق مع PDF/A.
+1. افتح ملف PDF الإدخال كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استخرج منفصل `.pdf20.log.xml` و `.log.xml` مسارات التقرير من `outputFile`.
+1. استدعِ [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) لكل `PdfFormat::v_2_0`, ثم لـ `PdfFormat::PDF_A_4`, باستخدام `ConvertErrorAction::Delete` لكلا المكالمتين.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_AddAttachment()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": البداية" << std::endl;
-    // سلسلة لاسم المسار
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // سلسلة لاسم الملف المدخل
-    String infilename("sample.pdf");
-    // سلسلة لاسم ملف السجل
-    String logfilename("log.xml");
-    // سلسلة لاسم الملف المدخل
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // فتح المستند
-    auto document = new Document(_dataDir + infilename);
-
-    // إعداد ملف جديد ليتم إضافته كمرفق
-    auto fileSpecification = MakeObject<FileSpecification>(_dataDir + String("aspose-logo.jpg"), String("ملف صورة كبيرة"));
-    // إضافة المرفق إلى مجموعة مرفقات المستند
-    document->get_EmbeddedFiles()->Add(fileSpecification);
-
-    // تحويل إلى مستند متوافق مع PDF/A
-    // أثناء عملية التحويل، يتم أيضًا إجراء التحقق
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_3A, ConvertErrorAction::Delete);
-
-    // حفظ المستند الناتج
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": النهاية" << std::endl;
+	void ConvertPdfToPdfA4(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(System::IO::Path::ChangeExtension(outputFile, u".pdf20.log.xml"), PdfFormat::v_2_0, ConvertErrorAction::Delete);
+		document->Convert(logFile, PdfFormat::PDF_A_4, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## استبدال الخطوط المفقودة بخطوط بديلة
+## تحقق من امتثال PDF/A-1b
 
-وفقًا لمعايير PDFA، يجب تضمين الخطوط في مستند PDFA. ومع ذلك، إذا لم يتم تضمين الخطوط في المستند المصدر أو لم تكن موجودة على الجهاز، فإن PDFA يفشل في التحقق من الصحة. في هذه الحالة، لدينا مطلب لاستبدال الخطوط المفقودة ببعض الخطوط البديلة من الجهاز. يمكننا استبدال الخطوط المفقودة باستخدام طريقة SimpleFontSubsituation كما يلي أثناء تحويل PDF إلى PDFA.
+استدعِ Validate() لـ PDF_A_1B واطبع نتيجتها البوليانية. هنا outputFile هو مسار تقرير التحقق، وليس ملف PDF؛ المثال لا يغيّر أو يحفظ ملف PDF المدخل.
+
+1. افتح ملف PDF الإدخال.
+1. استدعِ [Document::Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) مع مسار التقرير و [PdfFormat](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformat/)::PDF_A_1B.
+1. اطبع ما إذا نجح التحقق.
 
 ```cpp
-void ConverttoPDFA_ReplaceFont()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <iostream>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String for path name
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String for input file name
-    String infilename("sample.pdf");
-    // String for log file name
-    String logfilename("log.xml");
-    // String for input file name
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // Open document
-    auto document = new Document(_dataDir + infilename);
-
-    System::SharedPtr<Aspose::Pdf::Text::Font> originalFont;
-    try
-    {
-        originalFont = FontRepository::FindFont(String("AgencyFB"));
-    }
-    catch (Exception)
-    {
-        // Font is missing on destination machine
-        auto substitutions = FontRepository::get_Substitutions();
-        auto substitution = MakeObject<SimpleFontSubstitution>(String("AgencyFB"), String("Helvetica"));
-        substitutions->Add(substitution);
-    }
-
-    // Convert to PDF/A compliant document
-    try {
-        // During conversion process, the validation is also performed
-        document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
-
-        // Save output document
-        document->Save(_dataDir + outfilename);
-    }
-    catch (Exception ex) {
-        std::cerr << ex->get_Message();
-    }
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ValidatePdfA(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		const bool isValid = document->Validate(outputFile, PdfFormat::PDF_A_1B);
+		std::cout << (isValid ? "Conforms to PDF/A." : "Does not conform to PDF/A.") << std::endl;
+	}
 }
 ```
 
+## أدلة التحويل ذات الصلة
 
-{{% alert color="primary" %}}
-**حاول تحويل PDF إلى PDF/A عبر الإنترنت**
+- [تحويل PDF](/pdf/ar/cpp/converting/)
+- [إزالة معلومات التوافق مع PDF/A](/pdf/ar/cpp/convert-pdfa-to-pdf/)
 
-تقدم لك Aspose.PDF for C++ تطبيقًا مجانيًا عبر الإنترنت ["PDF إلى PDF/A-1A"](https://products.aspose.app/pdf/conversion/pdf-to-pdfa1a)، حيث يمكنك محاولة استكشاف الوظائف والجودة التي يعمل بها.
-
-[![Aspose.PDF تحويل PDF إلى PDF/A مع تطبيق مجاني](pdf_to_pdfa.png)](https://products.aspose.app/pdf/conversion/pdf-to-pdfa1a)
-{{% /alert %}}
-```
