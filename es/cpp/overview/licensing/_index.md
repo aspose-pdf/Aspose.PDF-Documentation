@@ -20,8 +20,8 @@ Solicite una [licencia temporal](https://purchase.aspose.com/temporary-license/)
 
 ## Aplicar una licencia desde un archivo
 
-1. Cree un [License](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/) objeto.
-1. Llame a [SetLicense()](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/setlicense/) con la ruta de la licencia antes de procesar PDFs.
+1. Cree un objeto [License](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/).
+1. Llame a [SetLicense()](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/setlicense/) con la ruta de la licencia antes de procesar los PDFs.
 
 ```cpp
 #include <Aspose.PDF.Cpp/License.h>
@@ -53,4 +53,4 @@ void ApplyLicenseFromStream(System::String licenseFile)
 }
 ```
 
-Utilice una ruta explícita para evitar depender de la búsqueda en el directorio de trabajo. Utilice la misma inicialización para una licencia comprada o temporal.
+Utilice una ruta explícita para evitar depender de la búsqueda en el directorio de trabajo. Utilice la misma inicialización tanto para una licencia comprada como para una temporal.
