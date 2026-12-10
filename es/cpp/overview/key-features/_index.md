@@ -4,7 +4,7 @@ linktitle: Características clave
 type: docs
 weight: 20
 url: /es/cpp/key-features/
-description: Explore la creación, edición, extracción, conversión, navegación, seguridad y optimización de PDF con Aspose.PDF for C++.
+description: Explore la creación, edición, extracción, conversión, navegación, seguridad y optimización de archivos PDF con Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Explore las capacidades nativas de procesamiento de PDF en 
 Abstract: Utilice Aspose.PDF for C++ para crear documentos, modificar el contenido de las páginas, extraer recursos y configurar funciones interactivas. La API también admite la conversión, la optimización, el cifrado y las firmas digitales.
 ---
 
-Aspose.PDF for C++ es una librería nativa para el procesamiento de PDF. Las aplicaciones pueden crear y modificar archivos PDF sin necesidad de instalar Adobe Acrobat.
+Aspose.PDF for C++ es una librería nativa para el procesamiento de archivos PDF. Las aplicaciones pueden crear y modificar archivos PDF sin necesidad de instalar Adobe Acrobat.
 
 ## Procesamiento de documentos
 
