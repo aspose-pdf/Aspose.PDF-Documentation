@@ -1,73 +1,49 @@
 ---
-title: تحويل مستند PDF
+title: تحويل PDF وغيرها من تنسيقات الملفات في C++
 linktitle: تحويل مستند PDF
 type: docs
-weight: 60
+weight: 70
 url: /ar/cpp/converting/
-lastmod: "2021-11-19"
-description: تحتوي هذه القسم على وصف لجميع الخيارات الممكنة لتحويل مستندات PDF باستخدام مكتبة Aspose.PDF في C++.
+description: تحويل الملفات إلى PDF، تصدير ملفات PDF إلى مستندات وصور، والعمل مع معايير PDF باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: استيراد وتصدير مستندات PDF في C++
+Abstract: اختر الأدلة لإنشاء ملفات PDF من الصور وغيرها من الملفات أو لتصدير ملفات PDF إلى Word، وجداول البيانات، وHTML، والعروض التقديمية، والصور. استكشف تحويل PDF/A و PDF/E و PDF/X، والتحقق، وإزالة معلومات التوافق.
 ---
 
-تمنحك مكتبة **Aspose.PDF لـ C++** القدرة على تحويل مستندات PDF إلى تنسيقات متنوعة، وكذلك التحويل من تنسيقات أخرى إلى PDF.
+استخدم Aspose.PDF for C++ لإنشاء مستندات PDF من ملفات الصور والنصوص والوسوم وملفات وصف الصفحات. يغطي هذا القسم التحويلات التي تم توضيحها في أمثلة C++ المرفقة وإزالة معلومات التوافق مع PDF/A من المستندات الموجودة.
 
-تتيح لك مكتبة **Aspose.PDF لـ C++** تحويل مستندات PDF الخاصة بك بنجاح وسرعة وسهولة إلى التنسيقات الأكثر شيوعًا والعكس بالعكس.
+الدلائل أدناه تغطي أيضًا تصدير PDF إلى مستندات قابلة للتحرير، ومحتوى الويب، والصور، بالإضافة إلى تحويل معايير PDF والتحقق منها.
 
-## كيفية استخدام Aspose.PDF للتحويل
+## تحويل صيغ أخرى إلى PDF
 
-يدعم Aspose.PDF أكبر عدد من تنسيقات المستندات الشائعة، سواء للتحميل أو الحفظ.
-
-لاحظ أن هذه القسم الحالي يصف فقط التحويلات الشائعة. للحصول على قائمة كاملة بالتنسيقات المدعومة، انظر [تنسيقات ملفات Aspose.PDF المدعومة](https://docs.aspose.com/pdf/cpp/supported-file-formats/).
-
-استكشف الأقسام المتعلقة بتحويل المستندات مع مقتطفات الشيفرة.
+- [تحويل الصور إلى PDF](/pdf/ar/cpp/convert-images-format-to-pdf/) — تحويل صور BMP، JPEG، PNG، EMF، DICOM، TIFF، CGM، وSVG إلى PDF في C++ باستخدام Aspose.PDF.
+- [تحويل صيغ ملفات أخرى إلى PDF](/pdf/ar/cpp/convert-other-files-to-pdf/) — تحويل النص، LaTeX، Markdown، PostScript، XPS، وXML باستخدام أوراق الأنماط XSL-FO إلى PDF باستخدام Aspose.PDF for C++.
+- [تحويل PDF/A إلى PDF](/pdf/ar/cpp/convert-pdfa-to-pdf/) — إزالة معلومات امتثال PDF/A وحفظ مستند PDF قياسي في C++ باستخدام Aspose.PDF.
 
 
-تُعتبر مستندات وورد مرنة وقابلة للتعديل قدر الإمكان. تحويل PDF إلى وورد يدويًا هو مهمة تستغرق وقتًا طويلًا للغاية. ستوضح لك هذه المقالة كيفية تحويل PDF إلى وورد برمجيًا باستخدام C++.
+## تحويل PDF إلى صيغ أخرى
 
-- [تحويل PDF إلى Microsoft Word](/pdf/ar/cpp/convert-pdf-to-word/) - يمكنك تحويل مستند PDF الخاص بك إلى تنسيق وورد باستخدام C++
+- [تحويل PDF إلى Word](/pdf/ar/cpp/convert-pdf-to-word/) - تصدير ملفات PDF إلى DOC أو DOCX وتكوين التعرف على النص، ونهايات الأسطر، والتعرف على القوائم النقطية، ودقة الصورة.
+- [تحويل PDF إلى جداول بيانات](/pdf/ar/cpp/convert-pdf-to-excel/) - تصدير ملفات PDF إلى XLSX أو XLSM أو CSV أو ODS أو SpreadsheetML وتكوين خيارات ورقة العمل والعمود.
+- [تحويل PDF إلى HTML](/pdf/ar/cpp/convert-pdf-to-html/) - تصدير ملفات PDF إلى HTML وتكوين مجلدات الصور، وتقسيم الصفحات، ورسومات SVG، وصور الخلفية، وعلامات الجسم، والنص، والطبقات.
+- [تحويل PDF إلى صور](/pdf/ar/cpp/convert-pdf-to-images/) - تحويل صفحات PDF إلى BMP أو GIF أو JPEG أو PNG أو TIFF متعدد الصفحات وتصدير ملفات SVG.
+- [تحويل PDF إلى PowerPoint](/pdf/ar/cpp/convert-pdf-to-powerpoint/) - تصدير ملفات PDF إلى PPTX بالإعدادات الافتراضية، أو شرائح تعتمد على الصور، أو بدقة صورة مكوَّنة.
+- [تحويل PDF إلى صيغ أخرى](/pdf/ar/cpp/convert-pdf-to-other-formats/) - تصدير ملفات PDF إلى EPUB أو TeX أو نص أو XPS أو XML أو Markdown أو MobiXML.
 
-تنسيقات الأرقام ليست ضرورية فقط لجعل البيانات في الجدول أسهل للقراءة، ولكن أيضًا لجعل الجدول أسهل للاستخدام. بالطبع، إذا كنت بحاجة إلى تحويل مثل هذه البيانات من مستند PDF إلى تنسيق Excel، استخدم مكتبة Aspose.PDF الخاصة بنا.
+## تنسيقات الإدخال الإضافية
 
-- [تحويل PDF إلى Microsoft Excel](/pdf/ar/cpp/convert-pdf-to-excel/) - يصف هذا القسم كيفية تحويل مستند PDF إلى XLSX، ODS، CSV و SpreadSheetML
+- [تحويل الصور الإضافية إلى PDF](/pdf/ar/cpp/convert-additional-images-to-pdf/) - إنشاء ملفات PDF من ملفات GIF و CDR أو تحويل EMF إلى نقطية عبر PNG قبل وضعها على صفحة PDF.
+- [تحويل OFD و EPS و PCL إلى PDF](/pdf/ar/cpp/convert-additional-files-to-pdf/) - تحميل ملفات OFD و EPS و PCL مع خيارات خاصة بالتنسيق وحفظها كملف PDF.
 
-يُستخدم تنسيق PowerPoint لإنشاء عروض تقديمية متنوعة. تحتوي ملفات PPT على عدد كبير من الشرائح أو الصفحات التي تحتوي على معلومات متنوعة.
+## معايير PDF
 
-- [تحويل PDF إلى Microsoft PowerPoint](/pdf/ar/cpp/convert-pdf-to-powerpoint/) - هنا نتحدث عن تحويل PDF إلى PowerPoint بتتبع عملية التحويل
-```
-
-لغة توصيف المستندات الفائقة هي لغة وصف المستندات الفائقة، وهي لغة قياسية لإنشاء صفحات الويب. باستخدام Aspose.PDF لـ C++ يمكنك بسهولة تحويل مستندات HTML.
-
-- [تحويل ملف PDF إلى تنسيق HTML](/pdf/ar/cpp/convert-pdf-to-html/) - تحويل مستندات PDF الخاصة بك إلى ملفات HTML كصفحات منفصلة أو كصفحة واحدة
-
-هناك العديد من تنسيقات الصور التي تحتاج إلى التحويل إلى PDF لأغراض مختلفة. يسمح Aspose.PDF بأكثر تنسيقات الصور شهرة والعكس صحيح.
-
-- [تحويل تنسيقات الصور إلى ملف PDF](/pdf/ar/cpp/convert-images-format-to-pdf/) - تحويل تنسيقات الصور المختلفة إلى ملف PDF
-- [تحويل PDF إلى تنسيقات الصور المختلفة](/pdf/ar/cpp/convert-pdf-to-images-format/) - تحويل صفحات PDF كصور بصيغ JPEG وPNG وصيغ أخرى
-
-تشمل هذه القسم تنسيقات مثل: EPUB، Markdown، PCL، XPS، LATex/TeX، النص، وPostScript.
-
-- [تحويل تنسيقات الملفات الأخرى إلى PDF](/pdf/ar/cpp/convert-other-files-to-pdf/) - يصف هذا الموضوع التحويل مع تنسيقات مختلفة مثل EPUB وXPS وPostscript والنصوص وغيرها
-
-- [تحويل ملف PDF إلى تنسيقات أخرى](/pdf/ar/cpp/convert-pdf-to-other-files/) - يصف هذا الموضوع طريقة لتحويل مستند PDF إلى تنسيقات مختلفة
-
-PDF/A هو إصدار من PDF مصمم لأرشفة المستندات الإلكترونية على المدى الطويل. بصراحة، من الصعب جدًا خارجيًا تحديد ما إذا كان الملف هو PDF أو PDF/A. لاختبار هذا الملف، يتم استخدام أدوات التحقق. اطلع على المقالات التالية للحصول على تحويل عالي الجودة من PDF إلى PDF/A والعكس.
-
-- [تحويل PDF إلى تنسيقات PDF/A](/pdf/ar/cpp/convert-pdf-to-pdfa/) - مكتبة C++ بواسطة Aspose.PDF توفر طريقة سهلة لتحويل PDF إلى PDF/A
-- [تحويل PDF/A إلى تنسيق PDF](/pdf/ar/cpp/convert-pdfa-to-pdf/) - تحويل PDF/A إلى تنسيق PDF باستخدام C++ بسهولة وسرعة وجودة عالية
-
-## حاول تحويل ملفات PDF عبر الإنترنت
-
-يمكنك أيضًا التحقق من جودة تحويل Aspose.PDF وعرض النتائج على الإنترنت باستخدام تطبيق محول Aspose.PDF.
-
-{{% alert color="success" %}}
-**حاول تحويل ملفات PDF عبر الإنترنت**
-
-يمكنك تجربة وظيفة التحويل باستخدام تطبيقات Aspose PDF الخاصة بنا:
-```
+- [تحويل PDF إلى PDF/A](/pdf/ar/cpp/convert-pdf-to-pdfa/) - تحويل ملفات PDF إلى PDF/A-1b أو PDF/A-3a أو PDF/A-4 مع التسجيل، استبدال الخطوط، المرفقات، والوسم التلقائي.
+- [تحويل PDF إلى PDF/E](/pdf/ar/cpp/convert-pdf-to-pdfe/) - تحويل ملفات PDF إلى PDF/E-1 والتحقق من المستندات وفقًا لمعيار PDF/E-1.
+- [تحويل PDF إلى PDF/X](/pdf/ar/cpp/convert-pdf-to-pdfx/) - تحويل ملفات PDF إلى PDF/X-4 باستخدام خيارات التحويل، وتوجيه الإخراج، وملف تعريف ICC اختياري.
+- [تحويل PDF/UA إلى PDF](/pdf/ar/cpp/convert-pdfua-to-pdf/) - إزالة معلومات الامتثال لـ PDF/UA من مستند موجود وحفظ النتيجة.
 
 
-[![Aspose PDF APP](app.png)](https://products.aspose.app/pdf/conversion)
-{{% /alert %}}
-```

@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /cpp/get-started/
 description: Start creating PDF documents in C++ with examples for styled text, image placement, paragraphs, and tables using Aspose.PDF.
-lastmod: "2026-11-09"
+lastmod: "2026-12-10"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,10 +22,11 @@ Configure your C++ project with the Aspose.PDF for C++ SDK headers and libraries
 
 Choose a writable output PDF path. The Hello World example uses Times New Roman; the complex example uses Arial, Times New Roman, and Helvetica. Make these fonts available in the execution environment. For the complex example, also supply a readable image file.
 
-## Start with these tutorials
+## Start with these guides
 
 - [Hello World Example](/pdf/cpp/hello-world-example/) - create a PDF with positioned, styled text.
 - [Creating a complex PDF](/pdf/cpp/complex-pdf-example/) - combine an image, a heading, a paragraph, and a formatted table.
+- [Work with PDFs in Qt](/pdf/cpp/work-with-pdf-documents-in-qt/) - convert, process, and display PDF files in Qt applications.
 
 ## Continue with PDF processing
 

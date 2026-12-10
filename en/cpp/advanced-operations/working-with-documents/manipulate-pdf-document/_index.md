@@ -80,7 +80,7 @@ The example uses two supplied titles rather than detecting headings from the inp
 1. Insert a new page at position 1.
 1. Create [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/) and set its title using a [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
 1. Create [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) entries for up to two original pages.
-1. Set each destination page and top coordinate, and add each entry to the TOC page.
+1. Set each destination page and top coordinate, and add each entry to the table of contents page.
 1. Save the result with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -134,10 +134,10 @@ void AddTableOfContents(String inputFile, String outputFile) {
 ## Format table of contents levels
 
 1. Open the input PDF as a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Append a TOC page and assign [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Append a table of contents page and assign [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
 1. Configure four level formats with margins, leaders, and text styles.
 1. Append a content page with [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) objects for levels 1 through 4.
-1. Enable automatic sequence and inclusion in the TOC.
+1. Enable automatic sequence and inclusion in the table of contents.
 1. Save the result with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -208,10 +208,10 @@ void SetTocLevels(String inputFile, String outputFile)
 }
 ```
 
-## Hide page numbers in the TOC
+## Hide page numbers in the table of contents
 
 1. Open the input PDF as a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Append a TOC page and configure [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Append a table of contents page and configure [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
 1. Set IsShowPageNumbers to false.
 1. Configure the level formats and add a sample [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) to a new content page.
 1. Save the result with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -273,10 +273,10 @@ void HidePageNumbersInToc(String inputFile, String outputFile)
 }
 ```
 
-## Add a prefix to TOC page numbers
+## Add a prefix to table of contents page numbers
 
 1. Open the input PDF as a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Insert a TOC page at position 1 and assign [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Insert a table of contents page at position 1 and assign [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
 1. Set PageNumbersPrefix to P.
 1. Create [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) entries for all remaining pages and assign their destinations.
 1. Save the result with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).

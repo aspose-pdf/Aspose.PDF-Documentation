@@ -1,87 +1,192 @@
 ---
-title: إنشاء روابط في ملف PDF باستخدام C++
+title: إنشاء روابط PDF في C++
 linktitle: إنشاء روابط
 type: docs
 weight: 10
 url: /ar/cpp/create-links/
-description: يوضح هذا القسم كيفية إنشاء روابط في مستند PDF الخاص بك باستخدام C++.
-lastmod: "2021-06-05"
+description: إنشاء روابط صفحات داخلية، وروابط PDF عن بُعد، وروابط ويب، وروابط تشغيل ملفات باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: إضافة روابط PDF مع إجراءات الصفحة، URI، وتشغيل في C++
+Abstract: إنشاء كائنات LinkAnnotation وتعيين GoToAction أو GoToRemoteAction أو GoToURIAction أو LaunchAction باستخدام Aspose.PDF for C++. تضع الأمثلة الروابط على الصفحة الأولى وتضبط الألوان وأنماط الحدود المحددة.
 ---
 
-## إنشاء روابط
+كل مثال ينشئ link annotation على الصفحة 1. يجب أن يحتوي ملف PDF الإدخالي على صفحة واحدة على الأقل. يستهدف الرابط الداخلي الصفحة 4 إذا كانت متاحة وإلا آخر صفحة؛ ويتم الحفاظ على الأهداف الخارجية وعناوين URL من المصدر المقدم.
 
-من خلال إضافة رابط إلى تطبيق داخل مستند، يمكن الربط بالتطبيقات من المستند. هذا مفيد عندما تريد أن يتخذ القراء إجراءً معينًا في نقطة محددة في البرنامج التعليمي، على سبيل المثال، أو لإنشاء مستند غني بالميزات. لإنشاء رابط تطبيق:
+قم بتهيئة مجموعة تطوير برامج Aspose.PDF for C++ وإنشاء دليل الإخراج قبل تشغيل الأمثلة التي تحفظ ملفًا. تحتفظ المقاطع البرمجية بملفات التضمين الأصلية، ومعاملات الدالة، والإحداثيات، وإعدادات الإجراء، مع حذف رأس مشغل المشروع.
 
-1. [إنشاء مستند](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) كائن.
-1. الحصول على [صفحة](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) التي تريد إضافة الرابط إليها.
-1. إنشاء كائن [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) باستخدام صفحة وكائن [Rectangle](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.rectangle).
-1. قم بتعيين سمات الرابط باستخدام كائن [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/).
-1. أيضًا، قم بتعيين الخاصية Action لكائن [LaunchAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.launch_action/).
-1. عند إنشاء كائن [LaunchAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.launch_action/)، حدد التطبيق الذي تريد تشغيله.
-1. أضف الرابط إلى خاصية [Annotations](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf.annotations) لكائن الصفحة.
-1. أخيرًا، احفظ ملف PDF المحدث باستخدام طريقة Save الخاصة بكائن Document.
+## إنشاء رابط صفحة داخلي
 
-يعرض المقطع البرمجي التالي كيفية إنشاء رابط لتطبيق في ملف PDF.
+أضف رابطًا أخضر على الصفحة 1 بحد منقط عرض 5. وجهته هي الصفحة 4 إذا كانت متاحة وإلا آخر صفحة.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) في الصفحة 1 مع المستطيل النموذجي.
+1. اضبط [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/), [Dash](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/dash/), واللون.
+1. عيّن [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) استهداف الصفحة 4 أو آخر صفحة متاحة.
+1. أضفها مع [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Dash.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-void CreateLink() 
+void CreateLinkAnnotationGoToAction(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // Create Document instance
-    auto document = MakeObject<Document>(_dataDir + u"CreateApplicationLink.pdf");
-
-    // Add page to pages collection of PDF file
+    auto document = MakeObject<Document>(inputFile);
     auto page = document->get_Pages()->idx_get(1);
 
-    auto link = MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, MakeObject<Rectangle>(100, 200, 300, 300));
-    link->set_Color(Aspose::Pdf::Color::get_Green());
-    link->set_Action(MakeObject<Aspose::Pdf::Annotations::LaunchAction>(document, _dataDir + u"sample.pdf"));
+    auto link = MakeObject<LinkAnnotation>(page, MakeObject<Rectangle>(10, 580, 120, 600, true));
+    auto border = MakeObject<Border>(link);
+    border->set_Width(5);
+    border->set_Dash(MakeObject<Dash>(1, 1));
+    link->set_Border(border);
+    link->set_Color(Color::get_Green());
+    if (document->get_Pages()->get_Count() >= 4) {
+        link->set_Action(MakeObject<GoToAction>(document->get_Pages()->idx_get(4)));
+    } else {
+        link->set_Action(MakeObject<GoToAction>(document->get_Pages()->idx_get(document->get_Pages()->get_Count())));
+    }
     page->get_Annotations()->Add(link);
-
-    // Save updated document
-    document->Save(_dataDir + u"CreateApplicationLink.pdf");
+    document->Save(outputFile);
 }
 ```
-### إنشاء رابط مستند PDF في ملف PDF
 
-تتيح لك Aspose.PDF for C++ إضافة رابط إلى ملف PDF خارجي بحيث يمكنك ربط عدة مستندات معًا. لإنشاء رابط مستند PDF:
+## إنشاء ارتباط PDF عن بُعد
 
-1. أولاً، قم بإنشاء كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. ثم، احصل على [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) المحددة التي تريد إضافة الرابط إليها.
-1. قم بإنشاء كائن [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) باستخدام كائنات Page و[Rectangle](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.rectangle).
-1. قم بتعيين خصائص الرابط باستخدام كائن [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/).
-1. قم بتعيين خاصية Action إلى الكائن [GoToRemoteAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_remote_action/).
-1. أثناء إنشاء كائن GoToRemoteAction، حدد ملف PDF الذي يجب تشغيله، بالإضافة إلى رقم الصفحة التي يجب فتحها عليه.
-1. أضف الرابط إلى مجموعة التعليقات التوضيحية لكائن الصفحة.
-1. احفظ ملف الـ PDF المحدث باستخدام طريقة Save لكائن المستند.
+أنشئ رابطًا أخضرًا يكون GoToRemoteAction الخاص به يستهدف الصفحة 1 من الملف الذي يُسمى بـ inputFile. المصدر يعيد عمدًا استخدام مسار الإدخال كهدف خارجي.
 
-يوضح مقطع الكود التالي كيفية إنشاء رابط مستند PDF في ملف PDF.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) في الصفحة 1.
+1. اضبط لونه وإسناد a [GoToRemoteAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoremoteaction/) باستخدام inputFile والصفحة 1.
+1. أضفها مع [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
- ```cpp
-void CreatePDFDocumentLink() 
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToRemoteAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void CreateLinkAnnotationGoToRemoteAction(System::String inputFile, System::String outputFile)
 {
-
-    String _dataDir("C:\\Samples\\");
-    // Create Document instance
-    auto document = MakeObject<Document>(_dataDir + u"CreateDocumentLink.pdf");
-
-    // Add page to pages collection of PDF file
+    auto document = MakeObject<Document>(inputFile);
     auto page = document->get_Pages()->idx_get(1);
 
-
-    auto link = MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, MakeObject<Rectangle>(100, 200, 300, 300));
-    link->set_Color(Aspose::Pdf::Color::get_Green());
-
-    link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToRemoteAction>(_dataDir + u"sample.pdf", 1));
+    auto link = MakeObject<LinkAnnotation>(page, MakeObject<Rectangle>(10, 580, 120, 600, true));
+    link->set_Color(Color::get_Green());
+    link->set_Action(MakeObject<GoToRemoteAction>(inputFile, 1));
     page->get_Annotations()->Add(link);
+    document->Save(outputFile);
+}
+```
 
-    // Save updated document
-    document->Save(_dataDir + u"CreateDocumentLink_out.pdf");
+## إنشاء ارتباط ويب
+
+أضف رابطًا أخضر في الصفحة 1 يستهدف https://docs.aspose.com/pdf/cpp/. تم الحفاظ على عنوان URL المصدر.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) مع المستطيل النموذجي.
+1. عيّن [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/) مع عنوان URL المصدر.
+1. أضفه من خلال [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void CreateLinkAnnotationGoToUriAction(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+
+    auto link = MakeObject<LinkAnnotation>(page, MakeObject<Rectangle>(10, 580, 120, 600, true));
+    link->set_Color(Color::get_Green());
+    link->set_Action(MakeObject<GoToURIAction>(u"https://docs.aspose.com/pdf/python"));
+    page->get_Annotations()->Add(link);
+    document->Save(outputFile);
+}
+```
+
+## إنشاء رابط تشغيل ملف
+
+إضافة رابط منقط أخضر على الصفحة 1 باستخدام LaunchAction مع inputFile كهدف للفتح. يعتمد التفعيل على عارض PDF.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) و قم بتكوينها [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/) واللون.
+1. عيّن [LaunchAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/launchaction/) مع مسار المستند ومسار ملف الإدخال.
+1. أضف الرابط باستخدام [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Dash.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/LaunchAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void CreateLinkAnnotationLaunchAction(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+
+    auto link = MakeObject<LinkAnnotation>(page, MakeObject<Rectangle>(10, 580, 120, 600, true));
+    auto border = MakeObject<Border>(link);
+    border->set_Width(5);
+    border->set_Dash(MakeObject<Dash>(1, 1));
+    link->set_Border(border);
+    link->set_Color(Color::get_Green());
+    link->set_Action(MakeObject<LaunchAction>(document, inputFile));
+    page->get_Annotations()->Add(link);
+    document->Save(outputFile);
 }
 ```

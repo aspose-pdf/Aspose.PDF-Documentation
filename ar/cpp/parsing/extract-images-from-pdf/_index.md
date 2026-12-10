@@ -1,43 +1,56 @@
 ---
-title: استخراج الصور من PDF
+title: استخراج الصور من PDF باستخدام C++
 linktitle: استخراج الصور من PDF
 type: docs
 weight: 20
 url: /ar/cpp/extract-images-from-the-pdf-file/
-description: كيفية استخراج جزء من الصورة من PDF باستخدام Aspose.PDF لـ C++.
-lastmod: "2021-06-05"
+description: احفظ مورد صورة مضمن من صفحة PDF كملف JPEG باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: احفظ صورة PDF مضمنة كملف JPEG في C++
+Abstract: تعلم كيفية الوصول إلى مورد الصورة الأول في الصفحة الأولى من PDF باستخدام Aspose.PDF for C++. المثال يحفظ كائن XImage إلى تدفق إخراج باستخدام ترميز JPEG.
 ---
 
-أيضًا، مهمة مطلوبة عند العمل مع مستندات PDF هي استخراج الصور من ملف PDF. على سبيل المثال، قد تتلقى بريد إلكتروني بصيغة PDF يحتوي على العديد من الصور الرائعة التي ترغب في استخراجها كملفات منفصلة.
+احفظ مورد صورة مضمن من صفحة PDF كملف JPEG باستخدام Aspose.PDF for C++.
 
-تسمح لك مكتبة Aspose.PDF باستخراج الصور من PDF باستخدام الشيفرة التالية:
+## استخراج الصورة الأولى من الصفحة 1
+
+تصدير صورة واحدة من مجموعة موارد الصفحة الأولى.
+
+يجب أن يحتوي الإدخال على الصفحة 1 وعلى الأقل مورد صورة واحد عليها. المثال لا يتنقل عبر جميع الصور.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. حدد الصفحة 1 واسترجع أول [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) المورد.
+1. افتح تدفق إخراج قابل للكتابة.
+1. احفظ الصورة باستخدام ترميز JPEG.
+1. أغلق التيار.
 
 ```cpp
-void ExtractImage()
+#include <system/io/file.h>
+#include <drawing/imaging/image_format.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ExtractImage(System::String inputFile, System::String outputFile)
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String for path name
-    String _dataDir("C:\\Samples\\Parsing\\");
-
-    // String for file name
-    String infilename("sample-image.pdf");
-    String outfilename("extracted_image.jpeg");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Extract a particular image
+    auto document = MakeObject<Document>(inputFile);
     auto xImage = document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->idx_get(1);
 
-    auto outputImage = System::IO::File::OpenWrite(_dataDir + outfilename);
+    auto outputImage = System::IO::File::OpenWrite(outputFile);
 
-    // Save output image
     xImage->Save(outputImage, System::Drawing::Imaging::ImageFormat::get_Jpeg());
     outputImage->Close();
-
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```

@@ -1,216 +1,267 @@
 ---
-title: تدوير النص داخل PDF باستخدام C++
-linktitle: تدوير النص داخل PDF
+title: تدوير نص PDF في C++
+linktitle: تدوير النص
 type: docs
 weight: 50
 url: /ar/cpp/rotate-text-inside-pdf/
-description: تعرف على طرق مختلفة لتدوير النص إلى PDF. يتيح لك Aspose.PDF تدوير النص بأي زاوية، تدوير جزء من النص أو فقرة كاملة.
-lastmod: "2021-12-13"
+description: تدوير قطع نص PDF الفردية والفقرات بأكملها باستخدام TextBuilder وفقرة الصفحة في C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: التحكم في دوران قطع نص PDF والفقرات في C++
+Abstract: إنشاء نص PDF مُدوَّر باستخدام TextFragmentState و TextParagraph. قارن القطع الموضوعة، وأسطر الفقرات المدارة فرديًا، وتدفق فقرة الصفحة، ودوران الفقرات متعددة الأسطر كاملةً.
 ---
 
-## تدوير النص داخل PDF باستخدام خاصية الدوران
+تطبيق الدوران على جزء عبر TextState الخاص به أو تدوير TextParagraph كامل. تقوم هذه الأمثلة بإنشاء مستندات جديدة بنص مدور؛ فهي لا تدور النص الموجود في ملف PDF المدخل.
 
-باستخدام خاصية Rotation لفئة [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment/)، يمكنك تدوير النص بزوايا مختلفة. يمكن استخدام تدوير النص في سيناريوهات مختلفة لإنشاء المستندات. يمكنك تحديد زاوية الدوران بالدرجات لتدوير النص حسب متطلباتك. يرجى التحقق من السيناريوهات المختلفة التالية، حيث يمكنك تنفيذ تدوير النص.
+## قبل أن تبدأ
 
-## تنفيذ الدوران باستخدام TextFragment وTextBuilder
+قم بتكوين مشروع C++ باستخدام Aspose.PDF for C++ وتطبيق الترخيص الخاص بك إذا كان متاحًا. المقاطع البرمجية هي وظائف مستقلة تم تعديلها من الأمثلة المرفقة: تم إزالة رأس المشروع المثال وتأهيل مساحة الاسم، بينما تم الحفاظ على عمليات PDF. قم بتضمين رؤوس الملفات الموضحة مع كل وظيفة واستدعها من تطبيقك. وظائف المساعدة، عند الحاجة، مدرجة في نفس الكتلة.
+
+مرّر مسار PDF الوجهة ك `outputFile`. معظم الدوال تنشئ نصها الخاص ولا تستخدم `inputFile`; الاستثناءات التي تقرأ النصوص أو الصور أو الخطوط موصوفة أدناه. تأكد من أن الخطوط المذكورة في كل مثال متاحة.
+
+واجهات برمجة التطبيقات الرئيسية المستخدمة هنا هي [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/), [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/), [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/), [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+
+## تدوير مقتطفات النص
+
+### تدوير القطع المتموضعة باستخدام TextBuilder
+
+أنشئ ثلاثة أجزاء في مواضع أفقية مختلفة. اترك الجزء الأول غير مدور وافرد الجزأين التاليين بزاويتين 45 و 90 درجة، ثم أضف كلًّا منهما باستخدام TextBuilder.
+
+1. أنشئ صفحة وحدد مواضع وخطوط ثلاثة أجزاء نصية.
+1. احتفظ بالجزء الأول غير مدور واضبط دوران الأجزاء الأخرى إلى 45 و 90 درجة.
+1. ألحق كل جزء بـ [TextBuilder::AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void ImplementRotationUsingTextFragmentAndTextBuilder() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Initialize document object
+void RotateTextInsidePdf1(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Get particular page
     auto page = document->get_Pages()->Add();
-    // Create text fragment
-    auto textFragment1 = MakeObject<TextFragment>("main text");
+
+    auto textFragment1 = MakeObject<TextFragment>(String(u"main text"));
     textFragment1->set_Position(MakeObject<Position>(100, 600));
-
-    // Set text properties
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // Create rotated text fragment
-    auto textFragment2 = MakeObject<TextFragment>("rotated text");
+    auto textFragment2 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment2->set_Position(MakeObject<Position>(200, 600));
-    // Set text properties
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment2->get_TextState()->set_Rotation(45);
 
-    // Create rotated text fragment
-    auto textFragment3 = MakeObject<TextFragment>("rotated text");
+    auto textFragment3 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment3->set_Position(MakeObject<Position>(300, 600));
-
-    // Set text properties
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(90);
 
-    // create TextBuilder object
-    auto textBuilder = MakeObject<TextBuilder>(page);
-    // Append the text fragment to the PDF page
-    textBuilder->AppendText(textFragment1);
-    textBuilder->AppendText(textFragment2);
-    textBuilder->AppendText(textFragment3);
+    auto builder = MakeObject<TextBuilder>(page);
+    builder->AppendText(textFragment1);
+    builder->AppendText(textFragment2);
+    builder->AppendText(textFragment3);
 
-    // Save document
-    document->Save(_dataDir + u"TextFragmentTests_Rotated1_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## تنفيذ الدوران باستخدام TextParagraph و TextBuilder (القطع الدوارة)
+### تدوير سطور الفقرة الفردية
+
+إضافة ثلاث شظايا إلى فقرة عند (200, 600). تدوير الشظية الأولى بمقدار 45 درجة والثالثة بمقدار -45 درجة مع إبقاء الشظية الوسطى غير مدورة.
+
+1. أنشئ صفحة وتحديد موضع a [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/) عند (200, 600).
+1. دوّر الجزء الأول والثالث بزاوية 45 و -45 درجة واترك الجزء الأوسط دون تدوير.
+1. أضف الأجزاء الثلاثة كخطوط وأضف الفقرة باستخدام [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ImplementRotationUsingTextParagraphAndTextBuilder_RotatedFragments() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // تهيئة كائن المستند
+void RotateTextInsidePdf2(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // الحصول على صفحة معينة
     auto page = document->get_Pages()->Add();
     auto paragraph = MakeObject<TextParagraph>();
     paragraph->set_Position(MakeObject<Position>(200, 600));
 
-    // إنشاء جزء نصي
-    auto textFragment1 = MakeObject<TextFragment>("نص دوار");
-    // تعيين خصائص النص
+    auto textFragment1 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-    // تعيين الدوران
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment1->get_TextState()->set_Rotation(45);
 
-    // إنشاء جزء نصي
-    auto textFragment2 = MakeObject<TextFragment>("النص الرئيسي");
-    // تعيين خصائص النص
+    auto textFragment2 = MakeObject<TextFragment>(String(u"main text"));
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // إنشاء جزء نصي
-    auto textFragment3 = MakeObject<TextFragment>("نص دوار آخر");
-    // تعيين خصائص النص
+    auto textFragment3 = MakeObject<TextFragment>(String(u"another rotated text"));
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-    // تعيين الدوران
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(-45);
 
-    // إلحاق الأجزاء النصية بالفقرة
     paragraph->AppendLine(textFragment1);
     paragraph->AppendLine(textFragment2);
     paragraph->AppendLine(textFragment3);
-    // إنشاء كائن TextBuilder
-    auto textBuilder = MakeObject<TextBuilder>(page);
-    // إلحاق الفقرة النصية بصفحة PDF
-    textBuilder->AppendParagraph(paragraph);
-    // حفظ المستند
-    document->Save(_dataDir + u"TextFragmentTests_Rotated2_out.pdf");
 
+    auto textBuilder = MakeObject<TextBuilder>(page);
+    textBuilder->AppendParagraph(paragraph);
+
+    document->Save(outputFile);
 }
 ```
 
-## تنفيذ التدوير باستخدام TextFragment وPage.Paragraphs
+### دوّر المقاطع في تدفق فقرة الصفحة
+
+أضف ثلاثة مقاطع مباشرة إلى فقرات الصفحة. اترك الأول غير مدوَّر واضبط دوران 315 و270 درجة على المقطعين الآخرين.
+
+1. أنشئ [page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) وقم بتنسيق ثلاثة مقاطع نصية.
+1. احتفظ بالجزء الأول غير مُدوَّر واضبط باقي الدورات إلى 315 و270 درجة.
+1. أضف المقاطع مباشرة إلى فقرات الصفحة.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ImplementRotationUsingTextFragmentAndPageParagraphs() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // تهيئة كائن المستند
+void RotateTextInsidePdf3(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // الحصول على صفحة معينة
     auto page = document->get_Pages()->Add();
-    // إنشاء جزء نصي
-    auto textFragment1 = MakeObject<TextFragment>("النص الرئيسي");
-    // تعيين خصائص النص
+
+    auto textFragment1 = MakeObject<TextFragment>(String(u"main text"));
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // إنشاء جزء نصي
-    auto textFragment2 = MakeObject<TextFragment>("نص مدور");
-
-    // تعيين خصائص النص
+    auto textFragment2 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-
-    // تعيين التدوير
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment2->get_TextState()->set_Rotation(315);
 
-    // إنشاء جزء نصي
-    auto textFragment3 = MakeObject<TextFragment>("نص مدور");
-    // تعيين خصائص النص
+    auto textFragment3 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-
-    // تعيين التدوير
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(270);
+
     page->get_Paragraphs()->Add(textFragment1);
     page->get_Paragraphs()->Add(textFragment2);
     page->get_Paragraphs()->Add(textFragment3);
 
-    // حفظ المستند
-    document->Save(_dataDir + u"TextFragmentTests_Rotated3_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## تنفيذ التدوير باستخدام TextParagraph و TextBuilder (تدوير الفقرة كاملة)
+## تدوير الفقرات بأكملها
+
+### تدوير الفقرات متعددة الأسطر
+
+استخدم المساعد rotatedLine المضمن لإنشاء ثلاث خطوط منسقة لكل فقرة. ارسم أربع فقرات عند (200, 600)، مدّولة بزاوية 45، 135، 225، و315 درجة.
+
+1. أنشئ صفحة واستخدامها `rotatedLine()` لبناء مقاطع نصية منسقة.
+1. أنشئ أربعة فقرات في (200, 600) مع تدويرات بزاوية 45، 135، 225، و315 درجة.
+1. أضف ثلاث أسطر إلى كل فقرة وأضف الفقرات بـ [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ImplementRotationUsingTextParagraphAndTextBuilder() {
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // تهيئة كائن الوثيقة
+static SharedPtr<TextFragment> rotatedLine(String text, bool underline)
+{
+    auto fragment = MakeObject<TextFragment>(text);
+    fragment->get_TextState()->set_FontSize(12);
+    fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
+    fragment->get_TextState()->set_BackgroundColor(Color::get_LightGray());
+    fragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
+    fragment->get_TextState()->set_Underline(underline);
+    return fragment;
+}
+
+void RotateTextInsidePdf4(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // الحصول على الصفحة المعينة
     auto page = document->get_Pages()->Add();
-    for (int i = 0; i < 4; i++) {
+
+    for (int i = 0; i < 4; i++)
+    {
         auto paragraph = MakeObject<TextParagraph>();
         paragraph->set_Position(MakeObject<Position>(200, 600));
-        // تحديد التدوير
         paragraph->set_Rotation(i * 90 + 45);
-        // إنشاء جزء نصي
-        auto textFragment1 = MakeObject<TextFragment>("نص الفقرة");
-        // إنشاء جزء نصي
-        textFragment1->get_TextState()->set_FontSize(12);
-        textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment1->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment1->get_TextState()->set_ForegroundColor(Color::get_Blue());
 
-        // إنشاء جزء نصي
-        auto textFragment2 = MakeObject<TextFragment>("السطر الثاني من النص");
-        // تعيين خصائص النص
-        textFragment2->get_TextState()->set_FontSize(12);
-        textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment2->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment2->get_TextState()->set_ForegroundColor(Color::get_Blue());
-
-        // إنشاء جزء نصي
-        auto textFragment3 = MakeObject<TextFragment>("والمزيد من النص...");
-        // تعيين خصائص النص
-        textFragment3->get_TextState()->set_FontSize(12);
-        textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment3->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment3->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment3->get_TextState()->set_Underline(true);
+        auto textFragment1 = rotatedLine(String(u"Paragraph Text"), false);
+        auto textFragment2 = rotatedLine(String(u"Second line of text"), false);
+        auto textFragment3 = rotatedLine(String(u"And some more text..."), true);
 
         paragraph->AppendLine(textFragment1);
         paragraph->AppendLine(textFragment2);
         paragraph->AppendLine(textFragment3);
-        // إنشاء كائن TextBuilder
-        auto textBuilder = MakeObject<TextBuilder>(page);
-        // إلحاق الجزء النصي بصفحة PDF
-        textBuilder->AppendParagraph(paragraph);
+
+        auto builder = MakeObject<TextBuilder>(page);
+        builder->AppendParagraph(paragraph);
     }
-    // حفظ الوثيقة
-    document->Save(_dataDir + u"TextFragmentTests_Rotated4_out.pdf");
+
+    document->Save(outputFile);
 }
 ```
+
+## مواضيع النص ذات الصلة
+
+- [العمل مع النص](/pdf/ar/cpp/working-with-text/)
+- [إضافة نص إلى PDF باستخدام C++](/pdf/ar/cpp/add-text-to-pdf-file/)
+- [إضافة تلميحات إلى نص PDF في C++](/pdf/ar/cpp/pdf-tooltip/)
+- [استخدم FloatingBox لتخطيط PDF في C++](/pdf/ar/cpp/floating-box/)
+- [استبدال النص في PDF باستخدام C++](/pdf/ar/cpp/replace-text-in-pdf/)
+- [البحث واستخراج نص PDF في C++](/pdf/ar/cpp/search-and-get-text-from-pdf/)
+- [تنسيق نص PDF في C++](/pdf/ar/cpp/text-formatting-inside-pdf/)
+
+لأنواع وأعضاء إضافية، راجع [مرجع API لـ Aspose.PDF for C++](https://reference.aspose.com/pdf/cpp/).

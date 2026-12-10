@@ -1,163 +1,193 @@
 ---
-title: PDF Tooltip باستخدام C++
-linktitle: PDF Tooltip
+title: إضافة تلميحات إلى نص PDF في C++
+linktitle: تلميح PDF
 type: docs
 weight: 20
 url: /ar/cpp/pdf-tooltip/
-description: تعلم كيفية إضافة تلميح نصي إلى جزء من النص في PDF باستخدام C++ و Aspose.PDF
-lastmod: "2021-12-13"
+description: أضف تلميحات إلى النص المُبحث في PDF واعرض حقل نص مخفي عند التحويم باستخدام حقول النموذج والإجراءات في C\u002B\u002B.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: أنشئ تلميحات نصية في PDF وحقول تحويم في C\u002B\u002B
+Abstract: استخدم نتائج البحث النصي لتحديد موضع حقول النموذج التفاعلية فوق نص PDF. تُظهر الأمثلة تعيين تلميحات للأزرار وإرفاق إجراءات إظهار وإخفاء إلى حقل نصي للقراءة فقط.
 ---
 
-## إضافة تلميح نصي إلى النص الذي تم البحث عنه بإضافة زر غير مرئي
+إنشاء تلميحات نصية لملف PDF باستخدام حقول نموذجية موضوعة فوق النص المتطابق. تُنشئ هذه الأمثلة ملف PDF بصفحة واحدة، ثم تحفظه وتعيد فتحه للحصول على حدود النص، ومن ثم تُضيف الحقول التفاعلية. يعتمد سلوك التلميحات والتحويم على دعم عارض PDF لحقول النموذج والإجراءات.
 
-توضح هذه المقالة كيفية إضافة تلميح نصي إلى النص في مستند PDF موجود باستخدام C++. تدعم Aspose.PDF إنشاء تلميحات نصية عن طريق إضافة زر غير مرئي فوق النص الذي تم البحث عنه من ملف PDF.
+## قبل أن تبدأ
+
+قم بتكوين مشروع C++ باستخدام Aspose.PDF for C++ وتطبيق الترخيص الخاص بك إذا كان متاحًا. المقاطع البرمجية هي وظائف مستقلة تم تعديلها من الأمثلة المرفقة: تم إزالة رأس المشروع المثال وتأهيل مساحة الاسم، بينما تم الحفاظ على عمليات PDF. قم بتضمين رؤوس الملفات الموضحة مع كل وظيفة واستدعها من تطبيقك. وظائف المساعدة، عند الحاجة، مدرجة في نفس الكتلة.
+
+مرّر مسار PDF الوجهة ك `outputFile`. معظم الدوال تنشئ نصها الخاص ولا تستخدم `inputFile`; الاستثناءات التي تقرأ النصوص أو الصور أو الخطوط موصوفة أدناه. تأكد من أن الخطوط المذكورة في كل مثال متاحة.
+
+واجهات برمجة التطبيقات الرئيسية المستخدمة هنا هي [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/), [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/), [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/), [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/).
+
+## تلميحات نصية
+
+### إضافة تلميحات إلى النص المُبحث
+
+ابحث عن النص المُولَّد في جميع الصفحات وأنشئ كائنات ButtonField فوق المستطيلات المطابقة. ضع قيمة AlternateName إلى النص المختصر أو الطويل لتلميح الأداة وأضف الحقول إلى الصفحة 1، والتي هي الصفحة الوحيدة التي تم إنشاؤها في هذا المثال.
+
+1. أنشئ وحفظ ملف PDF مكوّن من صفحة واحدة يحتوي على العبارات التي سيتم البحث عنها.
+1. إعادة فتح ملف PDF واستخدام [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) للعثور على كلا العبارتين عبر المستند.
+1. أنشئ [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) على كل تطابق، عيّن الخاص به `AlternateName` إلى نص تلميح الأدوات، وأضف الحقول إلى الصفحة 1.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Forms;
 
-
-void AddTooltipToSearchedText() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // String for output file name
-    String outputFileName("Tooltip_out.pdf");
-
-    // Create sample document with text
+void AddToolTipToSearchedText(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>("ضع مؤشر الماوس هنا لعرض التلميح النصي"));
+    document->get_Pages()->Add()->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display a tooltip")));
+    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display a very long tooltip")));
+    document->Save(outputFile);
+    document->Dispose();
 
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(MakeObject<TextFragment>("ضع مؤشر الماوس هنا لعرض تلميح نصي طويل جدًا"));
-
-    document->Save(outputFileName);
-
-    // Open document with text
-    auto document = MakeObject<Document>(outputFileName);
-    // Create TextAbsorber object to find all the phrases matching the regular expression
-    auto absorber = MakeObject<TextFragmentAbsorber>("ضع مؤشر الماوس هنا لعرض التلميح النصي");
-    // Accept the absorber for the document pages
+    document = MakeObject<Document>(outputFile);
+    auto absorber =
+        MakeObject<TextFragmentAbsorber>(String(u"Move the mouse cursor here to display a tooltip"));
     document->get_Pages()->Accept(absorber);
 
-    // Get the extracted text fragments
-    auto textFragments = absorber->get_TextFragments();
-
-    // Loop through the fragments
-    for(auto fragment : textFragments)
+    for (auto fragment : absorber->get_TextFragments())
     {
-        // Create invisible button on text fragment position
-        auto field = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-        // AlternateName value will be displayed as tooltip by a viewer application
-        field->set_AlternateName (u"تلميح نصي للنص.");
-        // Add button field to the document
-        document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(field));
+        auto field = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+        field->set_AlternateName(String(u"Tooltip for text."));
+        document->get_Form()->Add(field, 1);
     }
 
-    // Next will be sample of very long tooltip
-    absorber = MakeObject<TextFragmentAbsorber>("ضع مؤشر الماوس هنا لعرض تلميح نصي طويل جدًا");
+    absorber = MakeObject<TextFragmentAbsorber>(
+        String(u"Move the mouse cursor here to display a very long tooltip"));
     document->get_Pages()->Accept(absorber);
-    textFragments = absorber->get_TextFragments();
 
-    for(auto fragment : textFragments)
+    for (auto fragment : absorber->get_TextFragments())
     {
-        auto field = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-        // Set very long text
-        field->set_AlternateName(String("لوريم إيبسوم دولار سيت أميت، كونسيكتيتور أديبيسيسينغ إيليت،\
-            سيد دو إيوسمود تيمبور إنسيديديونت أوت لابوري إت دولوري ماجنا\
-            أليكا. أوت إينيم أد مينيم فينيام، كويز نوسترود إكسرسيتاتيون\
-            أوللامكو لابوريس نيسي أوت أليكيب إكس إي كومودو كونسيكوات.\
-            ديوس أوتي إيرور دولور إن ريبريهيندريت إن فولوبات فيليت\
-            إيسي سيللوم دولور يو فوجيات نولا بارياتور. إكسسيبتور سينت\
-            أوكايكات كيوبيداتات نون برويدنت، سونت إن كولبا كي أوفيسيا\
-            ديزيرونت موليت أنيم إيد إيست لابوروم."));
-        document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(field));
+        auto field = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+        field->set_AlternateName(String(u"Lorem ipsum dolor sit amet, consectetur adipiscing elit,") +
+                                 String(u" sed do eiusmod tempor incididunt ut labore et dolore magna") +
+                                 String(u" aliqua. Ut enim ad minim veniam, quis nostrud exercitation") +
+                                 String(u" ullamco laboris nisi ut aliquip ex ea commodo consequat.") +
+                                 String(u" Duis aute irure dolor in reprehenderit in voluptate velit") +
+                                 String(u" esse cillum dolore eu fugiat nulla pariatur. Excepteur sint") +
+                                 String(u" occaecat cupidatat non proident, sunt in culpa qui officia") +
+                                 String(u" deserunt mollit anim id est laborum."));
+        document->get_Form()->Add(field, 1);
     }
 
-    // Save document
-    document->Save(outputFileName);
-
+    document->Save(outputFile);
+    document->Dispose();
 }
 ```
 
+### عرض كتلة نصية مخفية عند التحويم
 
-## إنشاء كتلة نصية مخفية وإظهارها عند تحريك الماوس
+ابحث عن العبارة المولدة واستخدم أول تطابق لها كعنصر مستطيل الزناد. أضف حقل TextBoxField مخفي وقابل للقراءة فقط على الصفحة 1 عند (100, 700, 220, 740)، ثم اربط كائنات HideAction بأحداث الزر OnEnter و OnExit لإظهار وإخفاء الحقل.
 
-يطبق Aspose.PDF for C++ وظيفة إخفاء الإجراءات، والتي يمكنك من خلالها إظهار/إخفاء حقل نصي (أو أي نوع آخر من التعليقات التوضيحية) عند دخول/خروج الماوس فوق زر غير مرئي. للقيام بذلك، استخدم فئة Aspose.Pdf.Annotations.HideAction لتعيين إجراء إخفاء/إظهار للكتلة النصية. استخدم الكود التالي لإظهار/إخفاء الكتلة النصية عند إدخال/إخراج الماوس.
-
-لاحظ أيضًا أن إجراءات PDF على المستندات تعمل بشكل جيد في قراءاتها الخاصة (مثل Adobe Reader)، ولكنها لا تقدم أي ضمانات للقراء PDF الآخرين (مثل ملحقات المستعرضات). قمنا بتحقيق قصير ووجدنا:
-
-- جميع تطبيقات إجراء الإخفاء في مستندات PDF تعمل بشكل جيد في Internet Explorer v.11.0.
-- جميع تطبيقات إجراء الإخفاء تعمل أيضًا في Opera v.12.14، لكننا لاحظنا بعض التأخير في الاستجابة عند فتح المستند لأول مرة.
-
-- فقط التطبيق الذي يستخدم منشئ HideAction الذي يقبل اسم الحقل يعمل إذا كان Google Chrome v.61.0 يستعرض المستند؛ يرجى استخدام المنشئات المقابلة إذا كان التصفح في Google Chrome له أهمية:
-
->buttonField.Actions.OnEnter = new HideAction(floatingField.FullName, false);
->buttonField.Actions.OnExit = new HideAction(floatingField.FullName);
+1. أنشئ وحفظ ملف PDF من صفحة واحدة يحتوي على عبارة المشغِّل.
+1. إعادة فتح ملف PDF، والبحث عن العبارة باستخدام [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/)، واستخدام أول تطابق كالمستطيل المشغِّل.
+1. أضف مخفي، للقراءة فقط [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/) إلى الصفحة 1 وضع [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) فوق المطابقة.
+1. أرفق [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/) الكائنات إلى زر `OnEnter` و `OnExit` الأحداث لإظهار وإخفاء مربع النص.
+1. احفظ ملف PDF إلى `outputFile` مع [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CreateHiddenTextBlock() {
+#include <stdexcept>
 
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationFlags.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DefaultAppearance.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TextBoxField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/HideAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <drawing/color.h>
 
-    // سلسلة لاسم الملف الناتج
-    String outputFileName("TextBlock_HideShow_MouseOverOut_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Annotations;
+using Aspose::Pdf::Color;
 
-    // إنشاء مستند نموذج مع النص
+void CreateHiddenTextBlock(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    document->get_Pages()->Add()->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(String(u"Move the mouse cursor here to display floating text")));
+    document->Save(outputFile);
 
-    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>("حرك مؤشر الماوس هنا لعرض النص العائم"));
-    document->Save(outputFileName);
+    document->Dispose();
 
-    // فتح المستند مع النص
-    auto document = MakeObject<Document>(outputFileName);
-
-    // إنشاء كائن TextAbsorber للعثور على جميع العبارات المطابقة للتعبير العادي
-    auto absorber = MakeObject<TextFragmentAbsorber>("حرك مؤشر الماوس هنا لعرض النص العائم");
-    // قبول الماص للمستند الصفحات
+    document = MakeObject<Document>(outputFile);
+    auto absorber =
+        MakeObject<TextFragmentAbsorber>(String(u"Move the mouse cursor here to display floating text"));
     document->get_Pages()->Accept(absorber);
-    // الحصول على أول جزء نصي مستخرج
-    auto textFragments = absorber->get_TextFragments();
-    auto fragment = textFragments->idx_get(1);
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
 
-    // إنشاء حقل نص مخفي للنص العائم في المستطيل المحدد من الصفحة
-    auto floatingField = MakeObject<Aspose::Pdf::Forms::TextBoxField>(fragment->get_Page(), MakeObject<Rectangle>(100, 700, 220, 740));
-    // تعيين النص ليتم عرضه كقيمة حقل
-    floatingField->set_Value(u"هذا هو \"حقل النص العائم\".");
-    // نوصي بجعل الحقل 'للقراءة فقط' لهذا السيناريو
+    auto floatingField = MakeObject<TextBoxField>(
+        fragment->get_Page(), MakeObject<Aspose::Pdf::Rectangle>(100.0, 700.0, 220.0, 740.0, false));
+    floatingField->set_Value(String(u"This is the \"floating text field\"."));
     floatingField->set_ReadOnly(true);
-    // تعيين علم 'مخفي' لجعل الحقل غير مرئي عند فتح المستند
-    floatingField->set_Flags(floatingField->get_Flags() | Aspose::Pdf::Annotations::AnnotationFlags::Hidden);
+    floatingField->set_Flags(floatingField->get_Flags() | AnnotationFlags::Hidden);
+    floatingField->set_PartialName(String(u"FloatingField_1"));
+    floatingField->set_DefaultAppearance(
+        MakeObject<DefaultAppearance>(String(u"Helv"), 10, System::Drawing::Color::get_Blue()));
+    floatingField->get_Characteristics()->set_Background(System::Drawing::Color::get_Cyan());
+    floatingField->get_Characteristics()->set_Border(System::Drawing::Color::get_Blue());
+    floatingField->set_Border(MakeObject<Border>(floatingField));
+    floatingField->get_Border()->set_Width(1);
+    floatingField->set_Multiline(true);
 
-    // تعيين اسم حقل فريد ليس ضروريًا ولكن مسموح به
-    floatingField->set_PartialName (u"FloatingField_1");
+    document->get_Form()->Add(floatingField, 1);
 
-    // تعيين خصائص مظهر الحقل ليس ضروريًا ولكن يجعله أفضل
-    floatingField->set_DefaultAppearance(MakeObject<Aspose::Pdf::Annotations::DefaultAppearance>("Helv", 10, Color::get_Blue()));
-    floatingField->get_Characteristics()->set_Background (System::Drawing::Color::get_LightBlue());
-    floatingField->get_Characteristics()->set_Border (System::Drawing::Color::get_DarkBlue());
-    floatingField->set_Border(MakeObject<Aspose::Pdf::Annotations::Border>(floatingField));
-    floatingField->get_Border()->set_Width (1);
-    floatingField->set_Multiline (true);
+    auto buttonField = MakeObject<ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
+    buttonField->get_Actions()->set_OnEnter(MakeObject<HideAction>(floatingField, false));
+    buttonField->get_Actions()->set_OnExit(MakeObject<HideAction>(floatingField));
 
-    // إضافة حقل النص إلى المستند
-    document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(floatingField));
-
-    // إنشاء زر غير مرئي على موقع جزء النص
-    auto buttonField = MakeObject<Aspose::Pdf::Forms::ButtonField>(fragment->get_Page(), fragment->get_Rectangle());
-    // إنشاء إجراء إخفاء جديد للحقل المحدد (التعليق التوضيحي) وعلم عدم الظهور.
-    // (يمكنك أيضًا الإشارة إلى الحقل العائم بالاسم إذا قمت بتحديده أعلاه.)
-    // إضافة الإجراءات عند إدخال/خروج الماوس في حقل الزر غير المرئي
-    buttonField->get_Actions()->set_OnEnter(MakeObject<Aspose::Pdf::Annotations::HideAction>(floatingField, false));
-    buttonField->get_Actions()->set_OnExit(MakeObject<Aspose::Pdf::Annotations::HideAction>(floatingField));
-
-    // إضافة حقل الزر إلى المستند
-    document->get_Form()->Add(System::DynamicCast<Aspose::Pdf::Forms::Field>(buttonField));
-
-    // حفظ المستند
-    document->Save(outputFileName);
+    document->get_Form()->Add(buttonField, 1);
+    document->Save(outputFile);
+    document->Dispose();
 }
 ```
+
+## مواضيع النص ذات الصلة
+
+- [العمل مع النص](/pdf/ar/cpp/working-with-text/)
+- [إضافة نص إلى PDF باستخدام C++](/pdf/ar/cpp/add-text-to-pdf-file/)
+- [استخدم FloatingBox لتخطيط PDF في C++](/pdf/ar/cpp/floating-box/)
+- [استبدال النص في PDF باستخدام C++](/pdf/ar/cpp/replace-text-in-pdf/)
+- [تدوير نص PDF في C++](/pdf/ar/cpp/rotate-text-inside-pdf/)
+- [البحث واستخراج نص PDF في C++](/pdf/ar/cpp/search-and-get-text-from-pdf/)
+- [تنسيق نص PDF في C++](/pdf/ar/cpp/text-formatting-inside-pdf/)
+
+لأنواع وأعضاء إضافية، راجع [مرجع API لـ Aspose.PDF for C++](https://reference.aspose.com/pdf/cpp/).

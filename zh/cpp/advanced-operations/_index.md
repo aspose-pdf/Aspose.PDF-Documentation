@@ -1,30 +1,26 @@
 ---
-title: C++的高级操作
+title: 高级操作
 linktitle: 高级操作
 type: docs
-weight: 70
+weight: 90
 url: /zh/cpp/advanced-operations/
-description: Aspose.PDF for C++不仅可以执行简单和容易的任务，还可以处理更复杂的功能。对于高级用户和开发人员，高级部分将为您详细介绍这些功能。
-lastmod: "2022-01-25"
+description: 在 C++ 中探索文档管理、PDF 比较、可访问性、标记 PDF 和发票 XML 附件。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中管理 PDF 文档、页面、可访问性和发票
+Abstract: 使用 Aspose.PDF for C++ 探索高级 PDF 处理，包括文档和页面管理、比较以及标记内容。指南还涵盖可访问性验证和嵌入发票 XML。
 ---
 
-**高级操作**是一个关于如何以编程方式处理现有PDF文件的部分，无论是使用Aspose.PDF创建的文档（如[基本操作](/pdf/zh/cpp/basic-operations)中讨论的），还是使用Adobe Acrobat、Google Docs、Microsoft Office、Open Office或任何其他PDF制作工具创建的PDF。
+本节介绍超出基本文档创建、打开和保存的 PDF 处理功能。使用以下指南来管理文档、比较 PDF 文件、处理可访问性和逻辑结构，以及在 C++ 中附加发票 XML。
 
-您将学习不同的方法来：
-
-- [处理文档](/pdf/zh/cpp/working-with-documents/) - 压缩、拆分和合并文档，并对整个文档进行其他操作
-- [处理页面](/pdf/zh/cpp/working-with-pages/) - 添加、移动或删除、裁剪页面，添加水印、印章
-
-- [处理文本](/pdf/zh/cpp/working-with-text/) - 在PDF中添加、格式化、搜索和替换文本
-- [处理图像](/pdf/zh/cpp/working-with-images/) - 在文档中插入、移除、提取图像
-- [处理表格](/pdf/zh/cpp/working-with-tables/) - 在PDF中插入、装饰表格，提取表格数据
-- [处理表单](/pdf/zh/cpp/working-with-forms/) - 处理交互式PDF文档，添加表单字段，提取数据
-- [处理图形](/pdf/zh/cpp/graphs/) - 操作页面上的形状
-- [注释](/pdf/zh/cpp/annotations/) - 注释允许用户在PDF页面上添加自定义内容。您可以添加、删除和修改PDF文档中的注释。
-- [工件](/pdf/zh/cpp/artifacts/) - 处理水印和PDF中的其他特殊对象
-- [PDF中的元数据](/pdf/zh/cpp/pdf-file-metadata/) - 获取或设置文档中的元数据，处理XMP数据。
-- [安全和签名](/pdf/zh/cpp/securing-and-signing/) - 以编程方式保护和签署您的PDF文档
-- [操作符](/pdf/zh/cpp/operators/) - 在PDF中进行低级操作
+- [文档处理](/pdf/zh/cpp/working-with-documents/) — 创建、格式化、验证、合并、优化和拆分文档并管理 PDF 图层。
+- [处理页面](/pdf/zh/cpp/working-with-pages/) — 添加、删除、提取、移动、调整大小、裁剪、旋转和盖章页面，并添加页眉和页脚。
+- [处理表格](/pdf/zh/cpp/working-with-tables/) — 创建、提取、更新和删除 PDF 表格并导入 CSV 数据。
+- [使用表单](/pdf/zh/cpp/working-with-forms/) — 创建和填写字段、交换表单数据、配置提交操作，并转换 XFA 表单。
+- [可访问性。Tagged PDF](/pdf/zh/cpp/accessibility-tagged-pdf/) — 创建和检查结构元素、配置标记表格，并验证 PDF/UA-1 文档。
+- [比较 PDF](/pdf/zh/cpp/compare-pdf-documents/) — 比较页面或整个文件，并导出标记的 PDF 报告或 PNG 差异图像。
+- [使用 ZUGFeRD](/pdf/zh/cpp/working-with-zugferd/) — 在 PDF 中嵌入发票 XML 并将文档转换为 PDF/A-3A。
+- [低代码 PDF 处理 ](/pdf/zh/cpp/lowcode-pdf-processing/) - 转换、合并、线性化、加密和签署 PDF，提取文本，扁平化表单，并添加表格。

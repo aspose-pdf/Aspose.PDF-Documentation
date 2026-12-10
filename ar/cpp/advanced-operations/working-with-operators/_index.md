@@ -1,184 +1,185 @@
 ---
-title: العمل مع العوامل باستخدام C++
-linktitle: العمل مع العوامل
+title: العمل مع مشغلات PDF في C++
+linktitle: العمل مع المشغلات
 type: docs
-weight: 170
-url: /ar/cpp/operators/
-description: يشرح هذا الموضوع كيفية استخدام العوامل مع Aspose.PDF في C++. توفر فئات العوامل ميزات رائعة للتلاعب بملفات PDF.
-lastmod: "2021-12-14"
+weight: 80
+url: /ar/cpp/working-with-operators/
+description: استخدم مشغلات PDF لإضافة الصور، وإزالة تعليمات الرسومات المحددة، ورسم XForms القابلة لإعادة الاستخدام مع Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: التحكم في تدفقات محتوى PDF وإعادة استخدام XForms في C++
+Abstract: تعلم كيفية التعامل مع تدفقات محتوى الصفحات باستخدام Aspose.PDF for C++. توضح الأمثلة كيفية وضع صورة باستخدام حالة الرسومات وعوامل التحول، وإزالة عوامل رسم المسار المختارة، ورسم الصورة مرتين عبر XForm قابل لإعادة الاستخدام.
 ---
 
-## مقدمة للعوامل في PDF واستخدامها
+مُعاملات PDF هي تعليمات في تدفق المحتوى تتحكم في طريقة رسم النصوص والصور والرسومات المتجهية. يتيح Aspose.PDF for C++ هذه التعليمات عبر مجموعة الصفحة Contents والفئات الموجودة في مساحة الأسماء Aspose::Pdf::Operators.
 
-العامل هو كلمة مفتاحية في PDF تحدد بعض الإجراءات التي يجب تنفيذها، مثل رسم شكل بياني على الصفحة. يتم تمييز الكلمة المفتاحية للعامل عن الكائن المسمى بغياب الحرف الأمامي الصلب (2Fh). تكون العوامل ذات معنى فقط داخل تدفق المحتوى.
+استخدم المُعاملات عندما تحتاج إلى تحكم مباشر في تعليمات الرسم والتحويلات. توضح الأمثلة التالية تعديل الصفحة الأولى من ملف PDF موجود. كل دالة تقبل مسار PDF الإدخال ومسار PDF الإخراج.
 
-تدفق المحتوى هو كائن تدفق PDF يتكون بياناته من تعليمات تصف العناصر الرسومية التي سيتم رسمها على الصفحة. يمكن العثور على مزيد من التفاصيل حول عوامل PDF في [مواصفات PDF](https://opensource.adobe.com/dc-acrobat-sdk-docs/).
+## إضافة صورة باستخدام مُعاملات PDF
 
-### تفاصيل التنفيذ
+هذا المثال يحمل PDFOperators.jpg من نفس الدليل الذي يحتوي على ملف PDF الإدخال ويضيفه إلى موارد الصفحة الأولى. ثم يضيف المشغلات لرسم الصورة.
 
-يشرح هذا الموضوع كيفية استخدام العوامل مع Aspose.PDF. يضيف المثال المحدد صورة إلى ملف PDF لتوضيح المفهوم. لإضافة صورة في ملف PDF، هناك حاجة إلى مشغلين مختلفين. يستخدم هذا المثال [GSave](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_save)، [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.concatenate_matrix)، [Do](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.do)، و[GRestore](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_restore).
+تُحافظ GSave على حالة الرسومات الحالية، وتقوم ConcatenateMatrix بتكبير وتحديد موضع الصورة، وتقوم Do برسم مورد الصورة المسمى، وتستعيد GRestore الحالة السابقة. يحدد المصفوفة وضعًا بحجم 100 × 100 مُترجمًا إلى (100, 100) في نظام الإحداثيات الحالي.
 
-- يقوم مشغل **GSave** بحفظ الحالة الرسومية الحالية لملف PDF.
-- يتم استخدام مشغل **ConcatenateMatrix** (مصفوفة السلسلة) لتعريف كيفية وضع الصورة على صفحة PDF.
-- يقوم مشغل **Do** برسم الصورة على الصفحة.
-- يقوم مشغل **GRestore** باستعادة الحالة الرسومية.
-
-لإضافة صورة إلى ملف PDF:
-
-1. إنشاء كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) وفتح مستند PDF المدخل.
-1. احصل على الصفحة المحددة التي سيتم إضافة الصورة إليها.
-1. أضف الصورة إلى مجموعة الموارد الخاصة بالصفحة.
-1. استخدم المشغلين لوضع الصورة على الصفحة:
-   - أولاً، استخدم المشغل GSave لحفظ الحالة الرسومية الحالية.
-   - ثم استخدم المشغل ConcatenateMatrix لتحديد مكان وضع الصورة.
-   - استخدم المشغل Do لرسم الصورة على الصفحة.
-1. أخيرًا، استخدم المشغل GRestore لحفظ الحالة الرسومية المحدثة.
-
-لقطة الكود التالية توضح كيفية استخدام مشغلي PDF.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. افتح PDFOperators.jpg كتيار ملف.
+1. احصل على الصفحة الأولى وأضف الصورة إليها [Resources.Images](https://reference.aspose.com/pdf/cpp/aspose.pdf/resources/get_images/) مجموعة.
+1. ألحق [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) للحفاظ على حالة الرسومات.
+1. أضف [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/) لتعيين مقياس الصورة وموقعها.
+1. ألحق [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) مع اسم مورد الصورة المعاد.
+1. أضف [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) لإعادة الحالة الرسومية.
+1. احفظ ملف PDF الناتج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) وأغلق تدفق الصورة.
 
 ```cpp
-void ExampleUsingOperators()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+#include <system/collections/list.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void AddImage(String inputFile, String outputFile)
 {
-    // افتح المستند
-    String _dataDir("C:\\Samples\\");
-
-    // افتح المستند
-    auto document = MakeObject<Document>(_dataDir + u"PDFOperators.pdf");
-
-    // تعيين الإحداثيات
-    int lowerLeftX = 100;
-    int lowerLeftY = 100;
-    int upperRightX = 200;
-    int upperRightY = 200;
-
-    // احصل على الصفحة التي تحتاج إلى إضافة الصورة
+    auto document = MakeObject<Document>(inputFile);
+    auto image = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"PDFOperators.jpg"));
     auto page = document->get_Pages()->idx_get(1);
-
-    // تحميل الصورة إلى تدفق
-    auto imageStream = System::IO::File::OpenRead(_dataDir + u"PDFOperators.jpg");
-    // إضافة الصورة إلى مجموعة الصور في موارد الصفحة
-    page->get_Resources()->get_Images()->Add(imageStream);
-
-    // استخدام المشغل GSave: هذا المشغل يحفظ الحالة الرسومية الحالية
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // إنشاء كائنات المستطيل والمصفوفة
-    auto rectangle = MakeObject<Rectangle>(lowerLeftX, lowerLeftY, upperRightX, upperRightY);
-    auto matrix = MakeObject<Matrix>(
-        new double[] {
-            rectangle->get_URX() - rectangle->get_LLX(), 0, 0,
-            rectangle->get_URY() - rectangle->get_LLY(),
-            rectangle->get_LLX(),  rectangle->get_LLY() });
-    // استخدام المشغل ConcatenateMatrix (ضم المصفوفة): يحدد كيفية وضع الصورة
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(matrix));
-    auto ximage = page->get_Resources()->get_Images()->idx_get(page->get_Resources()->get_Images()->get_Count());
-    // استخدام المشغل Do: هذا المشغل يرسم الصورة
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
-    // استخدام المشغل GRestore: هذا المشغل يعيد الحالة الرسومية
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-
-    // حفظ المستند المحدث
-    document->Save(_dataDir + u"PDFOperators_out.pdf");
+    auto name = page->get_Resources()->get_Images()->Add(image);
+    page->get_Contents()->Add(MakeObject<GSave>());
+    page->get_Contents()->Add(MakeObject<ConcatenateMatrix>(100, 0, 0, 100, 100, 100));
+    page->get_Contents()->Add(MakeObject<Do>(name));
+    page->get_Contents()->Add(MakeObject<GRestore>());
+    document->Save(outputFile);
+    image->Close();
 }
 ```
-## رسم XForm على الصفحة باستخدام المشغلين
 
-يشرح هذا الموضوع كيفية استخدام مشغلي GSave/GRestore، ومشغل ConcatenateMatrix لتحديد موضع xForm ومشغل Do لرسم xForm على الصفحة.
+## إزالة عوامل الرسومات المحددة
 
-يقوم الكود أدناه بتغليف المحتويات الموجودة لملف PDF بزوج المشغلين GSave/GRestore. تساعد هذه الطريقة في الحصول على حالة الرسوميات الأولية في نهاية المحتويات الموجودة. بدون هذه الطريقة، قد تبقى التحويلات غير المرغوب فيها في نهاية سلسلة المشغلين الحالية.
+يجمع هذا المثال عوامل Stroke و ClosePathStroke و Fill من تدفق محتوى الصفحة الأولى ويحذفها بعد التعداد. جمع العوامل أولاً يتجنب تعديل المجموعة أثناء التكرار عبرها.
+
+يقوم المثال بإزالة هذه الأنواع من العوامل فقط من تدفق محتوى الصفحة. لا يقوم بإزالة موارد الصور، أو تعديل XForms بصورة متكررة، أو تغطية كل عامل رسم مسار. راجع النتيجة مقارنةً بالمستند الأصلي لأن تعليمات أخرى في التدفق لا تزال موجودة.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. احصل على الصفحة الأولى [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/) مجموعة.
+1. أنشئ قائمة لاحتواء [Operator](https://reference.aspose.com/pdf/cpp/aspose.pdf/operator/) الكائنات التي سيتم إزالتها.
+1. مرّ على عناصر تدفق المحتوى واجمع العوامل [Stroke](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/stroke/), [ClosePathStroke](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/closepathstroke/), و [Fill](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/fill/).
+1. استدعِ [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/operatorcollection/delete/) لإزالة العوامل المجموعة من [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/).
+1. احفظ ملف PDF المحدث باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void DrawXFormOnPageUsingOperators() {
-    // فتح المستند
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+#include <system/collections/list.h>
 
-    String imageFile(_dataDir + u"aspose-logo.jpg");
-    String inFile(_dataDir + u"DrawXFormOnPage.pdf");
-    String outFile(_dataDir + u"blank-sample2_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
 
-    auto document = MakeObject<Document>(inFile);
-    auto pageContents = document->get_Pages()->idx_get(1)->get_Contents();
-
-    // يوضح المثال
-    // استخدام مشغلي GSave/GRestore
-    // استخدام مشغل ConcatenateMatrix لتحديد موضع xForm
-    // استخدام مشغل Do لرسم xForm على الصفحة
-
-    // تغليف المحتويات الحالية بزوج المشغلات GSave/GRestore
-    // للحصول على حالة الرسوميات الأولية في نهاية المحتويات الحالية
-    // وإلا قد تبقى بعض التحويلات غير المرغوب فيها في نهاية سلسلة المشغلين الحالية
-    pageContents->Insert(1, MakeObject<Aspose::Pdf::Operators::GSave>());
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // إضافة مشغل حفظ حالة الرسوميات لتنظيف حالة الرسوميات بشكل صحيح بعد الأوامر الجديدة
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-
-    // إنشاء xForm
-
-    auto form = XForm::CreateNewForm(document->get_Pages()->idx_get(1), document);
-    document->get_Pages()->idx_get(1)->get_Resources()->get_Forms()->Add(form);
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // تحديد عرض وارتفاع الصورة
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(200, 0, 0, 200, 0, 0));
-    // تحميل الصورة إلى دفق
-    auto imageStream = System::IO::File::OpenRead(imageFile);
-    // إضافة الصورة إلى مجموعة الصور في موارد XForm
-    form->get_Resources()->get_Images()->Add(imageStream);
-    auto ximage = form->get_Resources()->get_Images()->idx_get(form->get_Resources()->get_Images()->get_Count());
-    // استخدام مشغل Do: هذا المشغل يرسم الصورة
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // ----------------------------------------------------
-
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // وضع النموذج عند الإحداثيات x=100 y=500
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(1, 0, 0, 1, 100, 500));
-    // رسم النموذج باستخدام مشغل Do
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::Do>(form->get_Name()));
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // وضع النموذج عند الإحداثيات x=100 y=300
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(1, 0, 0, 1, 100, 300));
-    // رسم النموذج باستخدام مشغل Do
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::Do>(form->get_Name()));
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // استعادة حالة الرسوميات مع GRestore بعد GSave
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-    document->Save(outFile);
+void RemoveGraphics(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto contents = document->get_Pages()->idx_get(1)->get_Contents();
+    auto removed = MakeObject<System::Collections::Generic::List<SharedPtr<Operator>>>();
+    for (auto& item : contents)
+    {
+        if (System::ExplicitCast<Stroke>(item)
+            || System::ExplicitCast<ClosePathStroke>(item)
+            || System::ExplicitCast<Fill>(item))
+            removed->Add(item);
+    }
+    contents->Delete(removed);
+    document->Save(outputFile);
 }
 ```
 
-## إزالة الكائنات الرسومية باستخدام فئات المشغل
+## ارسم XForm قابل لإعادة الاستخدام على صفحة
 
-توفر فئات المشغل ميزات رائعة لمعالجة ملفات PDF. عندما يحتوي ملف PDF على رسومات لا يمكن إزالتها باستخدام طريقة [DeleteImage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_content_editor#af7d23ef932737bf606f008ad5ec48380) لفئة [PdfContentEditor](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_content_editor)، يمكن استخدام فئات المشغل لإزالتها بدلاً من ذلك.
+XForm هو كائن XObject للنموذج يمكن تدفق محتواه أن يُرسم أكثر من مرة. يخلق هذا المثال XForm يحتوي على sample-cover.jpg ويرسمه مرتين على الصفحة الأولى.
 
-يوضح مقتطف الكود التالي كيفية إزالة الرسومات. يرجى ملاحظة أنه إذا كان ملف PDF يحتوي على تسميات نصية للرسومات، فقد تستمر في ملف PDF باستخدام هذا النهج. لذلك، ابحث عن مشغلات الرسومات للحصول على طريقة بديلة لحذف مثل هذه الصور.
+يجب أن يكون ملف الصورة في نفس الدليل مع ملف PDF الإدخال. تُقوِّم مصفوفة داخل النموذج الصورة إلى 200 × 200 وحدة. ثم تقوم عوامل تشغيل الصفحة بترجمة النموذج إلى (100, 500) و (100, 300)، مع إعادة استخدام نفس مورد النموذج.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) و تيار صورة sample-cover.jpg.
+1. احصل على الصفحة الأولى وما لها [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/) مجموعة.
+1. أدرج [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) قبل محتوى الصفحة الحالي وألحق [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) بعده لعزل حالة الرسومات الخاصة به.
+1. ألحق [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) لعمليات الرسم الجديدة.
+1. أنشئ [XForm](https://reference.aspose.com/pdf/cpp/aspose.pdf/xform/) مع [XForm::CreateNewForm](https://reference.aspose.com/pdf/cpp/aspose.pdf/xform/createnewform/) وتسجيله في الصفحة [Resources.Forms](https://reference.aspose.com/pdf/cpp/aspose.pdf/resources/get_forms/) مجموعة.
+1. أضف الصورة إلى موارد النموذج باستخدام [XImageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/add/).
+1. أضف [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/), و [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) إلى تدفق محتوى النموذج.
+1. ارسم النموذج في كل موضع باستخدام منفصل [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/), و [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) تسلسل.
+1. استعادة حالة رسومات الصفحة.
+1. احفظ ملف PDF الناتج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) وأغلق تدفق الصورة.
 
 ```cpp
-void RemoveGraphicsObjects() {
-    // فتح المستند
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
 
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + u"RemoveGraphicsObjects.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
 
-    auto page = document->get_Pages()->idx_get(2);
-    auto oc = page->get_Contents();
 
-    // المشغلون المستخدمون للرسم بالمسار
-    auto operators = MakeArray<System::SmartPtr<Operator>>({
-            MakeObject<Aspose::Pdf::Operators::Stroke>(),
-            MakeObject<Aspose::Pdf::Operators::ClosePathStroke>(),
-            MakeObject<Aspose::Pdf::Operators::Fill>()
-    });
-
-    oc->Delete(operators);
-    document->Save(_dataDir + u"No_Graphics_out.pdf");
+void DrawXForm(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto image = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"sample-cover.jpg"));
+    auto page = document->get_Pages()->idx_get(1);
+    auto contents = page->get_Contents();
+    contents->Insert(1, MakeObject<GSave>());
+    contents->Add(MakeObject<GRestore>());
+    contents->Add(MakeObject<GSave>());
+    auto form = XForm::CreateNewForm(page, document);
+    page->get_Resources()->get_Forms()->Add(form);
+    form->get_Contents()->Add(MakeObject<GSave>());
+    form->get_Contents()->Add(MakeObject<ConcatenateMatrix>(200, 0, 0, 200, 0, 0));
+    auto name = form->get_Resources()->get_Images()->Add(image);
+    form->get_Contents()->Add(MakeObject<Do>(name));
+    form->get_Contents()->Add(MakeObject<GRestore>());
+    for (int y : {500, 300})
+    {
+        contents->Add(MakeObject<GSave>());
+        contents->Add(MakeObject<ConcatenateMatrix>(1, 0, 0, 1, 100, y));
+        contents->Add(MakeObject<Do>(form->get_Name()));
+        contents->Add(MakeObject<GRestore>());
+    }
+    contents->Add(MakeObject<GRestore>());
+    document->Save(outputFile);
+    image->Close();
 }
 ```
+

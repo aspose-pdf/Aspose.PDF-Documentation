@@ -1,58 +1,85 @@
 ---
-title: قص صفحات PDF برمجياً باستخدام C++
+title: قص صفحات PDF في C++
 linktitle: قص الصفحات
 type: docs
-weight: 80
+weight: 40
 url: /ar/cpp/crop-pages/
-description: يمكنك الحصول على خصائص الصفحة، مثل العرض، الارتفاع، صندوق النزيف، القص وصندوق القطع باستخدام Aspose.PDF لـ C++.
-lastmod: "2021-12-09"
+description: غيّر صناديق صفحات PDF أو قص الصفحة الأولى إلى موضع الصورة المكتشفة أولاً باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: تعيين صناديق صفحات PDF والقص إلى حدود الصورة في C++
+Abstract: تعرّف على كيفية تغيير صناديق صفحات PDF إلى مستطيل محدد باستخدام Aspose.PDF for C++. مثال آخر يقص الصفحة الأولى إلى حدود موضع الصورة المكتشفة أولاً.
 ---
 
-## الحصول على خصائص الصفحة
+غيّر صناديق صفحات PDF أو قص الصفحة الأولى إلى موضع الصورة المكتشفة أولاً باستخدام Aspose.PDF for C++.
 
-كل صفحة في ملف PDF تحتوي على عدد من الخصائص، مثل العرض، الارتفاع، صندوق النزيف، القص وصندوق القطع. يتيح لك Aspose.PDF الوصول إلى هذه الخصائص.
+## تعيين صناديق الصفحات إلى مستطيل
 
-- **صندوق الوسائط**: صندوق الوسائط هو أكبر صندوق للصفحة. يتوافق مع حجم الصفحة (على سبيل المثال A4، A5، رسالة الولايات المتحدة، إلخ) الذي تم تحديده عند طباعة المستند إلى PostScript أو PDF. بمعنى آخر، يحدد صندوق الوسائط الحجم الفيزيائي للوسائط التي يتم عرض أو طباعة مستند PDF عليها.
-- **صندوق النزيف**: إذا كان المستند يحتوي على نزيف، فسيحتوي PDF أيضاً على صندوق نزيف. Bleed هو مقدار اللون (أو الأعمال الفنية) التي تمتد إلى ما بعد حافة الصفحة. يتم استخدامه للتأكد من أنه عند طباعة المستند وقصه إلى الحجم ("مقصوص")، سيمتد الحبر إلى حافة الصفحة. حتى إذا تم قص الصفحة بشكل غير دقيق - تقطع قليلاً عن علامات القطع - فلن تظهر حواف بيضاء على الصفحة.
-- **Trim box**: يشير مربع القص إلى الحجم النهائي للمستند بعد الطباعة والقص.
-- **Art box**: مربع الفن هو المربع المرسوم حول المحتويات الفعلية للصفحات في مستنداتك. يتم استخدام هذا المربع عند استيراد مستندات PDF في تطبيقات أخرى.
-- **Crop box**: مربع الاقتصاص هو حجم "الصفحة" الذي يتم عرض مستند PDF الخاص بك في Adobe Acrobat. في العرض العادي، يتم عرض محتويات مربع الاقتصاص فقط في Adobe Acrobat. للحصول على أوصاف مفصلة لهذه الخصائص، اقرأ مواصفات Adobe.Pdf، خاصة 10.10.1 حدود الصفحة.
-- **Page.Rect**: التقاطع (المستطيل المرئي عادة) لمربع الوسائط وDropBox. الصورة أدناه توضح هذه الخصائص. لمزيد من التفاصيل، يرجى زيارة [هذه الصفحة](http://www.enfocus.com/manuals/ReferenceGuide/PP/10/enUS/en-us/concept/c_aa1095731.html).
+المثال يترك MediaBox دون تغيير. تغييرات Page-box تؤثر على المناطق المرئية أو الإنتاجية ولا تزيل المحتوى خارج الصناديق.
 
-المقتطف أدناه يوضح كيفية قص الصفحة:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) باستخدام الإحداثيات المزوّدة.
+1. حدد CropBox و TrimBox و ArtBox و BleedBox على الأول [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CropPagesPDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPage(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("crop_page.pdf");
-    String outputFileName("crop_page_out.pdf");
+    auto document = MakeObject<Document>(inputFile);
 
-    // Open source document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_CropBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_TrimBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_ArtBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_BleedBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_MediaBox());
-
-    // Create new Box Rectagle
-    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520);
+    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520, true);
     document->get_Pages()->idx_get(1)->set_CropBox(newBox);
     document->get_Pages()->idx_get(1)->set_TrimBox(newBox);
-    document->get_Pages()->idx_get(1)->set_ArtBox (newBox);
-    document->get_Pages()->idx_get(1)->set_BleedBox (newBox);
-
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
+    document->get_Pages()->idx_get(1)->set_ArtBox(newBox);
+    document->get_Pages()->idx_get(1)->set_BleedBox(newBox);
+    document->Save(outputFile);
 }
 ```
-In this example we used a sample file [here](crop_page.pdf). Initially our page looks like shown on the Figure 1.  
-![Figure 1. Cropped Page](crop_page.png)
 
-بعد التغيير، ستبدو الصفحة كما هو موضح في الشكل 2.  
-![Figure 2. Cropped Page](crop_page2.png)
+## اقتصاص إلى موضع الصورة الأول
+
+يقوم هذا بالاقتصاص إلى موضع الصورة الأول فقط؛ لا يقوم بحساب صندوق الحد لكل النصوص أو الصور أو أي محتوى آخر.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/) وقم بمعالجة الصفحة 1.
+1. إذا كان هناك وضع صورة، عيّن مستطيله إلى الأول [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) CropBox.
+1. إلا، اطبع أنه لم يتم العثور على صور.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPageByContent(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto absorber = MakeObject<ImagePlacementAbsorber>();
+    document->get_Pages()->idx_get(1)->Accept(absorber);
+    if (absorber->get_ImagePlacements()->get_Count() > 0) {
+        document->get_Pages()->idx_get(1)->set_CropBox(absorber->get_ImagePlacements()->idx_get(1)->get_Rectangle());
+    } else {
+        std::cout << "No images found on the first page" << std::endl;
+    }
+    document->Save(outputFile);
+}
+```

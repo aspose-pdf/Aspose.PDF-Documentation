@@ -1,35 +1,51 @@
 ---
-title: حذف الصور من ملف PDF باستخدام C++
+title: حذف الصور من PDF في C++
 linktitle: حذف الصور
 type: docs
 weight: 20
 url: /ar/cpp/delete-images-from-pdf-file/
-description: يشرح هذا القسم كيفية حذف الصور من ملف PDF باستخدام Aspose.PDF لـ C++.
-lastmod: "2021-12-18"
+description: احذف المورد الأول للصورة من الصفحة الأولى لملف PDF باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: إزالة مورد صورة مدمج من PDF في C++
+Abstract: تعرف على كيفية حذف مورد صورة من صفحة PDF باستخدام Aspose.PDF for C++. يزيل المثال الصورة الأولى من الصفحة الأولى ويحفظ المستند المعدل.
 ---
 
-لحذف صورة من ملف PDF:
+احذف المورد الأول للصورة من الصفحة الأولى لملف PDF باستخدام Aspose.PDF for C++.
 
-1. قم بإنشاء كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) وافتح ملف PDF المدخل.
-1. احصل على الصفحة التي تحتوي على الصورة من مجموعة الصفحات [Pages collection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) لكائن Document.
-1. يتم الاحتفاظ بالصور في مجموعة الصور، الموجودة في مجموعة الموارد الخاصة بالصفحة.
-1. احذف صورة باستخدام طريقة الحذف لمجموعة الصور.
-1. احفظ الناتج باستخدام طريقة الحفظ لكائن Document.
+## حذف المورد الأول للصورة
 
-يظهر مقطع الشيفرة التالي كيفية حذف صورة من ملف PDF.
+يجب أن يحتوي ملف PDF على الصفحة 1 وعلى الأقل مورد صورة واحد على تلك الصفحة. هذا المثال لا يتنقل عبر كل صفحة أو صورة.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. حدد الصفحة 1 واسترجعها [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/).
+1. استدعِ [Delete(1)](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) على مجموعة الصور.
+1. احفظ PDF باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void WorkingWithImages::DeleteImagesFromPDFFile()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+#include <system/io/file.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void DeleteImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // افتح المستند
-    auto document = MakeObject<Document>(_dataDir + u"DeleteImages.pdf");
-
-    // احذف صورة معينة
+    auto document = MakeObject<Document>(inputFile);
     document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->Delete(1);
-
-    // احفظ ملف PDF المحدث
-    document->Save(_dataDir + u"DeleteImages_out.pdf");
+    document->Save(outputFile);
 }
 ```

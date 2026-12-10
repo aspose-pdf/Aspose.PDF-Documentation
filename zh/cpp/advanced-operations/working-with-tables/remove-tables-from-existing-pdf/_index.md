@@ -1,94 +1,96 @@
 ---
-title: 从现有 PDF 中移除表格
-linktitle: 移除表格
+title: 在 C++ 中从现有 PDF 文档中删除表格
+linktitle: 删除表格
 type: docs
 weight: 50
 url: /zh/cpp/remove-tables-from-existing-pdf/
-description: 本节介绍如何从 PDF 文档中移除表格。
-lastmod: "2021-11-11"
+description: 从选定的 PDF 页面中删除首个检测到的表格或全部检测到的表格，使用 C++。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 使用 TableAbsorber 在 C++ 中删除检测到的 PDF 表格
+Abstract: 在选定的 PDF 页面上查找表格并删除一个或全部检测到的表格。这两个示例均处理第一页。
+aliases:
+    - "/zh/cpp/removing-tables/"
 ---
 
-Aspose.PDF for C++ 允许您在从头生成 PDF 文档时插入和创建表格，或者您也可以在任何现有 PDF 文档中添加表格对象。但是，您可能需要[在现有 PDF 中操作表格](https://docs.aspose.com/pdf/cpp/manipulate-tables-in-existing-pdf/)，在这里您可以更新现有表格单元格中的内容。此外，您可能会遇到从现有 PDF 文档中移除表格对象的需求。
+## 从页面中删除首个表格
 
-为了移除表格，我们需要使用 [TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table) 类来获取现有 PDF 中的表格，然后调用 'Remove' 方法。
+在第 1 页检测到表格后，代码删除首个表格并保存修改后的 PDF。
 
-## 从 PDF 文档中移除表格
-
-我们添加了新功能，即。 [Remove](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.table_absorber#ace39006d8f44c9cb776ee26281a1cbb3) 到现有的 TableAbsorber 类中以从 PDF 文档中移除表格。一旦吸收器成功找到页面上的表格，它就能够将其移除。请查看以下代码片段，展示如何从 PDF 文档中移除表格：
-
->Headers:
+1. 将输入 PDF 打开为 [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 并选择第 1 页。
+2. 调用 [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) 以查找该页上的表格。
+3. 调用 [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) 并传入首个检测到的表格，然后保存 PDF。
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
 #include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
-```
+#include <system/collections/list.h>
+#include <stdexcept>
 
->Samples:
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-void RemoveTable() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // 加载源 PDF 文档
-    auto document = MakeObject<Document>(_dataDir + u"Table_input.pdf");
-
-    // 创建 TableAbsorber 对象以查找表格
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // 使用吸收器访问第一页
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // 获取页面上的第一个表格
-    auto table = absorber->get_TableList()->idx_get(0);
-
-    // 移除表格
-    absorber->Remove(table);
-
-    // 保存 PDF
-    document->Save(_dataDir + u"Table_out.pdf");
+void RemoveOneTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    absorber->Remove(absorber->get_TableList()->idx_get(0));
+    document->Save(outputFile);
 }
 ```
-## 从 PDF 文档中删除多个表格
 
-有些任务将涉及在一个 PDF 文档中处理多个表格。您需要从中删除多个表格。要从 PDF 文档中删除多个表格，请使用以下代码片段：
+## 从页面中删除所有检测到的表格
+
+要清除第 1 页的检测表格，代码会删除每一个并保存更新后的 PDF。
+
+1. 将输入 PDF 打开为一个 [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 并选择第 1 页。
+2. 调用 [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) 来查找该页上的表格。
+3. 在删除之前，将检测到的 [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) 对象复制到向量中。
+4. 对每个复制的表格调用 [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) 并保存 PDF。
 
 ```cpp
-void RemoveMultipleTables() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <system/collections/list.h>
+#include <vector>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // 加载现有的 PDF 文档
-    auto document = MakeObject<Document>(_dataDir + u"Table_input2.pdf");
-
-    // 创建 TableAbsorber 对象以查找表格
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // 使用吸收器访问第一页
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // 获取表格集合的副本
-    auto tables = absorber->get_TableList();
-
-    // 遍历集合的副本并删除表格
-    for(auto table : tables)
-    absorber->Remove(table);
-
-    // 保存文档
-    document->Save(_dataDir + u"Table2_out.pdf");
+void RemoveAllTables(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    std::vector<SharedPtr<AbsorbedTable>> tables;
+    for (auto table : absorber->get_TableList())
+        tables.push_back(table);
+    for (auto table : tables)
+        absorber->Remove(table);
+    document->Save(outputFile);
 }
 ```
 
-{{% alert color="primary" %}}
+## 相关的表格主题
 
-请注意，删除或替换表格会改变 TableList 集合。 因此，在循环中移除/替换表时，复制 TableList 集合是必不可少的。
-
-{{% /alert %}}
+- [使用表格 ](/pdf/zh/cpp/working-with-tables/)
+- [添加表格 ](/pdf/zh/cpp/add-table-in-existing-pdf-document/)
+- [提取表格 ](/pdf/zh/cpp/extract-table-from-existing-pdf-document/)
+- [将表格与数据源集成 ](/pdf/zh/cpp/integrate-table/)
+- [操作表格 ](/pdf/zh/cpp/manipulate-tables-in-existing-pdf/)

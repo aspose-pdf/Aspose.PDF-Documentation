@@ -1,462 +1,344 @@
 ---
-title: تنسيق مستند PDF باستخدام C++
-linktitle: تنسيق مستند PDF
+title: تنسيق مستندات PDF بلغة C++
+linktitle: تنسيق مستندات PDF
 type: docs
 weight: 20
 url: /ar/cpp/formatting-pdf-document/
-description: أنشئ وقم بتنسيق مستند PDF باستخدام Aspose.PDF لـ C++. استخدم مقتطف الشيفرة التالي لحل مهامك.
-lastmod: "2021-11-11"
+description: فحص وتكوين تفضيلات عارض PDF، تضمين الخطوط، مجموعات الخطوط الفرعية، وتكبير الفتح باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: تكوين تفضيلات عارض PDF، الخطوط، وتكبير الفتح في C++
+Abstract: تعرّف على كيفية قراءة وتكوين تفضيلات عرض PDF باستخدام Aspose.PDF for C++. تغطي الأمثلة أيضًا تضمين الخطوط، ومجموعات الخطوط الجزئية، الخطوط الافتراضية، وتكبير المستند عند الفتح.
 ---
 
-## تنسيق مستند PDF
+فحص وتكوين تفضيلات عارض PDF، تضمين الخطوط، مجموعات الخطوط الفرعية، وتكبير الفتح باستخدام Aspose.PDF for C++.
 
-### الحصول على خصائص نافذة المستند وعرض الصفحة
+## قراءة تفضيلات المشاهد
 
-يساعدك هذا الموضوع في فهم كيفية الحصول على خصائص نافذة المستند، وتطبيق المشاهد، وكيفية عرض الصفحات. لتعيين هذه الخصائص، افتح ملف PDF باستخدام فئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document). يمكنك الآن تعيين خصائص كائن المستند، مثل:
-
-- CenterWindow – مركز نافذة المستند على الشاشة. الافتراضي: خطأ.
-- Direction – ترتيب القراءة. يحدد هذا كيفية ترتيب الصفحات عند عرضها جنبًا إلى جنب. الافتراضي: من اليسار إلى اليمين.
-- DisplayDocTitle – عرض عنوان المستند في شريط عنوان نافذة المستند. 
-- Default: false (يتم عرض العنوان).
-- HideMenuBar – إخفاء أو عرض شريط قائمة نافذة المستند. Default: false (يتم عرض شريط القوائم).
-- HideToolBar – إخفاء أو عرض شريط أدوات نافذة المستند. Default: false (يتم عرض شريط الأدوات).
-- HideWindowUI – إخفاء أو عرض عناصر واجهة مستخدم نافذة المستند مثل أشرطة التمرير. Default: false (يتم عرض عناصر واجهة المستخدم).
-- NonFullScreenPageMode – كيفية عرض المستند عند عدم عرضه في وضع الصفحة الكاملة.
-- PageLayout – تخطيط الصفحة.
-- PageMode – كيفية عرض المستند عند فتحه لأول مرة. الخيارات هي عرض الصور المصغرة، الشاشة الكاملة، عرض لوحة المرفقات.
-
-يوضح لك مقطع الشيفرة التالي كيفية الحصول على الخصائص باستخدام فئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. اقرأ خصائص النافذة والاتجاه وتخطيط الصفحة ووضع الصفحة من [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. اطبع قيم الخصائص.
 
 ```cpp
-void GetDocumentWindowAndPageDisplayProperties()
-{
-    // سلسلة لاسم المسار.
-    String _dataDir("C:\\Samples\\");
-    // سلسلة لاسم الملف.
-    String inputFileName("sample.pdf");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/PageLayout.h>
 
-    // الحصول على خصائص المستند المختلفة
-    // موضع نافذة المستند - Default: false
-    Console::WriteLine(u"CenterWindow : {0}", document->get_CenterWindow());
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-    // ترتيب القراءة الأساسي؛ يحدد موضع الصفحة
-    // عند العرض جنبًا إلى جنب - Default: L2R
-    Console::WriteLine(u"Direction : {0}", document->get_Direction());
-
-    // ما إذا كان شريط عنوان النافذة يجب أن يعرض عنوان المستند
-    // إذا كان false، يعرض شريط العنوان اسم ملف PDF - Default: false
-    Console::WriteLine(u"DisplayDocTitle : {0}", document->get_DisplayDocTitle());
-
-    // ما إذا كان سيتم تغيير حجم نافذة المستند لتناسب حجم
-    // الصفحة المعروضة أولاً - Default: false
-    Console::WriteLine(u"FitWindow : {0}", document->get_FitWindow());
-
-    // ما إذا كان سيتم إخفاء شريط القوائم لتطبيق العارض - Default: false
-    Console::WriteLine(u"HideMenuBar : {0}", document->get_HideMenubar());
-
-    // ما إذا كان سيتم إخفاء شريط الأدوات لتطبيق العارض - Default: false
-    Console::WriteLine(u"HideToolBar : {0}", document->get_HideToolBar());
-
-    // ما إذا كان سيتم إخفاء عناصر واجهة المستخدم مثل أشرطة التمرير
-    // وترك محتويات الصفحة فقط معروضة - Default: false
-    Console::WriteLine(u"HideWindowUI : {0}", document->get_HideWindowUI());
-
-    // وضع صفحة المستند. كيفية عرض المستند عند الخروج من وضع الشاشة الكاملة.
-    Console::WriteLine(u"NonFullScreenPageMode : {0}", document->get_NonFullScreenPageMode());
-
-    // تخطيط الصفحة أي صفحة واحدة، عمود واحد
-    Console::WriteLine(u"PageLayout : {0}", document->get_PageLayout());
-
-    // كيفية عرض المستند عند فتحه
-    // أي عرض الصور المصغرة، الشاشة الكاملة، عرض لوحة المرفقات
-    Console::WriteLine(u"pageMode : {0}", document->get_PageMode());
+void GetDocumentWindow(String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    System::Console::WriteLine(u"CenterWindow: {0}", document->get_CenterWindow());
+    System::Console::WriteLine(u"Direction: {0}", document->get_Direction());
+    System::Console::WriteLine(u"DisplayDocTitle: {0}", document->get_DisplayDocTitle());
+    System::Console::WriteLine(u"FitWindow: {0}", document->get_FitWindow());
+    System::Console::WriteLine(u"HideMenuBar: {0}", document->get_HideMenubar());
+    System::Console::WriteLine(u"HideToolBar: {0}", document->get_HideToolBar());
+    System::Console::WriteLine(u"HideWindowUI: {0}", document->get_HideWindowUI());
+    System::Console::WriteLine(u"NonFullScreenPageMode: {0}", document->get_NonFullScreenPageMode());
+    System::Console::WriteLine(u"PageLayout: {0}", document->get_PageLayout());
+    System::Console::WriteLine(u"PageMode: {0}", document->get_PageMode());
 }
 ```
-```
-### ضبط خصائص نافذة المستند وعرض الصفحة
 
-يشرح هذا الموضوع كيفية ضبط خصائص نافذة المستند، وتطبيق العارض، وعرض الصفحة. لضبط هذه الخصائص المختلفة:
+## تعيين تفضيلات المشاهد
 
-1. افتح ملف PDF باستخدام فئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. اضبط خصائص المستند المختلفة:
+مستعرضات PDF تقرر كيفية تطبيق هذه تفضيلات العرض.
 
-- CenterWindow
-- Direction
-- DisplayDocTitle
-- FitWindow
-- HideMenuBar
-- HideToolBar
-- HideWindowUI
-- NonFullScreenPageMode
-- PageLayout
-- PageMode
-
-1. [احفظ](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/#ac082fe8e67b25685fc51d33e804269fa) ملف PDF المحدث باستخدام طريقة الحفظ.
-
-الخصائص المتاحة هي:
-
-- CenterWindow
-- Direction
-- DisplayDocTitle
-- FitWindow
-- HideMenuBar
-- HideToolBar
-- HideWindowUI
-- NonFullScreenPageMode
-- PageLayout
-- PageMode
-
-يتم استخدام كل منها ووصفها في الكود أدناه. النص التالي - يوضح لك كيفية تعيين الخصائص باستخدام فئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. عيّن تفضيلات النافذة والواجهة على [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. حدد الاتجاه من اليمين إلى اليسار، تخطيط TwoColumnLeft، ووضع الصفحة UseThumbs.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SetDocumentWindowAndPageDisplayProperties()
-{
-    // سلسلة لمسار الاسم.
-    String _dataDir("C:\\Samples\\");
-    // سلسلة لاسم الملف.
-    String inputFileName("sample.pdf");
-    String outputFileName("sample_page_display_properties.pdf");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/PageLayout.h>
+#include <Aspose.PDF.Cpp/Direction.h>
 
-    // تعيين خصائص مختلفة للمستند
-    // تحديد موضع نافذة المستند - الافتراضي: false
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
+
+void SetDocumentWindow(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
     document->set_CenterWindow(true);
-
-    // اتجاه القراءة السائد؛ يحدد موضع الصفحة
-    // عند العرض جنبًا إلى جنب - الافتراضي: L2R
     document->set_Direction(Direction::R2L);
-
-    // تحديد ما إذا كان شريط عنوان النافذة يجب أن يعرض عنوان المستند
-    // إذا كان false، يعرض شريط العنوان اسم ملف PDF - الافتراضي: false
     document->set_DisplayDocTitle(true);
-
-    // تحديد ما إذا كان يجب تغيير حجم نافذة المستند لتناسب حجم
-    // أول صفحة معروضة - الافتراضي: false
     document->set_FitWindow(true);
-
-    // تحديد ما إذا كان يجب إخفاء شريط القوائم لتطبيق العارض - الافتراضي: false
     document->set_HideMenubar(true);
-
-    // تحديد ما إذا كان يجب إخفاء شريط الأدوات لتطبيق العارض - الافتراضي: false
     document->set_HideToolBar(true);
-
-    // تحديد ما إذا كان يجب إخفاء عناصر واجهة المستخدم مثل أشرطة التمرير
-    // وترك محتويات الصفحة فقط معروضة - الافتراضي: false
     document->set_HideWindowUI(true);
-
-    // وضع الصفحة للمستند. تحديد كيفية عرض المستند عند الخروج من وضع الشاشة الكاملة.
     document->set_NonFullScreenPageMode(PageMode::UseOC);
-
-    // تحديد تخطيط الصفحة أي صفحة واحدة، عمود واحد
     document->set_PageLayout(PageLayout::TwoColumnLeft);
-
-    // تحديد كيفية عرض المستند عند فتحه
-    // أي عرض الصور المصغرة، وضع الشاشة الكاملة، عرض لوحة المرفقات
     document->set_PageMode(PageMode::UseThumbs);
-
-    // حفظ ملف PDF المحدث
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
-### تضمين الخطوط في ملف PDF موجود
 
-تدعم قارئات PDF [مجموعة من 14 خطًا](https://en.wikipedia.org/wiki/PDF#Text) حتى يمكن عرض المستندات بالطريقة نفسها بغض النظر عن النظام الأساسي الذي يُعرض عليه المستند. عندما يحتوي ملف PDF على خط ليس من بين 14 خطًا أساسيًا، قم بتضمين الخط في ملف PDF لتجنب استبدال الخط.
+## تضمين الخطوط في ملف PDF موجود
 
-يدعم Aspose.PDF لـ C++ تضمين الخطوط في ملفات PDF الموجودة. يمكنك تضمين خط كامل أو جزء من الخط. لتضمين الخط، افتح ملف PDF باستخدام فئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document). ثم استخدم فئة [Aspose.Pdf.Text.Font](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.font) لتضمين الخط في ملف PDF. لتضمين الخط بالكامل، استخدم خاصية IsEmbeded لفئة Font؛ لاستخدام جزء من الخط، استخدم خاصية IsSubset.
+اجعل الخطوط اللازمة متاحة في بيئة التنفيذ.
 
-{{% alert color="primary" %}}
-
-يضم جزء من الخط فقط الأحرف التي يتم استخدامها وهو مفيد حيث تُستخدم الخطوط لجمل قصيرة أو شعارات، على سبيل المثال حيث يُستخدم خط الشركة لشعار، ولكن ليس للنص الأساسي. باستخدام مجموعة فرعية يتم تقليل حجم ملف PDF الناتج. ومع ذلك، إذا تم استخدام خط مخصص للنص الأساسي، قم بتضمينه بالكامل.
-
-{{% /alert %}}
-
-يوضح مقتطف الشيفرة التالي كيفية تضمين خط في ملف PDF.
-
-### تضمين الخطوط القياسية من النوع 1
-
-هناك مستندات PDF تستخدم خطوطًا من مجموعة خاصة تسمى "الخطوط القياسية من النوع 1". تتضمن هذه المجموعة 14 خطًا وتضمين هذا النوع من الخطوط يتطلب استخدام علامات خاصة مثل [Aspose.Pdf.Document.EmbedStandardFonts](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a8f1a88eef22e05ee9ee22a79db9cb9f6).
-
-فيما يلي مقتطف الشيفرة الذي يمكن استخدامه للحصول على مستند يتضمن جميع الخطوط بما في ذلك الخطوط القياسية من النوع 1:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مكّن EmbedStandardFonts على [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مرّ على موارد الخط في الصفحة وتعيين IsEmbedded على كل غير مدمج [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void EmbeddingStandardType1Fonts()
-{
+#include <system/string.h>
+#include <system/console.h>
 
-    // String for path name.
-    String _dataDir("C:\\Samples\\");
-    // String for file name.
-    String inputFileName("sample.pdf");
-    String outputFileName("embedded-fonts-updated_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-    // Set EmbedStandardFonts property of document
+void EmbeddedFonts(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
     document->set_EmbedStandardFonts(true);
-    for (auto page : document->get_Pages())
-    {
-        auto fonts = page->get_Resources()->get_Fonts();
-        if (fonts != nullptr)
-        {
-            for (auto pageFont : fonts)
-            {
-                // Check if font is already embedded
-                if (!pageFont->get_IsEmbedded())
-                {
-                    pageFont->set_IsEmbedded(true);
-                }
+    for (auto& page : document->get_Pages()) {
+        for (auto& pageFont : page->get_Resources()->get_Fonts()) {
+            if (!pageFont->get_IsEmbedded()) {
+                pageFont->set_IsEmbedded(true);
             }
         }
     }
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
-### تضمين الخطوط أثناء إنشاء PDF
 
-إذا كنت بحاجة إلى استخدام أي خط آخر غير الخطوط الأساسية الـ 14 المدعومة من Adobe Reader، فيجب عليك تضمين وصف الخط أثناء إنشاء ملف Pdf. إذا لم يتم تضمين معلومات الخط، سيقوم Adobe Reader بأخذها من نظام التشغيل إذا كان مثبتًا على النظام، أو سيقوم بإنشاء خط بديل وفقًا لوصف الخط في Pdf.
+## تضمين خط في ملف PDF جديد
 
->يرجى ملاحظة أن الخط المضمن يجب أن يكون مثبتًا على الجهاز المضيف أي في حالة الكود التالي يجب أن يكون خط 'Univers Condensed' مثبتًا على النظام.
-
-نستخدم خاصية IsEmbedded لفئة Font لتضمين معلومات الخط في ملف Pdf. تعيين قيمة هذه الخاصية إلى ‘True’ سيقوم بتضمين ملف الخط الكامل في Pdf، مع العلم أن ذلك سيزيد من حجم ملف Pdf. فيما يلي مقتطف الكود الذي يمكن استخدامه لتضمين معلومات الخط في Pdf.
+1. أنشئ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وأضف صفحة.
+1. ابحث عن Arial مع [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/) و اضبط IsEmbedded على [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/).
+1. اضبط Font إلى حالة النص وتطبيقه على مقطع نصي.
+1. أضف الجزء إلى [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) وأضف الجزء إلى الصفحة.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void EmbeddingFontsWhileCreatingPDF()
-{
-    // String for path name.
-    String _dataDir("C:\\Samples\\");
-    // String for file name.
-    String inputFileName("sample.pdf");
-    String outputFileName("EmbedFontWhileDocCreation_out.pdf");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
 
-    // Create a section in the Pdf object
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
+
+void EmbeddedFontsInNewDocument(String outputFile) {
+    auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
-
-    auto fragment = MakeObject<TextFragment>("");
-    auto segment = MakeObject <TextSegment>(u"This is a sample text using Custom font.");
-
-    auto ts = MakeObject<TextState>();
-
-    ts->set_Font(FontRepository::FindFont(u"Arial"));
-    ts->get_Font()->set_IsEmbedded(true);
-    segment->set_TextState(ts);
+    auto fragment = MakeObject<TextFragment>(u"");
+    auto segment = MakeObject<TextSegment>(u" This is a sample text using Custom font.");
+    auto textState = MakeObject<TextState>();
+    auto font = FontRepository::FindFont(u"Arial");
+    font->set_IsEmbedded(true);
+    textState->set_Font(font);
+    segment->set_TextState(textState);
     fragment->get_Segments()->Add(segment);
     page->get_Paragraphs()->Add(fragment);
-
-    // Save PDF Document
-    document->Save(_dataDir);
+    document->Save(outputFile);
 }
 ```
 
-### تعيين اسم الخط الافتراضي عند حفظ PDF
+## تحديد خط افتراضي للحفظ
 
-عندما يحتوي مستند PDF على خطوط غير متوفرة في المستند نفسه وعلى الجهاز، تقوم API باستبدال هذه الخطوط بالخط الافتراضي. عندما يكون الخط متاحًا (مثبتًا على الجهاز أو مضمنًا في المستند)، يجب أن يحتوي ملف PDF الناتج على نفس الخط (لا يجب استبداله بالخط الافتراضي). يجب أن تحتوي قيمة الخط الافتراضي على اسم الخط (وليس مسار ملفات الخط). قامت Apose.PDF for C++ بتطبيق ميزة لتعيين اسم الخط الافتراضي أثناء حفظ المستند كملف PDF. يمكن استخدام جزء الكود التالي لتعيين الخط الافتراضي:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [PdfSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfsaveoptions/) وضع DefaultFontName إلى Arial.
+1. استدعِ [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) مع مسار الإخراج وخيارات الحفظ.
 
 ```cpp
-void SetDefaultFontNameWhileSavingPDF()
-{
-    // String for path name.
-    String _dataDir("C:\\Samples\\");
-    // String for file name.
-    String inputFileName("sample.pdf");
-    String outputFileName("output_out.pdf");
-    String newName("Arial");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PdfSaveOptions.h>
 
-    auto pdfSaveOptions = MakeObject<PdfSaveOptions>();
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-    // Specify Default Font Name
-    pdfSaveOptions->set_DefaultFontName(newName);
-    document->Save(_dataDir + outputFileName, pdfSaveOptions);
+void SetDefaultFont(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    auto saveOptions = MakeObject<PdfSaveOptions>();
+    saveOptions->set_DefaultFontName(u"Arial");
+    document->Save(outputFile, saveOptions);
 }
 ```
 
-### الحصول على جميع الخطوط من مستند PDF
+## قائمة خطوط المستند
 
-في حال كنت ترغب في الحصول على جميع الخطوط من مستند PDF، يمكنك استخدام [FontUtilities](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a2e22a508e8baef176dfc34734cf0def9).GetAllFonts() الطريقة المقدمة في فئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-
-يرجى التحقق من مقتطف الشيفرة التالي للحصول على جميع الخطوط من مستند PDF موجود:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استرجع جميع الخطوط من خلال أدوات خطوط المستند.
+1. اقرأ FontName من كل [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) واطبعها.
 
 ```cpp
-void GetAllFontsFromPDFdocument()
-{
-    // سلسلة لاسم المسار.
-    String _dataDir("C:\\Samples\\");
-    // سلسلة لاسم الملف.
-    String inputFileName("sample.pdf");
-    String outputFileName("output_out.pdf");
-    String newName("Arial");
+#include <system/string.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>(inputFileName);
-    auto fonts = document->get_FontUtilities()->GetAllFonts();
-    for (auto font : fonts)
-    {
-        std::cerr << font->get_FontName() << std::endl;
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
+
+void GetAllFonts(String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    for (auto& font : document->get_FontUtilities()->GetAllFonts()) {
+        System::Console::WriteLine(font->get_FontName());
     }
 }
 ```
 
-### الحصول على تحذيرات لاستبدال الخط
+## تقسيم الخطوط المضمنة
 
-يوفر Aspose.PDF لـ C++ طرقًا للحصول على إشعارات حول استبدال الخط للتعامل مع حالات استبدال الخطوط. الجزء المقتبس من الشيفرة أدناه يوضح كيفية استخدام الوظيفة المقابلة.
+يبقى استدعاء SubsetAllFonts البديل معلقًا في التعليقات في المصدر.
 
-```cpp
-void GetWarningsForFontSubstitution()
-{
-    // سلسلة لاسم المسار.
-    String _dataDir("C:\\Samples\\");
-
-    // سلسلة لاسم الملف.
-    String inputFileName("sample.pdf");
-    String outputFileName("output_out.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-
-    document->FontSubstitution = Aspose::Pdf::Document::FontSubstitutionHandler(OnFontSubstitution);
-}
-```
-
-طريقة [OnFontSubstitution](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac776d8736d430532bdaa530a36eb51a0) مذكورة أدناه.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استدعِ SubsetFonts() عبر أدوات خط المستند مع SubsetEmbeddedFontsOnly.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void OnFontSubstitution(Aspose::Pdf::Text::Font &font, Aspose::Pdf::Text::Font& newFont) {
-    std::cout << "تحذير: الخط " << font.get_FontName() 
-            << " تم استبداله بخط آخر -> " 
-            << newFont.get_FontName() << std::endl;
-}
-```
+#include <system/string.h>
+#include <system/console.h>
 
-### تحسين تضمين الخطوط باستخدام FontSubsetStrategy
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/Utilities/FontSubsetStrategy.h>
 
-يمكن تحقيق ميزة تضمين الخطوط كجزء فرعي باستخدام خاصية IsSubset، ولكن أحيانًا ترغب في تقليل مجموعة الخطوط المدمجة بالكامل إلى الأجزاء الفرعية التي تُستخدم في المستند فقط. [Aspose.Pdf.Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) يحتوي على خاصية [FontUtilities](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document.i_document_font_utilities/) والتي تتضمن الطريقة SubsetFonts(FontSubsetStrategy subsetStrategy). في الطريقة SubsetFonts()، يساعد المعامل subsetStrategy على ضبط استراتيجية الجزئية. يدعم FontSubsetStrategy نوعين من جزئية الخطوط.
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace System::Diagnostics;
 
-- SubsetAllFonts - سيقوم هذا بتجزئة جميع الخطوط المستخدمة في المستند.
-- SubsetEmbeddedFontsOnly - سيقوم هذا بتجزئة فقط تلك الخطوط التي تم تضمينها بالكامل في المستند.
-
-يوضح مقتطف الشفرة التالي كيفية تعيين FontSubsetStrategy:
-
-```cpp
-void ImproveFontsEmbeddingUsingFontSubsetStrategy()
-{
-    // سلسلة لمسار الاسم.
-    String _dataDir("C:\\Samples\\");
-
-    // سلسلة لاسم الملف.
-    String inputFileName("sample.pdf");
-    // سلسلة لاسم الملف.
-    String outputFileName("sample_out.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-    // سيتم تضمين جميع الخطوط كجزء في المستند في حالة SubsetAllFonts.
-    document->get_FontUtilities()->SubsetFonts(FontSubsetStrategy::SubsetAllFonts);
-    // سيتم تضمين جزئية الخطوط للخطوط المضمنة بالكامل ولكن الخطوط التي لم يتم تضمينها في المستند لن تتأثر.
+void ImproveFontsEmbedding(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    //document->get_FontUtilities()->SubsetFonts(FontSubsetStrategy::SubsetAllFonts);
     document->get_FontUtilities()->SubsetFonts(FontSubsetStrategy::SubsetEmbeddedFontsOnly);
-    document->Save(_dataDir + outputFileName);
-}
-```
-### الحصول على وتعيين عامل تكبير ملف PDF
+    document->Save(outputFile);
 
-في بعض الأحيان، ترغب في تعيين عامل التكبير لوثيقة PDF. باستخدام Aspose.PDF for C++، يمكنك تعيين قيمة عامل التكبير باستخدام [دالة set_OpenAction(…)](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#abb5c84979077034d06a673409b666e21) من فئة Document.
-
-خاصية Destination في فئة [GoToAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_action/) تتيح لك الحصول على قيمة التكبير المرتبطة بملف PDF. وبالمثل، يمكن استخدامها لتعيين عامل التكبير لملف.
-
-#### تعيين عامل التكبير
-
-يوضح مقطع الشيفرة التالي كيفية تعيين عامل التكبير لملف PDF.
-
-```cpp
-void SetZoomFactor() {
-    // String for path name.
-    String _dataDir("C:\\Samples\\");
-
-    // String for file name.
-    String inputFileName("sample.pdf");
-    // String for file name.
-    String outputFileName("Zoomed_pdf_out.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-    auto action = MakeObject<Aspose::Pdf::Annotations::GoToAction>(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(1, 0, 0, .5));
-
-    document->set_OpenAction(action);
-    // Save the document
-    document->Save(_dataDir + outputFileName);
 }
 ```
 
-#### الحصول على عامل التكبير
+## ضبط التكبير عند الفتح
 
-احصل على عامل التكبير في ملف PDF الخاص بك باستخدام Aspose.PDF لـ C++.
+يحدد المثال تكبير الفتح بنسبة 50٪ ويستبدل إجراء الفتح الحالي.
 
-يُظهر مقتطف الشيفرة التالي كيفية الحصول على عامل التكبير لملف PDF:
-
-```cpp
-void GetZoomFactor() 
-{
-    // سلسلة لاسم المسار.
-    String _dataDir("C:\\Samples\\");
-
-    // سلسلة لاسم الملف.
-    String inputFileName("sample.pdf");
-
-    auto document = MakeObject<Document>(inputFileName);
-
-    // إنشاء كائن GoToAction
-    auto action = System::DynamicCast<Aspose::Pdf::Annotations::GoToAction>(document->get_OpenAction());
-
-    // الحصول على عامل التكبير لملف PDF
-    auto zoom = System::DynamicCast<Aspose::Pdf::Annotations::XYZExplicitDestination>(action->get_Destination());
-    Console::WriteLine(zoom->get_Zoom()); // قيمة تكبير المستند;
-}
-```
-
-### إعداد خصائص عرض مربع حوار الطباعة
-
-يسمح Aspose.PDF لـ C++ بإعداد خصائص عرض مربع حوار الطباعة لوثيقة PDF. إنه يسمح لك بتغيير خاصية DuplexMode لوثيقة PDF التي تكون مضبوطة على البسيطة افتراضياً. يمكن تحقيق ذلك باستخدام منهجيتين مختلفتين كما هو موضح أدناه.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. تحقق من أن المستند يحتوي على صفحة واحدة على الأقل.
+1. أنشئ [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/) للصفحة 1 مع تكبير 0.5.
+1. لف الوجهة في [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) وتعيينه كإجراء OpenAction للمستند.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SettingPrintDialogPresetProperties()
-{
-    // سلسلة لمسار الاسم.
-    String _dataDir("C:\\Samples\\");
-    // سلسلة لاسم الملف.
-    String outputFileName("SettingPrintDialogPresetProperties.pdf");
+#include <system/string.h>
+#include <system/exceptions.h>
+#include <system/console.h>
 
-    auto document = MakeObject<Document>();
-    document->get_Pages()->Add();
-    document->set_Duplex(PrintDuplex::DuplexFlipLongEdge);
-    document->Save(_dataDir + outputFileName);
-}
-```
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/Utilities/FontSubsetStrategy.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/XYZExplicitDestination.h>
 
-### ضبط خصائص مربع حوار الطباعة باستخدام محرر محتوى PDF
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
 
-```cpp
-void SettingPrintDialogPresetPropertiesUsingContentEditor() {
-    // سلسلة لمسار الاسم.
-    String _dataDir("C:\\Samples\\");
-
-    // سلسلة لاسم الملف.
-    String inputFileName("sample.pdf");
-    String outputFileName("SetPrintDlgPropertiesUsingPdfContentEditor_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    auto contentEditor = MakeObject<Aspose::Pdf::Facades::PdfContentEditor>();
-
-    contentEditor->BindPdf(outputFileName);
-    if ((contentEditor->GetViewerPreference() & Aspose::Pdf::Facades::ViewerPreference::DuplexFlipShortEdge) > 0)
-    {
-    std::cout << "The file has duplex flip short edge" << std::endl;
+void SetZoomFactor(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    if (document->get_Pages()->get_Count() == 0) {
+        throw System::InvalidOperationException(u"Cannot set an opening page on an empty document.");
     }
+    auto action = MakeObject<GoToAction>(MakeObject<XYZExplicitDestination>(1, 0.0, 0.0, 0.5));
+    document->set_OpenAction(action);
+    document->Save(outputFile);
+}
+```
 
-    contentEditor->ChangeViewerPreference(Aspose::Pdf::Facades::ViewerPreference::DuplexFlipShortEdge);
-    contentEditor->Save(_dataDir + outputFileName);
+## قراءة التكبير الافتتاحي
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. حوّل OpenAction إلى [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/).
+1. حوّل الوجهة إلى [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/).
+1. اطبع Zoom عندما يتوفر، أو اطبع أن Zoom غير مُعيّن.
+
+```cpp
+#include <system/string.h>
+#include <system/console.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontCollection.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/Utilities/FontSubsetStrategy.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/XYZExplicitDestination.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
+
+void GetZoomFactor(String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    auto action = System::ExplicitCast<GoToAction>(document->get_OpenAction());
+    if (action == nullptr) {
+        System::Console::WriteLine(u"Zoom: not set");
+        return;
+    }
+    if (action != nullptr) {
+        auto destination = System::ExplicitCast<XYZExplicitDestination>(action->get_Destination());
+        if (destination != nullptr) {
+            System::Console::WriteLine(u"Zoom: {0}", destination->get_Zoom());
+        }
+        else {
+            System::Console::WriteLine(u"Zoom: not set");
+        }
+    }
 }
 ```

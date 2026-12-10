@@ -1,89 +1,117 @@
 ---
-title: Change PDF Page Size Programmatically
-linktitle: Change PDF Page Size
+title: قراءة وتغيير حجم صفحة PDF في C++
+linktitle: تغيير حجم الصفحة
 type: docs
-weight: 40
+weight: 30
 url: /ar/cpp/change-page-size/
-description: تغيير حجم الصفحة من ملف PDF الخاص بك باستخدام مكتبة C++.
-lastmod: "2021-12-08"
+description: قراءة أبعاد صفحة PDF، مقارنة المستطيلات مع وبدون تدوير، وتعيين حجم صفحة باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: فحص أبعاد PDF وتعيين حجم الصفحة في C++
+Abstract: تعلم كيفية قراءة أبعاد صفحة PDF ومقارنة مستطيلات الصفحات مع وبدون دوران باستخدام Aspose.PDF for C++. مثال تغيير الحجم يحدد أبعاد الصفحة الأولى.
 ---
 
-PDF هو تنسيق قابل للطباعة ذو تخطيط ثابت، ولهذا السبب أصبح شائعًا في الحياة التجارية.
+قراءة أبعاد صفحة PDF، مقارنة المستطيلات مع وبدون تدوير، وتعيين حجم صفحة باستخدام Aspose.PDF for C++.
 
-ومع ذلك، قد تكون لديك مهام تحتاج فيها إلى تغيير حجم مستند PDF الخاص بك لأن حجم الصفحة أكبر من حجم الورق. ولكن كيف؟
+## قراءة حجم الصفحة الأولى
 
-لا تقلق. في هذه الصفحة، ستجد طريقة لحل مهمتك.
-
-لكن أولاً، دعونا نتذكر أن هناك سلسلة أحجام للصفحات.
-
-هناك سلسلتين من أحجام الصفحات معتمدتين على نطاق واسع في العالم.
-بالطبع، هناك العديد من التنسيقات، ولكن هناك الأكثر استخدامًا.
-الأول هو أحجام الورق وفقًا لمعايير ISO. 
-سلسلة A4 تُستخدم للطباعة القياسية واللوازم المكتبية. يُستخدم حجم الورق Letter للإعلانات، واللوحات الجدارية، وما إلى ذلك. تبنت الولايات المتحدة وكندا وجزء من المكسيك سلسلة حجم الصفحة الثانية، وهم اليوم الدول الصناعية الوحيدة التي لا تزال لم تُستخدم فيها أحجام الورق القياسية ISO بشكل واسع.
-
-الآن لنرى كيف تحثك Aspose.PDF على تغيير حجم الصفحة باستخدام مكتبة C++.
-
-## تغيير حجم صفحة PDF
-
-يسمح لك Aspose.PDF لـ C++ بتغيير حجم صفحة PDF بخطوط بسيطة من التعليمات البرمجية في تطبيقات C++ الخاصة بك. يشرح هذا الموضوع كيفية تحديث/تغيير أبعاد الصفحة (الحجم) لملف PDF موجود.
-
-تحتوي فئة [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) على طريقة SetPageSize(...) التي تتيح لك تعيين حجم الصفحة. يُحدث مقتطف الشيفرة أدناه أبعاد الصفحة في خطوات بسيطة:
-
-1. تحميل ملف PDF المصدر.
-1. الحصول على الصفحات في كائن [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. الحصول على صفحة معينة.
-1.
-``` اتصل بطريقة SetPageSize(..) لتحديث أبعادها.
-1. اتصل بطريقة Save(..) الخاصة بفئة [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) لإنشاء ملف PDF بأبعاد الصفحة المحدثة.
-
-يظهر مقتطف الشيفرة التالي كيفية تغيير أبعاد صفحة PDF إلى حجم A4.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. حدد الصفحة 1 واستدع [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) مع true.
+1. اطبع الـ [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) العرض والارتفاع.
 
 ```cpp
-void ChangePageSize() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("UpdateDimensions.pdf");
-    String outputFileName("UpdateDimensions_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // افتح المستند
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+void GetPageSize(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // احصل على صفحة معينة
-    auto pdfPage = document->get_Pages()->idx_get(1);
-
-    // حدد حجم الصفحة كـ A4 (11.7 x 8.3 بوصة) وفي Aspose.Pdf، 1 بوصة = 72 نقطة
-    // لذلك ستكون أبعاد A4 بالنقاط (842.4, 597.6)
-    pdfPage->SetPageSize(597.6, 842.4);
-    // احفظ المستند المحدث
-    document->Save(_dataDir + outputFileName);
+    auto rectangle = document->get_Pages()->idx_get(1)->GetPageRect(true);
+    std::cout << rectangle->get_Width() << " : " << rectangle->get_Height() << std::endl;
 }
 ```
 
-## الحصول على حجم صفحة PDF
+## قارن حجم الصفحة مع الدوران
 
-يمكنك قراءة حجم صفحة PDF لملف PDF موجود باستخدام Aspose.PDF ل С++. النص التالي يوضح كيفية قراءة أبعاد صفحات PDF باستخدام C++.
+يتم تغيير الدوران في الذاكرة فقط؛ هذه الدالة لا تحفظ ملف PDF.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. عيّن دوران الصفحة 1 إلى on90 باستخدام [Rotation](https://reference.aspose.com/pdf/cpp/aspose.pdf/rotation/).
+1. استدعِ [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) مع false وطباعة الأبعاد.
+1. استدعِ [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) مع true وطباعة الأبعاد.
 
 ```cpp
-void GetPDFPageSize() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
 
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("UpdateDimensions.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+void GetPageSizeRotation(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // الحصول على صفحة معينة
     auto page = document->get_Pages()->idx_get(1);
-
-    // الحصول على معلومات ارتفاع وعرض الصفحة
-    Console::WriteLine(u"{0} {1}", page->GetPageRect(true)->get_Width(), page->GetPageRect(true)->get_Height());
-    // تدوير الصفحة بزاوية 90 درجة
     page->set_Rotate(Rotation::on90);
-    // الحصول على معلومات ارتفاع وعرض الصفحة
-    Console::WriteLine(u"{0} {1}", page->GetPageRect(true)->get_Width(), page->GetPageRect(true)->get_Height());
+    auto rectangle = page->GetPageRect(false);
+    std::cout << rectangle->get_Width() << " : " << rectangle->get_Height() << std::endl;
+    rectangle = page->GetPageRect(true);
+    std::cout << rectangle->get_Width() << " : " << rectangle->get_Height() << std::endl;
+}
+```
 
+## حدد حجم الصفحة الأولى
+
+الأبعاد بوحدات نقاط PDF. هذا يغيّر هندسة الصفحة؛ لا يقم صراحةً بتكبير محتوى الصفحة الموجود.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. حدد الأول [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) وطباعة أبعاد صندوق الصفحة الخاصة به.
+1. استدعِ [SetPageSize()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/setpagesize/) بالعرض 597.6 والارتفاع 842.4.
+1. اطبع أبعاد صندوق الصفحة الناتج.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void SetPageSize(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto page = document->get_Pages()->idx_get(1);
+    std::cout << "Before set" << std::endl;
+    std::cout << "CropBox: " << page->get_CropBox()->get_Width() << " x " << page->get_CropBox()->get_Height() << std::endl;
+    std::cout << "TrimBox: " << page->get_TrimBox()->get_Width() << " x " << page->get_TrimBox()->get_Height() << std::endl;
+    std::cout << "ArtBox: " << page->get_ArtBox()->get_Width() << " x " << page->get_ArtBox()->get_Height() << std::endl;
+    std::cout << "BleedBox: " << page->get_BleedBox()->get_Width() << " x " << page->get_BleedBox()->get_Height() << std::endl;
+    std::cout << "MediaBox: " << page->get_MediaBox()->get_Width() << " x " << page->get_MediaBox()->get_Height() << std::endl;
+    page->SetPageSize(597.6, 842.4);
+    std::cout << "After set" << std::endl;
+    std::cout << "CropBox: " << page->get_CropBox()->get_Width() << " x " << page->get_CropBox()->get_Height() << std::endl;
+    std::cout << "TrimBox: " << page->get_TrimBox()->get_Width() << " x " << page->get_TrimBox()->get_Height() << std::endl;
+    std::cout << "ArtBox: " << page->get_ArtBox()->get_Width() << " x " << page->get_ArtBox()->get_Height() << std::endl;
+    std::cout << "BleedBox: " << page->get_BleedBox()->get_Width() << " x " << page->get_BleedBox()->get_Height() << std::endl;
+    std::cout << "MediaBox: " << page->get_MediaBox()->get_Width() << " x " << page->get_MediaBox()->get_Height() << std::endl;
+    document->Save(outputFile);
 }
 ```

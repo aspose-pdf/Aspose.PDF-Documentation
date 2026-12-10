@@ -1,106 +1,102 @@
 ---
-title: 创建复杂的PDF
-linktitle: 创建复杂的PDF
+title: 在 C++ 中创建包含图像、文本和表格的 PDF
+linktitle: 创建复杂的 PDF
 type: docs
-weight: 60
+weight: 30
 url: /zh/cpp/complex-pdf-example/
-description: Aspose.PDF for C++允许您创建包含图像、文本片段和表格的更复杂的文档。
-lastmod: "2021-11-05"
+description: 使用 Aspose.PDF for C++ 构建包含图像、样式化标题和段落以及两列表格的 PDF。
+lastmod: "2026-12-03"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ PDF 中合并图像、样式化文本和表格
+Abstract: 使用 Aspose.PDF for C++ 创建包含图像、居中标题、描述性文本和格式化时间表的 PDF。示例配置了表格边框、单元格内边距、标题颜色，以及十行示例发车时间。
 ---
 
-[Hello, World](/pdf/zh/cpp/hello-world-example/) 示例展示了使用 C++ 和 Aspose.PDF 创建 PDF 文档的简单步骤。在本文中，我们将看看如何使用 C++ 和 Aspose.PDF for C++ 创建一个更复杂的文档。作为一个例子，我们将使用一家虚构的提供客运渡轮服务的公司的文档。我们的文档将包含一张图片、两个文本片段（标题和段落）以及一个表格。为了构建这样的文档，我们将使用基于DOM的方法。您可以在[DOM API 的基础](/pdf/zh/cpp/basics-of-dom-api/)部分阅读更多内容。
+ComplexExample 函数在新 PDF 中组合了图像、标题、描述性文本和两列表格。其渡轮标题和发车时间为示例内容。
 
-如果我们从头创建一个文档，我们需要遵循某些步骤：
+配置 Aspose.PDF for C++ SDK，并使 Arial、Times New Roman 和 Helvetica 可用。提供一个图像路径作为 imageFile 和一个可写的 PDF 路径作为 outputFile。
 
-1. Create a [String Class](https://reference.aspose.com/pdf/cpp/class/system.string) 用于路径名和文件名。
-1. 实例化一个 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 对象。在这一步中，我们将创建一个带有一些元数据但没有页面的空PDF文档。
-1. 向文档对象添加一个 [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page)。因此，现在我们的文档将有一页。
-1. 向页面添加一个 [Image](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image)。
-1. 为标题创建一个 [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment/)。对于标题，我们将使用Arial字体，字体大小为24pt，并居中对齐。
-1. 将标题添加到页面的 [Paragraphs](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#ac5c48bedc9fe8a7e0800a1d9b2c28170)。 创建一个 [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment/) 用于描述。对于描述，我们将使用 Arial 字体，字体大小为 24pt，居中对齐。
-1. 添加（描述）到页面段落。
-1. 创建一个表格，添加表格属性。
-1. 将（表格）添加到页面 [段落](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#ac5c48bedc9fe8a7e0800a1d9b2c28170)。
-1. 保存文档为 "Complex.pdf"。
+## 构建文档内容
+
+1. 创建一个 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)，并添加一个包含 [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/) 的页面。
+1. 使用 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) 将 imageFile 与 [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/) 添加（20, 730, 120, 830）。
+1. 使用 Arial、24 点、居中对齐、源位置 (130, 720) 创建一个标题 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)。
+1. 将标题添加到页面 [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 集合中。
+1. 创建描述 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)，使用 Times New Roman 字体，14 磅，左对齐，然后将其添加到页面。
+1. 创建一个 [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)，包括两列，每列宽度为 200 单位。
+1. 配置表格和单元格边框，使用 [BorderInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/), 填充，填充值为 [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/),，并通过 [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/) 设置默认单元格字体。
+1. 通过 [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/) 添加标题行，包含 Departs City 和 Departs Island 单元格，背景为灰色，文字为 WhiteSmoke。
+1. 通过 [Rows](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) 和 [Cells](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/), 添加十行数据，起始时间为 06:00，并在每个单元格后递增 30 分钟。
+1. 将表格添加到页面的 [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 集合中。
+1. 使用 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存 PDF。
 
 ```cpp
-void ExampleComplex()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ComplexExample(String imageFile, String outputFile)
 {
-    String outputFileName;
-
-    // 路径名的字符串。
-    String _dataDir("C:\\Samples\\");
-
-    // 文件名的字符串。
-    String filename("Complex.pdf");
-
-    // 初始化文档对象
     auto document = MakeObject<Document>();
-    // 添加页面
     auto page = document->get_Pages()->Add();
-
-    // 添加图像
-    String imageFileName = _dataDir + String(u"logo.png");
-
-    // 将图像添加到页面资源的图像集合中
-    auto rectangle = MakeObject<Rectangle>(20, 730, 120, 830);
-    page->AddImage(imageFileName, rectangle);
-
-    // 添加标题
-    auto header = MakeObject<TextFragment>(u"New ferry routes in Fall 2020");
-    auto textFragementState = header->get_TextState();
-    textFragementState->set_Font(FontRepository::FindFont(u"Arial"));
-    textFragementState->set_FontSize(24);
+    page->AddImage(imageFile, MakeObject<Rectangle>(20, 730, 120, 830));
+    auto header = MakeObject<TextFragment>(u"New ferry routes in Fall 2029");
+    header->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
+    header->get_TextState()->set_FontSize(24);
     header->set_HorizontalAlignment(HorizontalAlignment::Center);
-    auto position = MakeObject<Aspose::Pdf::Text::Position>(130, 720);
-    header->set_Position(position);
+    header->set_Position(MakeObject<Position>(130, 720));
     page->get_Paragraphs()->Add(header);
-
-    // 添加描述
-    String descriptionText(u"Visitors must buy tickets online and tickets are limited to 5,000 per day. Ferry service is operating at half capacity and on a reduced schedule. Expect lineups.");
-    auto description = MakeObject<TextFragment>(descriptionText);
+    auto description = MakeObject<TextFragment>(u"Visitors must buy tickets online and tickets are limited to 5,000 per day. "
+        u"Ferry service is operating at half capacity and on a reduced schedule. Expect lineups.");
     description->get_TextState()->set_Font(FontRepository::FindFont(u"Times New Roman"));
     description->get_TextState()->set_FontSize(14);
     description->set_HorizontalAlignment(HorizontalAlignment::Left);
     page->get_Paragraphs()->Add(description);
-
-    // 添加表格
     auto table = MakeObject<Table>();
-    table->set_ColumnWidths(u"200");
-
-    table->set_Border(MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::Box, 1.0f, Aspose::Pdf::Color::get_DarkSlateGray()));
-    table->set_DefaultCellBorder(MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::Box, .5f, Aspose::Pdf::Color::get_Black()));
+    table->set_ColumnWidths(u"200 200");
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::Box, 1.0f, Color::get_DarkSlateGray()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::Box, 0.5f, Color::get_Black()));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(4.5, 4.5, 4.5, 4.5));
     table->get_Margin()->set_Bottom(10);
     table->get_DefaultCellTextState()->set_Font(FontRepository::FindFont(u"Helvetica"));
-
-    auto headerRow = table->get_Rows()->Add();
-    headerRow->get_Cells()->Add(u"Departs City");
-    headerRow->get_Cells()->Add(u"Departs Island");
-
-    for (auto headerRowCell : headerRow->get_Cells())
-    {
-        headerRowCell->set_BackgroundColor(Color::get_Gray());
-        headerRowCell->get_DefaultCellTextState()->set_ForegroundColor(Color::get_WhiteSmoke());
+    auto row = table->get_Rows()->Add();
+    for (const auto& title : {u"Departs City", u"Departs Island"}) {
+        auto cell = row->get_Cells()->Add(title);
+        cell->set_BackgroundColor(Color::get_Gray());
+        cell->get_DefaultCellTextState()->set_ForegroundColor(Color::get_WhiteSmoke());
     }
-
-    String arrivals[10] = { u"6:00",u"6:45", u"7:00", u"7:45", u"8:00", u"8:45", u"9:00", u"9:45", u"10:00", u"10:45" };
-    String departures[10] = { u"7:00", u"7:45", u"8:00", u"8:45", u"9:00", u"9:45", u"10:00", u"10:45", u"11:00", u"11:45" };
-
-    for (int i = 0; i < 10; i++)
-    {
-        auto dataRow = table->get_Rows()->Add();
-        dataRow->get_Cells()->Add(arrivals[i]);
-        dataRow->get_Cells()->Add(departures[i]);
+    int minutes = 6 * 60;
+    for (int index = 0; index < 10; ++index) {
+        row = table->get_Rows()->Add();
+        for (int column = 0; column < 2; ++column, minutes += 30) {
+            row->get_Cells()->Add(String::Format(u"{0:D2}:{1:D2}", minutes / 60, minutes % 60));
+        }
     }
-
     page->get_Paragraphs()->Add(table);
-
-    // 保存更新后的 PDF
-    outputFileName = _dataDir + filename;
-
-    document->Save(outputFileName);
+    document->Save(outputFile);
 }
 ```
+
+运行 ComplexExample(imageFile, outputFile) 后，检查已保存的 PDF，以查看图像放置、文本格式以及表格布局。

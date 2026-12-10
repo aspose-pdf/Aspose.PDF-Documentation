@@ -1,147 +1,152 @@
 ---
-title: تحديث الروابط في PDF
+title: تحديث روابط PDF في C++
 linktitle: تحديث الروابط
 type: docs
 weight: 20
 url: /ar/cpp/update-links/
-description: تحديث الروابط في PDF برمجيًا باستخدام Aspose.PDF لـ C++. هذا الدليل يتحدث عن كيفية تحديث الروابط في ملف PDF.
-lastmod: "2022-01-31"
+description: تغيير ألوان روابط PDF، إعادة تلوين النص في مناطق الروابط، وتحديث عناوين URI للوجهة على الويب باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: تعديل مظهر رابط PDF وأهداف URI في C++
+Abstract: تحديث لون توضيح الارتباط، مظهر النص، والوجهات على الويب في الصفحة الأولى باستخدام Aspose.PDF for C++. توضح عينة لون النص توسيع مستطيلات الارتباط وتبحث في المناطق الناتجة عن قطع نصية.
 ---
 
-## تحديث الروابط في ملف PDF
+تُعدِّل هذه الأمثلة الروابط الموجودة في الصفحة 1. استخدم ملف PDF يحتوي على توضيحات روابط؛ يتم تطبيق تحديث URI فقط على الروابط التي لديها GoToURIAction.
 
-كما تم مناقشته في إضافة رابط في ملف PDF، فإن فئة [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) تجعل من الممكن إضافة روابط في ملف PDF. هناك أيضًا فئة مشابهة تستخدم للحصول على الروابط الموجودة داخل ملفات PDF. استخدم هذا إذا كنت بحاجة إلى تحديث رابط موجود. لتحديث رابط موجود:
+قم بتهيئة مجموعة تطوير برامج Aspose.PDF for C++ وإنشاء دليل الإخراج قبل تشغيل الأمثلة التي تحفظ ملفًا. تحتفظ المقاطع البرمجية بملفات التضمين الأصلية، ومعاملات الدالة، والإحداثيات، وإعدادات الإجراء، مع حذف رأس مشغل المشروع.
 
-1. قم بتحميل ملف PDF.
-1. اذهب إلى صفحة محددة في ملف PDF.
-1. حدد وجهة الرابط باستخدام خاصية Destination لكائن [GoToAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_action).
-1. الصفحة الوجهة محددة باستخدام المنشئ [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.x_y_z_explicit_destination).
+## تغيير لون توضيح الارتباط
 
-### ضبط هدف الرابط إلى صفحة في نفس المستند
+حدد كل توضيح ارتباط في الصفحة 1 إلى اللون الأحمر. على الرغم من اسم الملف، تُغيّر العينة اللون فقط؛ ولا تغير عرض الحدود أو إعدادات الشرط.
 
-يعرض لك مقتطف الشيفرة التالي كيفية تحديث رابط في ملف PDF وتعيين هدفه إلى الصفحة الثانية من المستند.
-
-```cpp
-void SetLinkTargetToAPageInTheSameDocument()
-{
-    String _dataDir("C:\\Samples\\");
-    // إنشاء مثيل للمستند
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // إضافة صفحة إلى مجموعة الصفحات في ملف PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // تعديل الرابط: تغيير وجهة الرابط
-    auto goToAction = System::DynamicCast<Aspose::Pdf::Annotations::GoToAction>(link->get_Action());
-
-    // تحديد الوجهة لكائن الرابط
-    // يمثل الوجهة الصريحة التي تعرض الصفحة بإحداثياتها (يسار، أعلى) موضوعة في الزاوية العلوية اليسرى من
-    // النافذة ومحتوى الصفحة مكبر بعامل التكبير zoom.
-    // المعامل الأول هو رقم صفحة الوجهة.
-    // الثاني هو إحداثي اليسار
-    // الثالث هو إحداثي الأعلى
-    // المعامل الرابع هو عامل التكبير عند عرض الصفحة المعنية. استخدام 2 يعني أن الصفحة ستعرض بتكبير 200%
-    goToAction->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(1, 1, 2, 2));
-
-    // حفظ المستند مع الرابط المحدث
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-### تعيين وجهة الرابط إلى عنوان ويب
-
-لتحديث الارتباط التشعبي بحيث يشير إلى عنوان ويب، قم بإنشاء كائن [GoToURIAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_u_r_i_action) وتمريره إلى خاصية Action الخاصة بـ LinkAnnotation. يوضح مقتطف الشيفرة التالي كيفية تحديث رابط في ملف PDF وتعيين وجهته إلى عنوان ويب.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. صفِّ تعليقات الصفحة 1 حسب [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. حوّل الكائنات المتطابقة إلى [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. عيّن التعليق [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/set_color/) إلى الأحمر.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SetLinkDestinationToWebAddress() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateBorder(System::String inputFile, System::String outputFile)
 {
-    // تحميل ملف PDF
-    String _dataDir("C:\\Samples\\");
-    // إنشاء مثيل Document
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            linkAnnotation->set_Color(Color::get_Red());
+        }
+    }
 
-    // إضافة صفحة إلى مجموعة الصفحات في ملف PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // تعديل الرابط: تغيير إجراء الرابط وتعيين الهدف كعنوان ويب
-    link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToURIAction>("www.aspose.com"));
-
-    // حفظ الوثيقة بالرابط المحدث
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### تعيين هدف الرابط إلى ملف PDF آخر
+## تغيير لون النص في مناطق الروابط
 
-يوضح مقتطف الشفرة التالي كيفية تحديث رابط في ملف PDF وتعيين هدفه إلى ملف PDF آخر.
+لكل ارتباط في الصفحة 1، قم بتوسيع مستطيله بمقدار وحدتين على كل جانب واضبط قطع النص المتطابقة لتصبح حمراء. يقوم الكود بتعديل مستطيل التعليق التوضيحي نفسه وقد يشمل النص المجاور.
 
-```cpp
-void SetLinkTargetToAnotherPDFFile()
-{
-    // تحميل ملف PDF
-    String _dataDir("C:\\Samples\\");
-    // إنشاء مثيل للوثيقة
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // إضافة صفحة إلى مجموعة الصفحات في ملف PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto linkAnnot = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // تعديل الرابط: تغيير إجراء الرابط وتعيين الهدف كعنوان ويب
-    auto goToR = System::DynamicCast<Aspose::Pdf::Annotations::GoToRemoteAction>(linkAnnot->get_Action());
-    // السطر التالي يحدّث الوجهة، لا يُحدّث الملف
-    goToR->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(2, 0, 0, 1.5));
-    // السطر التالي يحدّث الملف
-    goToR->set_File(MakeObject<FileSpecification>(_dataDir + u"input.pdf"));
-
-    // حفظ الوثيقة بالرابط المحدث
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-
-### تحديث لون نص التعليق التوضيحي للرابط
-
-التعليق التوضيحي للرابط لا يحتوي على نص. بدلاً من ذلك، يتم وضع النص في محتويات الصفحة تحت التعليق التوضيحي. لذلك، لتغيير لون النص، قم باستبدال لون نص الصفحة بدلاً من محاولة تغيير لون التعليق التوضيحي. يوضح مقطع الشيفرة التالي كيفية تحديث لون التعليق التوضيحي للرابط في ملف PDF.
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. احصل على المستطيل لكل توضيح ارتباط عبر [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/).
+1. وسّع إحداثياته عبر [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) الخصائص.
+1. أنشئ [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) وقم بتقييده بـ [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/).
+1. انتقل إلى الصفحة 1 واضبط كل جزء [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) لون المقدمة إلى الأحمر.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void UpdateLinkAnnotationTextColor() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Text;
+
+void LinkAnnotationUpdateTextColor(System::String inputFile, System::String outputFile)
 {
-    // تحميل ملف PDF
-    String _dataDir("C:\\Samples\\");
-
-    // إنشاء كائن المستند
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // إضافة صفحة إلى مجموعة صفحات ملف PDF
-    auto page = document->get_Pages()->idx_get(1);
-
-    for (auto annotation : page->get_Annotations())
-    {
-        if (annotation->get_AnnotationType() == Aspose::Pdf::Annotations::AnnotationType::Link)
-        {
-            // البحث عن النص تحت التعليق التوضيحي
-            auto ta = MakeObject<Aspose::Pdf::Text::TextFragmentAbsorber>();
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link) {
+            auto absorber = MakeObject<TextFragmentAbsorber>();
             auto rect = annotation->get_Rect();
-            rect->set_LLX(rect->get_LLX() - 10);
-            rect->set_LLY(rect->get_LLY() - 10);
-            rect->set_URX(rect->get_URX() + 10);
-            rect->set_URY(rect->get_URY() + 10);
-
-            ta->set_TextSearchOptions(MakeObject<Aspose::Pdf::Text::TextSearchOptions>(rect));
-            ta->Visit(page);
-            // تغيير لون النص.
-            for (auto tf : ta->get_TextFragments())
-            {
-                tf->get_TextState()->set_ForegroundColor(Color::get_Red());
+            rect->set_LLX(rect->get_LLX() - 2);
+            rect->set_LLY(rect->get_LLY() - 2);
+            rect->set_URX(rect->get_URX() + 2);
+            rect->set_URY(rect->get_URY() + 2);
+            absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(rect));
+            absorber->Visit(document->get_Pages()->idx_get(1));
+            for (const auto& textFragment : absorber->get_TextFragments()) {
+                textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
             }
         }
-
     }
-    // حفظ المستند مع تحديث الرابط
-    document->Save(_dataDir + u"UpdateLinkTextColor_out.pdf");
+
+    document->Save(outputFile);
+}
+```
+
+## تحديث وجهات روابط الويب
+
+تغيير أهداف GoToURIAction الحالية على الصفحة 1 إلى https://www.aspose.com. يتم تخطي أنواع إجراءات الروابط الأخرى.
+
+1. افتح ملف PDF الإدخال باستخدام [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. صفِّ ل [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) الكائنات في الصفحة 1.
+1. تحقق من كل إجراء لـ [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/).
+1. اضبط [URI](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/set_uri/) إلى عنوان URL البديل.
+1. احفظ النتيجة باستخدام [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateWebDestination(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                action->set_URI(u"https://www.aspose.com");
+            }
+        }
+    }
+    document->Save(outputFile);
 }
 ```

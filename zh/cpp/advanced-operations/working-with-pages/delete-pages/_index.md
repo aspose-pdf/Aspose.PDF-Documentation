@@ -1,36 +1,69 @@
 ---
-title: 程序化删除PDF页面
-linktitle: 删除PDF页面
+title: 在 C++ 中删除 PDF 页面
+linktitle: 删除页面
 type: docs
-weight: 30
+weight: 50
 url: /zh/cpp/delete-pages/
-description: 您可以使用C++库从PDF文件中删除页面。
-lastmod: "2021-12-09"
+description: 使用 Aspose.PDF for C++ 从 PDF 文档中删除单页或选定的一组页面。
+lastmod: "2026-12-03"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: 在 C++ 中从 PDF 中删除单页或多页
+Abstract: 了解如何使用 Aspose.PDF for C++ 删除单个 PDF 页面或选定的一组页面。删除指定页面后，保存修改后的文档。
 ---
 
-您可以使用Aspose.PDF for C++从PDF文件中删除页面。要从[PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection)集合中删除特定页面。
+使用 Aspose.PDF for C++ 从 PDF 文档中删除单页或选定的一组页面。
 
-## 从PDF文件中删除页面
+## 删除单个页面
 
-1. 调用[Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a02bb7a96e66ef6e10bcf4930b299b3b7)方法并指定页面的索引
-1. 调用Save方法保存更新的PDF文件
-以下代码片段演示了如何使用C++从PDF文件中删除特定页面。
+输入的 PDF 必须包含第 2 页。
+
+1. 将输入的 PDF 打开为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)。
+1. 对第 2 页在 [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) 上调用 [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/)。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
 
 ```cpp
-void DeletePDFPages() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("DeleteParticularPage.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // 打开文档
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 删除特定页面
+void DeletePage(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
     document->get_Pages()->Delete(2);
+    document->Save(outputFile);
+}
+```
 
-    // 保存更新的PDF
-    document->Save(_dataDir + inputFileName);
+## 删除多个页面
+
+输入的 PDF 必须至少包含四页。
+
+1. 将输入 PDF 作为 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 打开。
+1. 创建一个包含页码 2、3 和 4 的数组。
+1. 将数组传递给位于 [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) 的 [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/)。
+1. 使用 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) 保存结果。
+
+```cpp
+#include <system/array.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void DeleteBunchPages(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Delete(MakeArray<int32_t>({2, 3, 4}));
+    document->Save(outputFile);
 }
 ```

@@ -1,150 +1,178 @@
 ---
-title: كيفية التوقيع الرقمي على PDF
-linktitle: التوقيع الرقمي على PDF
+title: توقيع ملفات PDF رقمياً بلغة C++
+linktitle: توقيع PDF رقمياً
 type: docs
-weight: 10
+weight: 20
 url: /ar/cpp/digitally-sign-pdf-file/
-description: التوقيع الرقمي على مستندات PDF باستخدام C++. تحقق أو تحقق من صحة التوقيعات الرقمية على ملفات PDF باستخدام C++.
-lastmod: "2021-12-15"
+description: وقّع ملفات PDF باستخدام توقيعات PKCS#7 أو التواقيع المنفصلة وقم بإعداد خادم طابع زمني باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: تطبيق توقيعات PDF الرقمية والطوابع الزمنية بلغة C++
+Abstract: تعلم كيفية توقيع الصفحة الأولى من PDF باستخدام بيانات اعتماد PFX و Aspose.PDF for C++. تغطي الأمثلة PKCS#7، توقيعات SHA-256 المنفصلة، مثال ECDSA، وإعدادات الطابع الزمني.
 ---
 
-## التوقيع الرقمي على PDF
+## التوقيع باستخدام PKCS#7
 
-يمكنك توقيع مستند PDF لتأكيد محتواه، أو يمكنك الموافقة على المستند باستخدام Aspose.PDF.
-
-يدعم Aspose.PDF لـ C++ ميزة التوقيع الرقمي على ملفات PDF باستخدام فئة SignatureField. يمكنك أيضًا توثيق ملف PDF بشهادة PKCS12. شيء مشابه لـ [إضافة التوقيعات والأمان في Adobe Acrobat](https://www.adobepress.com/articles/article.asp?p=1272495&seqNum=6).
-
-استخدم فئة [PdfFileSignature](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_file_signature) لتوقيع PDF الخاص بك.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) واجهة للمستند.
+1. حمّل [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) من ملف PFX باستخدام كلمة المرور النموذجية 12345.
+1. استدعِ [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) للصفحة 1 مع مستطيل توقيع مرئي.
+1. احفظ ملف PDF الموقع باستخدام [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
 
 ```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
 using namespace Aspose::Pdf::Facades;
 
-void SecuringAndSigning::SignDocument() {
+namespace SecuringAndSigningExamples {
 
-// String for path name.
+	void SignDocument(System::String inputFile, System::String outputFile, System::String pfxFile)
+	{
+			auto document = MakeObject<Document>(inputFile);
+			auto signature = MakeObject<PdfFileSignature>(document);
 
-String _dataDir("C:\\Samples\\");
+			auto pkcs = MakeObject<PKCS7>(pfxFile, u"12345");
+			signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+			signature->Save(outputFile);
+	}
 
-
-String inFile = _dataDir + u"DigitallySign.pdf";
-
-String outFile = _dataDir + u"DigitallySign_out.pdf";
-
-
-auto document = MakeObject<Document>(inFile);
-
-
-auto signature = MakeObject<PdfFileSignature>(document);
-
-
-auto pkcs = MakeObject<Aspose::Pdf::Forms::PKCS7>(_dataDir + u"test.pfx", u"Pa$$w0rd2020"); // Use PKCS7/PKCS7Detached
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// objects
-
-System::Drawing::Rectangle rect(300, 100, 400, 200);
-
-signature->Sign(1, true, rect, pkcs);
-
-// Save output PDF file
-
-signature->Save(outFile);
-}
+} // namespace SecuringAndSigningExamples
 ```
 
-## إضافة طابع زمني إلى التوقيع الرقمي
+## التوقيع باستخدام توقيع SHA-256 منفصل
 
-### كيفية التوقيع الرقمي على ملف PDF مع طابع زمني
-
-يدعم Aspose.PDF لـ C++ التوقيع الرقمي لملف PDF باستخدام خادم الطوابع الزمنية أو خدمة الويب.
-
-تُستخدم الطوابع الزمنية للإشارة إلى التاريخ والوقت الذي قمت فيه بتوقيع المستند. يثبت الطابع الزمني الموثوق به أن محتوى ملفات PDF الخاصة بك كان موجودًا في نقطة زمنية معينة ولم يتغير منذ ذلك الحين.
-
-استخدم فئة [TimestampSettings](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.timestamp_settings) لإضافة طابع زمني موثوق به للتوقيعات الرقمية أو المستندات.
-
-يرجى إلقاء نظرة على مقتطف الشيفرة التالي الذي يحصل على الطابع الزمني ويضيفه إلى مستند PDF:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) واجهة للمستند.
+1. أنشئ [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) من مسار PFX وكلمة المرور مع [DigestHashAlgorithm](https://reference.aspose.com/pdf/cpp/aspose.pdf/digesthashalgorithm/)::Sha256.
+1. استدعِ [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) للصفحة 1 مع المستطيل الظاهر المقدم.
+1. احفظ ملف PDF الموقع باستخدام [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
 
 ```cpp
-void SecuringAndSigning::SignWithTimeStampServer() {
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7Detached.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
 
-// String for path name.
+namespace SecuringAndSigningExamples {
 
-String _dataDir("C:\\Samples\\");
+void SignDocumentPkcs7Detached(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
 
-auto document = MakeObject<Document>(_dataDir + u"SimpleResume.pdf");
-
-auto signature = MakeObject<PdfFileSignature>(document);
-
-
-auto pkcs = MakeObject<Aspose::Pdf::Forms::PKCS7>(_dataDir + u"test.pfx", u"Pa$$w0rd2020");
-
-
-auto timestampSettings = MakeObject<TimestampSettings>(u"https://freetsa.org/tsr", String::Empty); // User/Password can
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// be omitted
-
-pkcs->set_TimestampSettings(timestampSettings);
-
-
-System::Drawing::Rectangle rect(100, 100, 200, 100);
-
-// Create any of the three signature types
-
-signature->Sign(1, u"Signature Reason", u"Contact", u"Location", true, rect, pkcs);
-
-// Save output PDF file
-
-signature->Save(_dataDir + u"DigitallySignWithTimeStamp_out.pdf");
+        auto pkcs = MakeObject<PKCS7Detached>(pfxFile, password, DigestHashAlgorithm::Sha256);
+        signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+        signature->Save(outputFile);
+    }
 }
+
+} // namespace SecuringAndSigning
+```
+
+## عينة توقيع ECDSA
+
+يُظهر ملف README المرفق أن SDK 26.7.0 رفض الخوارزمية 1.2.840.10045.2.1 عند تشغيل هذا المثال. تم الحفاظ على نداءات المصدر؛ تأكد من دعمها في SDK الخاص بك قبل استخدام سير العمل هذا.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) واجهة للمستند.
+1. حمّل ملف ECDSA PFX المرفق إلى [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) مع SHA-256.
+1. استدعِ [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) للصفحة 1.
+1. احفظ ملف PDF الموقع باستخدام [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
+
+```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7Detached.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
+
+namespace SecuringAndSigning {
+
+// Port of SecuringAndSigningExamples.signEcdsa.
+void SignEcdsa(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
+
+        auto pkcs = MakeObject<PKCS7Detached>(pfxFile, password, DigestHashAlgorithm::Sha256);
+        signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+        signature->Save(outputFile);
+    }
+}
+
+} // namespace SecuringAndSigning
+```
+
+## التوقيع باستخدام خادم طوابع زمنية
+
+تشغيل هذا المثال يتصل https://freetsa.org/tsr. يتطلب الوصول إلى الشبكة وخدمة توقيت يمكن الوصول إليها؛ فحص توليد الوثائق لا يتواصل مع تلك الخدمة.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) واجهة للمستند.
+1. أنشئ [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) التوقيع باستخدام مسار ملف PFX وكلمة المرور.
+1. عيّن [TimestampSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/timestampsettings/) باستخدام عنوان URL الخاص بالخادم التجريبي وخوارزمية SHA-256.
+1. استدعِ [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) للصفحة 1 مع السبب والاتصال والموقع والمستطيل المحددين.
+1. احفظ ملف PDF الموقع باستخدام [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
+
+```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Signature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TimestampSettings.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
+
+namespace SecuringAndSigningExamples {
+
+void SignWithTimeStampServer(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
+
+        auto pkcs = MakeObject<PKCS7>(pfxFile, password);
+        pkcs->set_TimestampSettings(MakeObject<TimestampSettings>(u"https://freetsa.org/tsr", u"", DigestHashAlgorithm::Sha256));
+        signature->Sign(1, u"Signature Reason", u"Contact", u"Location", true,
+        System::Drawing::Rectangle(100, 100, 200, 100), pkcs);
+        signature->Save(outputFile);
+    }
+}
+
+} // namespace SecuringAndSigning
 ```

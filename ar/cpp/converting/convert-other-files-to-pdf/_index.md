@@ -1,257 +1,319 @@
 ---
-linktitle: تحويل صيغ الملفات الأخرى إلى PDF
+title: تحويل صيغ ملفات أخرى إلى PDF باستخدام C++
+linktitle: تحويل صيغ ملفات أخرى إلى PDF
 type: docs
 weight: 80
 url: /ar/cpp/convert-other-files-to-pdf/
-lastmod: "2021-11-19"
-description: يوضح هذا الموضوع كيف يسمح Aspose.PDF بتحويل صيغ الملفات الأخرى إلى مستند PDF.
+description: حوّل النص، LaTeX، Markdown، PostScript، XPS، وXML باستخدام أوراق أنماط XSL-FO إلى PDF باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: إنشاء ملفات PDF من النص، LaTeX، Markdown، وXPS في C++
+Abstract: تعلم كيفية إنشاء ملفات PDF من نص عادي أو منسق مسبقًا، LaTeX، Markdown، PostScript، XPS، وXML باستخدام Aspose.PDF for C++. تغطي الأمثلة فواصل الصفحات، مجلدات خطوط PostScript المخصصة، وتحويل XML باستخدام ورقة أنماط XSL-FO.
 ---
 
-## تحويل EPUB إلى PDF
+إنشاء مستندات PDF من النصوص، والوسم، وصيغ وصف الصفحات باستخدام Aspose.PDF for C++. استخدم خيارات التحميل الخاصة بكل صيغة لـ LaTeX وMarkdown وPostScript وXPS وXML مع ورقة أنماط XSL-FO، أو أنشئ فقرات PDF من ملفات النص.
 
-يسمح **Aspose.PDF for C++** بسهولة تحويل ملفات EPUB إلى صيغة PDF.
+## تحويل النص العادي إلى PDF
 
-<abbr title="electronic publication">EPUB</abbr> (اختصار لـ electronic publication) هو معيار كتاب إلكتروني مجاني ومفتوح من المنتدى الدولي للنشر الرقمي (IDPF). الملفات تحمل الامتداد .epub. تم تصميم EPUB للمحتوى القابل لإعادة التدفق، مما يعني أن قارئ EPUB يمكنه تحسين النص لجهاز عرض معين.
+قراءة ملف نصي بالكامل ووضع محتوياته في قطعة نصية من PDF.
 
-يدعم EPUB أيضًا المحتوى ذو التخطيط الثابت. تم تصميم التنسيق كتنسيق فردي يمكن للناشرين وبيوت التحويل استخدامه داخليًا، وكذلك للتوزيع والبيع. إنه يحل محل معيار Open eBook. يتم أيضًا اعتماد نسخة EPUB 3 من قبل مجموعة دراسة صناعة الكتاب (BISG)، وهي جمعية تجارية رائدة في مجال الكتب لأفضل الممارسات المعيارية والبحث والمعلومات والفعاليات، لتغليف المحتوى.
-
-خطوات التحويل:
-
-1. قم بإنشاء [فئة سلسلة](https://reference.aspose.com/pdf/cpp/class/system.string) لاسم المسار واسم الملف.
-1. قم بإنشاء مثيل للفئة [خيارات تحميل Epub](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options).
-1. قم بإنشاء مثيل للفئة [المستند](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) مع ذكر اسم الملف المصدر والخيارات.
-1. قم بتحميل الملف [واحفظه](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa).
-
-الشفرة التالية توضح لك كيفية تحويل ملفات EPUB إلى تنسيق PDF باستخدام C++.
+1. اقرئ ملف الإدخال باستخدام System::IO::File::ReadAllText().
+1. أنشئ كائنًا فارغًا من الفئة [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وإضافة صفحة مع [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. أنشئ [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) يحتوي على النص.
+1. أضف الجزء إلى الصفحة [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) مجموعة.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertEPUBtoPDF()
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "EPUB to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("aliceDynamic.epub");
-    String outfilename("epub_test.pdf");
-    auto options = MakeObject<EpubLoadOptions>();
-    try {
-    auto document = MakeObject<Document>(_dataDir + infilename, options);
-    document->Save(_dataDir + outfilename);
-    }
-    catch (System::Exception ex) {
-    std::cerr << ex->get_Message() << std::endl;
-    }
-    std::clog << "EPUB to PDF convert: End" << std::endl;
+void ConvertTextToPDF(String path_infile, String path_outfile)
+{
+	String content = System::IO::File::ReadAllText(path_infile);
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto text = MakeObject<TextFragment>(content);
+	auto paragraphs = page->get_Paragraphs();
+	paragraphs->Add(text);
+	document->Save(path_outfile);
+}
 }
 ```
-{{% alert color="success" %}}
-**حاول تحويل EPUB إلى PDF عبر الإنترنت**
 
-Aspose.PDF لـ C++ يقدم لك تطبيقًا مجانيًا عبر الإنترنت ["EPUB to PDF"](https://products.aspose.app/pdf/conversion/epub-to-pdf)، حيث يمكنك محاولة التحقيق في الوظائف والجودة التي يعمل بها.
+## تحويل النص المُنسق مسبقًا مع فواصل الصفحات
 
-[![تحويل Aspose.PDF EPUB إلى PDF مع تطبيق مجاني](epub.png)](https://products.aspose.app/pdf/conversion/epub-to-pdf)
-{{% /alert %}}
+معالجة ملف نصي سطرًا بسطر باستخدام خط ثابت العرض وعلامات تغذية النموذج الصريحة.
 
-## تحويل النص إلى PDF
+تأكد من توفر Courier New. يُعامل السطر الذي يبدأ بأمر تغذية النموذج كعلامة فاصل صفحات؛ أي نص آخر على ذلك السطر لا يُضاف. عند تلك العلامة، يتوقف المعالجة إذا كان عدد الصفحات بالفعل أكبر من 3.
 
-**Aspose.PDF لـ C++** يدعم ميزة تحويل النص العادي وملف النص المسبق التنسيق إلى تنسيق PDF.
-
-تحويل النص إلى PDF يعني إضافة أجزاء من النص إلى صفحة PDF. أما بالنسبة لملفات النصوص، فنحن نتعامل مع نوعين من النصوص: التنسيق المسبق (على سبيل المثال، 25 سطرًا بـ 80 حرفًا لكل سطر) والنص غير المنسق (النص العادي). اعتمادًا على احتياجاتنا، يمكننا التحكم في هذه الإضافة بأنفسنا أو إسنادها إلى خوارزميات المكتبة.
-
-### تحويل ملف نصي عادي إلى PDF
-
-في حالة الملف النصي العادي، يمكننا استخدام التقنية التالية:
-
-1. إنشاء [فئة سلسلة](https://reference.aspose.com/pdf/cpp/class/system.string) لاسم المسار واسم الملف.
-1. قراءة ملف النص المصدر باستخدام [قارئ النص](https://reference.aspose.com/pdf/cpp/class/system.i_o.text_reader/.)
-1. إنشاء كائن [وثيقة](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. إضافة [صفحة](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) إلى مجموعة الصفحات في الوثيقة.
-1. إنشاء كائن جديد من TextFragment وتمرير كائن TextReader إلى المنشئ الخاص به.
-1. إضافة فقرة نصية جديدة في مجموعة الفقرات وتمرير كائن TextFragment.
-1. تحميل و[حفظ](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) الملف المدخل.
+1. اقرأ ملف الإدخال باستخدام System::IO::File::ReadAllLines().
+1. أنشئ كائنًا فارغًا من الفئة [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) وإضافة صفحة مع [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. اضبط الهوامش اليسرى واليمنى وتكوين خط Courier New بحجم 12 نقطة عبر [PageInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageinfo/).
+1. تكرّر عبر الأسطر وتحقّق من وجود حرف الفورم‑فيد في البداية.
+1. أضف صفحة وإعادة تطبيق التنسيق عند العثور على علامة تغذية النموذج، مع مراعاة حارس عدد الصفحات للمصدر.
+1. للسطر الأخرى، أضف a [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) إلى الصفحة.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertTextToPDF()
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "Text to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample.txt");
-    String outfilename("TextToPDF.pdf");
+void ConvertTextPreformattedToPdf(String path_infile, String path_outfile)
+{
+	// Read the text file as array of string
+	auto lines = System::IO::File::ReadAllLines(path_infile);
 
-    // Read the source text file
-    String content = System::IO::File::ReadAllText(_dataDir + infilename);
+	// Instantiate a Document object by calling its empty constructor
+	auto document = MakeObject<Document>();
 
-    // Instantiate a Document object by calling its empty constructor
-    auto document = MakeObject<Document>();
+	// Add a new page in Pages collection of Document
+	auto page = document->get_Pages()->Add();
 
-    // Add a new page in Pages collection of Document
-    auto page = document->get_Pages()->Add();
+	// Set left and right margins for better presentation
+	page->get_PageInfo()->get_Margin()->set_Left(20);
+	page->get_PageInfo()->get_Margin()->set_Right(10);
+	page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
+	page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
 
-    // Create an instance of TextFragmet and pass the text from reader object to its constructor as argument
-    auto text = MakeObject<TextFragment>(content);
+	for (int index = 0; index < lines->get_Length(); index++)
+	{
+		// check if line contains "form feed" character
+		// see https://en.wikipedia.org/wiki/Page_break
+		auto line = lines->idx_get(index);
+		if (line.StartsWith(u"\x0c"))
+		{
+			if (document->get_Pages()->get_Count() > 3) break;
+			page = document->get_Pages()->Add();
+			// Set left and right margins for better presentation
+			page->get_PageInfo()->get_Margin()->set_Left(20);
+			page->get_PageInfo()->get_Margin()->set_Right(10);
+			page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
+			page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
+		}
+		else
+		{
+			// Create an instance of TextFragment and
+			// pass the line to its constructor as argument
+			auto text = MakeObject<TextFragment>(line);
 
-    // Add a new text paragraph in paragraphs collection and pass the TextFragment object
-    auto paragraphs = page->get_Paragraphs();
-    paragraphs->Add(text);
+			// Add a new text paragraph in paragraphs collection and pass the TextFragment object
+			page->get_Paragraphs()->Add(text);
+		}
+	}
 
-    // Save resultant PDF file
-    document->Save(_dataDir + outfilename);
-    std::clog << "Text to PDF convert: End" << std::endl;
+	// Save resultant PDF file
+	document->Save(path_outfile);
 }
-```
-### تحويل ملف نصي مهيأ مسبقاً إلى PDF
-
-تحويل النص المهيأ مسبقاً يشبه النص العادي ولكن تحتاج إلى اتخاذ بعض الإجراءات الإضافية مثل ضبط الهوامش، نوع الخط وحجمه. من الواضح أن الخط يجب أن يكون ثابت العرض (على سبيل المثال Courier New).
-
-اتبع هذه الخطوات لتحويل النص المهيأ مسبقاً إلى PDF باستخدام C++:
-
-1. إنشاء كائن Document عن طريق استدعاء منشئه الفارغ.
-1. ضبط الهوامش اليسرى واليمنى لتحسين العرض.
-1. إنشاء كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) وإضافة صفحة جديدة في مجموعة Pages.
-1. تحميل و[حفظ](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) ملف الصورة المدخل. 
-
-```CPP
-void ConvertPreFormattedTextToPdf()
-{
-    std::clog << "Performatted Text to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("rfc822.txt");
-    String outfilename("TextToPDF.pdf");
-    // قراءة ملف النص كصفيف من السلاسل
-    auto lines = System::IO::File::ReadAllLines(_dataDir + infilename);
-
-    // إنشاء كائن Document عن طريق استدعاء منشئه الفارغ
-    auto document = MakeObject<Document>();
-
-    // إضافة صفحة جديدة في مجموعة Pages من Document
-    auto page = document->get_Pages()->Add();
-
-    // ضبط الهوامش اليسرى واليمنى لتحسين العرض
-    page->get_PageInfo()->get_Margin()->set_Left(20);
-    page->get_PageInfo()->get_Margin()->set_Right(10);
-    page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
-    page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
-
-    for (int index = 0; index < lines->get_Length(); index++)
-    {
-        // التحقق مما إذا كانت السطر يحتوي على حرف "تغذية الصفحة"
-        // انظر https://en.wikipedia.org/wiki/Page_break
-        auto line = lines->idx_get(index);
-        if (line.StartsWith(u"\x0c"))
-        {
-        if (document->get_Pages()->get_Count() > 3) break;
-        page = document->get_Pages()->Add();
-        // ضبط الهوامش اليسرى واليمنى لتحسين العرض
-        page->get_PageInfo()->get_Margin()->set_Left(20);
-        page->get_PageInfo()->get_Margin()->set_Right(10);
-        page->get_PageInfo()->get_DefaultTextState()->set_Font(FontRepository::FindFont(u"Courier New"));
-        page->get_PageInfo()->get_DefaultTextState()->set_FontSize(12);
-        }
-        else
-        {
-        // إنشاء مثيل لـ TextFragment و
-        // تمرير السطر إلى منشئه كوسيطة
-        auto text = MakeObject<TextFragment>(line);
-
-        // إضافة فقرة نصية جديدة في مجموعة الفقرات وتمرير كائن TextFragment
-        page->get_Paragraphs()->Add(text);
-        }
-    }
-
-    // حفظ ملف PDF الناتج
-    document->Save(_dataDir + outfilename);
-    std::clog << "Performatted Text to PDF convert: End" << std::endl;
 }
 ```
 
+## تحويل LaTeX إلى PDF
 
-{{% alert color="success" %}}
-**جرب تحويل النص إلى PDF عبر الإنترنت**
+حمّل مصدر LaTeX مع خيارات مخصصة للتنسيق واحفظه كملف PDF.
 
-تقدم Aspose.PDF for C++ تطبيقًا مجانيًا عبر الإنترنت ["Text to PDF"](https://products.aspose.app/pdf/conversion/txt-to-pdf)، حيث يمكنك محاولة التحقق من الوظائف والجودة التي يعمل بها.
+1. أنشئ [TeXLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/texloadoptions/).
+1. أنشئ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) مع مسار ملف الإدخال وخيارات التحميل.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-[![تحويل Aspose.PDF النص إلى PDF مع التطبيق المجاني](text_to_pdf.png)](https://products.aspose.app/pdf/conversion/txt-to-pdf)
-{{% /alert %}}
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/TeXLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+	void ConvertLaTeXtoPDF(String path_infile, String path_outfile)
+	{
+		auto options = MakeObject<TeXLoadOptions>();
+		auto document = MakeObject<Document>(path_infile, options);
+		document->Save(path_outfile);
+	}
+}
+```
+
+## تحويل Markdown إلى PDF
+
+حمّل مصدر Markdown مع خيارات خاصة بالتنسيق واحفظه كـ PDF.
+
+1. أنشئ [MdLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/mdloadoptions/).
+1. أنشئ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) مع مسار ملف الإدخال وخيارات التحميل.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/MdLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ConvertMarkdownToPDF(String path_infile, String path_outfile)
+{
+    auto options = MakeObject<MdLoadOptions>();
+    auto document = MakeObject<Document>(path_infile, options);
+    document->Save(path_outfile);
+}
+```
+
+## تحويل PostScript إلى PDF
+
+حمّل مصدر PostScript مع خيارات خاصة بالتنسيق واحفظه كملف PDF.
+
+1. أنشئ [PsLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/psloadoptions/).
+1. أنشئ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) مع مسار ملف الإدخال وخيارات التحميل.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PsLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+void ConvertPostscriptToPDF(String path_infile, String path_outfile)
+{
+	auto options = MakeObject<PsLoadOptions>();
+	auto document = MakeObject<Document>(path_infile, options);
+	document->Save(path_outfile);
+}
+}
+```
+
+## تحويل PostScript باستخدام مجلدات خطوط مخصصة
+
+قدّم مجلدات بحث الخطوط عند تحميل ملف PostScript.
+
+استبدل مسارات مجلد Windows النموذجية بأدلة متوفرة على نظامك. يحتفظ اسم ملف المصدر والدالة بالخطأ الإملائي “avdanced” من المثال المرفق.
+
+1. أنشئ [PsLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/psloadoptions/).
+1. أنشئ مصفوفة تحتوي على مسارات مجلد الخطوط.
+1. اضبط المصفوفة إلى FontsFolders.
+1. أنشئ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) من مسار الإدخال والخيارات.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PsLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+void ConvertPostscriptToPDFAvdanced(String path_infile, String path_outfile)
+{
+	auto options = MakeObject<PsLoadOptions>();
+	auto folders = MakeArray<String>({ String(u"E:\\Samples\\Conversion\\Fonts"), String(u"C:\\tmp\\") });
+
+	options->set_FontsFolders(folders);
+
+	auto document = MakeObject<Document>(path_infile, options);
+	document->Save(path_outfile);
+}
+}
+```
 
 ## تحويل XPS إلى PDF
 
-**Aspose.PDF for C++** يدعم ميزة تحويل ملفات <abbr title="XML Paper Specification">XPS</abbr> إلى تنسيق PDF. تحقق من هذه المقالة لحل مهامك.
+تحميل مصدر XPS مع خيارات خاصة بالتنسيق وحفظه كـ PDF.
 
-نوع ملف XPS يرتبط أساسًا بمواصفات الورق XML من قبل شركة مايكروسوفت. مواصفات الورق XML (XPS)، كانت تعرف سابقًا بالاسم الرمزي Metro وتشمل مفهوم التسويق لمسار الطباعة من الجيل التالي (NGPP)، وهي مبادرة مايكروسوفت لدمج إنشاء المستندات وعرضها في نظام التشغيل Windows.
-
-{{% alert color="primary" %}}
-
-تنسيق الملف هو في الأساس ملف XML مضغوط يستخدم في المقام الأول للتوزيع والتخزين.
-``` من الصعب جدًا تحريره ويتم تنفيذه في الغالب بواسطة Microsoft.
-
-{{% /alert %}}
-
-من أجل تحويل XPS إلى PDF باستخدام Aspose.PDF لـ C++، قمنا بتقديم فئة تسمى [XpsLoadOption](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options) والتي تُستخدم لتهيئة كائن [LoadOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options). لاحقًا، يتم تمرير هذا الكائن كوسيط أثناء تهيئة كائن Document ويساعد محرك عرض PDF في تحديد تنسيق إدخال المستند المصدر.
-
-يوضح مقطع الشفرة التالي عملية تحويل ملف XPS إلى تنسيق PDF باستخدام C++.
+1. أنشئ [XpsLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/xpsloadoptions/).
+1. أنشئ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) مع مسار ملف الإدخال وخيارات التحميل.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertXPStoPDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/XpsLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "XPS to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample.oxps");
-    String outfilename("XPStoPDF.pdf");
-    auto options = MakeObject<XpsLoadOptions>();
-    try {
-        auto document = MakeObject<Document>(_dataDir + infilename, options);
-        document->Save(_dataDir + outfilename);
-    }
-    catch (System::Exception ex) {
-        std::cerr << ex->get_Message() << std::endl;
-    };
-    std::clog << "XPS to PDF convert: Finish" << std::endl;
-}
-```
-{{% alert color="success" %}}
-**حاول تحويل تنسيق XPS إلى PDF عبر الإنترنت**
-
-يقدم لك Aspose.PDF for C++ تطبيقًا مجانيًا عبر الإنترنت ["XPS to PDF"](https://products.aspose.app/pdf/conversion/xps-to-pdf/)، حيث يمكنك محاولة استكشاف الوظائف والجودة التي يعمل بها.
-
-[![Aspose.PDF Convertion XPS to PDF with Free App](xps_to_pdf.png)](https://products.aspose.app/pdf/conversion/xps-to-pdf/)
-{{% /alert %}}
-
-## تحويل XML إلى PDF
-
-يستخدم تنسيق XML لتخزين البيانات المنظمة. هناك عدة طرق لتحويل <abbr title="Extensible Markup Language">XML</abbr> إلى PDF في Aspose.PDF.
-
-## تحويل XSL-FO إلى PDF
-
-1. إنشاء [فئة سلسلة](https://reference.aspose.com/pdf/cpp/class/system.string) لاسم المسار واسم الملف.
-1. إنشاء [كائن XslFoLoadOption](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.load_options).
-1. تعيين استراتيجية معالجة الأخطاء.
-1. إنشاء [كائن وثيقة](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document). [احفظ](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) ملف الصورة المدخلة.
-
-```cpp
-void Convert_XSLFO_to_PDF()
-{
-    std::clog << "XSL-FO to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilenameXSL("c:\\samples\\employees.xslt");
-    String infilenameXML("c:\\samples\\employees.xml");
-
-     String outfilename("XMLFOtoPDF.pdf");
-    // Instantiate XslFoLoadOption object
-    auto options = new XslFoLoadOptions(infilenameXSL);
-    // Set error handling strategy
-    options->ParsingErrorsHandlingType = XslFoLoadOptions::ParsingErrorsHandlingTypes::ThrowExceptionImmediately;
-    // Create Document object
-    auto document = MakeObject<Document>(infilenameXML, options);
-    document->Save(_dataDir + outfilename);
+	void ConvertXPStoPDF(String path_infile, String path_outfile)
+	{
+		auto options = MakeObject<XpsLoadOptions>();
+		auto document = MakeObject<Document>(path_infile, options);
+		document->Save(path_outfile);
+	}
 }
 ```
 
-{{% alert color="success" %}}
-**حاول تحويل XML إلى PDF عبر الإنترنت**
+## تحويل XML باستخدام ورقة الأنماط XSL-FO {#convert-xml-with-an-xsl-fo-stylesheet}
 
-Aspose.PDF for C++ يقدم لك تطبيقًا مجانيًا عبر الإنترنت ["XML إلى PDF"](https://products.aspose.app/pdf/conversion/xml-to-pdf)، حيث يمكنك محاولة استكشاف الوظيفة والجودة التي يعمل بها.
+تحميل XML مع ورقة أنماط XSLT مرافقة عبر XslFoLoadOptions.
 
-[![Aspose.PDF تحويل XML إلى PDF باستخدام التطبيق المجاني](xml_to_pdf.png)](https://products.aspose.app/pdf/conversion/xml-to-pdf)
-{{% /alert %}}
+زوِّد كلاً من ملف XML وملف XSLT المقابل. استبدال المسار يتوقع .xml بأحرف صغيرة؛ تم تكوين أخطاء التحليل لرفع استثناء على الفور.
+
+1. استخرج مسار ورقة الأنماط عن طريق استبدال .xml في مسار الإدخال بـ .xslt.
+1. أنشئ [XslFoLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/xslfoloadoptions/) مع مسار ورقة الأنماط.
+1. اضبط ParsingErrorsHandlingType إلى ThrowExceptionImmediately.
+1. أنشئ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) من مسار XML والخيارات.
+1. احفظ ملف الإخراج باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/XslFoLoadOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
+{
+	void ConvertXSLFO_to_PDF(String path_infile, String path_outfile)
+	{
+		String infilenameXSL = path_infile.Replace(u".xml", u".xslt");
+		// Instantiate XslFoLoadOption object
+		auto options = MakeObject<XslFoLoadOptions>(infilenameXSL);
+
+		// Set error handling strategy
+		options->ParsingErrorsHandlingType = XslFoLoadOptions::ParsingErrorsHandlingTypes::ThrowExceptionImmediately;
+		// Create Document object
+		auto document = MakeObject<Document>(path_infile, options);
+		document->Save(path_outfile);
+	}
+}
 ```

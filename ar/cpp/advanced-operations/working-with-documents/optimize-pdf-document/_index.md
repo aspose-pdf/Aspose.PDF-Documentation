@@ -1,522 +1,464 @@
 ---
-title: تحسين PDF باستخدام C++
-linktitle: تحسين PDF
+title: تحسين مستندات PDF في C++
+linktitle: تحسين مستندات PDF
 type: docs
-weight: 30
+weight: 50
 url: /ar/cpp/optimize-pdf/
-description: تحسين ملف PDF، تقليص جميع الصور، تقليل حجم PDF، إزالة تضمين الخطوط، تمكين إعادة استخدام محتوى الصفحة، إزالة أو تسطيح التعليقات التوضيحية باستخدام C++.
-lastmod: "2021-11-11"
+description: تحسين موارد PDF، ضغط الصور، إزالة البيانات غير المستخدمة، تسوية المحتوى التفاعلي، وتحويل الصفحات إلى تدرج رمادي باستخدام Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: ضغط صور PDF وإزالة الموارد غير المستخدمة في C++
+Abstract: تعلم كيفية تحسين موارد PDF، وضغط الصور، وإزالة البيانات غير المستخدمة أو المكررة باستخدام Aspose.PDF for C++. تُظهر أمثلة إضافية تسوية المحتوى التفاعلي وتحويل الصفحات إلى تدرج رمادي؛ نتائج حجم الملف تعتمد على ملف PDF المدخل.
 ---
 
-أولاً وقبل كل شيء، أي تحسين تقوم به لملفات PDF هو من أجل المستخدم. في ملفات PDF، يتمثل تحسين المستخدم بشكل كبير في تقليل حجم ملفات PDF الخاصة بك من أجل زيادة سرعة تحميلها. هذه هي المهمة الأكثر شيوعًا.
-يمكننا استخدام عدة تقنيات لتحسين PDF، ولكن الأهم:
+تحسين موارد PDF، ضغط الصور، إزالة البيانات غير المستخدمة، تسوية المحتوى التفاعلي، وتحويل الصفحات إلى تدرج رمادي باستخدام Aspose.PDF for C++.
 
-- تحسين محتوى الصفحة للتصفح عبر الإنترنت
-- تقليص أو ضغط جميع الصور
-- تمكين إعادة استخدام محتوى الصفحة
-- دمج التدفقات المكررة
-- إزالة تضمين الخطوط
-- إزالة الكائنات غير المستخدمة
-- إزالة أو تسطيح حقول النماذج
-- إزالة أو تسطيح التعليقات التوضيحية
+## الإبلاغ عن أحجام ملفات الإدخال والإخراج
 
-## تحسين مستند PDF للويب
+الأمثلة التي تقارن أحجام الملفات تحدد `PrintOptimizationFileSizes` في مقاطعهم البرمجية. يوفر مستودع العينة أيضًا المساعد المستقل التالي. تعتمد نتائج التحسين على ملف PDF؛ قد يكون ملف الإخراج بنفس الحجم أو أكبر.
 
-عندما تواجه مهمة تحسين محتوى مستند PDF الخاص بك للحصول على ترتيب أفضل في محركات البحث، فإن Aspose.PDF for C++ لديه الحل.
-
-1. افتح مستند الإدخال في كائن [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. استخدم طريقة [Optimize](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a04d95824c334f5e543c13f69a19d9cda).
-1. احفظ المستند المحسّن باستخدام طريقة Save.
-
-يعرض مقطع الشيفرة التالي كيفية تحسين مستند PDF للويب.
+1. اقرأ حجم ملف الإدخال قبل تعديل ملف PDF.
+1. اقرأ حجم ملف الإخراج المحفوظ.
+1. اطبع كلا الحجمين للمقارنة.
 
 ```cpp
+#pragma once
+
+#include <cstdint>
+#include <system/console.h>
+#include <system/io/file_info.h>
+#include <system/string.h>
+
+inline void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
+
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
+```
+
+## تحسين للعرض على الويب
+
+تحسين الويب يختلف عن تقليل الموارد ولا يضمن ملفًا أصغر.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استدعِ [Optimize()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimize/) لتنظيم ملف PDF للوصول عبر الويب.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج باستخدام PrintOptimizationFileSizes().
+
+مثال المصدر: `optimize-document-01.cpp`.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Text;
-// تحسين مستند PDF للويب
-void OptimizeForWeb() {
-    // سلسلة لمسار الاسم
-    String _dataDir("C:\\Samples\\");
 
-    // سلسلة لاسم ملف الإدخال
-    String outfilename("OptimizeDocument_out.pdf");
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // فتح المستند
-    auto document = MakeObject<Document>();
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
 
-    // قم بتنفيذ بعض العمليات (إضافة صفحات، صور، إلخ)
-    // ...
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
 
-    // تحسين للويب
+
+void OptimizePdf(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
     document->Optimize();
-
-    // حفظ المستند الناتج
-    document->Save(_dataDir + outfilename);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-## تقليل حجم PDF
+## تحسين الموارد باستخدام الإعدادات الافتراضية
 
-تسمح لك طريقة [OptimizeResources()](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#aea33aac69a42423efb82bcdb359f2ec6) بتقليل حجم المستند عن طريق إزالة المعلومات غير الضرورية. بشكل افتراضي، تعمل هذه الطريقة كما يلي:
-
-- تتم إزالة الموارد غير المستخدمة في صفحات المستند
-- يتم دمج الموارد المتساوية في كائن واحد
-- يتم حذف الكائنات غير المستخدمة
-
-المقتطف أدناه هو مثال. لاحظ، مع ذلك، أن هذه الطريقة لا يمكن أن تضمن تقليص المستند.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. استدعِ [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) باستخدام الإعدادات الافتراضية الخاصة به.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج.
 
 ```cpp
-void ReduceSizePDF() {
+#include <Aspose.PDF.Cpp/Document.h>
 
-    // String for path name
-    String _dataDir("C:\\Samples\\");
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // String for input file name
-    String outfilename("ShrinkDocument_out.pdf");
 
-    // Open document
-    auto document = MakeObject<Document>();
-    // Make some operations (add pages, images, etc) 
-    // ...
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Optimize PDF document. Note, though, that this method cannot guarantee document shrinking 
+inline void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
+
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
+
+void ReduceSizePdf(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
     document->OptimizeResources();
-
-    // Save output document
-    document->Save(_dataDir + outfilename);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-## إدارة استراتيجية التحسين
+## ضغط الصور
 
-يمكننا أيضًا تخصيص استراتيجية التحسين. حاليًا، تستخدم طريقة [OptimizeResources()](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#aea33aac69a42423efb82bcdb359f2ec6) خمس تقنيات. يمكن تطبيق هذه التقنيات باستخدام طريقة OptimizeResources() مع معلمة [OptimizationOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document.optimization_options/).
+يمكن لضغط الصورة أن يقلل من الجودة البصرية. راجع الناتج قبل اختيار إعداد الجودة.
 
-### تقليص أو ضغط جميع الصور
-
-لتحسين الصور في مستند PDF الخاص بك، سنستخدم [Aspose.Pdf.Optimization](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf.optimization). لحل مشكلة تحسين الصور، لدينا الخيارات التالية: تقليل جودة الصورة و/أو تغيير دقتها. في أي حال، يجب تطبيق [ImageCompressionOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.optimization.image_compression_options/). في المثال التالي، نقوم بتصغير الصور عن طريق تقليل [ImageQuality](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.optimization.image_compression_options#a92ee855b042a6b310984b4966ea7154e) إلى 50.
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/).
+1. مكّن CompressImages وتعيين ImageQuality إلى 50 عبر [ImageCompressionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/imagecompressionoptions/).
+1. استدعِ [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) مع الخيارات.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج.
 
 ```cpp
-void CompressImage() {
-    // سلسلة لمسار الاسم
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Optimization/OptimizationOptions.h>
+#include <Aspose.PDF.Cpp/Optimization/ImageCompressionOptions.h>
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // سلسلة لاسم الملف المدخل
-    String infilename("ShrinkDocument.pdf");
-    String outfilename("ShrinkDocument_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // فتح الوثيقة
-    auto document = MakeObject<Document>(_dataDir + infilename);
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
 
-    // تهيئة خيارات التحسين
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
-
-    // تعيين خيار ضغط الصور
-    optimizationOptions->get_ImageCompressionOptions()->set_CompressImages(true);
-    // تعيين خيار جودة الصورة
-    optimizationOptions->get_ImageCompressionOptions()->set_ImageQuality(50);
-
-    // تحسين وثيقة PDF باستخدام خيارات التحسين
-    document->OptimizeResources(optimizationOptions); 
-    // حفظ الوثيقة المحدثة
-    document->Save(_dataDir + outfilename);
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
 }
-```
-لضبط الصورة عند دقة أقل، قم بتعيين [ResizeImages](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.optimization.image_compression_options#a0e5aad7e140ee380c09ebbb8a5238ff6) إلى true و [MaxResolution](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.optimization.image_compression_options#a05a4d1ace23ef074b3dc203cb213755e) إلى القيمة المقابلة.
 
-```cpp
-void ResizeImagesWithLowerResolution() {
-    // سلسلة لاسم المسار
-    String _dataDir("C:\\Samples\\");
-
-    // سلسلة لاسم الملف المدخل
-    String infilename("ResizeImage.pdf");
-    String outfilename("ResizeImages_out.pdf");
-
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // تهيئة خيارات التحسين
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
-
-    // تعيين خيار ضغط الصور
-    optimizationOptions->get_ImageCompressionOptions()->set_CompressImages(true);
-    // تعيين خيار جودة الصورة
-    optimizationOptions->get_ImageCompressionOptions()->set_ImageQuality(75);
-
-    // تعيين خيار تغيير حجم الصور
-    optimizationOptions->get_ImageCompressionOptions()->set_ResizeImages(true);
-    // تعيين خيار الدقة القصوى
-    optimizationOptions->get_ImageCompressionOptions()->set_MaxResolution(300);
-
-    // تحسين مستند PDF باستخدام خيارات التحسين
-    document->OptimizeResources(optimizationOptions);
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outfilename);
+void ShrinkingOrCompressingAllImages(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<Optimization::OptimizationOptions>();
+    options->get_ImageCompressionOptions()->set_CompressImages(true);
+    options->get_ImageCompressionOptions()->set_ImageQuality(50);
+    document->OptimizeResources(options);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-Aspose.PDF for C++ يمنحك أيضًا التحكم في إعدادات وقت التشغيل. اليوم، يمكننا استخدام خوارزميتين - القياسية والسريعة. للتحكم في وقت التنفيذ يجب علينا تعيين خاصية [Version](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.optimization.image_compression_options#aa2f1d93725ce56f8fabe692152bbf3a4).
+## إزالة الكائنات غير المستخدمة
 
-المقطع التالي يوضح خوارزمية السريعة:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) وتمكين RemoveUnusedObjects.
+1. استدعِ [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) مع الخيارات.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج.
 
 ```cpp
-void ResizeImagesWithLowerResolutionFast() {
-    auto time = System::DateTime::get_Now().get_Ticks();
-    // سلسلة لأسم المسار
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Optimization/OptimizationOptions.h>
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // سلسلة لأسم الملف المدخل
-    String infilename("ResizeImage.pdf");
-    String outfilename("ResizeImages_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + infilename);
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
 
-    // تهيئة خيارات التحسين
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
 
-    // تعيين خيار CompressImages
-    optimizationOptions->get_ImageCompressionOptions()->set_CompressImages(true);
-    // تعيين خيار ImageQuality
-    optimizationOptions->get_ImageCompressionOptions()->set_ImageQuality(75);
-
-    // تعيين خيار ResizeImage
-    optimizationOptions->get_ImageCompressionOptions()->set_ResizeImages(true);
-    // تعيين إصدار ضغط الصورة إلى السريع
-    optimizationOptions->get_ImageCompressionOptions()->set_Version (Aspose::Pdf::Optimization::ImageCompressionVersion::Fast);
-
-    // تحسين مستند PDF باستخدام خيارات التحسين
-    document->OptimizeResources(optimizationOptions);
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outfilename);
-    std::cout << "Ticks: " << System::DateTime::get_Now().get_Ticks() - time << std::endl;
+void RemovingUnusedObjects(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<Optimization::OptimizationOptions>();
+    options->set_RemoveUnusedObjects(true);
+    document->OptimizeResources(options);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-### إزالة الكائنات غير المستخدمة
+## إزالة التدفقات غير المستخدمة
 
-في بعض الأحيان قد تحتاج إلى إزالة بعض الكائنات غير المستخدمة من مستند PDF الخاص بك والتي لم يتم الإشارة إليها في الصفحات. قد يحدث هذا، على سبيل المثال، عندما تتم إزالة صفحة من شجرة صفحات المستند ولكن لم تتم إزالة كائن الصفحة نفسه. إزالة هذه الكائنات لا يجعل المستند غير صالح بل يجعله أصغر حجمًا. تحقق من الشيفرة التالية:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) وتمكين RemoveUnusedStreams.
+1. استدعِ [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) مع الخيارات.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج.
 
 ```cpp
-void RemovingUnusedObject() { 
-    // String for path name
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Optimization/OptimizationOptions.h>
 
-    // String for input file name
-    String infilename("ShrinkDocument.pdf");
-    String outfilename("ShrinkDocument_out.pdf");
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Initialize OptimizationOptions
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
 
-    // Set RemoveUsedObject option
-    optimizationOptions->set_RemoveUnusedObjects(true);
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
 
-    // Optimize PDF document using OptimizationOptions
-    document->OptimizeResources(optimizationOptions);
-
-    // Save updated document
-    document->Save(_dataDir + outfilename); 
+void RemovingUnusedStreams(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<Optimization::OptimizationOptions>();
+    options->set_RemoveUnusedStreams(true);
+    document->OptimizeResources(options);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-### إزالة التدفقات غير المستخدمة
+## ربط التدفقات المتكررة
 
-في بعض الأحيان يحتوي المستند على تدفقات موارد غير مستخدمة. هذه التدفقات ليست "كائنات غير مستخدمة" لأنها مشار إليها من قاموس موارد الصفحة. وبالتالي، لا تتم إزالتها باستخدام طريقة "إزالة الكائنات غير المستخدمة". ولكن هذه التدفقات لا تُستخدم أبدًا مع محتويات الصفحة. قد يحدث هذا في حالات عندما يتم إزالة صورة من الصفحة ولكن ليس من موارد الصفحة. أيضًا، تحدث هذه الحالة غالبًا عندما يتم استخراج الصفحات من المستند وصفحات المستند تحتوي على موارد "مشتركة"، أي نفس كائن الموارد. يتم تحليل محتويات الصفحة من أجل تحديد ما إذا كان تدفق الموارد مستخدمًا أم لا. يتم إزالة التدفقات غير المستخدمة. في بعض الأحيان يقلل ذلك من حجم المستند. يشبه استخدام هذه التقنية الخطوة السابقة:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) وتمكين LinkDuplicateStreams.
+1. استدعِ [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) مع الخيارات.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج.
 
 ```cpp
-void RemovingUnusedStreams() { 
-    // String for path name
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Optimization/OptimizationOptions.h>
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // String for input file name
-    String infilename("ShrinkDocument.pdf");
-    String outfilename("ShrinkDocument_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Open document
-    auto document = MakeObject<Document>();
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
 
-    // Initialize OptimizationOptions
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
 
-    // Set RemoveUsedStreams option
-    optimizationOptions->set_RemoveUnusedStreams(true);
-
-    // Optimize PDF document using OptimizationOptions
-    document->OptimizeResources(optimizationOptions);
-
-    // Save updated document
-    document->Save(_dataDir + outfilename); 
+void LinkingDuplicateStreams(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<Optimization::OptimizationOptions>();
+    options->set_LinkDuplicateStreams(true);
+    document->OptimizeResources(options);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-### ربط تدفقات مكررة
+## إلغاء تضمين الخطوط
 
-يمكن أن تحتوي بعض المستندات على عدة تدفقات موارد مكررة (مثل الصور، على سبيل المثال). قد يحدث هذا، على سبيل المثال، عندما يتم دمج مستند مع نفسه. يحتوي المستند الناتج على نسختين مستقلتين من نفس تدفق الموارد. نقوم بتحليل جميع تدفقات الموارد ومقارنتها. إذا كانت التدفقات مكررة، يتم دمجها، أي يتم الاحتفاظ بنسخة واحدة فقط. يتم تغيير المراجع بشكل مناسب، ويتم إزالة نسخ الكائن. في بعض الحالات، يساعد ذلك في تقليل حجم المستند.
+إزالة الخطوط المدمجة تجعل عملية العرض تعتمد على الخطوط المتوفرة للمشاهد وقد تؤثر على المظهر.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) وتمكين UnembedFonts.
+1. استدعِ [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) مع الخيارات.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج.
 
 ```cpp
-void LinkingDuplicateStreams() { 
-    // سلسلة لاسم المسار
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Optimization/OptimizationOptions.h>
 
-    // سلسلة لاسم الملف المدخل
-    String infilename("ShrinkDocument.pdf");
-    String outfilename("ShrinkDocument_out.pdf");
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // تهيئة خيارات التحسين
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
 
-    // ضبط خيار LinkDuplicateStreams
-    optimizationOptions->set_LinkDuplcateStreams(true);
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
 
-    // تحسين مستند PDF باستخدام خيارات التحسين
-    document->OptimizeResources(optimizationOptions);
-
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outfilename); 
+void UnembedFonts(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<Optimization::OptimizationOptions>();
+    options->set_UnembedFonts(true);
+    document->OptimizeResources(options);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-بالإضافة إلى ذلك، يمكننا استخدام إعدادات [AllowReusePageContent](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.optimization.optimization_options#aedaab36eaf8ed5059a2b1e11275bf6d8). إذا تم تعيين هذه الخاصية إلى true، سيتم إعادة استخدام محتوى الصفحة عند تحسين المستند للصفحات المتطابقة.
+## تسطيح التعليقات التوضيحية
+
+تأخذ التكرار العكسي في الاعتبار إزالة التعليقات التوضيحية أثناء التسطيح.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مرّ على كل [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. تصفح التعليقات التوضيحية بترتيب عكسي واستدعِ [Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) على كل واحد.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AllowReusePageContent() { 
-    // سلسلة لأسم المسار
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
 
-    // سلسلة لأسم الملف المدخل
-    String infilename("ShrinkDocument.pdf");
-    String outfilename("ShrinkDocument_out.pdf");
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // تهيئة خيارات التحسين
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
 
-    // تعيين خيار AllowReusePageContent
-    optimizationOptions->set_AllowReusePageContent(true);
-
-    // تحسين مستند PDF باستخدام خيارات التحسين
-    document->OptimizeResources(optimizationOptions);
-
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outfilename); 
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
 }
-```
 
-
-### إزالة تضمين الخطوط
-
-عند إنشاء نسخة PDF من ملف التصميم الشخصي الخاص بك، يتم إضافة نسخة من جميع الخطوط الضرورية إلى ملف PDF نفسه. هذا هو التضمين. بغض النظر عن مكان فتح هذا الـ PDF، سواء كان على جهاز الكمبيوتر الخاص بك، أو على جهاز كمبيوتر صديقك، أو على جهاز الكمبيوتر لمزود الطباعة الخاص بك، ستكون جميع الخطوط الصحيحة موجودة وستظهر بشكل صحيح.
-
-ولكن، إذا كان المستند يستخدم الخطوط المضمنة، فهذا يعني أن جميع بيانات الخطوط يتم تخزينها في المستند. الميزة هي أن المستند يمكن عرضه بغض النظر عما إذا كان الخط مثبتًا على جهاز المستخدم أم لا. ولكن تضمين الخطوط يجعل المستند أكبر. طريقة إزالة التضمين للخطوط تزيل جميع الخطوط المضمنة. وبالتالي، يقل حجم المستند ولكن قد يصبح المستند نفسه غير قابل للقراءة إذا لم يتم تثبيت الخط الصحيح.
-```
-```cpp
-void UnembedFonts() {
-    // String for path name
-    String _dataDir("C:\\Samples\\");
-
-    // String for input file name
-    String infilename("ShrinkDocument.pdf");
-    String outfilename("ShrinkDocument_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir+infilename);
-
-    // Initialize OptimizationOptions
-    auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
-
-    // Set AllowReusePageContent option
-    optimizationOptions->set_UnembedFonts(true);
-
-    // Optimize PDF document using OptimizationOptions
-    document->OptimizeResources(optimizationOptions);
-
-    // Save updated document
-    document->Save(_dataDir + outfilename);
-}
-```
-
-The optimization resources apply these methods to the document. If any of these methods are applied, the document size will most probably decrease. If none of these methods is applied, the document size will not change which is obvious.
-
-## طرق إضافية لتقليل حجم مستند PDF
-
-### إزالة أو تسطيح التعليقات التوضيحية
-
-وجود التعليقات التوضيحية في مستند PDF يزيد من حجمه بشكل طبيعي. يمكن حذف التعليقات التوضيحية عندما لا تكون ضرورية. عندما تكون مطلوبة ولكن لا تحتاج إلى تحرير إضافي، يمكن تسطيحها. كلتا هاتين التقنيتين ستقللان من حجم الملف.
-
-```cpp
-void FlatteningAnnotation() {
-    // سلسلة لاسم المسار
-    String _dataDir("C:\\Samples\\");
-
-    // سلسلة لاسم الملف المدخل
-    String infilename("OptimizeDocument.pdf");
-    // سلسلة لاسم الملف الناتج
-    String outfilename("OptimizeDocument_out.pdf");
-
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // تسطيح التعليقات التوضيحية
-    for(auto page : document->get_Pages())
-    {
-        for(auto annotation : page->get_Annotations())
-        {
-        annotation->Flatten();
+void FlattenAnnotations(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (auto page : document->get_Pages()) {
+        auto annotations = page->get_Annotations();
+        // Flatten removes annotations, so visit the collection in reverse.
+        for (int index = annotations->get_Count(); index >= 1; --index) {
+            annotations->idx_get(index)->Flatten();
         }
     }
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outfilename);
+    document->Save(outputFile);
 }
 ```
 
-### إزالة حقول النماذج
+## تسوية حقول النموذج
 
-سيؤدي إزالة النماذج من ملف PDF الخاص بك أيضًا إلى تحسين المستند.
-إذا كان مستند PDF يحتوي على AcroForms، يمكننا محاولة تقليل حجم الملف عن طريق تسطيح حقول النماذج.
+لم تعد الحقول المسطحة توفر إدخال نماذج تفاعلية.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. احصل على نموذج المستند والتقط لقطة لحقوله.
+1. استدعِ [Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/field/) على كل حقل في اللقطة.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. اطبع أحجام الإدخال والإخراج.
 
 ```cpp
-void FlatteningFormFields() {
-    // سلسلة لاسم المسار
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <system/array.h>
 
-    // سلسلة لاسم الملف المدخل
-    String infilename("OptimizeFormField.pdf");
-    // سلسلة لاسم الملف الناتج
-    String outfilename("OptimizeFormField_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // فتح المستند
-    auto document = MakeObject<Document>(_dataDir + infilename);
+#include <system/io/file_info.h>
+#include <system/console.h>
 
-    // تسطيح حقول النماذج
-    // تسطيح النماذج
-    if (document->get_Form()->get_Fields()->get_Count() > 0)
-    {
-        for(auto item : document->get_Form()->get_Fields())
-        {
-            item->Flatten();
+inline static void PrintOptimizationFileSizes(int64_t originalSize, System::String outputFile)
+{
+
+    auto output = System::MakeObject<System::IO::FileInfo>(outputFile);
+    System::Console::WriteLine(
+        u"Original file size: {0}. Reduced file size: {1}",
+        originalSize, output->get_Length());
+}
+
+void FlattenForms(String inputFile, String outputFile)
+{
+    const auto originalSize = System::MakeObject<System::IO::FileInfo>(inputFile)->get_Length();
+    auto document = MakeObject<Document>(inputFile);
+    auto form = document->get_Form();
+    if (form != nullptr) {
+        // Snapshot the fields before Flatten changes the form collection.
+        auto fields = form->get_Fields();
+        for (auto& field : fields) {
+            field->Flatten();
         }
     }
-    // حفظ المستند المحدث
-    document->Save(_dataDir + outfilename);
+    document->Save(outputFile);
+    PrintOptimizationFileSizes(originalSize, outputFile);
 }
 ```
 
-### تحويل ملف PDF من فضاء الألوان RGB إلى التدرج الرمادي
+## تحويل الصفحات إلى تدرج الرمادي
 
-يتألف ملف PDF من نص، صورة، مرفق، تعليقات توضيحية، رسوم بيانية، وغيرها من الكائنات. قد تصادف متطلبًا لتحويل ملف PDF من مساحة ألوان RGB إلى التدرج الرمادي ليكون أسرع أثناء طباعة تلك الملفات. أيضًا، عند تحويل الملف إلى التدرج الرمادي، يتم تقليل حجم المستند، ولكنه يمكن أن يؤدي أيضًا إلى انخفاض في جودة المستند. هذه الميزة مدعومة حاليًا بواسطة ميزة Pre-Flight في Adobe Acrobat، ولكن عند الحديث عن أتمتة Office، فإن Aspose.PDF هو الحل النهائي لتوفير مثل هذه المزايا لتلاعب المستندات. لتحقيق هذا المتطلب، يمكن استخدام الكود التالي.
+تحويل إلى تدرج الرمادي يغيّر ألوان الصفحات؛ تقليل حجم الملف يعتمد على الإدخال.
+
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. مرّ على كل [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) واستدعي [MakeGrayscale()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertPDFfromColorspaceToGrayscale() {
-    // String for path name
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // String for input file name
-    String infilename("OptimizeDocument.pdf");
-    // String for output file name
-    String outfilename("Test-gray_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    auto strategy = MakeObject<Aspose::Pdf::RgbToDeviceGrayConversionStrategy>();
-    for (int idxPage = 1; idxPage <= document->get_Pages()->get_Count(); idxPage++)
-    {
-        // Get instance of particular page inside PDF
-        auto page = document->get_Pages()->idx_get(idxPage);
-        // Convert the RGB colorspace image to GrayScale colorspace
-        strategy->Convert(page);
+void ConvertPdfFromRgbColorspaceToGrayscale(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (auto& page : document->get_Pages()) {
+        page->MakeGrayscale();
     }
-    // Save resultant file
-    document->Save(_dataDir + outfilename); 
-}
-```
-### ضغط FlateDecode
-
-يوفر Aspose.PDF لـ C++ دعم ضغط FlateDecode لوظيفة تحسين PDF.
-لتحسين الصورة باستخدام ضغط FlateDecode، قم بتعيين خيارات التحسين إلى Flate.
-يوضح مقتطف الشيفرة أدناه كيفية استخدام الخيار في التحسين لتخزين الصور باستخدام ضغط **FlateDecode**:
-
-```cpp
-void FlatDecodeCompression() {
- // سلسلة لمسار الاسم
- String _dataDir("C:\\Samples\\");
-
- // سلسلة لاسم الملف المدخل
- String infilename("FlateDecodeCompression.pdf");
- // سلسلة لاسم الملف الناتج
- String outfilename("FlateDecodeCompression_out.pdf");
-
- // فتح المستند
- auto document = MakeObject<Document>(_dataDir + infilename);
-
- // تهيئة خيارات التحسين
- auto optimizationOptions = MakeObject<Aspose::Pdf::Optimization::OptimizationOptions>();
-
- // لتحسين الصورة باستخدام ضغط FlateDecode، قم بتعيين خيارات التحسين إلى Flate
- optimizationOptions->get_ImageCompressionOptions()->set_Encoding(Aspose::Pdf::Optimization::ImageEncoding::Flate);
-
- // تحسين مستند PDF باستخدام خيارات التحسين
- document->OptimizeResources(optimizationOptions);
-
- // حفظ المستند المحدث
- document->Save(_dataDir + outfilename);
+    document->Save(outputFile);
 }
 ```
 
-### **تخزين الصورة في XImageCollection**
+## استخدام ترميز الصورة Flate
 
-يوفر Aspose.PDF لـ C++ القدرة على تخزين صور جديدة في [XImageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.x_image_collection) باستخدام ضغط FlateDecode. لتمكين هذا الخيار يمكنك استخدام علم **ImageFilterType.Flate**.
-يُظهر مقتطف الشيفرة التالي كيفية استخدام هذه الوظيفة:
+1. افتح ملف PDF المدخل كـ [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. أنشئ [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/).
+1. اضبط [ImageCompressionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/imagecompressionoptions/) خاصية الترميز إلى ImageEncoding::Flate.
+1. استدعِ [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) مع الخيارات.
+1. احفظ النتيجة باستخدام [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)
 
 ```cpp
-void StoreImageInXImageCollection() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Optimization/OptimizationOptions.h>
+#include <Aspose.PDF.Cpp/Optimization/ImageCompressionOptions.h>
+#include <Aspose.PDF.Cpp/Optimization/ImageEncoding.h>
 
- // سلسلة لاسم المسار
- String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
- // سلسلة لاسم الملف الناتج
- String outfilename("FlateDecodeCompression_out.pdf");
-
- // فتح المستند
- auto document = MakeObject<Document>();
- 
- auto page = document->get_Pages()->Add();
- 
- auto imageStream = System::IO::File::OpenRead(_dataDir + u"aspose-logo.jpg");
- 
- page->get_Resources()->get_Images()->Add(imageStream, Aspose::Pdf::ImageFilterType::Flate);
- 
- auto ximage = page->get_Resources()->get_Images()->idx_get(page->get_Resources()->get_Images()->get_Count());
-
- page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-
- // تعيين الإحداثيات
- int lowerLeftX = 0;
- int lowerLeftY = 0;
- int upperRightX = 600;
- int upperRightY = 600;
- 
- auto rectangle = MakeObject<Rectangle>(lowerLeftX, lowerLeftY, upperRightX, upperRightY);
-
- auto matrix = MakeObject<Matrix>(new double[] {rectangle->get_URX() - rectangle->get_LLX(), 0, 0, rectangle->get_URY() - rectangle->get_LLY(), rectangle->get_LLX(), rectangle->get_LLY()});
- // استخدام مُشغل ConcatenateMatrix (دمج المصفوفة): يحدد كيفية وضع الصورة
- page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(matrix));
- page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
- page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
- document->Save(_dataDir + outfilename);
+void UsingFlatedecodeCompression(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<Optimization::OptimizationOptions>();
+    options->get_ImageCompressionOptions()->set_Encoding(Optimization::ImageEncoding::Flate);
+    document->OptimizeResources(options);
+    document->Save(outputFile);
 }
 ```
