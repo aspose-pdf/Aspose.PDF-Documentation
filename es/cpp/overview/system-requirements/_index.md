@@ -14,7 +14,7 @@ AlternativeHeadline: Prepare un entorno de desarrollo compatible con C++ PDF
 Abstract: Prepare un proyecto nativo en C++ con un compilador compatible, un paquete SDK y una configuración de tiempo de ejecución. Coincida con la arquitectura de despliegue y asegúrese de que las fuentes y los recursos de entrada requeridos estén disponibles.
 ---
 
-"Aspose.PDF for C++" requiere un entorno de desarrollo nativo para C++ y una distribución del SDK compatible. Verifique los requisitos de la versión del paquete que instala.
+"Aspose.PDF for C++" requiere un entorno de desarrollo nativo para C++ y una distribución compatible del SDK. Verifique los requisitos de la versión del paquete que instala.
 
 ## Entorno de desarrollo
 
