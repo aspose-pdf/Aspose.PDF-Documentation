@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /cpp/installation/
 description: Install or update the Aspose.PDF.Cpp NuGet package and prepare a C++ project for PDF processing.
-lastmod: "2026-11-09"
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,26 +14,26 @@ AlternativeHeadline: Install and Reference the Native C++ PDF SDK
 Abstract: Add Aspose.PDF for C++ to a Visual Studio project through NuGet or use a downloaded SDK distribution. Restore the package, configure the project, and verify the setup with a small PDF example.
 ---
 
-# Install Aspose.PDF for C++ on Windows
+## Install Aspose.PDF for C++ on Windows
 
 Use the native [Aspose.PDF.Cpp package](https://www.nuget.org/packages/Aspose.PDF.Cpp/) when adding Aspose.PDF to a C++ project.
 
-## Install with NuGet
+### Install with NuGet
 
 1. Open your C++ project in Visual Studio.
-1. Select Tools > NuGet Package Manager > Package Manager Console.
+1. Select **Tools > NuGet Package Manager > Package Manager Console**.
 1. Run the following command:
 
-```powershell
-Install-Package Aspose.PDF.Cpp
-```
+   ```powershell
+   Install-Package Aspose.PDF.Cpp
+   ```
 
 1. Restore packages and build the project.
 1. Run a small document-creation example to verify the configuration.
 
-To select a specific release, add the -Version option with an available package version.
+To select a specific release, add the `-Version` option with an available package version.
 
-## Update an existing installation
+### Update an existing installation
 
 Run the following command in Package Manager Console:
 
@@ -43,19 +43,92 @@ Update-Package Aspose.PDF.Cpp
 
 Rebuild and verify the application's PDF workflows after updating.
 
-## Install from a distribution
+### Install from a distribution
 
 Download a suitable SDK from [Aspose releases](https://releases.aspose.com/pdf/cpp/). Configure include paths, library paths, and runtime deployment using the instructions supplied with that distribution.
 
 Review [System Requirements](/pdf/cpp/system-requirements/) and [Licensing](/pdf/cpp/licensing/) before deployment.
 
-# Install Aspose.PDF for C++ on Linux
+## Install Aspose.PDF for C++ on Linux
 
-Install the Aspose.PDF for C++ SDK alongside your project, link its shared libraries with CMake, and generate a PDF to verify the setup. The example below targets Linux x86-64.
+The Linux SDK ZIP archive includes headers, shared libraries, a sample project, and license documents. For example, `Aspose.PDF.Cpp.26.11.Linux.zip` has the following layout (header files and generated build files are abbreviated):
 
-## 1. Install the build tools and a font
+```text
+Aspose.PDF.Cpp.26.11.Linux.zip
+├── ReadMe.txt
+├── include/
+│   ├── Aspose.PDF.Cpp/
+│   │   └── ...
+│   └── asposecpplib/
+│       └── ...
+├── lib/
+│   ├── libAspose.PDF.Cpp_x86_64_libstdcpp_libc2.27.so
+│   └── libcodeporting.translator.cs2cpp.framework_x86_64_libstdcpp_libc2.23.so
+├── example/
+│   ├── CMakeLists.txt
+│   ├── build_clang.sh
+│   ├── source/
+│   │   └── main.cpp
+│   └── build/
+│       ├── Aspose.Pdf.Cpp.Example
+│       ├── helloworld.pdf
+│       ├── helloworld.docx
+│       ├── CMakeCache.txt
+│       ├── CMakeFiles/
+│       │   └── ...
+│       ├── cmake_install.cmake
+│       └── Makefile
+└── license/
+    ├── 3rdParty.pdf
+    └── eula.txt
+```
 
-The example uses Clang with C++17 support and CMake 3.18 or later. On Ubuntu or Debian, install the build tools and the sample’s fallback font:
+- **`ReadMe.txt`** describes the release's Clang support, CMake 3.18 minimum, and font setup for the bundled sample.
+- **`include/Aspose.PDF.Cpp/`** contains the PDF API headers. **`include/asposecpplib/`** contains the supporting C++ framework headers. Add both `include/` and `include/asposecpplib/` to your project's include paths, as shown in the CMake example below.
+- **`lib/`** contains the Aspose.PDF and CodePorting shared libraries for Linux x86-64. Link both libraries and make them available to the runtime loader. Keep the headers and libraries from the same release together.
+- **`example/`** contains a CMake project and source code that create `helloworld.pdf` and `helloworld.docx`. The archive also includes an executable, generated documents, and CMake build artifacts in `example/build/`. Rebuild the sample for your environment rather than reusing its cached CMake configuration. The bundled `build_clang.sh` script deletes and recreates `build/` relative to the current directory, so run it from `example/` only after preserving any files you need there.
+- **`license/`** contains the end-user license agreement and third-party notices. These documents do not activate a purchased license; see [Licensing](/pdf/cpp/licensing/) for activation instructions.
+
+The instructions below target Linux x86-64 and use a separate sample that creates `hello-world.pdf`. Extract the archive's `include/` and `lib/` directories alongside your project, preserving their internal structure, then follow the Ubuntu setup and shared CMake steps below.
+
+### Installation on Ubuntu 18.04
+
+On Ubuntu 18.04 (Bionic Beaver), prepare an x86-64 environment before continuing with the Linux sample. Choose an SDK release whose requirements support this distribution; these commands do not establish compatibility with every SDK release.
+
+Install Clang 6 and the sample's fallback font:
+
+```sh
+sudo apt update
+sudo apt install build-essential clang-6.0 unzip fontconfig fonts-dejavu-core
+uname -m
+clang++-6.0 --version
+```
+
+Ubuntu 18.04 provides [Clang 6 by default](https://ubuntu.com/developers/docs/reference/availability/llvm/). If your SDK release requires a newer compiler, install that supported compiler and use its executable name below.
+
+The distribution's CMake 3.10 package is older than the 3.18 minimum used by this guide. Install CMake 3.18 or later from the [official CMake downloads](https://cmake.org/download/), selecting a version and installation method compatible with Ubuntu 18.04. Ensure that installation is on your `PATH`, then check the version:
+
+```sh
+cmake --version
+```
+
+Continue with steps 2 and 3 below to extract the Linux SDK and create `CMakeLists.txt` and `src/main.cpp`. DejaVu Serif is sufficient for the sample's font fallback; installing Microsoft core fonts is optional.
+
+For step 4, use a separate build directory and select the installed compiler explicitly:
+
+```sh
+cmake -S . -B build/ubuntu1804 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++-6.0
+cmake --build build/ubuntu1804 --config Release
+ldd ./dist/aspose-pdf-example
+./dist/aspose-pdf-example
+test -s hello-world.pdf
+```
+
+Check that `ldd` reports no libraries as `not found`, then open `hello-world.pdf` and verify the output described in step 4. If a library requires a newer GLIBC or GLIBCXX version, use an SDK compatible with Ubuntu 18.04 or move to an operating system supported by that SDK.
+
+### Installation on Ubuntu 26.04
+
+On Ubuntu 26.04 LTS, install the build tools and the sample's fallback font:
 
 ```sh
 sudo apt update
@@ -65,24 +138,38 @@ clang++ --version
 cmake --version
 ```
 
-For this x86-64 example, `uname -m` should report `x86_64`. Check the system requirements and release notes for the SDK version you intend to use, especially when building on another architecture. [Aspose.PDF for C++ system requirements](https://docs.aspose.com/pdf/cpp/system-requirements/)
+For this example, `uname -m` must report `x86_64`. The project requires C++17 support and CMake 3.18 or later. Ubuntu 26.04 provides [Clang 21 by default](https://ubuntu.com/developers/docs/reference/availability/llvm/). Check the [requirements and release notes for your SDK version](https://releases.aspose.com/pdf/cpp/) before selecting a compiler; availability of these tools does not by itself confirm SDK support for Ubuntu 26.04.
 
-Install the Microsoft core fonts package on the machine that runs the sample. On Ubuntu and Debian, the package is named `ttf-mscorefonts-installer`. It provides Times New Roman, which this sample tries first, and Arial, which the vendor’s release example uses.
+The sample tries Times New Roman and falls back to DejaVu Serif, which is installed above. Optionally, install Microsoft core fonts:
 
 ```sh
 sudo apt install ttf-mscorefonts-installer
 sudo fc-cache -f -v
 ```
 
-This sample falls back to DejaVu Serif when Times New Roman is unavailable.
+Complete steps 2 and 3 in the shared setup below, then build and run the sample with a separate build directory:
 
-## 2. Add the Linux SDK to your project
+```sh
+cmake -S . -B build/ubuntu2604 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=clang++
+cmake --build build/ubuntu2604 --config Release
+ldd ./dist/aspose-pdf-example
+./dist/aspose-pdf-example
+test -s hello-world.pdf
+```
 
-Download the Aspose.PDF for C++ Linux ZIP archive for your chosen release. [Aspose.PDF for C++ downloads](https://releases.aspose.com/pdf/cpp/)
+Check that `ldd` reports no libraries as `not found`. Open `hello-world.pdf` and verify the output described in step 4 below.
+
+### Shared Linux project setup
+
+After installing the tools for your Ubuntu version (step 1), use the following SDK layout and sample for either distribution. Keep the headers and shared libraries from the same SDK release.
+
+#### 2. Add the Linux SDK to your project
+
+On the [Aspose.PDF for C++ releases page](https://releases.aspose.com/pdf/cpp/), select your release and download its Linux ZIP archive.
 
 Create a project directory and extract the ZIP archive’s `include/` and `lib/` folders into it. Keep the directory structure inside both folders intact.
 
-## 3. Create the CMake project and sample
+#### 3. Create the CMake project and sample
 
 Save this file as `CMakeLists.txt` alongside `include/` and `lib/`. If your SDK release uses different shared library filenames, update the two paths in `target_link_libraries` to match the files in `lib/`.
 
@@ -151,7 +238,7 @@ int main()
 }
 ```
 
-## 4. Build and verify the installation
+#### 4. Build and verify the installation
 
 From the project directory, run:
 
@@ -162,21 +249,21 @@ cmake --build build/release --config Release
 test -s hello-world.pdf
 ```
 
-CMake puts the Release executable in `dist/`. The program writes `hello-world.pdf` to the current working directory, which is the project directory in this example. Open the PDF and confirm it contains a single page with “Hello, world!” in yellow text on a blue background. An evaluation watermark is expected when the application runs without a license. [Aspose.PDF for C++ downloads](https://releases.aspose.com/pdf/cpp/)
+CMake saves the Release executable in `dist/`. When you run it from the project directory, it creates `hello-world.pdf` in that directory. Open the PDF and confirm that it contains one page with “Hello, world!” in yellow text on a blue background. An evaluation watermark appears unless you apply a license; see [Licensing](/pdf/cpp/licensing/) for details.
 
-## Troubleshooting
+#### Troubleshooting
 
 - **A header or library is missing during the build.** Check the extracted directory structure and compare the filenames with `target_include_directories` and `target_link_libraries` in the project’s CMake file.
 - **A shared library is missing at runtime.** Run `ldd ./dist/aspose-pdf-example` and check for unresolved entries. For the local build, keep the extracted libraries in `lib/`. If you deploy the executable elsewhere, deploy the required shared libraries and configure the loader to find them on the target system.
 - **The sample reports a missing font.** Run `fc-list : family | sort -u` and check that Times New Roman or DejaVu Serif is available to the account running the sample.
 
-# Install Aspose.PDF for C++ on macOS
+## Install Aspose.PDF for C++ on macOS
 
 Use the macOS SDK with Apple Clang and CMake to build a command-line application that generates a one-page PDF.
 
-## 1. Install the build tools and check your architecture
+### 1. Install the build tools and check your architecture
 
-Install the Xcode Command Line Tools and CMake 3.18 or later. [Apple Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/) · [CMake downloads](https://cmake.org/download/)
+Follow the Apple instructions to [install the Xcode Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/), then install CMake 3.18 or later using an installer from the [CMake downloads page](https://cmake.org/download/) that supports your macOS version.
 
 ```sh
 xcode-select --install
@@ -185,13 +272,13 @@ cmake --version
 uname -m
 ```
 
-Use `arm64` for a native Apple Silicon build or `x86_64` for an Intel build. On Apple Silicon, run the commands in a native Terminal session to build for `arm64`. Check the requirements for your SDK release. [Aspose.PDF for C++ system requirements](https://docs.aspose.com/pdf/cpp/system-requirements/) · [Aspose Apple Silicon support](https://releases.aspose.com/pdf/cpp/release-notes/2023/aspose-pdf-for-cpp-23-8-release-notes/)
+Use `arm64` for a native Apple Silicon build or `x86_64` for an Intel build. On Apple Silicon, run the commands in a native Terminal session to build for `arm64`. Review the [system requirements](/pdf/cpp/system-requirements/) for your SDK release. The [version 23.8 release notes](https://releases.aspose.com/pdf/cpp/release-notes/2023/aspose-pdf-for-cpp-23-8-release-notes/) describe the introduction of Apple Silicon support.
 
 The sample uses Times New Roman and falls back to Arial. Use Font Book to make at least one of these fonts available to the account running the sample.
 
-## 2. Download and extract the macOS SDK
+### 2. Download and extract the macOS SDK
 
-Download the ZIP archive labeled **macOS** for your chosen version. [Aspose.PDF for C++ downloads](https://releases.aspose.com/pdf/cpp/)
+On the [Aspose.PDF for C++ releases page](https://releases.aspose.com/pdf/cpp/), select your version and download the ZIP archive labeled **macOS**.
 
 Create a project directory. Extract the archive and put its `include/` and `lib/` directories in the project directory, preserving their contents. From the project directory, list the shared libraries and their supported architectures:
 
@@ -201,7 +288,7 @@ find lib -name '*.dylib' -exec file {} \;
 
 Identify the Aspose.PDF and CodePorting shared libraries for your target architecture. Universal libraries can also be used if they include that architecture. Keep the headers and both libraries from the same SDK release.
 
-## 3. Create the sample project
+### 3. Create the sample project
 
 Save this file as `CMakeLists.txt` next to `include/` and `lib/`.
 
@@ -282,7 +369,7 @@ int main()
 }
 ```
 
-## 4. Build and verify the installation
+### 4. Build and verify the installation
 
 From the project directory, replace the two placeholder paths with the actual files you identified under `lib/`. Set `CMAKE_OSX_ARCHITECTURES` to `x86_64` for an Intel build.
 
@@ -299,9 +386,9 @@ test -s hello-world.pdf
 open -a Preview hello-world.pdf
 ```
 
-The executable goes in `dist/` and writes `hello-world.pdf` to the current working directory. Confirm that the PDF contains one page with “Hello, world!” in yellow text on a blue background. The SDK runs in evaluation mode until you apply a license. [Aspose.PDF for C++ downloads](https://releases.aspose.com/pdf/cpp/)
+CMake saves the executable in `dist/`. When you run it from the project directory, it creates `hello-world.pdf` in that directory. Open the PDF and confirm that it contains one page with “Hello, world!” in yellow text on a blue background. Follow the [licensing instructions](/pdf/cpp/licensing/) to apply a license and remove evaluation restrictions.
 
-## Troubleshooting
+### Troubleshooting
 
 - **The linker reports an incompatible architecture.** Use `lipo -archs` on each dylib and check that both contain the architecture passed to CMake. Use a fresh build directory when switching architectures.
 - **macOS reports “Library not loaded.”** Run `otool -L ./dist/aspose-pdf-example` to inspect the recorded dependency paths. Keep the SDK libraries in their configured locations and inspect their dependency paths with `otool -L` if the missing library is an indirect dependency.
