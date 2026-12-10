@@ -4,30 +4,30 @@ linktitle: Criação de um PDF complexo
 type: docs
 weight: 30
 url: /pt/cpp/complex-pdf-example/
-description: Construir um PDF contendo uma imagem, um cabeçalho estilizado e um parágrafo, e uma tabela de duas colunas usando Aspose.PDF for C++.
+description: Construir um PDF contendo uma imagem, um cabeçalho estilizado, um parágrafo e uma tabela de duas colunas usando Aspose.PDF for C++.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Combinar imagens, texto estilizado e tabelas em um PDF em C++
-Abstract: Criar um PDF com uma imagem, um título centralizado, texto descritivo e uma tabela horária formatada usando Aspose.PDF for C++. O exemplo configura bordas da tabela, preenchimento das células, cores do cabeçalho e dez linhas de horários de partida de exemplo.
+Abstract: Criar um PDF com uma imagem, um título centralizado, um texto descritivo e uma tabela horária formatada usando Aspose.PDF for C++. O exemplo define as bordas da tabela, o preenchimento das células, as cores do cabeçalho e dez linhas de horários de partida de exemplo.
 ---
 
-A função ComplexExample combina uma imagem, um cabeçalho, texto descritivo e uma tabela de duas colunas em um novo PDF. O cabeçalho e os horários de partida do ferro-velho são conteúdos de exemplo.
+A função ComplexExample combina uma imagem, um cabeçalho, um texto descritivo e uma tabela de duas colunas em um novo PDF. O cabeçalho e os horários de partida do ferro-velho são exemplos.
 
-Configure o SDK do Aspose.PDF for C++ e disponibilize as fontes Arial, Times New Roman e Helvetica. Forneça um caminho de imagem como imageFile e um caminho gravável para PDF como outputFile.
+Configure o SDK do Aspose.PDF para C++ e disponibilize as fontes Arial, Times New Roman e Helvetica. Forneça um caminho de imagem para imageFile e um caminho gravável para o PDF em outputFile.
 
 ## Construir o conteúdo do documento
 
 1. Crie um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) e adicione uma página com [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
 1. Adicione imageFile com [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/) utilizando o [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) (20, 730, 120, 830).
-1. Crie um cabeçalho [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) com Arial em 24 pontos, alinhamento centralizado e posição de origem (130, 720).
-1. Adicione o cabeçalho à coleção da página [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/).
+1. Crie um cabeçalho [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) com fonte Arial, tamanho 24, alinhamento centralizado e posição de origem em (130, 720).
+1. Adicione o cabeçalho à coleção de parágrafos da página [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/).
 1. Crie a descrição [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) com a fonte Times New Roman, tamanho 14, e alinhamento à esquerda, em seguida, adicione-a à página.
-1. Crie um [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) com duas colunas, cada uma com 200 unidades de largura.
+1. Crie uma [Tabela](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) com duas colunas, cada uma com 200 unidades de largura.
 1. Configure as bordas da tabela e das células com [BorderInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/),, preenchimento com [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), e a fonte padrão das células através de [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
-1. Adicione uma linha de cabeçalho através de [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/) com as células 'Cidade de Partida' e 'Ilha de Partida', fundos cinzas e texto branco Smoke.
+1. Adicione uma linha de cabeçalho usando [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/), com as células 'Cidade de Partida' e 'Ilha de Partida', fundo cinza e texto branco Smoke.
 1. Adicione dez linhas de dados através de [Rows](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) e [Cells](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/),, iniciando às 06:00 e avançando 30 minutos após cada célula.
 1. Adicione a tabela à coleção [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página.
 1. Salve o PDF com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
