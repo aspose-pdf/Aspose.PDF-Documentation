@@ -4,14 +4,14 @@ linktitle: Get Started
 type: docs
 weight: 30
 url: /cpp/get-started/
-description: Start creating PDF documents in C++ with examples for styled text, image placement, paragraphs, and tables using Aspose.PDF.
-lastmod: "2026-11-09"
+description: Learn the PDF document object model in C++ and create PDFs with styled text, images, and tables using Aspose.PDF.
+lastmod: "2026-12-09"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Create Your First PDF Documents in C++
-Abstract: Learn the basic document-creation workflow in Aspose.PDF for C++. Start with a styled Hello, world! text fragment, then build a document containing an image, descriptive text, and a formatted table.
+Abstract: Explore the PDF document object model in C++, create a styled Hello, world! text fragment, and build a document containing an image, descriptive text, and a formatted table.
 ---
 
 Create a PDF by constructing a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), adding pages and content, and saving the result. The examples in this section introduce two ways to add text: placing a fragment with TextBuilder and adding content to the page Paragraphs collection.
@@ -24,6 +24,7 @@ Choose a writable output PDF path. The Hello World example uses Times New Roman;
 
 ## Start with these tutorials
 
+- [Basics of Aspose.PDF DOM API](/pdf/cpp/basics-of-dom-api/) - explore the document object model and edit text on a page in an existing PDF.
 - [Hello World Example](/pdf/cpp/hello-world-example/) - create a PDF with positioned, styled text.
 - [Creating a complex PDF](/pdf/cpp/complex-pdf-example/) - combine an image, a heading, a paragraph, and a formatted table.
 
