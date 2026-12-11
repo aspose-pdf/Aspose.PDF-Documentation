@@ -4,6 +4,8 @@ linktitle: Working with Graphs
 type: docs
 weight: 70
 url: /cpp/working-with-graphs/
+aliases: 
+    - /cpp/graphs/
 description: Draw arcs, circles, curves, lines, rectangles, and ellipses in PDF files with Aspose.PDF for C++, and inspect the supplied bounds-checking example.
 lastmod: "2026-10-15"
 sitemap:
@@ -21,4 +23,3 @@ Abstract: Learn how to construct PDF drawings with Graph containers and shape ob
 - [Add Rectangle](/pdf/cpp/add-rectangle/) — Create filled rectangles, alpha colors, gradient fills, and graph stacking examples using Aspose.PDF for C++.
 - [Add Ellipse](/pdf/cpp/add-ellipse/) — Create outlined and filled ellipses with a text label using Aspose.PDF for C++.
 - [Check Shape Bounds](/pdf/cpp/checking-shape-bounds/) — Review the supplied disabled example for checking whether a shape fits inside its PDF graph using Aspose.PDF for C++.
-
