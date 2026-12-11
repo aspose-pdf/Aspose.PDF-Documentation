@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
 description: Create a PDF with QPdfWriter, then use Aspose.PDF to create PDF/A-3a and AES-256 encrypted copies.
-lastmod: "2026-12-10"
+lastmod: "2026-12-11"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -18,6 +18,42 @@ Use the `pdf-cpp-qt-integration` sample to write a temporary PDF with Qt and pas
 
 Use Qt 6.9 or later with Core, Gui, and the offscreen platform plugin, plus the [shared build prerequisites](/pdf/cpp/work-with-pdf-documents-in-qt/#before-you-begin). The source calls `QPdfWriter::setAuthor()`, which Qt introduced in 6.9. [Qt QPdfWriter reference](https://doc.qt.io/qt-6/qpdfwriter.html)
 
+### Configure the Qt target
+
+In `CMakeLists.txt`, require CMake 3.16 and C++17. The first `find_package()` call searches for Qt 6 or Qt 5 and sets `QT_VERSION_MAJOR`. The second loads Core and Gui for that version. Select a Qt 6.9 or newer kit to build the sample as written. Core provides the temporary file, path, and logging classes. Gui provides `QGuiApplication`, `QPdfWriter`, and `QPainter`.
+
+~~~cmake
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core Gui)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui)
+~~~
+
+### Add the Aspose.PDF SDK
+
+The sample points `AsposePdfSdkDir` to the project root and defines paths to the two bundled Linux x86-64 shared libraries under `lib/`. CMake stops at configuration time if either library is missing. The `AsposePdfSdk` interface target passes the SDK and CodePorting header directories and libraries to `SimplePdfIntegration` when the executable links to it. This lets one target carry all the SDK settings. [CMake interface libraries](https://cmake.org/cmake/help/latest/command/add_library.html#interface-libraries)
+
+~~~cmake
+add_library(AsposePdfSdk INTERFACE)
+target_include_directories(AsposePdfSdk INTERFACE
+    "$<BUILD_INTERFACE:${AsposePdfSdkDir}/include>"
+    "$<BUILD_INTERFACE:${AsposePdfSdkDir}/include/asposecpplib>"
+)
+target_link_libraries(AsposePdfSdk INTERFACE
+    "${AsposePdfLibrary}"
+    "${CodePortingLibrary}"
+)
+
+add_executable(SimplePdfIntegration
+    main.cpp
+)
+target_link_libraries(SimplePdfIntegration PRIVATE
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Gui
+    AsposePdfSdk
+)
+~~~
+
+The executable's `BUILD_RPATH` points to the project's `lib/` directory. If you install the sample, the install rules place the executable and shared libraries in the platform's standard binary and library directories. `INSTALL_RPATH` locates the installed libraries relative to the executable.
+
 From the sample project root, configure and build the executable.
 
 ~~~bash
@@ -27,9 +63,27 @@ cmake --build build --parallel
 
 ## 2. Write a temporary PDF with Qt
 
-In `main.cpp`, set `QT_QPA_PLATFORM` to `offscreen` before creating the `QGuiApplication` so the demo can run without a display. Open a `QTemporaryFile` to reserve a unique path, record that path, and close the temporary file handle. Leave automatic removal enabled so Qt cleans up the intermediate file at exit.
+In `main.cpp`, set `QT_QPA_PLATFORM` to `offscreen` before constructing `QGuiApplication`. The console app initializes Qt's painting classes without a display, runs the processing steps in `main()`, and exits.
 
-Pass the path to `QPdfWriter`. Set an A4 page size and 300 DPI, check that the painter is active, then draw the sample text. Call `painter.end()` before opening the file with Aspose.PDF.
+Open a `QTemporaryFile` in the system temporary directory. Qt replaces `XXXXXX` in the template with a unique value. If opening fails, log an error and exit with status `1`. Save the generated filename and close the file handle so `QPdfWriter` can open the same path. The `QTemporaryFile` object stays in scope to remove the file when `main()` returns. [Qt QTemporaryFile reference](https://doc.qt.io/qt-6/qtemporaryfile.html)
+
+~~~cpp
+qputenv("QT_QPA_PLATFORM", "offscreen");
+QGuiApplication app(argc, argv);
+
+QTemporaryFile temporaryPdf(QDir::temp().filePath("simple-pdf-integration-XXXXXX.pdf"));
+temporaryPdf.setAutoRemove(true);
+if (!temporaryPdf.open())
+{
+    qCritical() << "Failed to create temporary PDF file.";
+    return 1;
+}
+
+const QString temporaryPdfPath = temporaryPdf.fileName();
+temporaryPdf.close();
+~~~
+
+Pass the temporary path to `QPdfWriter`. Set the page size to A4, the resolution to 300 DPI, and the document title and author. Check that the painter is active before drawing the sample text in 16-point Arial. Call `painter.end()` to finish writing before Aspose.PDF opens the file.
 
 ~~~cpp
 QPdfWriter writer(temporaryPdfPath);
@@ -50,9 +104,11 @@ painter.drawText(200, 200, "Generated from a Qt 6 Console App!");
 painter.end();
 ~~~
 
-## 3. Save the archival and encrypted copies
+## 3. Convert the Qt PDF to PDF/A-3a
 
-Use `convertToPdfA3a()` to load the source, request PDF/A-3a, and save the converted document only if `Convert()` succeeds. Use `createEncryptedPdf()` to open the original Qt PDF again and save it under a separate filename.
+Build both output paths from the current working directory. Use `toSystemString()` to convert the Qt paths to the SDK's `System::String` type. Call `convertToPdfA3a()` with the temporary PDF path and the path for `converted_pdfa_3a.pdf`.
+
+The helper opens the source as an Aspose.PDF `Document` and passes `PDF_A_3A` in `PdfFormatConversionOptions`. If `Convert()` reports failure, the helper logs the error and returns `false`, and `main()` exits with status `1`. After successful conversion, the helper saves the archival copy and returns `true`.
 
 ~~~cpp
 bool convertToPdfA3a(const System::String &sourcePath,
@@ -71,7 +127,13 @@ bool convertToPdfA3a(const System::String &sourcePath,
     pdfaDocument->Save(outputPath);
     return true;
 }
+~~~
 
+## 4. Save a separate encrypted copy
+
+After the archival copy is saved, `main()` calls `createEncryptedPdf()` with the original temporary PDF path and the path for `encrypted.pdf`. The helper opens the source as a fresh `Document`, applies the encryption settings, and saves the result. This keeps the archival copy available for PDF/A validation.
+
+~~~cpp
 void createEncryptedPdf(const System::String &sourcePath,
                         const System::String &outputPath,
                         const System::String &ownerPassword)
@@ -88,9 +150,11 @@ void createEncryptedPdf(const System::String &sourcePath,
 }
 ~~~
 
-The encryption helper uses AES-256 with the `ForbidAll` permissions preset. The empty user password allows the file to open without a prompt. The sample passes `Demo!123` as the owner password for demonstration.
+The `Encrypt()` call uses `AESx256` and the `ForbidAll` permissions preset. The empty user password allows the file to open without a prompt, and `Demo!123` is the sample's owner password. The final `false` is the value of the `usePdf20` option. The subsequent `Save()` writes the encrypted file.
 
-## 4. Run and check the results
+If either processing step throws a standard C++ exception, `main()` logs its message and returns status `1`. When both saves succeed, the app prints their paths and returns status `0`.
+
+## 5. Run and check the results
 
 From the sample project root, run the executable in a writable working directory.
 
@@ -100,7 +164,7 @@ cd build
 ~~~
 
 1. Check the console for a message reporting both output paths. If PDF/A conversion fails, the program exits before creating the encrypted copy.
-2. Open `converted_pdfa_3a.pdf` and confirm that it contains the text drawn by Qt. Use a PDF/A validator to check PDF/A-3a conformance.
+2. Open `converted_pdfa_3a.pdf` and confirm that it contains the text drawn by Qt. To check PDF/A-3a conformance with veraPDF, run `verapdf --flavour 3a converted_pdfa_3a.pdf`.
 3. Open `encrypted.pdf` and inspect its security properties in a PDF reader that displays encryption and permissions.
 
 On Linux, Poppler's `pdfinfo encrypted.pdf` reports `algorithm:AES-256` and shows printing, copying, editing, and annotations as disallowed. The temporary source PDF is removed when the program exits.
