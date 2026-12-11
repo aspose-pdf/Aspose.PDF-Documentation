@@ -1,59 +1,85 @@
 ---
-title: Memotong Halaman PDF secara Pemrograman C++
-linktitle: Memotong Halaman
+title: Potong halaman PDF di C++
+linktitle: Potong Halaman
 type: docs
-weight: 80
+weight: 40
 url: /id/cpp/crop-pages/
-description: Anda dapat mendapatkan properti halaman, seperti lebar, tinggi, bleed-, crop-, dan trimbox menggunakan Aspose.PDF untuk C++.
-lastmod: "2021-12-09"
+description: Ubah kotak halaman PDF atau potong halaman pertama hingga posisi gambar pertama yang terdeteksi menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Tetapkan Kotak Halaman PDF dan Potong hingga Batas Gambar di C++
+Abstract: Pelajari cara mengubah kotak halaman PDF menjadi persegi panjang yang ditentukan dengan Aspose.PDF for C++. Contoh lain memotong halaman pertama hingga batas posisi gambar pertama yang terdeteksi.
 ---
 
-## Mendapatkan Properti Halaman
+Ubah kotak halaman PDF atau potong halaman pertama hingga batas posisi gambar pertama yang terdeteksi menggunakan Aspose.PDF for C++.
 
-Setiap halaman dalam file PDF memiliki sejumlah properti, seperti lebar, tinggi, bleed-, crop-, dan trimbox. Aspose.PDF memungkinkan Anda mengakses properti ini.
+## Setel kotak halaman ke bentuk persegi panjang
 
-- **Media box**: Media box adalah kotak halaman terbesar. Ini sesuai dengan ukuran halaman (misalnya A4, A5, US Letter, dll.) yang dipilih ketika dokumen dicetak ke PostScript atau PDF. Dengan kata lain, media box menentukan ukuran fisik media di mana dokumen PDF ditampilkan atau dicetak.
-- **Bleed box**: Jika dokumen memiliki bleed, PDF juga akan memiliki bleed box. Bleed adalah jumlah warna (atau karya seni) yang meluas melampaui tepi halaman. Ini digunakan untuk memastikan bahwa ketika dokumen dicetak dan dipotong sesuai ukuran ("trimmed"), tinta akan mencapai tepi halaman. Bahkan jika halaman dipotong sedikit melenceng dari tanda potong, tidak akan ada tepi putih yang muncul di halaman.
-- **Trim box**: Trim box menunjukkan ukuran akhir dari dokumen setelah dicetak dan dipotong.
-- **Art box**: Art box adalah kotak yang digambar di sekitar konten aktual dari halaman-halaman dalam dokumen Anda. Kotak halaman ini digunakan saat mengimpor dokumen PDF dalam aplikasi lain.
-- **Crop box**: Crop box adalah ukuran "halaman" di mana dokumen PDF Anda ditampilkan di Adobe Acrobat. Dalam tampilan normal, hanya konten dari crop box yang ditampilkan di Adobe Acrobat. Untuk deskripsi rinci tentang properti ini, baca spesifikasi Adobe.Pdf, terutama 10.10.1 Page Boundaries.
-- **Page.Rect**: perpotongan (umumnya persegi panjang yang terlihat) dari MediaBox dan DropBox. Gambar di bawah ini menggambarkan properti-properti ini.  
-Untuk detail lebih lanjut, silakan kunjungi [halaman ini](http://www.enfocus.com/manuals/ReferenceGuide/PP/10/enUS/en-us/concept/c_aa1095731.html).
+Contoh ini meninggalkan MediaBox tidak berubah. Perubahan kotak halaman memengaruhi wilayah yang terlihat atau hasil produksi, dan tidak menghapus konten di luar kotak.
 
-Cuplikan di bawah ini menunjukkan cara memotong halaman:
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Buat [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) menggunakan koordinat yang diberikan.
+1. Setel CropBox, TrimBox, ArtBox, dan BleedBox pada [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). pertama.
+1. Simpan hasilnya dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CropPagesPDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPage(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("crop_page.pdf");
-    String outputFileName("crop_page_out.pdf");
+    auto document = MakeObject<Document>(inputFile);
 
-    // Buka dokumen sumber
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_CropBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_TrimBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_ArtBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_BleedBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_MediaBox());
-
-    // Buat Rectagle Kotak baru
-    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520);
+    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520, true);
     document->get_Pages()->idx_get(1)->set_CropBox(newBox);
     document->get_Pages()->idx_get(1)->set_TrimBox(newBox);
-    document->get_Pages()->idx_get(1)->set_ArtBox (newBox);
-    document->get_Pages()->idx_get(1)->set_BleedBox (newBox);
-
-    // Simpan dokumen yang telah diperbarui
-    document->Save(_dataDir + outputFileName);
+    document->get_Pages()->idx_get(1)->set_ArtBox(newBox);
+    document->get_Pages()->idx_get(1)->set_BleedBox(newBox);
+    document->Save(outputFile);
 }
 ```
-In this example we used a sample file [here](crop_page.pdf). Awalnya halaman kami terlihat seperti yang ditunjukkan pada Gambar 1.
-![Figure 1. Cropped Page](crop_page.png)
 
-Setelah perubahan, halaman akan terlihat seperti Gambar 2.
-![Figure 2. Cropped Page](crop_page2.png)
+## Potong hingga penempatan gambar pertama
+
+Ini memotong hanya hingga penempatan gambar pertama; tidak menghitung kotak pembatas untuk seluruh teks, gambar, atau konten lainnya.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Buat [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/) dan proses halaman 1.
+1. Jika penempatan gambar tersedia, tetapkan perseginya ke [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) CropBox pertama.
+1. Jika tidak, cetak bahwa tidak ada gambar yang ditemukan.
+1. Simpan hasil dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPageByContent(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto absorber = MakeObject<ImagePlacementAbsorber>();
+    document->get_Pages()->idx_get(1)->Accept(absorber);
+    if (absorber->get_ImagePlacements()->get_Count() > 0) {
+        document->get_Pages()->idx_get(1)->set_CropBox(absorber->get_ImagePlacements()->idx_get(1)->get_Rectangle());
+    } else {
+        std::cout << "No images found on the first page" << std::endl;
+    }
+    document->Save(outputFile);
+}
+```

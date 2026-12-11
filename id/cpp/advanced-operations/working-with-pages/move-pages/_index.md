@@ -1,111 +1,107 @@
 ---
-title: Memindahkan Halaman PDF secara Pemrograman C++
-linktitle: Memindahkan Halaman PDF
+title: Pindahkan halaman PDF di C++
+linktitle: Pindahkan Halaman
 type: docs
-weight: 20
+weight: 80
 url: /id/cpp/move-pages/
-description: Cobalah memindahkan halaman ke lokasi yang diinginkan atau di akhir file PDF menggunakan Aspose.PDF untuk C++.
-lastmod: "2021-12-09"
+description: Pindahkan halaman ke PDF baru atau pindahkan satu halaman ke akhir dokumen aslinya menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Transfer Halaman PDF dan Urutkan Kembali Dokumen di C++
+Abstract: Pelajari cara memindahkan satu atau beberapa halaman ke dalam PDF baru dengan Aspose.PDF for C++. Contoh lain memindahkan halaman kedua ke akhir dokumen aslinya.
 ---
 
-## Memindahkan Halaman dari satu Dokumen PDF ke Dokumen Lain
+Pindahkan halaman ke PDF baru atau pindahkan satu halaman ke akhir dokumen aslinya menggunakan Aspose.PDF for C++.
 
-Memindahkan halaman PDF dalam dokumen adalah tugas yang sangat menarik dan populer. Topik ini menjelaskan cara memindahkan halaman dari satu dokumen PDF ke akhir dokumen lain menggunakan C++. Untuk memindahkan halaman kita harus:
+## Memindahkan satu halaman ke dokumen baru
 
-1. Membuat objek kelas [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) dengan file PDF sumber.
-1. Mendapatkan Halaman dari koleksi [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. [Menambahkan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) halaman ke dokumen tujuan.
-1. Menyimpan output PDF menggunakan metode Save.
-1. [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15) halaman dalam dokumen sumber.
-1. Simpan PDF sumber menggunakan metode Save.
+Berikan jalur sourceOutputFile dan outputFile yang berbeda. Input harus berisi halaman 2.
 
-Cuplikan kode berikut menunjukkan cara memindahkan satu halaman.
+1. Buka input PDF dan buat tujuan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Panggil [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) untuk menyalin halaman 2 ke tujuan.
+1. Panggil [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) untuk menghapus halaman 2 dari sumber.
+1. Simpan sumber dan tujuan yang telah dimodifikasi ke jalur terpisah dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)..
 
 ```cpp
-void MovePage()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MovePageFromOneDocumentToAnother(System::String inputFile, System::String sourceOutputFile, System::String outputFile)
 {
-    // Buka dokumen
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<masukkan nama file>");
-    String dstFileName("<masukkan nama file>");
+    auto document = MakeObject<Document>(inputFile);
+    auto anotherDocument = MakeObject<Document>();
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
-    auto dstDocument = MakeObject<Document>();
-
-    auto page = srcDocument->get_Pages()->idx_get(2);
-    dstDocument->get_Pages()->Add(page);
-    // Simpan file keluaran
-    dstDocument->Save(srcFileName);
-    srcDocument->get_Pages()->Delete(2);
-    srcDocument->Save(dstFileName);
+    anotherDocument->get_Pages()->CopyPage(document->get_Pages()->idx_get(2));
+    document->get_Pages()->Delete(2);
+    document->Save(sourceOutputFile);
+    anotherDocument->Save(outputFile);
 }
 ```
 
-## Memindahkan banyak Halaman dari satu Dokumen PDF ke Dokumen Lain
+## Memindahkan beberapa halaman ke dokumen baru
 
-1. Buat objek kelas [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) dengan file PDF sumber.
-1. Tentukan array dengan nomor halaman yang akan dipindahkan.
-1. Jalankan loop melalui array:
-1. Dapatkan Halaman dari koleksi [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. [Tambahkan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) halaman ke dokumen tujuan.
-1. Simpan output PDF menggunakan metode Save.
-1. [Hapus](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15) halaman di dokumen sumber.
-1. Simpan PDF sumber menggunakan metode Save.
+Gunakan PDF dengan setidaknya dua halaman dan jalur keluaran yang berbeda.
 
-Cuplikan kode berikut menunjukkan cara menyisipkan halaman kosong di akhir file PDF.
+1. Buka input PDF dan buat tujuan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Salin halaman 1 dan 2 ke tujuan menggunakan [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Simpan tujuan dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Berikan array halaman yang dipilih ke [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) pada sumber.
+1. Simpan sumber yang dimodifikasi ke sourceOutputFile dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void MoveBunchPages()
-{
-    // Buka dokumen
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<enter file name>");
-    String dstFileName("<enter file name>");
+#include <system/array.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MoveBunchPagesFromOneDocumentToAnother(System::String inputFile, System::String sourceOutputFile, System::String outputFile)
+{
+    auto srcDocument = MakeObject<Document>(inputFile);
     auto dstDocument = MakeObject<Document>();
 
-
-    auto pages = MakeArray<int>({ 1,3 });
-
-    for (auto pageIndex : pages)
-    {
-        auto page = srcDocument->get_Pages()->idx_get(pageIndex);
-        dstDocument->get_Pages()->Add(page);
+    auto pages = MakeArray<int32_t>({1, 2});
+    for (int pageIndex : pages) {
+        dstDocument->get_Pages()->CopyPage(srcDocument->get_Pages()->idx_get(pageIndex));
     }
-    // Simpan file output
-    dstDocument->Save(srcFileName);
-    srcDocument->get_Pages()->Delete();
-    srcDocument->Save(dstFileName);
+    dstDocument->Save(outputFile);
+    srcDocument->get_Pages()->Delete(pages);
+    srcDocument->Save(sourceOutputFile);
 }
 ```
-## Memindahkan Halaman ke Lokasi Baru dalam Dokumen PDF Saat Ini
 
-1. Buat objek kelas [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) dengan file PDF sumber.
-1. Dapatkan Halaman dari koleksi [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. [Tambahkan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) halaman ke lokasi baru (misalnya ke akhir).
-1. [Hapus](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15) halaman di lokasi sebelumnya.
-1. Simpan output PDF menggunakan metode Save.
+## Memindahkan halaman 2 ke akhir
+
+Contoh ini memindahkan halaman 2 ke akhir; tidak menerima posisi tujuan yang sembarangan.
+
+1. Buka input PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Tambahkan salinan halaman 2 menggunakan [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Hapus halaman 2 yang asli dengan [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/).
+1. Simpan hasil dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void MovePagesInOnePDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MovePageInNewLocationInSameDocument(System::String inputFile, System::String outputFile)
 {
-    // Buka dokumen
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<enter file name>");
-    String dstFileName("<enter file name>");
+    auto srcDocument = MakeObject<Document>(inputFile);
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
-    auto dstDocument = MakeObject<Document>();
-
-    auto page = srcDocument->get_Pages()->idx_get(2);
-    srcDocument->get_Pages()->Add(page);
+    srcDocument->get_Pages()->CopyPage(srcDocument->get_Pages()->idx_get(2));
     srcDocument->get_Pages()->Delete(2);
-
-    // Simpan file output
-    srcDocument->Save(dstFileName);
+    srcDocument->Save(outputFile);
 }
 ```

@@ -1,30 +1,23 @@
 ---
-title: Bekerja dengan AcroForms dalam PDF menggunakan Aspose.PDF untuk C++
+title: Bekerja dengan PDF AcroForms dalam C++
 linktitle: AcroForms
 type: docs
 weight: 10
 url: /id/cpp/acroforms/
-description: Dengan Aspose.PDF untuk C++ Anda dapat membuat formulir dari awal, mengisi bidang formulir dalam dokumen PDF, mengekstrak data dari formulir, menambahkan atau menghapus bidang dalam formulir yang ada.
-lastmod: "2021-12-01"
+description: Membuat, mengisi, membaca, memodifikasi, dan bertukar data field AcroForm menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Membuat dan Mengelola Field PDF Interaktif dengan C++
+Abstract: Pelajari cara membangun dan mengisi AcroForms menggunakan Aspose.PDF for C++. Panduan tersebut juga mencakup ekstraksi nilai, perubahan pengaturan field, impor dan ekspor data, serta penambahan kontrol pengiriman.
 ---
 
-**AcroForms** adalah formulir PDF-A yang dapat diisi berdasarkan arsitektur PDF. Formulir XFA adalah formulir berbasis XML yang disertakan dalam file PDF. AcroForms adalah formulir lama yang berasal dari tahun 1998 dan masih disebut sebagai formulir PDF klasik hingga saat ini. Selain mengalirkan ulang konten, AcroForms dapat melakukan semua yang dapat dilakukan formulir XFA, dan hal-hal lain yang tidak dapat dilakukan XFA. AcroForms memiliki kemampuan yang tidak ditemukan pada XFA dan sebaliknya, XFA memiliki beberapa kemampuan yang tidak ditemukan pada AcroForms. Misalnya:
-
-- AcroForms mendukung konsep “Templates”, yang memungkinkan halaman tambahan ditambahkan ke dokumen formulir PDF untuk mendukung pengisian formulir dengan beberapa catatan database.
-
-- XFA mendukung konsep aliran ulang dokumen yang memungkinkan sebuah field untuk mengubah ukuran jika diperlukan agar sesuai dengan data.
-
-Untuk studi yang lebih mendetail tentang kemungkinan bekerja dengan formulir, pelajari artikel berikut di bagian ini:
-
-- [Create AcroForm](/pdf/id/cpp/create-form/) - membuat formulir dari awal, menambahkan RadioButtonField, TextBoxField, Caption Field menggunakan C++.
-
-- [Fill AcroForm](/pdf/id/cpp/fill-form/) - untuk mengisi sebuah field formulir, dapatkan field dari koleksi Form objek Dokumen.
-
-- [Extract Data AcroForm](/pdf/id/cpp/extract-form/) - mendapatkan nilai dari semua dan individual field dan lain-lain.
-
-- [Modifing AcroForm](/pdf/id/cpp/modifing-form/) - mendapatkan/mengatur FieldLimit, menghapus field dalam formulir yang ada, mengatur font field formulir selain dari 14 Core PDF Fonts dengan C++.
-
-- [Posting AcroForm Data](/pdf/id/cpp/posting-acroform-data/) - mengimpor dan mengekspor data formulir ke dan dari file XML.
+- [Membuat AcroForm](/pdf/id/cpp/create-form/) — Membuat field teks, kotak centang, pilihan, barcode, dan tanda tangan tidak terkunci dalam dokumen PDF menggunakan Aspose.PDF for C++.
+- [Isi AcroForm](/pdf/id/cpp/fill-form/) — Isi field bernama terpilih pada formulir PDF yang sudah ada dengan menggunakan Aspose.PDF for C++.
+- [Ekstrak AcroForm](/pdf/id/cpp/extract-form/) — Baca nilai field formulir PDF dan ekspor objek JSON berupa pasangan nama-nilai dengan menggunakan Aspose.PDF for C++.
+- [Impor dan Ekspor Data Formulir](/pdf/id/cpp/import-export-form-data/) — Ekspor dan impor data formulir PDF dalam format FDF, XFDF, dan XML dengan menggunakan Aspose.PDF for C++.
+- [Modifikasi AcroForm](/pdf/id/cpp/modifying-form/) — Baca dan atur batas field teks, ubah tampilan field, hapus field bernama, serta bersihkan teks pada Form XObject terpilih dengan menggunakan Aspose.PDF for C++.
+- [Kirim Formulir](/pdf/id/cpp/posting-form/) — Tambahkan tombol kirim atau konfigurasikan SubmitFormAction eksplisit dalam PDF dengan menggunakan Aspose.PDF for C++.
+- [Hapus Form XObject](/pdf/id/cpp/remove-form/) — Hapus semua Form XObject atau sumber daya Typewriter terpilih dari halaman PDF pertama dengan menggunakan Aspose.PDF for C++.

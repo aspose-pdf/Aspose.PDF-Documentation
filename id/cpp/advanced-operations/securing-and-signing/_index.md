@@ -1,22 +1,21 @@
 ---
-title: Mengamankan dan menandatangani dokumen PDF
-linktitle: Mengamankan dan menandatangani di PDF
+title: Aman dan tanda tangani file PDF di C++
+linktitle: Pengamanan dan Penandatanganan
 type: docs
-weight: 150
+weight: 210
 url: /id/cpp/securing-and-signing/
-description: Bagian ini menjelaskan fitur penggunaan tanda tangan dan mengamankan dokumen PDF Anda menggunakan C++
-lastmod: "2021-12-15"
+description: Enkripsi dan dekripsi PDF, kelola izin dokumen, tanda tangani file, verifikasi tanda tangan digital, serta ekstrak sumber daya tanda tangan menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Lindungi File PDF dan Kerjakan dengan Tanda Tangan Digital di C++
+Abstract: Pelajari cara menerapkan perlindungan kata sandi pada PDF dan bekerja dengan tanda tangan digital menggunakan Aspose.PDF for C++. Panduan tersebut mencakup penandatanganan, verifikasi, pemeriksaan sertifikat, ekstraksi sumber daya tanda tangan, serta keterbatasan contoh sertifikat lokal yang disediakan.
 ---
 
-Saat ini semakin banyak dokumen resmi yang disimpan dalam format PDF. Dan ada kebutuhan untuk menandatangani dokumen elektronik semacam itu. Tentu saja, Anda bisa mencetak PDF Anda, menandatangani, memindai, dan mengirimkannya kembali ke komputer Anda. Tetapi ada cara yang lebih baru dan lebih cepat untuk menandatangani dokumen PDF elektronik menggunakan tanda tangan digital. Kesempatan seperti itu disediakan untuk Anda oleh perpustakaan **Aspose.PDF for C++**, yang akan memberikan Anda kesempatan yang sama.
-
-Dalam artikel ini, Anda akan belajar bagaimana menambahkan tanda tangan digital ke file PDF dan menandatangani dari kartu pintar, bagaimana mengekstraksi informasi gambar dan tanda tangan dari PDF Anda. Juga, topik ini menunjukkan bagaimana mengenkripsi dan mendekripsi dokumen PDF.
-
-- [Tanda tangan digital file PDF](/pdf/id/cpp/digitally-sign-pdf-file/)
-```
-- [Tetapkan Hak Istimewa, Enkripsi dan Dekripsi File PDF](/pdf/id/cpp/set-privileges-encrypt-and-decrypt-pdf-file/)
-- [Ekstrak Informasi Gambar dan Tanda Tangan](/pdf/id/cpp/extract-image-and-signature-information/)
-```
+- [Enkripsi dan Dekripsi PDF](/pdf/id/cpp/set-privileges-encrypt-and-decrypt-pdf-file/) — atur izin PDF, enkripsi atau dekripsi dokumen, ubah kata sandi, serta uji kandidat kata sandi yang disediakan menggunakan Aspose.PDF for C++.
+- [Tanda Tangan Digital PDF](/pdf/id/cpp/digitally-sign-pdf-file/) — tandatangani berkas PDF dengan tanda tangan PKCS#7 atau tanda tangan terpisah, serta konfigurasikan server waktu terkini menggunakan Aspose.PDF for C++.
+- [Verifikasi Tanda Tangan Digital](/pdf/id/cpp/verify-digital-signatures/) — verifikasi tanda tangan PDF, periksa hasil validasi sertifikat, serta periksa indikator yang diketahui terkait kompromi tanda tangan menggunakan Aspose.PDF for C++.
+- [Ekstraksi Informasi Tanda Tangan](/pdf/id/cpp/extract-image-and-signature-information/) — baca detail algoritma tanda tangan, ekstraksi sertifikat atau gambar penampilan tanda tangan, serta periksa ekstraksi sertifikat menggunakan Aspose.PDF for C++.
+- [Sertifikat dan Kartu Cerdas Lokal](/pdf/id/cpp/sign-pdf-document-from-smart-card/) — tinjau helper sertifikat lokal yang disediakan serta perilaku fallback tanpa tanda tangan pada contoh bidang tanda tangan dan kartu cerdas dalam Aspose.PDF for C++.

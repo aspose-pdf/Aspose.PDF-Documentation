@@ -1,47 +1,33 @@
 ---
-title: Memulai C++
+title: Memulai dengan pembuatan PDF di C++
 linktitle: Memulai
 type: docs
 weight: 30
 url: /id/cpp/get-started/
-description: Bagian ini menjelaskan prinsip dasar kerja dan penggunaan DOM API. Juga menunjukkan contoh sederhana dan kompleks untuk membuat dokumen PDF menggunakan C++.
-is_node: true
-lastmod: "2021-11-01"
+description: Mulai membuat dokumen PDF di C++ dengan contoh untuk pemformatan teks, penempatan gambar, paragraf, dan tabel menggunakan Aspose.PDF.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Buat Dokumen PDF Pertama Anda di C++
+Abstract: Pelajari alur kerja dasar pembuatan dokumen di Aspose.PDF for C++. Mulailah dengan fragmen teks terstilisasi Hello, world!, lalu bangun dokumen yang berisi gambar, teks deskriptif, dan tabel beralinea.
 ---
 
-Selidiki fitur dan persyaratan paling dasar dari pustaka Aspose.PDF untuk C++ di bagian Memulai ini.
+Buat PDF dengan membangun [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/),, menambahkan halaman dan konten, lalu menyimpan hasilnya. Contoh-contoh dalam bagian ini memperkenalkan dua cara menambahkan teks: menempatkan fragmen dengan TextBuilder dan menambahkan konten ke koleksi Paragraphs pada halaman.
 
-Untuk mengetahui lebih lanjut tentang Aspose.PDF, pilih bagian yang sesuai:
+## Sebelum Anda memulai
 
-[Mengapa Aspose.PDF](/pdf/id/cpp/why-aspose-pdf/) – menjelaskan alasan mengapa mungkin lebih baik menggunakan produk Aspose daripada produk lain, misalnya, Microsoft Office Automation atau Open XML SDK
+Konfigurasikan proyek C++ Anda dengan file header dan pustaka SDK Aspose.PDF for C++. Contoh-contoh menggunakan tipe System yang disediakan bersama SDK.
 
-[Instalasi](/pdf/id/cpp/installation/) – menyediakan informasi tentang cara menginstal Aspose.PDF
+Pilih jalur keluaran PDF yang dapat ditulis. Contoh Hello World menggunakan Times New Roman; contoh kompleks menggunakan Arial, Times New Roman, dan Helvetica. Pastikan font-font ini tersedia di lingkungan eksekusi. Untuk contoh kompleks, sediakan pula berkas gambar yang dapat dibaca.
 
-[Persyaratan Sistem](/pdf/id/cpp/system-requirements/) – menyediakan informasi tentang persyaratan sistem dan lingkungan pengembangan
+## Mulailah dengan tutorial-tutorial berikut
 
-[Hello World](/pdf/id/cpp/hello-world-example/) – menyediakan informasi tentang cara membuat dokumen PDF sederhana menggunakan C++ dan Aspose.PDF
+- [Contoh Hello World](/pdf/id/cpp/hello-world-example/) – buat PDF dengan teks berposisi dan bermatan gaya.
+- [Membuat PDF yang kompleks](/pdf/id/cpp/complex-pdf-example/) – gabungkan sebuah gambar, sebuah judul, sebuah paragraf, dan sebuah tabel yang telah diformat.
 
-[How to Run the Examples](/pdf/id/cpp/how-to-run-other-examples/) – menjelaskan cara mengunduh dan menjalankan contoh serta persyaratan perangkat lunak yang harus ada
+## Lanjutkan dengan pemrosesan PDF
 
-[Complex PDF](/pdf/id/cpp/complex-pdf-example/) – menjelaskan cara membuat dokumen yang lebih kompleks dengan pustaka C++
-
-[Supported Document Formats](/pdf/id/cpp/supported-file-formats/) – memberikan informasi tentang format yang didukung
-
-[Supported Features](/pdf/id/cpp/key-features/) – memberikan informasi tentang fitur apa yang didukung saat memuat atau menyimpan dokumen dalam berbagai format
-
-[Licensing and Subscription](/pdf/id/cpp/licensing/) – memberikan informasi tentang penerapan lisensi dan penggunaan beberapa produk Aspose
-
-[Technical Support](/pdf/id/cpp/technical-support/) – Halaman ini memberikan rekomendasi untuk menyelesaikan tugas Anda dengan cepat dan berkualitas
-
-[Work with PDF Documents in Qt](/pdf/id/cpp/work-with-pdf-documents-in-qt/) – memberikan informasi tentang kerangka kerja pengembangan aplikasi lintas platform Qt
-
-[Basics of Aspose.PDF DOM API](/pdf/id/cpp/basics-of-dom-api/) – bagian ini akan menunjukkan fitur bekerja dengan DOM, bentuk penyajian dokumen terstruktur sebagai model berorientasi objek
-### Pelajari lebih lanjut tentang
-
-- [Dasar-dasar API DOM](/pdf/id/cpp/basics-of-dom-api/)
-- [Contoh "Hello, World" C++](/pdf/id/cpp/hello-world-example/)
-- [PDF Kompleks](/pdf/id/cpp/complex-pdf-example/)
-- [Cara menjalankan contoh lainnya](/pdf/id/cpp/how-to-run-other-examples/)
+- [Bekerja dengan Dokumen](/pdf/id/cpp/working-with-documents/) - buat, format, validasi, gabung, optimalkan, dan pisahkan PDF.
+- [Konversikan dokumen dan gambar menjadi PDF](/pdf/id/cpp/converting/) - muat format file lain dan simpan output PDF.

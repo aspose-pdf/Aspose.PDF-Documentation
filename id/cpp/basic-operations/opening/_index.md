@@ -1,88 +1,135 @@
 ---
-title: Buka Dokumen PDF menggunakan C++
-linktitle: Buka
+title: Buka dokumen PDF secara programatik
+linktitle: Buka PDF
 type: docs
 weight: 20
 url: /id/cpp/open-pdf-document/
-description: Gunakan pustaka C++ untuk membuka dokumen PDF Anda dengan cuplikan kode berikut oleh Aspose.PDF.
-lastmod: "2021-06-05"
+description: Buka file PDF di C++ dari jalur, stream, atau memori dan muat dokumen yang dilindungi kata sandi.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Muat File PDF dari Jalur, Stream, dan Memori di C++
+Abstract: Pelajari cara membuka dokumen PDF dari jalur file, stream file, atau memori menggunakan Aspose.PDF for C++. Contoh-contoh juga memuat file yang dilindungi kata sandi dan membaca jumlah halaman dokumen.
 ---
 
-## Buka dokumen PDF yang sudah ada
+## Membuka PDF dari sebuah file
 
-Ada beberapa cara untuk membuka dokumen. Cara termudah adalah dengan menentukan nama file.
+1. Tetapkan jalur file input ke [Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/).
+1. Baca jumlah halaman menggunakan [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/).
+1. Cetak jumlah halaman.
 
 ```cpp
-void OpenDocument()
-{
-    String fileName("C:\\Samples\\sample.pdf");
-    auto document = MakeObject<Document>(fileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Exceptions/InvalidPasswordException.h>
 
+using namespace System;
+
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void OpenDocument(String path_infile)
+{
+    auto document = MakeObject<Document>(path_infile);
     int countPages = document->get_Pages()->get_Count();
-
-    std::cout << "Pages " << countPages << std::endl;
+    std::cout << "Number of Pages :" << countPages << std::endl;
 }
 ```
 
-## Buka dokumen PDF yang sudah ada dari stream
+## Membuka PDF dari aliran file
+
+1. Buka aliran yang dapat dibaca menggunakan [System::IO::File::OpenRead()](https://reference.aspose.com/pdf/cpp/system.io/file/openread/).
+1. Tetapkan aliran ke [Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/).
+1. Baca jumlah halaman dengan [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/).
+1. Cetak jumlah halaman.
 
 ```cpp
-void OpenDocumentStream()
-{
-    String fileName("C:\\Samples\\sample.pdf");
-    System::SharedPtr<System::IO::MemoryStream> stream;
-    auto document = MakeObject<Document>(System::IO::File::OpenRead(fileName));
+#include <system/io/file.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Exceptions/InvalidPasswordException.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+//Open existing PDF document from stream
+void OpenDocumentStream(String path_infile)
+{
+    auto document = MakeObject<Document>(System::IO::File::OpenRead(path_infile));
     int countPages = document->get_Pages()->get_Count();
-
-    std::cout << "Pages " << countPages << std::endl;
+    std::cout << "Number of Pages :" << countPages << std::endl;
 }
 ```
 
-## Buka dokumen PDF terenkripsi
+## Membuka PDF dari memori
+
+1. Baca input PDF ke dalam array byte.
+1. Buat [System::IO::MemoryStream](https://reference.aspose.com/pdf/cpp/system.io/memorystream/) dari array byte.
+1. Kirimkan stream memori ke [Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/).
+1. Baca jumlah halaman dengan [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/).
+1. Cetak jumlah halaman.
 
 ```cpp
-void BasicOperations::OpenDocumentWithPassword()
-{
-    String fileName("C:\\Samples\\sample-pswd.pdf");
-    String password("Aspose2020");
-    try
-    {
-        auto document = MakeObject<Document>(fileName, password);
-        int countPages = document->get_Pages()->get_Count();
-
-        std::cout << "Halaman " << countPages << std::endl;
-    }
-    catch (InvalidPasswordException e)
-    {
-        std::cerr << e.what();
-    }
-}
-```
-
-## Buka dokumen PDF dari buffer memori
-
-```cpp
+#include <system/io/file.h>
 #include <system/io/memory_stream.h>
-#include <system/buffer.h>
 
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 
-// ...
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-void OpenDocumentMemory(const uint8_t *buffer, int size) {
-
-    auto arr = MakeArray<uint8_t>(size);
-    Buffer::BlockCopy(buffer, 0, arr->data_ptr(), 0, size);
-
-    auto document = MakeObject<Document>(MakeObject<System::IO::MemoryStream>(arr));
+void OpenDocumentMemory(String path_infile)
+{
+    auto bytes = System::IO::File::ReadAllBytes(path_infile);
+    auto document = MakeObject<Document>(MakeObject<System::IO::MemoryStream>(bytes));
 
     int countPages = document->get_Pages()->get_Count();
+    std::cout << "Pages " << countPages << std::endl;
+}
+```
 
-    std::cout << "Halaman " << countPages << std::endl;
+## Membuka PDF yang dilindungi kata sandi
+
+1. Teruskan jalur file masukan dan kata sandi ke [Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/).
+1. Baca jumlah halaman dengan [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/).
+1. Cetak jumlah halaman.
+1. Menangkap [InvalidPasswordException](https://reference.aspose.com/pdf/cpp/aspose.pdf/) jika kata sandi salah.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Exceptions/InvalidPasswordException.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+// Open encrypted PDF document
+void OpenDocumentWithPassword(String path_infile)
+{
+	const String OWNER_PASSWORD (u"ownerpassword");
+
+    auto document = MakeObject<Document>(path_infile, OWNER_PASSWORD);
+    int countPages = document->get_Pages()->get_Count();
+
+    std::cout << "Pages " << countPages << std::endl;
+
 }
 ```

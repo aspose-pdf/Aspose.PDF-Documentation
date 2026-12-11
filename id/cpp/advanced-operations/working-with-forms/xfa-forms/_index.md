@@ -1,109 +1,77 @@
 ---
-title: Bekerja dengan Formulir XFA menggunakan C++
+title: Konversi formulir XFA ke AcroForms dalam C++
 linktitle: Formulir XFA
 type: docs
-weight: 20
+weight: 80
 url: /id/cpp/xfa-forms/
-description: Aspose.PDF untuk API C++ memungkinkan Anda bekerja dengan XFA dan bidang XFA Acroform dalam dokumen PDF. Aspose.PDF.Facades.
-lastmod: "2021-12-01"
+description: Konversi formulir XFA ke AcroForm standar dan opsional mengabaikan flag NeedsRendering menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Ubah Tipe Formulir XFA menjadi AcroForm Standar dalam C++
+Abstract: Pelajari cara mengatur tipe formulir PDF menjadi Standar dengan Aspose.PDF for C++. Contoh kedua memeriksa flag rendering XFA sebelum mengaktifkan IgnoreNeedsRendering dan menyimpan dokumen yang telah dikonversi.
 ---
 
-Formulir XFA adalah Arsitektur Formulir XML, keluarga spesifikasi XML berpemilik yang diusulkan dan dikembangkan oleh JetForm untuk meningkatkan penanganan formulir web. Ini juga dapat digunakan dalam file PDF mulai dari spesifikasi PDF 1.5.
+## Mengonversi formulir XFA dinamis
 
-Isi bidang XFA dengan kelas [Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.form/) oleh [Aspose.Pdf.Facades](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf.facades).
-
-## Isi bidang XFA
-
-Cuplikan kode berikut menunjukkan cara mengisi bidang dalam formulir XFA.
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Dapatkan [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) dan atur Tipenya menjadi [FormType](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/formtype/)::Standard.
+1. Simpan PDF dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-using namespace System;
-using namespace System::Collections::Generic;
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/FormType.h>
 
+using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+
+void ConvertDynamicXfaToAcroform(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Form()->set_Type(FormType::Standard);
+    document->Save(outputFile);
+}
+```
+
+## Mengonversi dengan pemeriksaan flag rendering XFA
+
+Tinjau field dan tampilan yang dikonversi untuk masukan Anda, terutama ketika mengabaikan persyaratan rendering.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Dapatkan [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) dan periksa apakah nilainya tidak null.
+1. Ketika HasXfa dan NeedsRendering bernilai true, atur IgnoreNeedsRendering menjadi true.
+1. Atur Type menjadi [FormType](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/formtype/)::Standard.
+1. Simpan PDF dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/FormType.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Annotations;
 using namespace Aspose::Pdf::Text;
 
-void FillXFA() {
-    String _dataDir("C:\\Samples\\");
+void ConvertXfaFormWithIgnoreNeedsRendering(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto form = document->get_Form();
 
-    // Muat formulir XFA
-    auto document = MakeObject<Document>(_dataDir + u"FillXFAFields.pdf");
+    if (form != nullptr)
+    {
+        if (form->get_HasXfa() && form->get_NeedsRendering())
+        {
+            form->set_IgnoreNeedsRendering(true);
+        }
+        form->set_Type(FormType::Standard);
+    }
 
-    // Dapatkan nama-nama bidang formulir XFA
-    auto names = document->get_Form()->get_XFA()->get_FieldNames();
-
-    // Tetapkan nilai bidang
-
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(0),u"Field 0");
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(1),u"Field 1");
-
-    // Simpan dokumen yang diperbarui
-    document->Save(_dataDir + u"Filled_XFA_out.pdf");
-}
-```
-```
-
-## Convert XFA to AcroForm
-
-{{% alert color="primary" %}}
-
-Coba online
-Anda dapat memeriksa kualitas konversi Aspose.PDF dan melihat hasilnya secara online di tautan ini: [products.aspose.app/pdf/xfa/acroform](https://products.aspose.app/pdf/xfa/acroform)
-
-{{% /alert %}}
-
-Formulir dinamis didasarkan pada spesifikasi XML yang dikenal sebagai XFA, “XML Forms Architecture”. Informasi tentang formulir tersebut (sejauh menyangkut PDF) sangat samar – ini menentukan bahwa bidang-bidang ada, dengan properti-properti, dan kejadian-kejadian JavaScript, tetapi tidak menentukan rendering apa pun.
-
-Saat ini, PDF mendukung dua metode berbeda untuk mengintegrasikan data dan formulir PDF:
-
-- AcroForms (juga dikenal sebagai formulir Acrobat), diperkenalkan dan disertakan dalam spesifikasi format PDF 1.2.
-- Adobe XML Forms Architecture (XFA) forms, diperkenalkan dalam spesifikasi format PDF 1.5 sebagai fitur opsional (Spesifikasi XFA tidak disertakan dalam spesifikasi PDF, hanya dirujuk.)
-
-Kami tidak dapat mengekstrak atau memanipulasi halaman dari Formulir XFA, karena konten formulir tersebut dihasilkan saat runtime (selama tampilan formulir XFA) di dalam aplikasi yang mencoba menampilkan atau merender formulir XFA. Aspose.PDF memiliki fitur yang memungkinkan pengembang untuk mengonversi formulir XFA ke AcroForms standar.
-
-```cpp
-void ConvertXFAtoAcroForms() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Muat formulir XFA
-    auto document = MakeObject<Document>(_dataDir + u"DynamicXFAToAcroForm.pdf");
-
-    // Atur tipe bidang formulir sebagai AcroForm standar
-    document->get_Form()->set_Type(Aspose::Pdf::Forms::FormType::Standard);
-
-    // Simpan PDF hasil
-    document->Save(_dataDir + u"Standard_AcroForm_out.pdf");
-}
-```
-
-## Dapatkan properti bidang XFA
-
-Untuk mengakses properti bidang, pertama gunakan Document.Form.XFA.Teamplate untuk mengakses template bidang. Cuplikan kode berikut menunjukkan langkah-langkah mendapatkan koordinat X dan Y dari bidang formulir XFA.
-
-```cpp
-void GetXFAProprties() {
-
-    String _dataDir("C:\\Samples\\");
-    // Muat formulir XFA
-    auto document = MakeObject<Document>(_dataDir + u"GetXFAProperties.pdf");
-
-    auto names = document->get_Form()->get_XFA()->get_FieldNames();
-
-    // Atur nilai bidang
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(0), u"Field 0");
-    document->get_Form()->get_XFA()->idx_set(names->idx_get(0), u"Field 1");
-
-    // Dapatkan posisi bidang
-    Console::WriteLine(document->get_Form()->get_XFA()->GetFieldTemplate(names[0])->get_Attributes()->idx_get(u"x")->get_Value());
-
-    // Dapatkan posisi bidang
-    Console::WriteLine(document->get_Form()->get_XFA()->GetFieldTemplate(names[0])->get_Attributes()->idx_get(u"y")->get_Value());
-
-    // Simpan dokumen yang diperbarui
-    document->Save(_dataDir + u"Filled_XFA_out.pdf");
+    document->Save(outputFile);
 }
 ```

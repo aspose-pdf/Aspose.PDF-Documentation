@@ -1,261 +1,201 @@
 ---
-title: Convert PDF to Microsoft Word Documents in C++
-linktitle: Convert PDF to Word
+title: Konversi PDF ke DOC dan DOCX dalam C++
+linktitle: Konversi PDF ke Word
 type: docs
 weight: 10
 url: /id/cpp/convert-pdf-to-word/
-lastmod: "2021-11-19"
-description: Aspose.PDF for C++ library memungkinkan Anda untuk mengonversi PDF ke format Word menggunakan C++ dengan mudah dan kontrol penuh. Format-format ini termasuk DOC dan DOCX. Pelajari lebih lanjut bagaimana menyesuaikan konversi dokumen PDF ke Microsoft Word.
+description: Ekspor PDF ke DOC atau DOCX dan atur pengenalan teks, akhir baris, pengenalan poin, serta resolusi gambar.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Ekspor PDF ke Word Menggunakan C++
+Abstract: Buat file DOC dan DOCX dengan DocSaveOptions. Contoh-contoh terpisah mengatur pengenalan alur yang ditingkatkan, pengembalian akhir baris, pengenalan poin, serta resolusi gambar 300-DPI.
 ---
-## Overview
 
-Artikel ini menjelaskan cara mengonversi PDF ke Dokumen Microsoft Word menggunakan C++. Ini mencakup topik-topik berikut.
+Ekspor PDF ke DOC atau DOCX dan atur pengenalan teks, akhir baris, pengenalan poin, serta resolusi gambar.
 
-_Format_: **DOC**
-- [C++ PDF ke DOC](#cpp-pdf-to-doc)
-- [C++ Konversi PDF ke DOC](#cpp-pdf-to-doc)
-- [C++ Cara mengonversi file PDF ke DOC](#cpp-pdf-to-doc)
+Konfigurasikan SDK Aspose.PDF for C++ sebelum menjalankan fungsi-fungsi ini. Sertakan file input yang sudah ada dan jalur tujuan yang dapat ditulis; buat direktori output yang diperlukan terlebih dahulu. Setiap fungsi merupakan contoh yang independen, dan opsi-opsinya tidak ditransfer ke contoh lainnya.
 
-_Format_: **DOCX**
-- [C++ PDF ke DOCX](#cpp-pdf-to-docx)
-- [C++ Konversi PDF ke DOCX](#cpp-pdf-to-docx)
-- [C++ Cara mengonversi file PDF ke DOCX](#cpp-pdf-to-docx)
+## Konversikan PDF ke DOC
 
-_Format_: **Format Microsoft Word DOC**
-- [C++ PDF ke Word](#cpp-pdf-to-word-doc)
-- [C++ Konversi PDF ke Word](#cpp-pdf-to-word-doc)
-- [C++ Cara mengonversi file PDF ke Word](#cpp-pdf-to-word-doc)
+Pilih DocSaveOptions::DocFormat::Doc untuk keluaran Word DOC.
 
-_Format_: **Format Microsoft Word DOCX**
-- [C++ PDF ke Word](#cpp-pdf-to-word-docx)
-- [C++ Konversi PDF ke Word](#cpp-pdf-to-word-docx)
-- [C++ Cara mengonversi file PDF ke Word](#cpp-pdf-to-word-docx)
-
-Topik lain yang dibahas dalam artikel ini
-- [Lihat Juga](#see-also)
-
-## Konversi PDF ke Word C++
-
-Salah satu fitur paling populer adalah konversi PDF ke Microsoft Word DOC, yang membuat konten mudah untuk dimanipulasi. Aspose.PDF untuk C++ memungkinkan Anda mengonversi file PDF ke DOC.
-
-## Mengonversi file PDF ke DOC (Word 97-2003)
-
-Mengonversi file PDF ke format DOC dengan mudah dan kontrol penuh. Aspose.PDF untuk C++ fleksibel dan mendukung berbagai macam konversi. Mengonversi halaman dari dokumen PDF ke gambar, misalnya, adalah fitur yang sangat populer.
-
-Sebuah konversi yang banyak diminta oleh pelanggan kami adalah PDF ke DOC: mengonversi file PDF ke dokumen Microsoft Word. 
-Pelanggan menginginkan ini karena file PDF tidak dapat dengan mudah diedit, sedangkan dokumen Word dapat. Beberapa perusahaan ingin pengguna mereka dapat memanipulasi teks, tabel, dan gambar dalam file yang dimulai sebagai PDF.
-
-Menjaga tradisi membuat sesuatu yang sederhana dan dapat dimengerti, Aspose.PDF untuk C++ memungkinkan Anda mengubah file PDF sumber menjadi file DOC dengan dua baris kode. Untuk mencapai fitur ini, kami telah memperkenalkan enumerasi bernama SaveFormat dan nilainya .Doc memungkinkan Anda menyimpan file sumber ke format Microsoft Word.
-
-Cuplikan kode C++ berikut menunjukkan proses konversi file PDF ke format DOC.
-
-<a name="cpp-pdf-to-doc" id="cpp-pdf-to-doc"><strong>Langkah-langkah: Mengonversi PDF ke DOC di C++</strong></a> | <a name="cpp-pdf-to-word-doc" id="cpp-pdf-to-word-doc"><strong>Langkah-langkah: Mengonversi PDF ke format Microsoft Word DOC di C++</strong></a>
-
-1. Buat instance objek [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) dengan dokumen PDF sumber.
-2.
-``` Simpan ke format **SaveFormat::Doc** dengan memanggil metode **Document->Save()**.
+1. Buka [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). input PDF.
+1. Buat [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Set `Format` ke `DocSaveOptions::DocFormat::Doc` di [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Simpan hasil dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), dengan melewatkan jalur keluaran dan opsi.
 
 ```cpp
-void ConvertPDFtoWord()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Mulai" << std::endl;
-    // String untuk nama jalur
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String untuk nama file
-    String infilename("sample.pdf");
-    String outfilename("PDFToDOC.doc");
-
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    try {
-        // Simpan file ke dalam format dokumen MS
-        document->Save(_dataDir + outfilename, SaveFormat::Doc);
-    }
-    catch (Exception ex) {
-        std::cerr << ex->get_Message();
-    }
-
-    std::clog << __func__ << ": Selesai" << std::endl;
+	void ConvertPdfToDoc(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<DocSaveOptions>();
+		options->set_Format(DocSaveOptions::DocFormat::Doc);
+		document->Save(outputFile, options);
+	}
 }
 ```
 
-Cuplikan kode berikut menunjukkan proses mengubah file PDF menjadi versi DOC Lanjutan:
+## Konversikan PDF ke DOCX
+
+Pilih DocSaveOptions::DocFormat::DocX untuk output DOCX.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Buat [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Set `Format` ke `DocSaveOptions::DocFormat::DocX` dalam [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Simpan hasil dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), dengan melewatkan jalur keluaran dan opsi.
 
 ```cpp
-void ConvertPDFtoWordDocAdvanced()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Mulai" << std::endl;
-    // String untuk nama jalur
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String untuk nama file
-    String infilename("sample.pdf");
-    String outfilename("PDFToDOC.doc");
-
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    auto saveOptions = MakeObject<DocSaveOptions>();
-    saveOptions->set_Format(DocSaveOptions::DocFormat::Doc);
-    // Atur mode pengenalan sebagai Flow
-    saveOptions->set_Mode(DocSaveOptions::RecognitionMode::Flow);
-    // Atur kedekatan Horizontal sebagai 2.5
-    saveOptions->set_RelativeHorizontalProximity(2.5f);
-    // Aktifkan nilai untuk mengenali bullet selama proses konversi
-    saveOptions->set_RecognizeBullets(true);
-
-    try {
-        // Simpan file ke dalam format dokumen MS
-        document->Save(_dataDir + outfilename, saveOptions);
-    }
-    catch (Exception ex) {
-        std::cerr << ex->get_Message();
-    }
-
-    std::clog << __func__ << ": Selesai" << std::endl;
-}
-```
-{{% alert color="success" %}}
-**Cobalah mengonversi PDF ke DOC secara online**
-
-Aspose.PDF untuk C++ menghadirkan aplikasi online gratis ["PDF ke DOC"](https://products.aspose.app/pdf/conversion/pdf-to-doc), di mana Anda dapat mencoba menyelidiki fungsionalitas dan kualitas kerjanya.
-
-[![Konversi PDF ke DOC](pdf_to_doc.png)](https://products.aspose.app/pdf/conversion/pdf-to-doc)
-{{% /alert %}}
-
-## Konversi PDF ke DOCX
-
-Aspose.PDF untuk API C++ memungkinkan Anda membaca dan mengonversi dokumen PDF ke DOCX menggunakan bahasa C++. DOCX adalah format terkenal untuk dokumen Microsoft Word yang strukturnya diubah dari biner biasa menjadi kombinasi file XML dan biner. File Docx dapat dibuka dengan Word 2007 dan versi lateral tetapi tidak dengan versi MS Word sebelumnya yang mendukung ekstensi file DOC.
-
-Cuplikan kode C++ berikut menunjukkan proses mengonversi file PDF ke format DOCX.
-
-
-<a name="cpp-pdf-to-docx" id="cpp-pdf-to-docx"><strong>Langkah-langkah: Konversi PDF ke DOCX dalam C++</strong></a> | <a name="cpp-pdf-to-word-docx" id="cpp-pdf-to-word-docx"><strong>Langkah-langkah: Konversi PDF ke format Microsoft Word DOCX dalam C++</strong></a>
-
-1. Buat instance objek [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) dengan dokumen PDF sumber.
-2. Simpan ke format **SaveFormat::DocX** dengan memanggil metode **Document->Save()**.
-
-```cpp
-void ConvertPDFtoWord_DOCX_Format()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // String untuk nama path
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // String untuk nama file
-    String infilename("sample.pdf");
-    String outfilename("PDFToDOC.docx");
-
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    try {
-        // Simpan file ke dalam format dokumen MS
-        document->Save(_dataDir + outfilename, SaveFormat::DocX);
-    }
-    catch (Exception ex) {
-        std::cerr << ex->get_Message();
-    }
-
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToDocx(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<DocSaveOptions>();
+		options->set_Format(DocSaveOptions::DocFormat::DocX);
+		document->Save(outputFile, options);
+	}
 }
 ```
 
-Kelas [`DocSaveOptions`](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.doc_save_options) memiliki properti bernama Format yang menyediakan kemampuan untuk menentukan format dokumen hasil, yaitu, DOC atau DOCX. Untuk mengkonversi file PDF ke format DOCX, silakan gunakan nilai Docx dari enumerasi DocSaveOptions.DocFormat.
+## Menggunakan pengenalan aliran yang ditingkatkan
 
-Silakan lihat potongan kode berikut yang menyediakan kemampuan untuk mengkonversi file PDF ke format DOCX dengan C++.
+Atur RecognitionMode::EnhancedFlow untuk mengonfigurasi cara pengonversi merekonstruksi teks yang mengalir.
+
+1. Buka [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). PDF input.
+1. Buat [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Set `Format` ke `DocSaveOptions::DocFormat::DocX` dalam [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Atur `Mode` menjadi `DocSaveOptions::RecognitionMode::EnhancedFlow` di [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Simpan hasilnya dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/),, sertakan jalur keluaran dan opsi.
 
 ```cpp
-void ConvertPDFtoWord_Advanced_DOCX_Format()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Mulai" << std::endl;
-    // String untuk nama jalur
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String untuk nama file
-    String infilename("sample.pdf");
-    String outfilename("PDFToDOC.docx");
-
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    auto saveOptions = MakeObject<DocSaveOptions>();
-    saveOptions->set_Format(DocSaveOptions::DocFormat::DocX);
-
-    // Setel parameter DocSaveOptions lainnya
-    // ...
-
-    // Simpan file ke dalam format dokumen MS
-
-    try {
-        // Simpan file ke dalam format dokumen MS
-        document->Save(_dataDir + outfilename, saveOptions);
-    }
-    catch (Exception ex) {
-        std::cerr << ex->get_Message();
-    }
-
-    std::clog << __func__ << ": Selesai" << std::endl;
+	void ConvertPdfToDocxEnhancedFlow(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<DocSaveOptions>();
+		options->set_Format(DocSaveOptions::DocFormat::DocX);
+		options->set_Mode(DocSaveOptions::RecognitionMode::EnhancedFlow);
+		document->Save(outputFile, options);
+	}
 }
 ```
-{{% alert color="warning" %}}
-**Coba untuk mengonversi PDF ke DOCX secara online**
 
-Aspose.PDF untuk C++ menghadirkan aplikasi gratis online ["PDF ke DOCX"](https://products.aspose.app/pdf/conversion/pdf-to-docx), di mana Anda dapat mencoba menyelidiki fungsionalitas dan kualitas kerjanya.
+## Menambahkan baris baru di akhir baris
 
-[![Aplikasi Gratis Aspose.PDF Konversi PDF ke Word](pdf_to_docx.png)](https://products.aspose.app/pdf/conversion/pdf-to-docx)
+Atur AddReturnToLineEnd menjadi true saat mengekspor DOCX.
 
-{{% /alert %}}
+1. Buka input PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Buat [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Set `Format` menjadi `DocSaveOptions::DocFormat::DocX` di [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Set `AddReturnToLineEnd` ke `true` dalam [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Simpan hasil dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), dengan menyertakan jalur keluaran dan opsi.
 
-## Lihat Juga
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocSaveOptions.h>
 
-Artikel ini juga mencakup topik-topik ini. Kode-kodenya sama seperti di atas.
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-_Format_: **Format Microsoft Word DOC**
-- [Kode C++ PDF ke Word](#cpp-pdf-to-word-doc)
-- [API C++ PDF ke Word](#cpp-pdf-to-word-doc)
-- [C++ PDF ke Word Secara Program](#cpp-pdf-to-word-doc)
-- [Perpustakaan C++ PDF ke Word](#cpp-pdf-to-word-doc)
-- [C++ Simpan PDF sebagai Word](#cpp-pdf-to-word-doc)
-- [C++ Hasilkan Word dari PDF](#cpp-pdf-to-word-doc)
-- [C++ Buat Word dari PDF](#cpp-pdf-to-word-doc)
-- [Konverter C++ PDF ke Word](#cpp-pdf-to-word-doc)
-
-_Format_: **Format Microsoft Word DOCX**
-
-- [Kode C++ PDF ke Word](#cpp-pdf-to-word-docx)
-- [C++ PDF ke Word API](#cpp-pdf-to-word-docx)
-- [C++ PDF ke Word Secara Programatik](#cpp-pdf-to-word-docx)
-- [C++ PDF ke Word Library](#cpp-pdf-to-word-docx)
-- [C++ Simpan PDF sebagai Word](#cpp-pdf-to-word-docx)
-- [C++ Hasilkan Word dari PDF](#cpp-pdf-to-word-docx)
-- [C++ Buat Word dari PDF](#cpp-pdf-to-word-docx)
-- [C++ PDF ke Word Converter](#cpp-pdf-to-word-docx)
-
-_Format_: **DOC**
-- [C++ PDF ke DOC Code](#cpp-pdf-to-doc)
-- [C++ PDF ke DOC API](#cpp-pdf-to-doc)
-- [C++ PDF ke DOC Secara Programatik](#cpp-pdf-to-doc)
-- [C++ PDF ke DOC Library](#cpp-pdf-to-doc)
-- [C++ Simpan PDF sebagai DOC](#cpp-pdf-to-doc)
-- [C++ Hasilkan DOC dari PDF](#cpp-pdf-to-doc)
-- [C++ Buat DOC dari PDF](#cpp-pdf-to-doc)
-- [C++ PDF ke DOC Converter](#cpp-pdf-to-doc)
-
-_Format_: **DOC**
-- [C++ PDF ke DOCX Code](#cpp-pdf-to-docx)
-- [C++ PDF ke DOCX API](#cpp-pdf-to-docx)
-- [C++ PDF ke DOCX Secara Programatik](#cpp-pdf-to-docx)
-- [C++ PDF ke DOCX Library](#cpp-pdf-to-docx)
-- [C++ Simpan PDF sebagai DOCX](#cpp-pdf-to-docx)
-
-- [C++ Hasilkan DOCX dari PDF](#cpp-pdf-to-docx)
-
-- [C++ Membuat DOCX dari PDF](#cpp-pdf-to-docx)
-- [C++ Pengonversi PDF ke DOCX](#cpp-pdf-to-docx)
+	void ConvertPdfToDocxWithLineBreaks(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<DocSaveOptions>();
+		options->set_Format(DocSaveOptions::DocFormat::DocX);
+		options->set_AddReturnToLineEnd(true);
+		document->Save(outputFile, options);
+	}
+}
 ```
+
+## Mengenali poin-poin
+
+Aktifkan RecognizeBullets untuk keluaran DOCX.
+
+1. Buka [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). input PDF.
+1. Buat [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Set `Format` menjadi `DocSaveOptions::DocFormat::DocX` di [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Set `RecognizeBullets` ke `true` dalam [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Simpan hasil dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), dengan melewatkan jalur keluaran dan opsi.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToDocxWithBullets(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<DocSaveOptions>();
+		options->set_Format(DocSaveOptions::DocFormat::DocX);
+		options->set_RecognizeBullets(true);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## Tetapkan resolusi gambar DOCX
+
+Set ImageResolutionX dan ImageResolutionY ke 300 untuk gambar yang diekspor.
+
+1. Buka input PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Buat [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Atur `Format` menjadi `DocSaveOptions::DocFormat::DocX` dalam [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Atur `ImageResolutionX` menjadi `300` dalam [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Atur `ImageResolutionY` menjadi `300` di [DocSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/docsaveoptions/).
+1. Simpan hasil dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), dengan melewati jalur keluaran dan opsi.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DocSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToDocxImageResolution(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<DocSaveOptions>();
+		options->set_Format(DocSaveOptions::DocFormat::DocX);
+		options->set_ImageResolutionX(300);
+		options->set_ImageResolutionY(300);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## Panduan konversi terkait
+
+- [PDF Konversi](/pdf/id/cpp/converting/)

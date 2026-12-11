@@ -1,330 +1,1027 @@
 ---
-
-title: Pemformatan Teks di dalam PDF menggunakan C++
-linktitle: Pemformatan Teks di dalam PDF
+title: Format Teks PDF dalam C++
+linktitle: Pemformatan Teks
 type: docs
-weight: 30
+weight: 70
 url: /id/cpp/text-formatting-inside-pdf/
-description: Halaman ini menjelaskan bagaimana memformat teks di dalam file PDF Anda. Ada penambahan indentasi baris, penambahan batas teks, penambahan garis bawah teks, penambahan batas di sekitar teks yang ditambahkan, penyelarasan teks untuk konten kotak mengambang, dan lain-lain.
-lastmod: "2021-12-13"
+description: Kendalikan jarak teks PDF, buat daftar, tambahkan catatan kaki dan catatan penutup, serta konfigurasikan tata letak halaman dan tabulator menggunakan C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Format jarak teks PDF, daftar, catatan, dan tata letak halaman dalam C++
+Abstract: Format teks dengan TextState, TextParagraph, dan API tata letak terkait. Contoh-contoh tersebut menunjukkan jarak baris dan karakter, daftar teks dan markup, catatan kaki dan catatan penutup, konten sebaris, kolom, serta hentian tabulator khusus.
 ---
-## Cara menambahkan Indentasi Baris ke PDF
 
-Untuk menambahkan indentasi baris ke PDF Aspose.PDF untuk C++ menggunakan properti [SubsequentLinesIndent](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_formatting_options#a89b064ab1f39d56040625d7d98194ad3) dalam kelas [TextFormattingOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_formatting_options/) dan juga membantu koleksi [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment/) dan [Paragraphs](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.paragraphs).
+Gunakan Aspose.PDF for C++ untuk mengatur spasi teks dan membuat konten halaman yang terstruktur. Contoh-contoh ini membuat dokumen baru dengan daftar, catatan, dan pengaturan tata letak. Untuk gaya font, warna, dan border, lihat panduan penyisipan teks.
 
+## Sebelum Anda memulai
 
+Konfigurasikan proyek C++ dengan Aspose.PDF for C++ dan terapkan lisensi Anda jika tersedia. Kutipan kode berikut merupakan fungsi-fungsi yang independen yang diadaptasi dari contoh-contoh yang diberikan: kualifikasi header dan namespace proyek contoh telah dihapus, sementara operasi PDF tetap dipertahankan. Sertakan header yang ditunjukkan untuk setiap fungsi serta panggil fungsi tersebut dari aplikasi Anda. Fungsi pembantu, jika diperlukan, disertakan dalam blok yang sama.
 
-Silakan gunakan potongan kode berikut untuk menggunakan properti:
+Tentukan jalur PDF tujuan sebagai `outputFile`. Sebagian besar fungsi membuat teks mereka sendiri dan tidak menggunakan `inputFile`; pengecualian yang membaca teks, gambar, atau font dijelaskan di bawah ini. Pastikan font yang disebutkan dalam setiap contoh tersedia.
+
+API utama yang digunakan di sini adalah [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/), [TextFormattingOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textformattingoptions/), [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/), [Note](https://reference.aspose.com/pdf/cpp/aspose.pdf/note/), [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/), [TabStops](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tabstops/).
+
+## Jarak baris dan karakter
+
+### Setel jarak baris
+
+Baca lorem.txt dari direktori masukan, dengan teks fallback jika tidak tersedia. Tetapkan ukuran font 12 poin dan nilai spasi baris 16 pada fragmen.
+
+1. Buat sebuah halaman dan muat `lorem.txt` atau gunakan teks fallback.
+1. Setel ukuran font fragmen menjadi 12 poin dan [LineSpacing](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/)-nya menjadi 16.
+1. Tambahkan fragmen ke paragraf halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).}.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddLineIndent() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // String untuk nama file keluaran
-    String outputFileName("SubsequentIndent_out.pdf");
-
-
-    // Buat objek dokumen baru
+void SpecifyLineSpacingSimpleCase(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
 
-    auto text = MakeObject<TextFragment>("Seekor rubah coklat cepat melompati anjing malas. Seekor rubah coklat cepat melompati anjing malas. Seekor rubah coklat cepat melompati anjing malas. Seekor rubah coklat cepat melompati anjing malas. Seekor rubah coklat cepat melompati anjing malas. Seekor rubah coklat cepat melompati anjing malas. Seekor rubah coklat cepat melompati anjing malas. Seekor rubah coklat cepat melompati anjing malas.");
+    auto loremPath = System::IO::Path::Combine(inputFile, String(u"lorem.txt"));
+    String text = System::IO::File::Exists(loremPath) ? System::IO::File::ReadAllText(loremPath)
+                                                      : String(u"Lorem ipsum text not found.");
 
-    // Inisialisasi TextFormattingOptions untuk fragmen teks dan tentukan nilai SubsequentLinesIndent
-
-    text->get_TextState()->set_FormattingOptions(MakeObject<Aspose::Pdf::Text::TextFormattingOptions>());
-    text->get_TextState()->get_FormattingOptions()->set_SubsequentLinesIndent(20);
-
-    page->get_Paragraphs()->Add(text);
-
-    text = MakeObject<Aspose::Pdf::Text::TextFragment>(u"Baris2");
-    page->get_Paragraphs()->Add(text);
-
-    text = MakeObject<Aspose::Pdf::Text::TextFragment>(u"Baris3");
-    page->get_Paragraphs()->Add(text);
-
-    text = MakeObject<Aspose::Pdf::Text::TextFragment>(u"Baris4");
-    page->get_Paragraphs()->Add(text);
-
-    text = MakeObject<Aspose::Pdf::Text::TextFragment>(u"Baris5");
-    page->get_Paragraphs()->Add(text);
-
-    document->Save(_dataDir + outputFileName);
-
-}
-```
-
-## Cara Menambahkan Batas Teks
-
-Cuplikan kode berikut menunjukkan, bagaimana menambahkan batas ke teks menggunakan TextBuilder dan mengatur properti DrawTextRectangleBorder dari [TextState](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_state)
-
-```cpp
-void AddTextBorder() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // String untuk nama file keluaran
-    String outputFileName("PDFWithTextBorder_out.pdf");
-
-    // Buat objek dokumen baru
-    auto document = MakeObject<Document>();
-    // Dapatkan halaman tertentu
-    auto page = document->get_Pages()->Add();
-
-    // Buat fragmen teks
-    auto textFragment = MakeObject<TextFragment>("main text");
-    textFragment->set_Position(MakeObject<Position>(100, 600));
-
-    // Atur properti teks
+    auto textFragment = MakeObject<TextFragment>(text);
     textFragment->get_TextState()->set_FontSize(12);
-    textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"DejaVu Serif"));
-    textFragment->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-    textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
-    // Atur properti StrokingColor untuk menggambar batas (stroking) di sekitar teks
-    // persegi panjang
-    textFragment->get_TextState()->set_StrokingColor(Color::get_DarkRed());
-    // Atur nilai properti DrawTextRectangleBorder menjadi true
-    textFragment->get_TextState()->set_DrawTextRectangleBorder(true);
-    auto tb = MakeObject<TextBuilder>(page);
-    tb->AppendText(textFragment);
-    // Simpan dokumen
-    document->Save(_dataDir + outputFileName);
+    textFragment->get_TextState()->set_LineSpacing(16);
+    page->get_Paragraphs()->Add(textFragment);
+
+    document->Save(outputFile);
 }
 ```
 
-## Cara Menambahkan Teks Garis Bawah
+### Membandingkan mode jarak baris berbasis font
 
-Cuplikan kode berikut menunjukkan cara menambahkan teks garis bawah saat membuat file PDF baru.
+Baca HPSimplified.ttf dan lorem.txt dari inputDir. Gunakan mode jarak baris FontSize dan FullSize pada dua fragmen; lorem.txt memiliki teks cadangan, namun file font tetap diperlukan.
+
+1. Buat sebuah halaman, buka `HPSimplified.ttf`, dan baca `lorem.txt` atau gunakan teks cadangan.
+1. Buat dua fragmen dengan font yang dimuat dan konfigurasikan satu dengan mode `FontSize` dan yang lainnya dengan mode [FullSize](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textformattingoptions/).
+1. Tambahkan kedua fragmen ke dalam paragraf pada halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddUnderlineText() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/FontTypes.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextFormattingOptions.h>
+#include <system/io/file_stream.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
 
-    // String untuk nama file output
-    String outputFileName("AddUnderlineText_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Buat objek dokumen baru
+void SpecifyLineSpacingSpecificCase(String inputDir, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Dapatkan halaman tertentu
     auto page = document->get_Pages()->Add();
 
-    // TextFragment dengan teks contoh
-    auto fragment = MakeObject<TextFragment>("Teks dengan dekorasi garis bawah");
-    // Atur font untuk TextFragment
-    fragment->get_TextState()->set_Font(FontRepository::FindFont(u"DejaVu Serif"));
-    fragment->get_TextState()->set_FontSize(10);
+    auto fontFile = System::IO::Path::Combine(inputDir, String(u"HPSimplified.ttf"));
+    auto loremPath = System::IO::Path::Combine(inputDir, String(u"lorem.txt"));
+    String text = System::IO::File::Exists(loremPath) ? System::IO::File::ReadAllText(loremPath)
+                                                      : String(u"Lorem ipsum text not found.");
 
-    // Atur pemformatan teks sebagai Garis Bawah
-    fragment->get_TextState()->set_Underline(true);
+    {
+        auto fontStream = System::IO::File::OpenRead(fontFile);
+        auto font = FontRepository::OpenFont(fontStream, FontTypes::TTF);
 
-    // Tentukan posisi di mana TextFragment perlu ditempatkan
-    fragment->set_Position(MakeObject<Position>(10, 800));
+        auto fragment1 = MakeObject<TextFragment>(text);
+        fragment1->get_TextState()->set_Font(font);
+        fragment1->get_TextState()->set_FormattingOptions(MakeObject<TextFormattingOptions>());
+        fragment1->get_TextState()->get_FormattingOptions()->set_LineSpacing(
+            TextFormattingOptions::LineSpacingMode::FontSize);
+        page->get_Paragraphs()->Add(fragment1);
 
-    auto tb = MakeObject<TextBuilder>(page);
-    // Tambahkan TextFragment ke file PDF
-    tb->AppendText(fragment);
+        auto fragment2 = MakeObject<TextFragment>(text);
+        fragment2->get_TextState()->set_Font(font);
+        fragment2->get_TextState()->set_FormattingOptions(MakeObject<TextFormattingOptions>());
+        fragment2->get_TextState()->get_FormattingOptions()->set_LineSpacing(
+            TextFormattingOptions::LineSpacingMode::FullSize);
+        page->get_Paragraphs()->Add(fragment2);
+    }
 
-    // Simpan dokumen PDF yang dihasilkan.
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
 
-## Cara Menambahkan Batas di Sekitar Teks yang Ditambahkan
+### Mengatur jarak karakter pada fragmen
 
-Anda memiliki kendali atas tampilan dan nuansa teks yang Anda tambahkan. Contoh di bawah ini menunjukkan cara menambahkan batas di sekitar sepotong teks yang Anda tambahkan dengan menggambar persegi panjang di sekitarnya. Cari tahu lebih lanjut tentang kelas [PdfContentEditor](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_content_editor/).
+Gunakan helper makeCharacterSpacingFragment yang disertakan untuk menambahkan tiga fragmen dengan nilai spacing karakter sebesar 2,0, 1,0, dan 0,75 poin.
+
+1. Buat sebuah [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dengan satu halaman.
+1. Gunakan `makeCharacterSpacingFragment()` untuk membuat tiga fragmen dengan nilai jarak 2,0; 1,0; dan 0,75 poin.
+1. Tambahkan semua tiga fragmen ke paragraf halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddBorderAroundAddedText() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // String untuk nama file input
-    String inputFileName("sample.pdf");
-
-    // String untuk nama file output
-    String outputFileName("AddingBorderAroundAddedText_out.pdf");
-
-    auto editor = MakeObject<Aspose::Pdf::Facades::PdfContentEditor>();
-
-    editor->BindPdf(_dataDir + inputFileName);
-    auto lineInfo = MakeObject<Aspose::Pdf::Facades::LineInfo>();
-
-    lineInfo->set_LineWidth(2);
-    lineInfo->set_VerticeCoordinate(MakeArray<float>({ 0, 0, 100, 100, 50, 100 }));
-    lineInfo->set_Visibility(true);
-    auto rect = MakeObject<System::Drawing::Rectangle>(0, 0, 0, 0);
-    editor->CreatePolygon(lineInfo, 1, System::Drawing::Rectangle(0, 0, 0, 0), String::Empty);
-
-    // Simpan dokumen PDF yang dihasilkan.
-    editor->Save(_dataDir + outputFileName);
+static SharedPtr<TextFragment> makeCharacterSpacingFragment(float spacing)
+{
+    auto fragment = MakeObject<TextFragment>(String(u"Sample Text with character spacing"));
+    fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    fragment->get_TextState()->set_FontSize(14);
+    fragment->get_TextState()->set_CharacterSpacing(spacing);
+    return fragment;
 }
-```
 
-## Cara Menambahkan NewLine Feed
-
-Untuk menambahkan teks dengan line feed, silakan gunakan [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment) dengan [TextParagraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_paragraph).
-
-Cuplikan kode berikut menunjukkan cara menambahkan NewLine feed dalam file PDF Anda:
-
-```cpp
-void AddNewLineFeed() {
-    String _dataDir("C:\\Samples\\");
-
-    // String untuk nama file output
-    String outputFileName("AddNewLineFeed_out.pdf");
-
-    // Buat objek dokumen baru
+void CharacterSpacingUsingTextFragment(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Dapatkan halaman tertentu
     auto page = document->get_Pages()->Add();
 
-    // Inisialisasi TextFragment baru dengan teks yang berisi penanda newline yang diperlukan
-    auto textFragment = MakeObject<TextFragment>("Nama Pemohon: \r\n Joe Smoe");
+    page->get_Paragraphs()->Add(makeCharacterSpacingFragment(2.0f));
+    page->get_Paragraphs()->Add(makeCharacterSpacingFragment(1.0f));
+    page->get_Paragraphs()->Add(makeCharacterSpacingFragment(0.75f));
 
-    // Atur properti teks fragment jika perlu
-    textFragment->get_TextState()->set_FontSize(12);
-    textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"DejaVu Serif"));
-    textFragment->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-    textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
-
-    // Buat objek TextParagraph
-    auto par = MakeObject<TextParagraph>();
-
-    // Tambahkan TextFragment baru ke paragraf
-    par->AppendLine(textFragment);
-
-    // Atur posisi paragraf
-    par->set_Position(MakeObject<Position>(100, 600));
-
-    // Buat objek TextBuilder
-    auto textBuilder = new TextBuilder(page);
-    // Tambahkan TextParagraph menggunakan TextBuilder
-    textBuilder->AppendParagraph(par);
-
-    // Simpan dokumen PDF yang dihasilkan.
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
 
-## Cara Menambahkan Teks Coret
+### Mengatur spasi karakter di dalam paragraf
 
-Anda dapat menggunakan kelas [TextState](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_state) untuk mengatur pemformatan teks seperti Bold, Italic, Underline, dan juga, API telah menyediakan kemampuan untuk menandai pemformatan teks sebagai Coret.
+Terapkan nilai spasi karakter 2 poin pada sebuah fragmen, tambahkan ke dalam persegi paragraf yang dibungkus kata, dan render dengan TextBuilder.
 
-Silakan coba gunakan potongan kode berikut untuk menambahkan TextFragment dengan pemformatan Coret.
+1. Buat halaman dan konfigurasi persegi panjang paragraf dengan pembungkusan kata menggunakan [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/).
+1. Tetapkan [CharacterSpacing](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/set_characterspacing/) ke 2 poin pada fragmen teks dan lampirkan ke paragraf sebagai sebuah baris.
+1. Tambahkan paragraf dengan [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddStrikeOutText() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextFormattingOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
 
-    // String untuk nama file keluaran
-    String outputFileName("AddStrikeOutText_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Buka dokumen
+void CharacterSpacingUsingTextParagraph(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Dapatkan halaman tertentu
     auto page = document->get_Pages()->Add();
 
-    // Buat fragmen teks
-    auto textFragment = MakeObject<TextFragment>("main text");
-    textFragment->set_Position(MakeObject<Position>(100, 600));
+    auto builder = MakeObject<TextBuilder>(page);
+    auto paragraph = MakeObject<TextParagraph>();
+    paragraph->set_Rectangle(MakeObject<Aspose::Pdf::Rectangle>(100, 700, 500, 750, true));
+    paragraph->get_FormattingOptions()->set_WrapMode(TextFormattingOptions::WordWrapMode::ByWords);
 
-    // Atur properti teks
-    textFragment->get_TextState()->set_FontSize(12);
-    textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"DejaVu Serif"));
-    textFragment->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-    textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
-    // Atur properti Coret
-    textFragment->get_TextState()->set_StrikeOut(true);
-    // Tandai teks sebagai Bold
-    textFragment->get_TextState()->set_FontStyle(FontStyles::Bold);
+    auto fragment = MakeObject<TextFragment>(String(u"Sample Text with character spacing"));
+    fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    fragment->get_TextState()->set_FontSize(14);
+    fragment->get_TextState()->set_CharacterSpacing(2.0f);
 
-    // Buat objek TextBuilder
-    auto textBuilder = MakeObject<TextBuilder>(page);
-    // Tambahkan fragmen teks ke halaman PDF
-    textBuilder->AppendText(textFragment);
-
-    // Simpan dokumen PDF yang dihasilkan.
-    document->Save(_dataDir + outputFileName);
+    paragraph->AppendLine(fragment);
+    builder->AppendParagraph(paragraph);
+    document->Save(outputFile);
 }
 ```
 
-## Terapkan Gradasi Bayangan pada Teks
+## Membuat daftar
 
-Kelas [Aspose.Pdf.Color](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.color) telah ditingkatkan lebih lanjut dengan memperkenalkan properti baru dari [PatternColorSpace](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.color#a8be6d8ab626d2ba6935a13a9c5b0de54), yang dapat digunakan untuk menentukan warna gradasi untuk teks. Properti baru ini menambahkan berbagai Gradasi Bayangan pada teks seperti Axial Shading, Radial (Type 3) Shading seperti yang ditunjukkan dalam cuplikan kode berikut:
+### Membuat daftar teks bernomor
+
+Awali empat item teks dengan angka satu basis mereka dan tambahkan mereka sebagai baris dalam TextParagraph yang membungkus kata. Penanda daftar adalah teks, bukan elemen daftar bertag semantik.
+
+1. Buat halaman dan atur [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/). dengan pembungkusan kata.
+1. Awali masing-masing dari empat butir dengan nomor satu sampai empat dan sisipkan sebagai baris terpisah.
+1. Tambahkan paragraf dengan [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ApplyGradientShading() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextFormattingOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
+#include <system/array.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // String untuk nama file input
-    String inputFileName("sample.pdf");
+void CreateNumberedList(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto items =
+        MakeArray<String>({String(u"First item in the list"),
+                           String(u"Second item with more text to demonstrate wrapping behavior."),
+                           String(u"Third item"), String(u"Fourth item")});
 
-    // String untuk nama file output
-    String outputFileName("ApplyGradientShading_out.pdf");
+    auto builder = MakeObject<TextBuilder>(page);
+    auto paragraph = MakeObject<TextParagraph>();
+    paragraph->set_Rectangle(MakeObject<Aspose::Pdf::Rectangle>(80, 200, 400, 800, true));
+    paragraph->get_FormattingOptions()->set_WrapMode(TextFormattingOptions::WordWrapMode::ByWords);
 
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+    for (int i = 0; i < items->get_Length(); i++)
+    {
+        auto fragment =
+            MakeObject<TextFragment>(String::Format(u"{0}", i + 1) + String(u". ") + items[i]);
+        fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
+        fragment->get_TextState()->set_FontSize(12);
+        paragraph->AppendLine(fragment);
+    }
 
-    auto absorber = MakeObject<TextFragmentAbsorber>("always print correctly");
-
-    document->get_Pages()->Accept(absorber);
-
-    auto textFragment = absorber->get_TextFragments()->idx_get(1);
-
-    auto foregroundColor = MakeObject<Aspose::Pdf::Color>();
-    foregroundColor->set_PatternColorSpace(MakeObject<Aspose::Pdf::Drawing::GradientAxialShading>(Color::get_Red(), Color::get_Blue()));
-
-    // Buat warna baru dengan pola colorspace
-    textFragment->get_TextState()->set_ForegroundColor(foregroundColor);
-
-    textFragment->get_TextState()->set_Underline(true);
-
-    document->Save(_dataDir + outputFileName);
-
+    builder->AppendParagraph(paragraph);
+    document->Save(outputFile);
 }
 ```
 
->Untuk menerapkan Gradien Radial, Anda dapat mengatur properti 'PatternColorSpace' sama dengan 'Aspose.Pdf.Drawing.GradientRadialShading(startingColor, endingColor)' dalam cuplikan kode di atas.
+### Membuat daftar teks berbentuk poin
 
-## Cara menyelaraskan teks ke konten mengambang
+Awali empat item dengan tanda hubung dan tambahkan mereka ke sebuah TextParagraph dengan pembungkus kata. Penanda tersebut berupa teks literal.
 
-Aspose.PDF mendukung pengaturan penjajaran teks untuk konten di dalam elemen Floating Box. Properti penjajaran dari instance [Aspose.Pdf.FloatingBox](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.floating_box) dapat digunakan untuk mencapai ini seperti yang ditunjukkan dalam contoh kode berikut.
+1. Buat halaman dan konfigurasikan [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/). dengan pembungkusan kata.
+1. Awali setiap dari empat item dengan tanda hubung dan tempelkan sebagai baris terpisah.
+1. Tambahkan paragraf dengan [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ApplyGradientShadingRadial() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextFormattingOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
+#include <system/array.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // String untuk nama file input
-    String inputFileName("sample.pdf");
+void CreateBulletList(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto items =
+        MakeArray<String>({String(u"First item in the list"),
+                           String(u"Second item with more text to demonstrate wrapping behavior."),
+                           String(u"Third item"), String(u"Fourth item")});
 
-    // String untuk nama file output
-    String outputFileName("ApplyGradientShadingRadial_out.pdf");
+    auto builder = MakeObject<TextBuilder>(page);
+    auto paragraph = MakeObject<TextParagraph>();
+    paragraph->set_Rectangle(MakeObject<Aspose::Pdf::Rectangle>(80, 200, 400, 800, true));
+    paragraph->get_FormattingOptions()->set_WrapMode(TextFormattingOptions::WordWrapMode::ByWords);
 
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+    for (auto item : items)
+    {
+        auto fragment = MakeObject<TextFragment>(String(u"- ") + item);
+        fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
+        fragment->get_TextState()->set_FontSize(12);
+        paragraph->AppendLine(fragment);
+    }
 
-    auto absorber = MakeObject<TextFragmentAbsorber>(u"always print correctly");
-    document->get_Pages()->Accept(absorber);
-
-    auto textFragment = absorber->get_TextFragments()->idx_get(1);
-
-    auto foregroundColor = MakeObject<Aspose::Pdf::Color>();
-    foregroundColor->set_PatternColorSpace(MakeObject<Aspose::Pdf::Drawing::GradientRadialShading>(Color::get_Red(), Color::get_Blue()));
-
-    // Buat warna baru dengan ruang warna pola
-    textFragment->get_TextState()->set_ForegroundColor(foregroundColor);
-
-    textFragment->get_TextState()->set_Underline(true);
-
-    document->Save(_dataDir + outputFileName);
+    builder->AppendParagraph(paragraph);
+    document->Save(outputFile);
 }
 ```
+
+### Membuat daftar HTML bernomor
+
+Render daftar berurutan yang berisi empat item menggunakan HtmlFragment.
+
+1. Buat sebuah halaman dan bangun [HtmlFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlfragment/) yang berisi daftar berurutan dengan empat item.
+1. Tambahkan fragmen ke paragraf halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/string.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+void CreateNumberedListHtmlVersion(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    String htmlList = String(u"<ol><li>First item in the list</li>") +
+                      String(u"<li>Second item with more text to demonstrate wrapping behavior.</li>") +
+                      String(u"<li>Third item</li><li>Fourth item</li></ol>");
+    page->get_Paragraphs()->Add(MakeObject<HtmlFragment>(htmlList));
+    document->Save(outputFile);
+}
+```
+
+### Membuat daftar poin LaTeX
+
+Render empat item dalam lingkungan LaTeX itemize dengan TeXFragment.
+
+1. Buat halaman dan bangun [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) dengan empat item di lingkungan `itemize`.
+1. Tambahkan fragmen ke paragraf halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CreateBulletListLatexVersion(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    String texList =
+        String(u"Lists are easy to create: \\begin{itemize}") + String(u"\\item First item") +
+        String(u"\\item Second item with more text to demonstrate wrapping behavior.") +
+        String(u"\\item Third item") + String(u"\\item Fourth item") + String(u"\\end{itemize}");
+    page->get_Paragraphs()->Add(MakeObject<TeXFragment>(texList));
+    document->Save(outputFile);
+}
+```
+
+### Membuat daftar LaTeX bernomor
+
+Render empat item dalam environment enumerate LaTeX dengan TeXFragment.
+
+1. Buat sebuah halaman dan bangun [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) dengan empat item dalam lingkungan `enumerate`.
+1. Tambahkan fragmen ke paragraf halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CreateNumberedListLatexVersion(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    String texList =
+        String(u"Lists are easy to create: \\begin{enumerate}") + String(u"\\item First item") +
+        String(u"\\item Second item with more text to demonstrate wrapping behavior.") +
+        String(u"\\item Third item") + String(u"\\item Fourth item") + String(u"\\end{enumerate}");
+    page->get_Paragraphs()->Add(MakeObject<TeXFragment>(texList));
+    document->Save(outputFile);
+}
+```
+
+## Catatan kaki dan catatan akhir
+
+### Menambahkan catatan kaki
+
+Lampirkan Catatan ke TextFragment melalui FootNote, lalu tambahkan fragmen lain dengan IsInLineParagraph diaktifkan.
+
+1. Buat sebuah halaman dan lampirkan [Note](https://reference.aspose.com/pdf/cpp/aspose.pdf/note/) pada sebuah fragmen teks melalui [FootNote](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Tambahkan fragmen ke halaman, lalu tambahkan fragmen kelanjutan dengan [IsInLineParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/) diaktifkan.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Note.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddFootnote(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto textFragment = MakeObject<TextFragment>(String(u"This is a sample text with a footnote."));
+    textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    textFragment->get_TextState()->set_FontSize(14);
+    textFragment->set_FootNote(MakeObject<Note>(String(u"This is the footnote content.")));
+    page->get_Paragraphs()->Add(textFragment);
+
+    auto inlineText =
+        MakeObject<TextFragment>(String(u" This is another text after footnote in the same paragraph."));
+    inlineText->set_IsInLineParagraph(true);
+    inlineText->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    inlineText->get_TextState()->set_FontSize(14);
+    page->get_Paragraphs()->Add(inlineText);
+
+    document->Save(outputFile);
+}
+```
+
+### Gaya catatan kaki
+
+Berikan Catatan TextState-nya sendiri dengan Times New Roman, ukuran 10-point, latar depan merah, dan gaya miring sebelum melekatkannya ke fragmen utama.
+
+1. Buat sebuah halaman dan fragmen teks untuk teks utama.
+1. Setel [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) catatan menjadi Times New Roman ukuran 10 poin dengan teks miring berwarna merah.
+1. Tetapkan catatan ke [FootNote](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) dan tambahkan fragmen ke halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).}.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Note.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/FontStyles.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddFootnoteCustomTextStyle(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto textFragment = MakeObject<TextFragment>(String(u"This is a sample text with a footnote."));
+    textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    textFragment->get_TextState()->set_FontSize(14);
+
+    auto note = MakeObject<Note>(String(u"This is the footnote content with custom text style."));
+    auto noteTextState = MakeObject<TextState>();
+    noteTextState->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
+    noteTextState->set_FontSize(10);
+    noteTextState->set_ForegroundColor(Color::get_Red());
+    noteTextState->set_FontStyle(FontStyles::Italic);
+    note->set_TextState(noteTextState);
+    textFragment->set_FootNote(note);
+
+    page->get_Paragraphs()->Add(textFragment);
+    document->Save(outputFile);
+}
+```
+
+### Mengatur penanda catatan kaki khusus
+
+Buat sebuah catatan kaki dan atur penanda Teks-nya menjadi tiga asterisk.
+
+1. Buat halaman dan lampirkan [Note](https://reference.aspose.com/pdf/cpp/aspose.pdf/note/) ke fragmen utama melalui [FootNote](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Setel penanda `Text` pada catatan menjadi tiga tanda bintang dan tambahkan fragmen teks ke halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Note.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddFootnoteCustomText(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto textFragment = MakeObject<TextFragment>(String(u"This is a sample text with a footnote."));
+    textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    textFragment->get_TextState()->set_FontSize(14);
+    textFragment->set_FootNote(MakeObject<Note>(String(u"This is the footnote content.")));
+    textFragment->get_FootNote()->set_Text(String(u"***"));
+    page->get_Paragraphs()->Add(textFragment);
+
+    auto anotherText = MakeObject<TextFragment>(String(u" This is another text without footnote."));
+    anotherText->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    anotherText->get_TextState()->set_FontSize(14);
+    page->get_Paragraphs()->Add(anotherText);
+
+    document->Save(outputFile);
+}
+```
+
+### Gaya pemisah catatan kaki
+
+Atur halaman NoteLineStyle dengan GraphInfo berwarna merah, ukuran 2 poin, garis putus-putus, lalu tambahkan dua fragmen dengan catatan kaki.
+
+1. Buat sebuah halaman dan konfigurasikan garis merah dengan ketebalan 2 poin dan bergaya putus-putus [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/).
+1. Tetapkan pengaturan baris ke halaman [NoteLineStyle](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Tambahkan dua fragmen teks dengan catatan kaki ke halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/GraphInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Note.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <system/array.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddFootnoteWithCustomLineStyle(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto graphInfo = MakeObject<GraphInfo>();
+    graphInfo->set_LineWidth(2);
+    graphInfo->set_Color(Color::get_Red());
+    graphInfo->set_DashArray(MakeArray<int>({3}));
+    graphInfo->set_DashPhase(1);
+    page->set_NoteLineStyle(graphInfo);
+
+    auto text1 = MakeObject<TextFragment>(String(u"This is a sample text with a footnote."));
+    text1->set_FootNote(MakeObject<Note>(String(u"foot note for text 1")));
+    page->get_Paragraphs()->Add(text1);
+
+    auto text2 = MakeObject<TextFragment>(String(u"This is yet another sample text with a footnote."));
+    text2->set_FootNote(MakeObject<Note>(String(u"foot note for text 2")));
+    page->get_Paragraphs()->Add(text2);
+
+    document->Save(outputFile);
+}
+```
+
+### Menambahkan gambar dan tabel ke catatan kaki
+
+Baca logo.jpg dari direktori input. Bangun koleksi Paragraf catatan dengan gambar berukuran 20 x 20 poin, teks sejajar, dan tabel dua baris, lalu lampirkan catatan tersebut ke fragmen.
+
+1. Buat sebuah halaman dengan fragmen teks tubuh dan siapkan sebuah [Note](https://reference.aspose.com/pdf/cpp/aspose.pdf/note/).
+1. Tambahkan gambar berukuran 20-point kali 20-point dari `logo.jpg`, teks sebaris, dan tabel dua baris ke dalam paragraf catatan.
+1. Lampirkan catatan ke fragmen tubuh melalui [FootNote](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Note.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddFootnoteWithImageAndTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto text = MakeObject<TextFragment>(String(u"This is a sample text with a footnote."));
+    page->get_Paragraphs()->Add(text);
+
+    auto note = MakeObject<Note>();
+
+    auto imageNote = MakeObject<Image>();
+    imageNote->set_File(System::IO::Path::Combine(inputFile, String(u"logo.jpg")));
+    imageNote->set_FixHeight(20);
+    imageNote->set_FixWidth(20);
+    note->get_Paragraphs()->Add(imageNote);
+
+    auto textNote = MakeObject<TextFragment>(String(u"This is the footnote content."));
+    textNote->get_TextState()->set_FontSize(20);
+    textNote->set_IsInLineParagraph(true);
+    note->get_Paragraphs()->Add(textNote);
+
+    auto table = MakeObject<Table>();
+    table->get_Rows()->Add()->get_Cells()->Add(String(u"Cell 1,1"));
+    table->get_Rows()->Add()->get_Cells()->Add(String(u"Cell 1,2"));
+    note->get_Paragraphs()->Add(table);
+
+    text->set_FootNote(note);
+    document->Save(outputFile);
+}
+```
+
+### Menambahkan catatan akhir
+
+Lampirkan Catatan melalui EndNote dan tambahkan lima salinan dari lorem.txt dari direktori masukan sebagai konten badan. Contoh ini memerlukan lorem.txt.
+
+1. Buat halaman dan lampirkan [Note](https://reference.aspose.com/pdf/cpp/aspose.pdf/note/) ke fragmen utama melalui [EndNote](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Baca `lorem.txt` dari direktori input dan tambahkan lima salinan dari teks tersebut sebagai isi dokumen.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Note.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddEndnote(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto textFragment = MakeObject<TextFragment>(String(u"This is a sample text with an endnote."));
+    textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    textFragment->get_TextState()->set_FontSize(14);
+    textFragment->set_EndNote(MakeObject<Note>(String(u"This is the EndNote content.")));
+    page->get_Paragraphs()->Add(textFragment);
+
+    String textContent =
+        System::IO::File::ReadAllText(System::IO::Path::Combine(inputFile, u"lorem.txt"));
+    for (int i = 0; i < 5; i++)
+    {
+        auto text = MakeObject<TextFragment>(textContent);
+        text->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+        text->get_TextState()->set_FontSize(14);
+        page->get_Paragraphs()->Add(text);
+    }
+
+    document->Save(outputFile);
+}
+```
+
+### Mengatur penanda catatan akhir khusus
+
+Lampirkan catatan akhir, atur penanda Tekstualnya menjadi tanda bintang tiga, dan tambahkan lima salinan lorem.txt dari direktori masukan.
+
+1. Buat halaman dan lampirkan [Note](https://reference.aspose.com/pdf/cpp/aspose.pdf/note/) ke fragmen utama melalui [EndNote](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Atur penanda `Text` pada catatan menjadi tiga tanda bintang.
+1. Bacalah `lorem.txt` dan tambahkan lima salinannya sebagai teks tubuh.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Note.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddEndnoteCustomText(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto textFragment = MakeObject<TextFragment>(String(u"This is a sample text with an endnote."));
+    textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    textFragment->get_TextState()->set_FontSize(14);
+    textFragment->set_EndNote(MakeObject<Note>(String(u"This is the EndNote content.")));
+    textFragment->get_EndNote()->set_Text(String(u"***"));
+    page->get_Paragraphs()->Add(textFragment);
+
+    String textContent =
+        System::IO::File::ReadAllText(System::IO::Path::Combine(inputFile, u"lorem.txt"));
+    for (int i = 0; i < 5; i++)
+    {
+        auto text = MakeObject<TextFragment>(textContent);
+        text->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+        text->get_TextState()->set_FontSize(14);
+        page->get_Paragraphs()->Add(text);
+    }
+
+    document->Save(outputFile);
+}
+```
+
+## Tata letak dan kontrol halaman
+
+### Mulai sebuah tabel di halaman baru
+
+Buat sebuah tabel dengan lima baris dan tiga kolom, lalu atur IsInNewPage sebelum menambahkannya ke paragraf halaman.
+
+1. Buat sebuah [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dengan satu halaman dan atur sebuah tabel dengan tiga kolom serta batas sel.
+1. Isi lima baris dan aktifkan [IsInNewPage](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/) pada tabel.
+1. Tambahkan tabel ke paragraf halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ForceNewPage(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(String(u"150 150 150"));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All));
+
+    for (int i = 0; i < 5; i++)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add(String(u"Row ") + String::Format(u"{0}", i + 1) + String(u" - Col 1"));
+        row->get_Cells()->Add(String(u"Row ") + String::Format(u"{0}", i + 1) + String(u" - Col 2"));
+        row->get_Cells()->Add(String(u"Row ") + String::Format(u"{0}", i + 1) + String(u" - Col 3"));
+    }
+
+    table->set_IsInNewPage(true);
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### Gabungkan teks inline dan gambar
+
+Baca logo.jpg dari direktori input. Tambahkan fragmen teks awal, gambar berukuran 30 x 30 poin secara inline, fragmen lanjutan secara inline, dan fragmen terakhir yang memulai paragraf baru.
+
+1. Buat sebuah halaman dan tambahkan fragmen teks pembuka.
+1. Muat `logo.jpg` sebagai gambar berukuran 30 kali 30 poin dan aktifkan [IsInLineParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/) pada gambar tersebut dan fragmen lanjutan.
+1. Tambahkan gambar dan kelanjutannya, lalu tambahkan fragmen terakhir sebagai paragraf baru.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void UsingInlineParagraphProperty(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto fragment1 = MakeObject<TextFragment>(String(u"This is the first part of the paragraph. "));
+    fragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    fragment1->get_TextState()->set_FontSize(14);
+    page->get_Paragraphs()->Add(fragment1);
+
+    auto image = MakeObject<Image>();
+    image->set_IsInLineParagraph(true);
+    image->set_File(System::IO::Path::Combine(inputFile, String(u"logo.jpg")));
+    image->set_FixHeight(30);
+    image->set_FixWidth(30);
+    page->get_Paragraphs()->Add(image);
+
+    auto fragment2 = MakeObject<TextFragment>(String(u"This is the second part of the same paragraph."));
+    fragment2->set_IsInLineParagraph(true);
+    fragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    fragment2->get_TextState()->set_FontSize(14);
+    page->get_Paragraphs()->Add(fragment2);
+
+    auto fragment3 = MakeObject<TextFragment>(String(u"This is a new paragraph."));
+    fragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Arial")));
+    fragment3->get_TextState()->set_FontSize(14);
+    page->get_Paragraphs()->Add(fragment3);
+
+    document->Save(outputFile);
+}
+```
+
+### Membuat PDF dua kolom
+
+Tambahkan garis horizontal dan judul, lalu letakkan keterangan dan lima salinan lorem.txt di dalam FloatingBox dua kolom. Gunakan lebar kolom 230-point dan jarak 5-point.
+
+1. Atur margin halaman, tambahkan halaman, dan sisipkan garis horizontal dan judul.
+1. Konfigurasikan [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/) dengan dua kolom 230-point dan celah 5-point.
+1. Tambahkan keterangan dan lima salinan `lorem.txt` ke dalam kotak, lalu tambahkan ke halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BoundsCheckableList/BoundsCheckableList.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Drawing/Graph.h>
+#include <Aspose.PDF.Cpp/Generator/Drawing/Line.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <system/array.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CreateMultiColumnPdf(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    document->get_PageInfo()->get_Margin()->set_Left(40);
+    document->get_PageInfo()->get_Margin()->set_Right(40);
+    auto page = document->get_Pages()->Add();
+    auto rule = MakeObject<Aspose::Pdf::Drawing::Graph>(500.0, 2.0);
+    rule->get_Shapes()->Add(MakeObject<Aspose::Pdf::Drawing::Line>(MakeArray<float>({1, 2, 500, 2})));
+    page->get_Paragraphs()->Add(rule);
+    auto heading = MakeObject<TextFragment>(u"How to Steer Clear of Money Scams");
+    heading->get_TextState()->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    heading->get_TextState()->set_FontSize(18);
+    page->get_Paragraphs()->Add(heading);
+    auto box = MakeObject<FloatingBox>();
+    box->get_ColumnInfo()->set_ColumnCount(2);
+    box->get_ColumnInfo()->set_ColumnSpacing(u"5");
+    box->get_ColumnInfo()->set_ColumnWidths(u"230 230");
+    auto caption = MakeObject<TextFragment>(u"By A Googler (The Official Google Blog)");
+    caption->get_TextState()->set_FontSize(8);
+    caption->get_TextState()->set_LineSpacing(2);
+    box->get_Paragraphs()->Add(caption);
+    auto text = System::IO::File::ReadAllText(System::IO::Path::Combine(inputFile, u"lorem.txt"));
+    for (int i = 0; i < 5; ++i) box->get_Paragraphs()->Add(MakeObject<TextFragment>(text));
+    page->get_Paragraphs()->Add(box);
+    document->Save(outputFile);
+}
+```
+
+### Menjajarkan teks dengan hentian tab khusus
+
+Tentukan henti pada 100, 200, dan 300 poin menggunakan perataan kanan, tengah, dan kiri dengan pemimpin garis utuh, garis putus-putus, dan titik. Gunakan placeholder #$TAB untuk meratakan teks judul dan teks data.
+
+1. Buat sebuah halaman dan gunakan [TabStops](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tabstops/) untuk menetapkan henti pada titik 100, 200, dan 300.
+1. Atur jeda ke perataan kanan, tengah, dan kiri dengan pemimpin padat, garis putus-putus, dan titik, masing-masing.
+1. Bangun fragmen header dan data dengan titik henti tab dan gunakan `#$TAB` untuk merapikan teks.
+1. Tambahkan fragmen ke paragraf-paragraf halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TabStop.h>
+#include <Aspose.PDF.Cpp/Text/TabStops.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegmentCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CustomTabStops(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+
+    auto tabStops = MakeObject<TabStops>();
+    auto tabStop1 = tabStops->Add(100);
+    tabStop1->set_AlignmentType(TabAlignmentType::Right);
+    tabStop1->set_LeaderType(TabLeaderType::Solid);
+
+    auto tabStop2 = tabStops->Add(200);
+    tabStop2->set_AlignmentType(TabAlignmentType::Center);
+    tabStop2->set_LeaderType(TabLeaderType::Dash);
+
+    auto tabStop3 = tabStops->Add(300);
+    tabStop3->set_AlignmentType(TabAlignmentType::Left);
+    tabStop3->set_LeaderType(TabLeaderType::Dot);
+
+    auto header =
+        MakeObject<TextFragment>(String(u"This is an example of forming table with TAB stops"), tabStops);
+    auto text0 = MakeObject<TextFragment>(String(u"#$TABHead1 #$TABHead2 #$TABHead3"), tabStops);
+    auto text1 = MakeObject<TextFragment>(String(u"#$TABdata11 #$TABdata12 #$TABdata13"), tabStops);
+
+    auto text2 = MakeObject<TextFragment>(String(u"#$TABdata21 "), tabStops);
+    text2->get_Segments()->Add(MakeObject<TextSegment>(String(u"#$TAB")));
+    text2->get_Segments()->Add(MakeObject<TextSegment>(String(u"data22 ")));
+    text2->get_Segments()->Add(MakeObject<TextSegment>(String(u"#$TAB")));
+    text2->get_Segments()->Add(MakeObject<TextSegment>(String(u"data23")));
+
+    page->get_Paragraphs()->Add(header);
+    page->get_Paragraphs()->Add(text0);
+    page->get_Paragraphs()->Add(text1);
+    page->get_Paragraphs()->Add(text2);
+
+    document->Save(outputFile);
+}
+```
+
+## Topik teks terkait
+
+- [Bekerja dengan teks](/pdf/id/cpp/working-with-text/)
+- [Menambah Teks ke PDF dalam C++](/pdf/id/cpp/add-text-to-pdf-file/)
+- [Menambahkan Tooltip ke Teks PDF dalam C++](/pdf/id/cpp/pdf-tooltip/)
+- [Gunakan FloatingBox untuk Tata Letak PDF dalam C++](/pdf/id/cpp/floating-box/)
+- [Ganti Teks dalam PDF dengan C++](/pdf/id/cpp/replace-text-in-pdf/)
+- [Putar PDF Teks dalam C++](/pdf/id/cpp/rotate-text-inside-pdf/)
+- [Cari dan Ekstrak Teks PDF dalam C++](/pdf/id/cpp/search-and-get-text-from-pdf/)
+
+Untuk tipe dan anggota tambahan, lihat [Aspose.PDF for C++ API reference](https://reference.aspose.com/pdf/cpp/).
