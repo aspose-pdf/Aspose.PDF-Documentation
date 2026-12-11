@@ -21,7 +21,7 @@ Demander une [ licence temporaire ](https://purchase.aspose.com/temporary-licens
 ## Appliquer une licence à partir d’un fichier
 
 1. Créez un objet [License](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/).
-1. Appelez [SetLicense()](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/setlicense/) avec le chemin d’accès à la licence avant le traitement des fichiers PDF.
+1. Appelez [SetLicense()](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/setlicense/) en fournissant le chemin d’accès à la licence avant le traitement des fichiers PDF.
 
 ```cpp
 #include <Aspose.PDF.Cpp/License.h>
@@ -36,7 +36,7 @@ void ApplyLicense(System::String licenseFile)
 
 ## Appliquer une licence à partir d’un flux
 
-Ouvrir le fichier de licence en tant que flux lisible et le transmettre à SetLicense().
+Ouvrir le fichier de licence en tant que flux lisible, puis le transmettre à SetLicense().
 
 ```cpp
 #include <Aspose.PDF.Cpp/License.h>
