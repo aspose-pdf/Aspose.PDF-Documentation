@@ -11,17 +11,17 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Inspecter les éléments vectoriels de PDF et exporter au format SVG en C++
-Abstract: Découvrez comment inspecter les limites, positions et nombres d’opérateurs des éléments graphiques à l’aide de GraphicsAbsorber dans Aspose.PDF for C++. Les exemples exportent les graphiques de page ou des éléments sélectionnés au format SVG et montrent comment combiner le contenu sérialisé des éléments.
+Abstract: Découvrez comment inspecter les limites, les positions et le nombre d’opérateurs des éléments graphiques à l’aide de GraphicsAbsorber dans Aspose.PDF for C++. Les exemples exportent les graphiques de page ou des éléments sélectionnés au format SVG et montrent comment combiner le contenu sérialisé de ces éléments.
 ---
 
 Inspecter les propriétés des graphiques vectoriels et exporter les graphiques de page ou d’élément au format SVG à l’aide de Aspose.PDF for C++.
 
 ## Inspecter les éléments graphiques
 
-Écrire les limites, positions et nombres d'opérateurs pour les graphismes détectés sur la page 1.
+Écrire les limites, les positions et le nombre d'opérateurs pour les graphismes détectés sur la page 1.
 
-1. Ouvrez l'PDF en entrée comme un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Créez un [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/) et visiter la page 1.
+1. Ouvrez le PDF d'entrée comme un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez un [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/) et visitez la page 1.
 1. Parcourez sa collection [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
 1. Lisez le Rectangle, la position et le nombre d'opérateurs.
 1. Écrivez le rapport dans le fichier de sortie.
@@ -66,15 +66,15 @@ void ExtractGraphicsElements(System::String inputFile, System::String outputFile
 }
 ```
 
-## Enregistrer les graphismes vectoriels de la page sous forme de SVG.
+## Enregistrer les graphismes vectoriels de la page au format SVG.
 
 Tenter d’exporter les graphismes vectoriels de la page 1.
 
-Cet exemple n’inspecte pas la valeur de retour de la méthode. Vérifiez si l’export a réussi avant d’utiliser la sortie.
+Cet exemple n’inspecte pas la valeur de retour de la méthode. Vérifiez que l’export a réussi avant d’utiliser la sortie.
 
-1. Ouvrez l’entrée PDF comme un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Sélectionnez le premier [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
-1. Appelez [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) avec le chemin de sortie.
+1. Ouvrez le PDF en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Sélectionnez la première [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Appelez [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) en lui passant le chemin de sortie.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -98,7 +98,7 @@ Exporter chaque élément graphique absorbé vers un fichier dans un répertoire
 
 1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Visiter la page 1 avec [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
-1. Créez le répertoire de sortie subpaths.
+1. Créez le répertoire de sortie des sous-répertoires.
 1. Parcourez la collection [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
 1. Appelez [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) avec un nom de fichier unique subpath_N.svg.
 
@@ -219,8 +219,8 @@ La fonction peut ne produire aucune sortie lorsque les éléments demandés sont
 1. Visiter la page 1 avec [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
 1. Vérifiez que la collection graphique contient plus d’un élément.
 1. Sélectionnez l’élément à l’index 1.
-1. S’il s’agit d’une exportation [XFormPlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/xformplacement/),, exportez son élément imbriqué à l’index 2 le cas échéant.
-1. Sinon, exportez l’[GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) sélectionné avec [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
+1. S’il s’agit d’une exportation [XFormPlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/xformplacement/), exportez son élément imbriqué à l’index 2 le cas échéant.
+1. Sinon, exportez l’[GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) sélectionné à l’aide de [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
