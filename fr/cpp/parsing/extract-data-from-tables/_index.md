@@ -14,7 +14,7 @@ AlternativeHeadline: Lire les tables PDF détectées et exporter vers Excel en C
 Abstract: Découvrez comment parcourir les tables, les lignes et les cellules détectées par TableAbsorber dans Aspose.PDF for C++. Les exemples filtrent également les tables selon une région annotée sous forme de carré et exportent un document PDF vers Excel.
 ---
 
-Lire les tableaux dans les PDF détectés, les filtrer selon une région marquée ou convertir le document en Excel à l’aide d’Aspose.PDF for C++.
+Lire les tableaux dans les PDF détectés, les filtrer selon une région marquée ou convertir le document au format Excel à l’aide d’Aspose.PDF for C++.
 
 ## Lire les tableaux détectés
 
