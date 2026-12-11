@@ -4,27 +4,27 @@ linktitle: Création d’un PDF complexe
 type: docs
 weight: 30
 url: /fr/cpp/complex-pdf-example/
-description: Construire un PDF contenant une image, un titre stylisé et un paragraphe, ainsi qu’un tableau à deux colonnes à l’aide de Aspose.PDF for C++.
+description: Créer un PDF contenant une image, un titre stylisé, un paragraphe et un tableau à deux colonnes à l’aide d’Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Combiner des images, du texte stylisé et des tableaux dans un PDF C++
-Abstract: Créer un PDF comportant une image, un titre centré, un texte descriptif et un horaire formaté à l’aide de Aspose.PDF for C++. L’exemple configure les bordures du tableau, les espacements des cellules, les couleurs des en-têtes et dix lignes d’heures de départ d’exemple.
+Abstract: Créer un PDF contenant une image, un titre centré, un texte descriptif et un horaire formaté à l’aide d’Aspose.PDF for C++. L’exemple configure les bordures du tableau, les espacements des cellules, les couleurs des en-têtes et dix lignes d’heures de départ.
 ---
 
-La fonction ComplexExample combine une image, un titre, un texte descriptif et un tableau à deux colonnes dans un nouveau PDF. Son en-tête sur les ferries et ses heures de départ constituent un contenu d’exemple.
+La fonction ComplexExample combine une image, un titre, un texte descriptif et un tableau à deux colonnes dans un nouveau PDF. Son en-tête sur les ferries et leurs heures de départ constitue un contenu d’exemple.
 
-Configurez le Aspose.PDF for C++ et rendez Arial, Times New Roman et Helvetica disponibles. Fournissez un chemin d’image en tant que imageFile et un chemin PDF inscriptible en tant que outputFile.
+Configurez Aspose.PDF for C++ et rendez les polices Arial, Times New Roman et Helvetica disponibles. Fournissez un chemin d’image en tant qu’imageFile et un chemin PDF inscriptible en tant que outputFile.
 
 ## Créer le contenu du document
 
 1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) et ajoutez une page avec [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
 1. Ajoutez imageFile avec [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/) en utilisant le [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) (20, 730, 120, 830).
-1. Créez un titre [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) en Arial à 24 points, aligné au centre, à la position source (130, 720).
+1. Créez un titre [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) en Arial, en taille 24, centré, à la position source (130, 720).
 1. Ajoutez le titre à la collection de pages [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/).
-1. Créez la description [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) en Times New Roman, taille 14 points, alignée à gauche, puis l’ajouter à la page.
+1. Créez la description [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) en Times New Roman, taille 14 points, alignée à gauche, puis ajoutez-la à la page.
 1. Créez un [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) comportant deux colonnes, chacune large de 200 unités.
 1. Configurez les bordures des cellules et des tableaux avec [BorderInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/),, en appliquant une marge intérieure de [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), et en définissant la police par défaut des cellules via [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
 1. Ajoutez une ligne d’en-tête via [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/) contenant les cellules « Departs City » et « Departs Island », avec un fond gris et un texte WhiteSmoke.
