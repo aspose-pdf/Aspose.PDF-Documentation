@@ -4,39 +4,39 @@ linktitle: Exemple « Hello World »
 type: docs
 weight: 20
 url: /fr/cpp/hello-world-example/
-description: Découvrez comment créer un PDF en C++ avec Aspose.PDF, ajouter du texte « Hello, world! » style à des coordonnées exactes, puis enregistrer le document.
+description: Découvrez comment créer un PDF en C++ avec Aspose.PDF, ajouter le texte « Hello, world! » à des coordonnées précises, puis enregistrer le document.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Exemple pas à pas de texte PDF en C++
-Abstract: Créer une page PDF et ajouter un TextFragment stylisé à des coordonnées explicites avec Aspose.PDF for C++. L’exemple applique la police Times New Roman, une taille de 12 points, du texte jaune et un fond bleu avant d’enregistrer le document.
+Abstract: Créer une page PDF et ajouter un TextFragment stylisé à des coordonnées précises avec Aspose.PDF for C++. L’exemple applique la police Times New Roman, une taille de 12 points, du texte jaune et un fond bleu avant d’enregistrer le document.
 ---
 
-Ce tutoriel montre comment créer un document PDF en C++ avec Aspose.PDF for C++. L’exemple complet crée une page, ajoute le texte « Hello, world! » aux coordonnées (100, 600), applique la police Times New Roman avec une taille de police de 12 points, puis enregistre le résultat en tant que fichier PDF.
+Ce tutoriel montre comment créer un document PDF en C++ avec Aspose.PDF for C++. L’exemple complet crée une page, ajoute le texte « Hello, world! » aux coordonnées (100, 600), applique la police Times New Roman en taille 12, puis enregistre le résultat au format PDF.
 
-Utilisez cet exemple comme point de départ pour générer des fichiers PDF dans des applications de bureau, en ligne de commande et serveur. Il illustre également le processus de base pour positionner le texte et modifier les propriétés de police et d’arrière-plan.
+Utilisez cet exemple comme point de départ pour générer des fichiers PDF dans des applications de bureau, en ligne de commande et sur serveur. Il illustre également le processus de base pour positionner le texte et modifier les propriétés de la police et de l’arrière-plan.
 
 ## Conditions préalables
 
-- Configurez Aspose.PDF pour les en-têtes et bibliothèques du SDK C++ dans votre projet C++.
-- Rendez Times New Roman disponible dans l’environnement où l’application s’exécute.
-- Préparez un chemin de fichier inscriptible pour le fichier PDF de sortie.
+- Configurez Aspose.PDF pour les en-têtes et les bibliothèques du SDK C++ dans votre projet C++.
+- Rendez la police Times New Roman disponible dans l’environnement d’exécution de l’application.
+- Préparez un chemin d'accès pour le fichier PDF de sortie.
 
 Pour les instructions de configuration du projet, consultez [Aspose.PDF pour l’installation du C++](/pdf/fr/cpp/installation/).
 
-## Créer la PDF
+## Créer le PDF
 
 La fonction `SimpleExample` exécute les étapes suivantes :
 
-1. Créez une [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Ajoutez une nouvelle page avec [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
-1. Créez une [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) contenant le texte « Hello, world! ».
+1. Créez un [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) contenant le texte « Hello, world! ».
 1. Définissez l’emplacement du fragment à (100, 600) avec [Position](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/position/).
-1. Définissez la taille de la police à 12 et rechercher Times New Roman avec [FontRepository::FindFont()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/findfont/) dans [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/).
+1. Définissez la taille de la police à 12 et recherchez la police Times New Roman avec [FontRepository::FindFont()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/findfont/) dans [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/).
 1. Définissez un fond bleu et un premier plan jaune à partir de [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf/color/).
-1. Créez un [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/) pour la page et ajouter le texte avec [AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
+1. Créez un [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/) pour la page, puis ajoutez du texte avec [AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
 1. Enregistrez le document dans `outputFile` avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ## Exemple de code C++
@@ -78,4 +78,4 @@ Transmettez un chemin de sortie inscriptible à `SimpleExample(outputFile)`, ex�
 ## Étapes suivantes
 
 - [Créez un PDF contenant une image, du texte et un tableau](/pdf/fr/cpp/complex-pdf-example/) en combinant plusieurs types de contenu dans un seul document.
-- [Créez des documents PDF en C++](/pdf/fr/cpp/working-with-documents/) afin d’explorer des options supplémentaires de création de documents.
+- [Créez des documents PDF en C++](/pdf/fr/cpp/working-with-documents/) pour explorer des options supplémentaires de création de documents.
