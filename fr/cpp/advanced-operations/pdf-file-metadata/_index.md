@@ -4,14 +4,14 @@ linktitle: Métadonnées des fichiers PDF
 type: docs
 weight: 200
 url: /fr/cpp/pdf-file-metadata/
-description: Lire et mettre à jour les informations des documents PDF, enregistrer les préfixes d’espaces de noms XMP et définir les valeurs XMP à l’aide de Aspose.PDF for C++.
+description: Lire et mettre à jour les informations des documents PDF, enregistrer les préfixes d’espaces de noms XMP et définir les valeurs XMP à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Obtenir et définir les propriétés des documents PDF et les métadonnées XMP en C++
-Abstract: Découvrez comment lire et mettre à jour les champs d’information PDF tels que l’auteur, le titre, les mots-clés, les dates et autres, à l’aide de Aspose.PDF for C++. Les exemples enregistrent également un préfixe d’espace de noms XMP et ajoutent des valeurs de timestamp et de chaîne de caractères via XmpValue.
+Abstract: Découvrez comment lire et mettre à jour les champs d’information PDF tels que l’auteur, le titre, les mots-clés, les dates et autres, à l’aide d’Aspose.PDF for C++++. Les exemples enregistrent également un préfixe d’espace de noms XMP et ajoutent des valeurs de timestamp et de chaîne de caractères via XmpValue.
 ---
 
 Cette page présente les quatre exemples fournis pour la lecture des informations de fichier, l’enregistrement d’un préfixe d’espace de noms XMP, la mise à jour des propriétés standard et l’ajout de valeurs XMP.

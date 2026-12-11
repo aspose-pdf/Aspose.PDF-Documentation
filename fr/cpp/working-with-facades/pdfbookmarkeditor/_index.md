@@ -4,7 +4,7 @@ linktitle: Classe PdfBookmarkEditor
 type: docs
 weight: 50
 url: /fr/cpp/pdfbookmarkeditor-class/
-description: Créer des hiérarchies de signets et des signets de page, inspecter et mettre à jour les titres, supprimer des signets et échanger les XML de signets à l’aide de Aspose.PDF for C++.
+description: Créer des hiérarchies de signets et des signets de page, inspecter et mettre à jour les titres, supprimer des signets et échanger les XML de signets à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

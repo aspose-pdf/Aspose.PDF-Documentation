@@ -4,14 +4,14 @@ linktitle: Créer des liens
 type: docs
 weight: 10
 url: /fr/cpp/create-links/
-description: Créer des liens internes vers des pages, des liens PDF externes, des liens web et des liens d’ouverture de fichiers à l’aide de Aspose.PDF for C++.
+description: Créer des liens internes vers des pages, des liens PDF externes, des liens web et des liens d’ouverture de fichiers à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Ajouter des liens PDF avec les actions Page, URI et Launch en C++
-Abstract: Créer des objets LinkAnnotation et assigner GoToAction, GoToRemoteAction, GoToURIAction ou LaunchAction à l’aide de Aspose.PDF for C++. Les exemples placent les liens sur la première page et configurant les couleurs ainsi que les styles de bordure sélectionnés.
+Abstract: Créer des objets LinkAnnotation et assigner GoToAction, GoToRemoteAction, GoToURIAction ou LaunchAction à l’aide d’Aspose.PDF for C++++. Les exemples placent les liens sur la première page et configurant les couleurs ainsi que les styles de bordure sélectionnés.
 ---
 
 Chaque exemple crée une annotation de lien sur la page 1. Le PDF d’entrée doit contenir au moins une page. Le lien interne cible la page 4 si elle est disponible, sinon la dernière page ; les cibles externes et les URLs sont conservées à partir de la source fournie.

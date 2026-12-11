@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Ajouter, formater, rechercher et modifier le texte PDF en C++
-Abstract: Travaillez avec le texte PDF à l’aide de Aspose.PDF for C++. Suivez les guides pour insérer et styliser le texte, créer des info-bulles et des mises en page flottantes, rechercher et extraire du contenu, remplacer du texte, et faire pivoter des fragments ou des paragraphes.
+Abstract: Travaillez avec le texte PDF à l’aide d’Aspose.PDF for C++++. Suivez les guides pour insérer et styliser le texte, créer des info-bulles et des mises en page flottantes, rechercher et extraire du contenu, remplacer du texte, et faire pivoter des fragments ou des paragraphes.
 ---
 
 Utilisez Aspose.PDF for C++ afin de créer du contenu textuel dans de nouveaux documents PDF, et inspectez ou modifiez le texte dans les fichiers existants. Choisissez un guide ci-dessous en fonction de la tâche à effectuer. Chaque guide explique les exemples C++ fournis et renvoie vers les types d’API qu’ils utilisent.

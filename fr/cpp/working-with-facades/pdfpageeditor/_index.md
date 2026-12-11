@@ -4,7 +4,7 @@ linktitle: Classe PdfPageEditor
 type: docs
 weight: 120
 url: /fr/cpp/pdfpageeditor-class/
-description: Modifier les tailles de page, la rotation, l'alignement, les transitions, la position, le zoom et inspecter les boîtes de page à l'aide de Aspose.PDF for C++.
+description: Modifier les tailles de page, la rotation, l'alignement, les transitions, la position, le zoom et inspecter les boîtes de page à l'aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

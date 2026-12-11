@@ -4,7 +4,7 @@ linktitle: Ajouter des arrière-plans
 type: docs
 weight: 20
 url: /fr/cpp/add-backgrounds/
-description: Ajouter des arrière-plans image ou en couleur unie à la première page PDF et configurer l’opacité de l’image à l’aide de Aspose.PDF for C++.
+description: Ajouter des arrière-plans image ou en couleur unie à la première page PDF et configurer l’opacité de l’image à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

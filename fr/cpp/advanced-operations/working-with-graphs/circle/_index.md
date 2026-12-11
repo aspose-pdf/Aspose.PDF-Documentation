@@ -4,14 +4,14 @@ linktitle: Ajouter un cercle
 type: docs
 weight: 20
 url: /fr/cpp/add-circle/
-description: Ajouter un cercle délimité ou un cercle plein contenant du texte à un graphique PDF à l’aide de Aspose.PDF for C++.
+description: Ajouter un cercle délimité ou un cercle plein contenant du texte à un graphique PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Dessiner et étiqueter des cercles PDF pleins en C++
-Abstract: Apprendre à créer des formes de cercle dans un graphique PDF à l’aide de Aspose.PDF for C++. Les exemples définissent les couleurs de délimitation et de remplissage, et attachent une étiquette textuelle à un cercle plein.
+Abstract: Apprendre à créer des formes de cercle dans un graphique PDF à l’aide d’Aspose.PDF for C++++. Les exemples définissent les couleurs de délimitation et de remplissage, et attachent une étiquette textuelle à un cercle plein.
 ---
 
 ## Dessiner un cercle délimité

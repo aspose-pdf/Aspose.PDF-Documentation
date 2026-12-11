@@ -4,7 +4,7 @@ linktitle: Ajouter et supprimer un signet
 type: docs
 weight: 10
 url: /fr/cpp/add-and-delete-bookmark/
-description: Créer des signets et des hiérarchies de plans parent-enfant, puis supprimer un ou tous les signets à l’aide de Aspose.PDF for C++.
+description: Créer des signets et des hiérarchies de plans parent-enfant, puis supprimer un ou tous les signets à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -4,7 +4,7 @@ linktitle: Vérification des limites des formes
 type: docs
 weight: 70
 url: /fr/cpp/checking-shape-bounds/
-description: Examiner l’exemple fourni désactivé permettant de vérifier si une forme tient à l’intérieur de son graphique PDF à l’aide de Aspose.PDF for C++.
+description: Examiner l’exemple fourni désactivé permettant de vérifier si une forme tient à l’intérieur de son graphique PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Utiliser l’API LowCode C++ pour la Conversion et le Traitement de PDF
-Abstract: Découvrez comment configurer les entrées et sorties de fichiers et exécuter des opérations sur PDF à l’aide des processeurs LowCode de Aspose.PDF for C++. Les exemples couvrent la conversion DOCX, l’extraction de texte, l’aplatissement de formulaire, la linéarisation, le chiffrement, la signature, la génération de tableaux et la fusion.
+Abstract: Découvrez comment configurer les entrées et sorties de fichiers et exécuter des opérations sur PDF à l’aide des processeurs LowCode d’Aspose.PDF for C++++. Les exemples couvrent la conversion DOCX, l’extraction de texte, l’aplatissement de formulaire, la linéarisation, le chiffrement, la signature, la génération de tableaux et la fusion.
 ---
 
 L'espace de noms [Aspose::Pdf::LowCode](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/) fournit des processeurs pour les tâches PDF courantes. Créez un processeur et ses options, inscrivez les chemins d’entrée et de sortie avec [FileDataSource](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/filedatasource/),, puis appelez `Process()`. L’extraction de texte renvoie son contenu via un [ResultContainer](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/resultcontainer/).

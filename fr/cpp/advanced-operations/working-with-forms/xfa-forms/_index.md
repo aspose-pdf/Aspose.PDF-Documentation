@@ -4,14 +4,14 @@ linktitle: Formulaires XFA
 type: docs
 weight: 80
 url: /fr/cpp/xfa-forms/
-description: Converter un formulaire XFA en un AcroForm standard et, éventuellement, ignorer le drapeau NeedsRendering à l’aide de Aspose.PDF for C++.
+description: Converter un formulaire XFA en un AcroForm standard et, éventuellement, ignorer le drapeau NeedsRendering à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Changer le type de formulaire XFA en AcroForm standard en C++
-Abstract: Découvrez comment définir le type de formulaire PDF sur Standard à l’aide de Aspose.PDF for C++. Un deuxième exemple vérifie les indicateurs de rendu XFA avant d’activer IgnoreNeedsRendering et d’enregistrer le document converti.
+Abstract: Découvrez comment définir le type de formulaire PDF sur Standard à l’aide d’Aspose.PDF for C++++. Un deuxième exemple vérifie les indicateurs de rendu XFA avant d’activer IgnoreNeedsRendering et d’enregistrer le document converti.
 ---
 
 ## Converter un formulaire XFA dynamique

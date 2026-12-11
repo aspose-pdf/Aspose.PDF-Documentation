@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Compresser les images PDF et supprimer les ressources inutilisées en C++
-Abstract: Découvrez comment optimiser les ressources PDF, compresser les images et supprimer les données inutilisées ou dupliquées à l’aide de Aspose.PDF for C++. Des exemples supplémentaires montrent comment aplatir le contenu interactif et convertir les pages en niveaux de gris ; les résultats en termes de taille de fichier dépendent du fichier PDF d’entrée.
+Abstract: Découvrez comment optimiser les ressources PDF, compresser les images et supprimer les données inutilisées ou dupliquées à l’aide d’Aspose.PDF for C++++. Des exemples supplémentaires montrent comment aplatir le contenu interactif et convertir les pages en niveaux de gris ; les résultats en termes de taille de fichier dépendent du fichier PDF d’entrée.
 ---
 
-Optimiser les ressources PDF, compresser les images, supprimer les données inutilisées, réduire les contenus interactifs et convertir les pages en niveaux de gris à l’aide de Aspose.PDF for C++.
+Optimiser les ressources PDF, compresser les images, supprimer les données inutilisées, réduire les contenus interactifs et convertir les pages en niveaux de gris à l’aide d’Aspose.PDF for C++++.
 
 ## Rapporter les tailles des fichiers d’entrée et de sortie
 

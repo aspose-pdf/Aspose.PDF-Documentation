@@ -4,7 +4,7 @@ linktitle: Travail avec des documents
 type: docs
 weight: 10
 url: /fr/cpp/working-with-documents/
-description: Créez, formatez, validez, fusionnez, optimisez, divisez et gérez les calques dans des documents PDF à l’aide de Aspose.PDF for C++.
+description: Créez, formatez, validez, fusionnez, optimisez, divisez et gérez les calques dans des documents PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -21,5 +21,5 @@ Utilisez Aspose.PDF for C++ afin de créer, formater, valider, fusionner, optimi
 - [Manipuler des documents PDF ](/pdf/fr/cpp/manipulate-pdf-document/) — Valider des documents PDF/A, créer et formater une table des matières, ajouter une alerte d’expiration et aplatisser un PDF avec Aspose.PDF for C++.
 - [Fusionner des documents PDF ](/pdf/fr/cpp/merge-pdf-documents/) — Combiner des fichiers PDF en séquence, fusionner des plages sélectionnées, insérer ou alterner des pages, et ajouter des séparateurs de section et des signets avec Aspose.PDF for C++.
 - [Optimiser des documents PDF ](/pdf/fr/cpp/optimize-pdf/) — Optimiser les ressources PDF, compresser les images, supprimer les données inutilisées, aplatir les contenus interactifs et convertir les pages en niveaux de gris avec Aspose.PDF for C++.
-- [Découper des documents PDF](/pdf/fr/cpp/split-pdf-document/) — Découper des documents PDF en pages individuelles, en parties équilibrées, en plages de pages, en groupes personnalisés ou en pages impaires et paires à l’aide de Aspose.PDF for C++.
-- [Travailler avec les calques PDF](/pdf/fr/cpp/working-with-layers/) — Examiner l’exemple fourni de création de calques et verrouiller, exporter, aplatir ou fusionner les calques sur la première page PDF à l’aide de Aspose.PDF for C++.
+- [Découper des documents PDF](/pdf/fr/cpp/split-pdf-document/) — Découper des documents PDF en pages individuelles, en parties équilibrées, en plages de pages, en groupes personnalisés ou en pages impaires et paires à l’aide d’Aspose.PDF for C++++.
+- [Travailler avec les calques PDF](/pdf/fr/cpp/working-with-layers/) — Examiner l’exemple fourni de création de calques et verrouiller, exporter, aplatir ou fusionner les calques sur la première page PDF à l’aide d’Aspose.PDF for C++++.

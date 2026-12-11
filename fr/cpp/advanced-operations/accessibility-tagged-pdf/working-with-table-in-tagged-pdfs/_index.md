@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Créer et styliser des structures de tableaux PDF accessibles en C++
-Abstract: Découvrez comment créer des tableaux PDF balisés dotés d’éléments d’en-tête, de corps et de pied de page à l’aide de Aspose.PDF for C++. Configurez les résumés, les cellules fusionnées, les styles de tableau et de cellule, ainsi que le positionnement.
+Abstract: Découvrez comment créer des tableaux PDF balisés dotés d’éléments d’en-tête, de corps et de pied de page à l’aide d’Aspose.PDF for C++++. Configurez les résumés, les cellules fusionnées, les styles de tableau et de cellule, ainsi que le positionnement.
 ---
 
-Créer des tables balisées avec des éléments d’en-tête, de corps et de pied de page explicites à l’aide de Aspose.PDF for C++.
+Créer des tables balisées avec des éléments d’en-tête, de corps et de pied de page explicites à l’aide d’Aspose.PDF for C++++.
 Les exemples montrent comment décrire une table, fusionner des cellules, styliser les tables et les lignes, ainsi que régler leur position.
 
 ## Créer un tableau étiqueté

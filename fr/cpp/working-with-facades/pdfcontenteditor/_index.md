@@ -4,7 +4,7 @@ linktitle: Classe PdfContentEditor
 type: docs
 weight: 30
 url: /fr/cpp/pdfcontenteditor-class/
-description: Remplacer du texte et des images, gérer les pièces jointes et les tampons, créer des annotations, et configurer les actions du document ainsi que les préférences de l'afficheur à l’aide de Aspose.PDF for C++.
+description: Remplacer du texte et des images, gérer les pièces jointes et les tampons, créer des annotations, et configurer les actions du document ainsi que les préférences de l'afficheur à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -4,14 +4,14 @@ linktitle: Extraction par région
 type: docs
 weight: 20
 url: /fr/cpp/region-based-extraction/
-description: Extraire le texte d’un rectangle de page et inspecter l’exemple de géométrie de paragraphe fourni à l’aide de Aspose.PDF for C++.
+description: Extraire le texte d’un rectangle de page et inspecter l’exemple de géométrie de paragraphe fourni à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Extraire le texte PDF contenu dans un rectangle de page en C++
-Abstract: Découvrez comment limiter l’extraction de texte PDF à un rectangle sur une page sélectionnée à l’aide de Aspose.PDF for C++. Configurez TextSearchOptions et LimitToPageBounds, puis utilisez TextAbsorber pour écrire le texte de la région dans un fichier.
+Abstract: Découvrez comment limiter l’extraction de texte PDF à un rectangle sur une page sélectionnée à l’aide d’Aspose.PDF for C++++. Configurez TextSearchOptions et LimitToPageBounds, puis utilisez TextAbsorber pour écrire le texte de la région dans un fichier.
 ---
 
 ## Extraire le texte à partir d’un rectangle

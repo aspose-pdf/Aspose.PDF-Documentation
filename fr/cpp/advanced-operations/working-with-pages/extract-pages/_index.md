@@ -4,17 +4,17 @@ linktitle: Extraire des pages
 type: docs
 weight: 60
 url: /fr/cpp/extract-pages/
-description: Copier les pages PDF sélectionnées vers un nouveau document tout en conservant le fichier d’entrée à l’aide de Aspose.PDF for C++.
+description: Copier les pages PDF sélectionnées vers un nouveau document tout en conservant le fichier d’entrée à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Copier les pages PDF sélectionnées vers des documents distincts en C++
-Abstract: Découvrez comment extraire une ou plusieurs pages PDF vers un nouveau document à l’aide de Aspose.PDF for C++. Les exemples copient les pages sélectionnées tout en conservant le fichier d’entrée.
+Abstract: Découvrez comment extraire une ou plusieurs pages PDF vers un nouveau document à l’aide d’Aspose.PDF for C++++. Les exemples copient les pages sélectionnées tout en conservant le fichier d’entrée.
 ---
 
-Copier les pages PDF sélectionnées vers un nouveau document tout en conservant le fichier d’entrée à l’aide de Aspose.PDF for C++.
+Copier les pages PDF sélectionnées vers un nouveau document tout en conservant le fichier d’entrée à l’aide d’Aspose.PDF for C++++.
 
 ## Extraire une page unique
 

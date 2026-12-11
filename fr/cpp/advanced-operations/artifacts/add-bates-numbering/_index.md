@@ -4,7 +4,7 @@ linktitle: Ajouter une numérotation Bates
 type: docs
 weight: 10
 url: /fr/cpp/add-bates-numbering/
-description: Appliquer une numérotation Bates à six chiffres via les API directes ou de pagination à l’aide de Aspose.PDF for C++.
+description: Appliquer une numérotation Bates à six chiffres via les API directes ou de pagination à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

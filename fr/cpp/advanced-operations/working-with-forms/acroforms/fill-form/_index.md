@@ -4,7 +4,7 @@ linktitle: Remplir AcroForm
 type: docs
 weight: 20
 url: /fr/cpp/fill-form/
-description: Remplir les champs nommés sélectionnés dans un formulaire PDF existant à l’aide de Aspose.PDF for C++.
+description: Remplir les champs nommés sélectionnés dans un formulaire PDF existant à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

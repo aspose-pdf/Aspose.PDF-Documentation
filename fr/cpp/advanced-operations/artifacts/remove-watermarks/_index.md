@@ -4,7 +4,7 @@ linktitle: Supprimer les filigranes
 type: docs
 weight: 90
 url: /fr/cpp/remove-watermarks/
-description: Supprimer uniquement les artefacts de pagination de filigrane à partir de la première page PDF à l’aide de Aspose.PDF for C++.
+description: Supprimer uniquement les artefacts de pagination de filigrane à partir de la première page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

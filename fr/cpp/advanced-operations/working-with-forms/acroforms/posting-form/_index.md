@@ -4,17 +4,17 @@ linktitle: Publication de formulaires
 type: docs
 weight: 60
 url: /fr/cpp/posting-form/
-description: Ajouter un bouton de soumission ou configurer une SubmitFormAction explicite dans un PDF à l’aide de Aspose.PDF for C++.
+description: Ajouter un bouton de soumission ou configurer une SubmitFormAction explicite dans un PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Configurer les boutons de soumission et les cibles de soumission PDF en C++
-Abstract: Découvrez comment ajouter des contrôles de soumission de formulaire à l’aide de Aspose.PDF for C++. Un exemple utilise FormEditor, tandis qu’un autre attache une SubmitFormAction à un champ bouton.
+Abstract: Découvrez comment ajouter des contrôles de soumission de formulaire à l’aide d’Aspose.PDF for C++++. Un exemple utilise FormEditor, tandis qu’un autre attache une SubmitFormAction à un champ bouton.
 ---
 
-Ajouter un bouton de soumission ou configurer une SubmitFormAction explicite dans un PDF à l’aide de Aspose.PDF for C++.
+Ajouter un bouton de soumission ou configurer une SubmitFormAction explicite dans un PDF à l’aide d’Aspose.PDF for C++++.
 
 ## Ajouter un bouton de soumission avec FormEditor
 

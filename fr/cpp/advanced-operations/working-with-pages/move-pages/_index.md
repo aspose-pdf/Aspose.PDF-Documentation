@@ -4,17 +4,17 @@ linktitle: Déplacer des pages
 type: docs
 weight: 80
 url: /fr/cpp/move-pages/
-description: Déplacer des pages vers un nouveau PDF ou déplacer une page vers la fin de son document d’origine à l’aide de Aspose.PDF for C++.
+description: Déplacer des pages vers un nouveau PDF ou déplacer une page vers la fin de son document d’origine à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Transférer des pages PDF et réordonner un document en C++
-Abstract: Découvrez comment déplacer une ou plusieurs pages vers un nouveau PDF à l’aide de Aspose.PDF for C++. Un autre exemple déplace la deuxième page vers la fin de son document d’origine.
+Abstract: Découvrez comment déplacer une ou plusieurs pages vers un nouveau PDF à l’aide d’Aspose.PDF for C++++. Un autre exemple déplace la deuxième page vers la fin de son document d’origine.
 ---
 
-Déplacer des pages vers un nouveau PDF ou déplacer une page vers la fin de son document d’origine à l’aide de Aspose.PDF for C++.
+Déplacer des pages vers un nouveau PDF ou déplacer une page vers la fin de son document d’origine à l’aide d’Aspose.PDF for C++++.
 
 ## Déplacer une page vers un nouveau document
 

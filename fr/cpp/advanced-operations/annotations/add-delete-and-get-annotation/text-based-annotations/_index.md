@@ -4,7 +4,7 @@ linktitle: Annotations de texte
 type: docs
 weight: 10
 url: /fr/cpp/text-based-annotations/
-description: Créer, inspecter et supprimer des annotations de texte libre, de mise en évidence, d’ordonnancement, de soulignement ondulé et de soulignement dans des fichiers PDF à l’aide de Aspose.PDF for C++.
+description: Créer, inspecter et supprimer des annotations de texte libre, de mise en évidence, d’ordonnancement, de soulignement ondulé et de soulignement dans des fichiers PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

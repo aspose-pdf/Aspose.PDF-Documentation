@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Générer une page PDF contenant du texte en C++
-Abstract: Découvrez comment créer un document PDF, ajouter une page et insérer une TextFragment à l’aide de Aspose.PDF for C++. L’exemple enregistre un document d’une seule page contenant le texte « Hello World! ».
+Abstract: Découvrez comment créer un document PDF, ajouter une page et insérer une TextFragment à l’aide d’Aspose.PDF for C++++. L’exemple enregistre un document d’une seule page contenant le texte « Hello World! ».
 ---
 
 Créer des fichiers PDF par programmation pour les rapports, les factures et d’autres documents générés.

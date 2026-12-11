@@ -4,7 +4,7 @@ linktitle: Classe FormEditor
 type: docs
 weight: 100
 url: /fr/cpp/formeditor-class/
-description: Créer, copier, déplacer, décorer, renommer et supprimer des champs de formulaire, ainsi que configurer des listes, des scripts et des actions d’envoi à l’aide de Aspose.PDF for C++.
+description: Créer, copier, déplacer, décorer, renommer et supprimer des champs de formulaire, ainsi que configurer des listes, des scripts et des actions d’envoi à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

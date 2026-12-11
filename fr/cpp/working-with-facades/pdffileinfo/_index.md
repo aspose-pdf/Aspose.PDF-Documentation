@@ -4,7 +4,7 @@ linktitle: Classe PdfFileInfo
 type: docs
 weight: 110
 url: /fr/cpp/pdffileinfo-class/
-description: Lecture et mise à jour des métadonnées, inspection des dimensions des pages, des décalages, des privilèges, des indicateurs de chiffrement et de la version PDF à l’aide de Aspose.PDF for C++.
+description: Lecture et mise à jour des métadonnées, inspection des dimensions des pages, des décalages, des privilèges, des indicateurs de chiffrement et de la version PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

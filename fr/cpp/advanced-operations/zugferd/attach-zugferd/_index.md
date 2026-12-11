@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Attacher une facture XML avec métadonnées de fichier associé en C++
-Abstract: Découvrir comment intégrer un fichier de facture XML existant dans un PDF à l’aide de Aspose.PDF for C++. Configurer le type MIME de la pièce jointe et la relation de fichier associé, puis convertir le document en PDF/A-3A.
+Abstract: Découvrir comment intégrer un fichier de facture XML existant dans un PDF à l’aide d’Aspose.PDF for C++++. Configurer le type MIME de la pièce jointe et la relation de fichier associé, puis convertir le document en PDF/A-3A.
 ---
 
-Intégrer une facture XML existante dans un PDF à l’aide de Aspose.PDF for C++. L’exemple définit le type MIME de la pièce jointe et la relation de fichier associé, ajoute le XML au document, puis convertit le résultat en PDF/A-3A.
+Intégrer une facture XML existante dans un PDF à l’aide d’Aspose.PDF for C++++. L’exemple définit le type MIME de la pièce jointe et la relation de fichier associé, ajoute le XML au document, puis convertit le résultat en PDF/A-3A.
 
 ## Joindre la facture XML et convertir en PDF/A-3A
 

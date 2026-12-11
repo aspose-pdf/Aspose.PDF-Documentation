@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Supprimer les informations de conformité PDF/A et enregistrer des PDF standards en C++
-Abstract: Découvrez comment ouvrir un document PDF/A existant et supprimer ses informations de conformité à l’aide de Aspose.PDF for C++. L’exemple utilise l’API Document pour enregistrer le résultat en tant que PDF standard.
+Abstract: Découvrez comment ouvrir un document PDF/A existant et supprimer ses informations de conformité à l’aide d’Aspose.PDF for C++++. L’exemple utilise l’API Document pour enregistrer le résultat en tant que PDF standard.
 ---
 
 Utiliser Aspose.PDF for C++ afin de supprimer les informations de conformité PDF/A d’un document PDF/A existant et d’enregistrer le résultat en tant que PDF standard. L’exemple suivant utilise l’API Document plutôt qu’une option de chargement spécifique au format.

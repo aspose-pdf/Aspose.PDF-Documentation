@@ -4,14 +4,14 @@ linktitle: Navigation et interaction
 type: docs
 weight: 120
 url: /fr/cpp/navigation-and-interaction/
-description: Création et gestion des liens, signets, actions et contrôles de navigation dans les documents PDF à l’aide de Aspose.PDF for C++.
+description: Création et gestion des liens, signets, actions et contrôles de navigation dans les documents PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Construction de la navigation PDF à l’aide de liens, de plans et d’actions en C++
-Abstract: Exploration de la navigation et du comportement interactif des documents PDF à l’aide de Aspose.PDF for C++. Les guides couvrent les actions sur les documents et les pages, les hiérarchies de signets ainsi que la création, l’extraction et la mise à jour des liens.
+Abstract: Exploration de la navigation et du comportement interactif des documents PDF à l’aide d’Aspose.PDF for C++++. Les guides couvrent les actions sur les documents et les pages, les hiérarchies de signets ainsi que la création, l’extraction et la mise à jour des liens.
 ---
 
 Utilisation des liens pour relier des pages entre elles ou à des ressources externes, des signets pour organiser la navigation dans le document, et des actions pour associer des comportements à des événements du document ou à des contrôles de formulaire. L’exécution des actions dépend du visionneuse PDF ; la génération d’un fichier ne déclenche pas l’exécution des actions intégrées.

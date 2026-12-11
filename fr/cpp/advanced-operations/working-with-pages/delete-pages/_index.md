@@ -4,17 +4,17 @@ linktitle: Supprimer des pages
 type: docs
 weight: 50
 url: /fr/cpp/delete-pages/
-description: Supprimer une page ou un ensemble sélectionné de pages à partir d’un document PDF à l’aide de Aspose.PDF for C++.
+description: Supprimer une page ou un ensemble sélectionné de pages à partir d’un document PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Supprimer une seule page ou plusieurs pages à partir de fichiers PDF en C++
-Abstract: Découvrez comment supprimer une page PDF unique ou un ensemble sélectionné de pages à l’aide de Aspose.PDF for C++. Enregistrez le document modifié après avoir supprimé les pages spécifiées.
+Abstract: Découvrez comment supprimer une page PDF unique ou un ensemble sélectionné de pages à l’aide d’Aspose.PDF for C++++. Enregistrez le document modifié après avoir supprimé les pages spécifiées.
 ---
 
-Supprimer une page ou un ensemble sélectionné de pages à partir d’un document PDF à l’aide de Aspose.PDF for C++.
+Supprimer une page ou un ensemble sélectionné de pages à partir d’un document PDF à l’aide d’Aspose.PDF for C++++.
 
 ## Supprimer une seule page
 

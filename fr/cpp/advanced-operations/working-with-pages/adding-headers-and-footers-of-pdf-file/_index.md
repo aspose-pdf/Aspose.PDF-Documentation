@@ -4,17 +4,17 @@ linktitle: Ajouter des en-têtes et pieds de page
 type: docs
 weight: 20
 url: /fr/cpp/add-headers-and-footers-of-pdf-file/
-description: Ajouter du texte, des images, du HTML, du LaTeX, des tableaux et des espaces réservés au numéro de page aux en-têtes et pieds page PDF à l’aide de Aspose.PDF for C++.
+description: Ajouter du texte, des images, du HTML, du LaTeX, des tableaux et des espaces réservés au numéro de page aux en-têtes et pieds page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Créer des en-têtes et pieds de page PDF à contenu mixte en C++
-Abstract: Découvrez comment ajouter du texte, des images, du HTML, du LaTeX et du contenu de tableaux aux en-têtes et pieds de page PDF à l’aide de Aspose.PDF for C++. Les exemples illustrent également les espaces réservés au numéro de page.
+Abstract: Découvrez comment ajouter du texte, des images, du HTML, du LaTeX et du contenu de tableaux aux en-têtes et pieds de page PDF à l’aide d’Aspose.PDF for C++++. Les exemples illustrent également les espaces réservés au numéro de page.
 ---
 
-Ajouter du texte, des images, du HTML, du LaTeX, des tableaux et des espaces réservés pour le numéro de page aux en-têtes et pieds de page des PDF à l’aide de Aspose.PDF for C++.
+Ajouter du texte, des images, du HTML, du LaTeX, des tableaux et des espaces réservés pour le numéro de page aux en-têtes et pieds de page des PDF à l’aide d’Aspose.PDF for C++++.
 
 ## Ajouter des en-têtes et des pieds de page
 

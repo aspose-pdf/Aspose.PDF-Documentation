@@ -4,7 +4,7 @@ linktitle: Extraire les liens
 type: docs
 weight: 30
 url: /fr/cpp/extract-links/
-description: Lire les emplacements des annotations de lien et extraire les URI de destinations web depuis la première page PDF à l’aide de Aspose.PDF for C++.
+description: Lire les emplacements des annotations de lien et extraire les URI de destinations web depuis la première page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Trouver les différences de page et de document PDF en C++
-Abstract: Découvrez comment comparer des pages sélectionnées ou des documents PDF entiers à l’aide de Aspose.PDF for C++. Utilisez des comparaisons côte à côte, des rapports PDF graphiques et des images PNG pour examiner les différences.
+Abstract: Découvrez comment comparer des pages sélectionnées ou des documents PDF entiers à l’aide d’Aspose.PDF for C++++. Utilisez des comparaisons côte à côte, des rapports PDF graphiques et des images PNG pour examiner les différences.
 ---
 
 Aspose.PDF for C++ fournit des API permettant de comparer des pages PDF sélectionnées ou des documents entiers. Utilisez [SideBySidePdfComparer](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/sidebysidepdfcomparer/) pour les paires de pages marquées et [GraphicalPdfComparer](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/graphicalpdfcomparer/) pour les différences basées sur les images et les rapports graphiques PDF.

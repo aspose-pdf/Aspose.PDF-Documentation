@@ -4,17 +4,17 @@ linktitle: Découper des documents PDF
 type: docs
 weight: 60
 url: /fr/cpp/split-pdf-document/
-description: Découper des documents PDF en pages individuelles, en parties équilibrées, en plages de pages, en groupes personnalisés ou en pages impaires et paires à l’aide de Aspose.PDF for C++.
+description: Découper des documents PDF en pages individuelles, en parties équilibrées, en plages de pages, en groupes personnalisés ou en pages impaires et paires à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Séparer les pages PDF en plages et en groupes personnalisés en C++
-Abstract: Découvrez comment découper des documents PDF en pages individuelles, en parties équilibrées ou en plages sélectionnées à l’aide de Aspose.PDF for C++. Les exemples permettent également de créer des groupes de pages personnalisés et de séparer les pages impaires et paires.
+Abstract: Découvrez comment découper des documents PDF en pages individuelles, en parties équilibrées ou en plages sélectionnées à l’aide d’Aspose.PDF for C++++. Les exemples permettent également de créer des groupes de pages personnalisés et de séparer les pages impaires et paires.
 ---
 
-Découper les documents PDF en pages individuelles, en parties équilibrées, en plages de pages, en groupes personnalisés ou en pages impaires et paires à l’aide de Aspose.PDF for C++.
+Découper les documents PDF en pages individuelles, en parties équilibrées, en plages de pages, en groupes personnalisés ou en pages impaires et paires à l’aide d’Aspose.PDF for C++++.
 
 ## Découper en pages individuelles
 

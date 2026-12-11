@@ -4,7 +4,7 @@ linktitle: Classe PdfFileMend
 type: docs
 weight: 90
 url: /fr/cpp/pdffilemend-class/
-description: Placer des images et du texte formaté sur les pages PDF et configurer le composition ou l’habillage du texte à l’aide de Aspose.PDF for C++.
+description: Placer des images et du texte formaté sur les pages PDF et configurer le composition ou l’habillage du texte à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

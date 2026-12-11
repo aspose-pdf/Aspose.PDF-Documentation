@@ -4,7 +4,7 @@ linktitle: Classe Tampon
 type: docs
 weight: 150
 url: /fr/cpp/stamp-class/
-description: Créer des tampons d’image, de page PDF et de texte avec placement, rotation, transparence et sélection de page à l’aide de Aspose.PDF for C++.
+description: Créer des tampons d’image, de page PDF et de texte avec placement, rotation, transparence et sélection de page à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

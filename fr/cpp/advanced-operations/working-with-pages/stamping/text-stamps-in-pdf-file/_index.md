@@ -4,7 +4,7 @@ linktitle: Tampons de texte
 type: docs
 weight: 110
 url: /fr/cpp/text-stamps-in-the-pdf-file/
-description: Ajouter un tampon de texte à une page PDF et configurer sa police, sa couleur, sa position et sa rotation à l’aide de Aspose.PDF for C++.
+description: Ajouter un tampon de texte à une page PDF et configurer sa police, sa couleur, sa position et sa rotation à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Positionner, faire pivoter et styliser des tampons de texte
 Abstract: Découvrez comment ajouter un TextStamp à une page PDF avec Aspose.PDF for C++. Configurez la police, la couleur, la position, le mode d’arrière-plan et la rotation du tampon avant l’enregistrement.
 ---
 
-Ajouter un tampon de texte à une page PDF et configurer sa police, sa couleur, sa position et sa rotation à l’aide de Aspose.PDF for C++.
+Ajouter un tampon de texte à une page PDF et configurer sa police, sa couleur, sa position et sa rotation à l’aide d’Aspose.PDF for C++++.
 
 ## Ajouter une timbre de texte stylisé
 

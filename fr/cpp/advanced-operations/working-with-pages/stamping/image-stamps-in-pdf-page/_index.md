@@ -4,17 +4,17 @@ linktitle: Tampons d’image
 type: docs
 weight: 100
 url: /fr/cpp/image-stamps-in-pdf-page/
-description: Ajouter des tampons d’image avec des paramètres de position, taille, rotation, opacité ou qualité, et ajouter une image de fond en boîte flottante à l’aide de Aspose.PDF for C++.
+description: Ajouter des tampons d’image avec des paramètres de position, taille, rotation, opacité ou qualité, et ajouter une image de fond en boîte flottante à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Positionner et styliser les tampons d’image PDF en C++
-Abstract: Découvrez comment configurer la position, les dimensions, la rotation, l’opacité et la qualité des tampons d’image à l’aide de Aspose.PDF for C++. Les exemples permettent également d’ajouter une image de fond via une boîte flottante.
+Abstract: Découvrez comment configurer la position, les dimensions, la rotation, l’opacité et la qualité des tampons d’image à l’aide d’Aspose.PDF for C++++. Les exemples permettent également d’ajouter une image de fond via une boîte flottante.
 ---
 
-Ajouter des tampons d’image avec des paramètres de position, taille, rotation, opacité ou qualité, et ajouter une image de fond en boîte flottante à l’aide de Aspose.PDF for C++.
+Ajouter des tampons d’image avec des paramètres de position, taille, rotation, opacité ou qualité, et ajouter une image de fond en boîte flottante à l’aide d’Aspose.PDF for C++++.
 
 ## Ajouter un timbre d’image positionné
 

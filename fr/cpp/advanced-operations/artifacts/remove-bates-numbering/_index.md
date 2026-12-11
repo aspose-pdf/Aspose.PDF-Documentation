@@ -4,7 +4,7 @@ linktitle: Supprimer la numérotation Bates
 type: docs
 weight: 100
 url: /fr/cpp/remove-bates-numbering/
-description: Supprimer la numérotation Bates de la collection de pages du document à l’aide de Aspose.PDF for C++.
+description: Supprimer la numérotation Bates de la collection de pages du document à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -4,7 +4,7 @@ linktitle: Signets
 type: docs
 weight: 30
 url: /fr/cpp/bookmarks/
-description: Ajouter, supprimer, inspecter, mettre à jour et développer les signets PDF, et lire leurs numéros de page à l’aide de Aspose.PDF for C++.
+description: Ajouter, supprimer, inspecter, mettre à jour et développer les signets PDF, et lire leurs numéros de page à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

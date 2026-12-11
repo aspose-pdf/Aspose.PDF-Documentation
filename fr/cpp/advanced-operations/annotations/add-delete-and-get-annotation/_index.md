@@ -4,7 +4,7 @@ linktitle: Ajouter, supprimer et obtenir des annotations
 type: docs
 weight: 20
 url: /fr/cpp/add-delete-and-get-annotation/
-description: Ajouter, inspecter et supprimer des annotations PDF dans les flux de travail portant sur le texte, les balises, les éléments interactifs, les formes, les contenus multimédias, la sécurité et les filigranes à l’aide de Aspose.PDF for C++.
+description: Ajouter, inspecter et supprimer des annotations PDF dans les flux de travail portant sur le texte, les balises, les éléments interactifs, les formes, les contenus multimédias, la sécurité et les filigranes à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

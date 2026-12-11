@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Créer des PDF à partir d’images raster et vectorielles en C++
-Abstract: Découvrez comment convertir des images BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM et SVG en PDF à l’aide de Aspose.PDF for C++. Les exemples utilisent le positionnement d’image ou des options de chargement spécifiques au format, et illustrent le dimensionnement des pages à partir d’une image JPEG ainsi que l’ajustement de la taille de page à partir d’une image SVG.
+Abstract: Découvrez comment convertir des images BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM et SVG en PDF à l’aide d’Aspose.PDF for C++++. Les exemples utilisent le positionnement d’image ou des options de chargement spécifiques au format, et illustrent le dimensionnement des pages à partir d’une image JPEG ainsi que l’ajustement de la taille de page à partir d’une image SVG.
 ---
 
-Convertissez des fichiers image en documents PDF à l’aide de Aspose.PDF for C++. Ces exemples placent des images sur des pages PDF ou chargent des formats vectoriels à l’aide d’options dédiées. Ils couvrent également l’ajustement de la taille de page pour les SVG ainsi que les dimensions de page dérivées d’un bitmap JPEG.
+Convertissez des fichiers image en documents PDF à l’aide d’Aspose.PDF for C++++. Ces exemples placent des images sur des pages PDF ou chargent des formats vectoriels à l’aide d’options dédiées. Ils couvrent également l’ajustement de la taille de page pour les SVG ainsi que les dimensions de page dérivées d’un bitmap JPEG.
 
 ## Convertir BMP en PDF
 

@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Configurer le texte, les liens et les propriétés d'accessibilité de Tagged PDF en C++
-Abstract: Découvrez comment définir le texte, la langue et les descriptions alternatives sur les éléments de structure PDF balisés à l’aide de Aspose.PDF for C++. Les exemples couvrent également les segments, les liens, les notes et les noms de balises personnalisés.
+Abstract: Découvrez comment définir le texte, la langue et les descriptions alternatives sur les éléments de structure PDF balisés à l’aide d’Aspose.PDF for C++++. Les exemples couvrent également les segments, les liens, les notes et les noms de balises personnalisés.
 ---
 
-Configuration du contenu et des métadonnées d’accessibilité des éléments de structure PDF balisés à l’aide de Aspose.PDF for C++. Cette page couvre les titres, les paragraphes, les segments en ligne, les liens, les notes et les balises personnalisées.
+Configuration du contenu et des métadonnées d’accessibilité des éléments de structure PDF balisés à l’aide d’Aspose.PDF for C++++. Cette page couvre les titres, les paragraphes, les segments en ligne, les liens, les notes et les balises personnalisées.
 
 ## Définir les propriétés des éléments de structure communs
 

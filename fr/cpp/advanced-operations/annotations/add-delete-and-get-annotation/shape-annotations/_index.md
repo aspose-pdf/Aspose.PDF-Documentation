@@ -4,7 +4,7 @@ linktitle: Annotations de forme
 type: docs
 weight: 20
 url: /fr/cpp/shape-annotations/
-description: Ajouter, inspecter et supprimer les annotations carré, cercle, polygone, polyligne et ligne dans les documents PDF à l’aide de Aspose.PDF for C++.
+description: Ajouter, inspecter et supprimer les annotations carré, cercle, polygone, polyligne et ligne dans les documents PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

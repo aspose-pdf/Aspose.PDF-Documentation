@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Gérer le chiffrement, les permissions et les mots de passe des PDF en C++
-Abstract: Découvrez comment chiffrer et déchiffrer des fichiers PDF à l’aide de Aspose.PDF for C++ et configurer les permissions du document. Les exemples permettent également de modifier les mots de passe utilisateur et propriétaire, d’inspecter le chiffrement et de tester les mots de passe candidats.
+Abstract: Découvrez comment chiffrer et déchiffrer des fichiers PDF à l’aide d’Aspose.PDF for C++++ et configurer les permissions du document. Les exemples permettent également de modifier les mots de passe utilisateur et propriétaire, d’inspecter le chiffrement et de tester les mots de passe candidats.
 ---
 
 Gérer le chiffrement et les mots de passe des PDF via l’API [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).

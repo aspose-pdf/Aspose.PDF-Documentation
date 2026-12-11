@@ -4,7 +4,7 @@ linktitle: Classe PdfFileEditor
 type: docs
 weight: 10
 url: /fr/cpp/pdffileeditor-class/
-description: Fusionner, ajouter, insérer, supprimer, extraire, diviser, imposer et redimensionner les pages et le contenu PDF à l’aide de Aspose.PDF for C++.
+description: Fusionner, ajouter, insérer, supprimer, extraire, diviser, imposer et redimensionner les pages et le contenu PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

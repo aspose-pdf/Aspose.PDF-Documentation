@@ -4,17 +4,17 @@ linktitle: Ajouter des pages
 type: docs
 weight: 10
 url: /fr/cpp/add-pages/
-description: Ajouter des pages vierges, insérer une page à une position spécifique ou copier une page à partir d’un autre PDF à l’aide de Aspose.PDF for C++.
+description: Ajouter des pages vierges, insérer une page à une position spécifique ou copier une page à partir d’un autre PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Ajouter, insérer et copier des pages dans des fichiers PDF en C++
-Abstract: Découvrez comment ajouter une page vide PDF ou l’insérer à une position spécifiée à l’aide de Aspose.PDF for C++. Un exemple distinct permet de copier une page à partir d’un autre document PDF.
+Abstract: Découvrez comment ajouter une page vide PDF ou l’insérer à une position spécifiée à l’aide d’Aspose.PDF for C++++. Un exemple distinct permet de copier une page à partir d’un autre document PDF.
 ---
 
-Ajouter des pages vides, insérer une page à une position précise ou copier une page à partir d’un autre PDF à l’aide de Aspose.PDF for C++.
+Ajouter des pages vides, insérer une page à une position précise ou copier une page à partir d’un autre PDF à l’aide d’Aspose.PDF for C++++.
 
 ## Ajouter une page vide à la fin
 

@@ -4,17 +4,17 @@ linktitle: Fusionner des documents PDF
 type: docs
 weight: 40
 url: /fr/cpp/merge-pdf-documents/
-description: Combiner des fichiers PDF en séquence, fusionner des plages de pages sélectionnées, insérer ou alterner des pages, et ajouter des séparateurs de section et des signets à l’aide de Aspose.PDF for C++.
+description: Combiner des fichiers PDF en séquence, fusionner des plages de pages sélectionnées, insérer ou alterner des pages, et ajouter des séparateurs de section et des signets à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Combiner des fichiers PDF, des plages de pages et des sections marquées par des signets en C++
-Abstract: Découvrez comment combiner des documents PDF et des plages de pages sélectionnées à l’aide de Aspose.PDF for C++. Les exemples illustrent l’insertion de documents, l’alternance de pages, ainsi que l’ajout de séparateurs de section et de signets.
+Abstract: Découvrez comment combiner des documents PDF et des plages de pages sélectionnées à l’aide d’Aspose.PDF for C++++. Les exemples illustrent l’insertion de documents, l’alternance de pages, ainsi que l’ajout de séparateurs de section et de signets.
 ---
 
-Combinez des fichiers PDF en séquence, fusionnez les plages sélectionnées, insérez ou alternez les pages, et ajoutez des séparateurs de section et des signets à l’aide de Aspose.PDF for C++.
+Combinez des fichiers PDF en séquence, fusionnez les plages sélectionnées, insérez ou alternez les pages, et ajoutez des séparateurs de section et des signets à l’aide d’Aspose.PDF for C++++.
 
 ## Fusionner deux PDF
 

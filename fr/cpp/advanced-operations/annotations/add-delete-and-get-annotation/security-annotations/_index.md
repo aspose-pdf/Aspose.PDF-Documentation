@@ -4,14 +4,14 @@ linktitle: Annotations de sécurité
 type: docs
 weight: 75
 url: /fr/cpp/security-annotations/
-description: Marquer les zones de texte et d’image à censurer et appliquer les annotations de censure existantes dans les fichiers PDF à l’aide de Aspose.PDF for C++.
+description: Marquer les zones de texte et d’image à censurer et appliquer les annotations de censure existantes dans les fichiers PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Marquer le contenu PDF et appliquer les censures en C++
-Abstract: Découvrez comment marquer les occurrences de texte correspondantes et une zone d’image sélectionnée pour censure à l’aide de Aspose.PDF for C++. Des exemples distincts permettent de différencier l’enregistrement des marqueurs de censure de l’appel à Redact() permettant d’appliquer les censures existantes sur la première page.
+Abstract: Découvrez comment marquer les occurrences de texte correspondantes et une zone d’image sélectionnée pour censure à l’aide d’Aspose.PDF for C++++. Des exemples distincts permettent de différencier l’enregistrement des marqueurs de censure de l’appel à Redact() permettant d’appliquer les censures existantes sur la première page.
 ---
 
 La censure comporte deux étapes : le marquage du contenu et l’application de la censure. MarkTextRedaction et RedactArea enregistrent des annotations de censure sans appeler Redact(). ApplyRedaction applique les censures existantes sur la première page.

@@ -4,7 +4,7 @@ linktitle: Liens
 type: docs
 weight: 10
 url: /fr/cpp/links/
-description: Créer, extraire et mettre à jour les liens de page PDF, les destinations web, les liens distants PDF et les actions de lancement à l’aide de Aspose.PDF for C++.
+description: Créer, extraire et mettre à jour les liens de page PDF, les destinations web, les liens distants PDF et les actions de lancement à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

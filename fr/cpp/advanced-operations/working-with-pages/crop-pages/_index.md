@@ -4,17 +4,17 @@ linktitle: Rogner les pages
 type: docs
 weight: 40
 url: /fr/cpp/crop-pages/
-description: Modifier les boîtes de page PDF ou rogner la première page jusqu’au premier emplacement d’image détecté à l’aide de Aspose.PDF for C++.
+description: Modifier les boîtes de page PDF ou rogner la première page jusqu’au premier emplacement d’image détecté à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Définir les boîtes de page PDF et rogner jusqu’aux limites de l’image en C++
-Abstract: Découvrez comment modifier les boîtes de page PDF selon un rectangle fourni à l’aide de Aspose.PDF for C++. Un autre exemple rogne la première page jusqu’aux limites de son premier emplacement d’image détecté.
+Abstract: Découvrez comment modifier les boîtes de page PDF selon un rectangle fourni à l’aide d’Aspose.PDF for C++++. Un autre exemple rogne la première page jusqu’aux limites de son premier emplacement d’image détecté.
 ---
 
-Modifier les boîtes de page PDF ou rognir la première page jusqu’au premier emplacement d’image détecté à l’aide de Aspose.PDF for C++.
+Modifier les boîtes de page PDF ou rognir la première page jusqu’au premier emplacement d’image détecté à l’aide d’Aspose.PDF for C++++.
 
 ## Définir les boîtes de page comme un rectangle
 

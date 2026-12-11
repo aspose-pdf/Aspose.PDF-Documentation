@@ -4,14 +4,14 @@ linktitle: Importation et exportation de données de formulaire
 type: docs
 weight: 40
 url: /fr/cpp/import-export-form-data/
-description: Exportation et importation des données de formulaire PDF dans les formats FDF, XFDF et XML à l’aide de Aspose.PDF for C++.
+description: Exportation et importation des données de formulaire PDF dans les formats FDF, XFDF et XML à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Échange de données AcroForm via FDF, XFDF et XML en C++
-Abstract: Découvrez comment déplacer les données de champ entre des documents PDF et des fichiers de données externes à l’aide de Aspose.PDF for C++. Les exemples exportent trois formats et importent les fichiers de données correspondants avant d’enregistrer le PDF mis à jour.
+Abstract: Découvrez comment déplacer les données de champ entre des documents PDF et des fichiers de données externes à l’aide d’Aspose.PDF for C++++. Les exemples exportent trois formats et importent les fichiers de données correspondants avant d’enregistrer le PDF mis à jour.
 ---
 
 ## Exporter les données du formulaire vers FDF

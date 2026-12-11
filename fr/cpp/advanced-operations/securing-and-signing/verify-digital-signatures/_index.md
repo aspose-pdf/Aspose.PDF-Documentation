@@ -4,14 +4,14 @@ linktitle: Vérifier les signatures numériques
 type: docs
 weight: 30
 url: /fr/cpp/verify-digital-signatures/
-description: Vérifier les signatures PDF, vérifier les résultats de la validation du certificat et inspecter les indicateurs connus de compromission des signatures à l’aide de Aspose.PDF for C++.
+description: Vérifier les signatures PDF, vérifier les résultats de la validation du certificat et inspecter les indicateurs connus de compromission des signatures à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Vérifier les signatures PDF, les certificats et la couverture des signatures en C++
-Abstract: Découvrez comment vérifier les signatures PDF à l’aide de Aspose.PDF for C++ et inspecter les résultats de la validation des certificats. Les exemples comprennent la vérification des certificats publics, les vérifications ECDSA et un détecteur des méthodes connues de compromission des signatures.
+Abstract: Découvrez comment vérifier les signatures PDF à l’aide d’Aspose.PDF for C++++ et inspecter les résultats de la validation des certificats. Les exemples comprennent la vérification des certificats publics, les vérifications ECDSA et un détecteur des méthodes connues de compromission des signatures.
 ---
 
 ## Vérifier les signatures renvoyées par la facade

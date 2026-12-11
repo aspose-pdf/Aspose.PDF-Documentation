@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Exporter chaque page PDF dans un fichier séparé en C++
-Abstract: Découvrez comment fractionner un PDF en documents individuels d’une seule page à l’aide de Aspose.PDF for C++. Copiez chaque page source dans un nouveau document et enregistrez-le avec un nom de fichier unique, tout en signalant les erreurs de page tout au long du traitement.
+Abstract: Découvrez comment fractionner un PDF en documents individuels d’une seule page à l’aide d’Aspose.PDF for C++++. Copiez chaque page source dans un nouveau document et enregistrez-le avec un nom de fichier unique, tout en signalant les erreurs de page tout au long du traitement.
 ---
 
 Exporter chaque page d’un PDF vers son propre fichier afin de l’examiner ou de le traiter ultérieurement.

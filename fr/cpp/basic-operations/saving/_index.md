@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Enregistrer des PDF dans des fichiers ou des flux et les convertir en PDF/A en C++
-Abstract: Découvrez comment enregistrer les modifications d’un document PDF dans un fichier ou un flux à l’aide de Aspose.PDF for C++. Un exemple distinct convertit et enregistre un document en PDF/A-3u.
+Abstract: Découvrez comment enregistrer les modifications d’un document PDF dans un fichier ou un flux à l’aide d’Aspose.PDF for C++++. Un exemple distinct convertit et enregistre un document en PDF/A-3u.
 ---
 
 Utiliser [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) pour persister les modifications dans un PDF.

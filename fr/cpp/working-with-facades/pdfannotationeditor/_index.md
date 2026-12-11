@@ -4,7 +4,7 @@ linktitle: Classe PdfAnnotationEditor
 type: docs
 weight: 40
 url: /fr/cpp/pdfannotationeditor-class/
-description: Supprimer, extraire, aplatisser, modifier et transférer des annotations, ainsi que échanger des données d’annotation via XFDF à l’aide de Aspose.PDF for C++.
+description: Supprimer, extraire, aplatisser, modifier et transférer des annotations, ainsi que échanger des données d’annotation via XFDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -4,14 +4,14 @@ linktitle: Ajouter une ligne
 type: docs
 weight: 40
 url: /fr/cpp/add-line/
-description: Tracer une ligne en pointillés et des diagonales traversant toute la page, et inspecter un exemple de ligne désactivée à l’aide de Aspose.PDF for C++.
+description: Tracer une ligne en pointillés et des diagonales traversant toute la page, et inspecter un exemple de ligne désactivée à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Styliser les lignes PDF et tracer des diagonales sur une page en C++
-Abstract: Découvrez comment configurer un motif de pointillés pour une ligne et tracer des diagonales sur une page PDF à l’aide de Aspose.PDF for C++. L’exemple de base de ligne fourni est également inclus, avec ses instructions de dessin laissées en commentaire.
+Abstract: Découvrez comment configurer un motif de pointillés pour une ligne et tracer des diagonales sur une page PDF à l’aide d’Aspose.PDF for C++++. L’exemple de base de ligne fourni est également inclus, avec ses instructions de dessin laissées en commentaire.
 ---
 
 ## Ligne de base : exemple de source désactivé

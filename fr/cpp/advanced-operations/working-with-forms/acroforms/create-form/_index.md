@@ -4,7 +4,7 @@ linktitle: Créer des AcroForm
 type: docs
 weight: 10
 url: /fr/cpp/create-form/
-description: Créer des champs de texte, de case à cocher, de choix, de code-barres et de signature non signée dans des documents PDF à l’aide de Aspose.PDF for C++.
+description: Créer des champs de texte, de case à cocher, de choix, de code-barres et de signature non signée dans des documents PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

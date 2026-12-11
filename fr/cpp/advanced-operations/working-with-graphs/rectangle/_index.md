@@ -4,7 +4,7 @@ linktitle: Ajouter un rectangle
 type: docs
 weight: 50
 url: /fr/cpp/add-rectangle/
-description: Créer des rectangles remplis, des couleurs alpha, des remplissages dégradés et des exemples d’empilement de graphiques à l’aide de Aspose.PDF for C++.
+description: Créer des rectangles remplis, des couleurs alpha, des remplissages dégradés et des exemples d’empilement de graphiques à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -4,17 +4,17 @@ linktitle: Obtenir et définir les propriétés de page
 type: docs
 weight: 70
 url: /fr/cpp/get-and-set-page-properties/
-description: Inspection des nombres de pages, des boîtes de page, de la rotation et des types de couleurs, et calcul du nombre de pages d’un document généré avant l’enregistrement à l’aide de Aspose.PDF for C++.
+description: Inspection des nombres de pages, des boîtes de page, de la rotation et des types de couleurs, et calcul du nombre de pages d’un document généré avant l’enregistrement à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Lire les boîtes de page, la rotation, les nombres de pages et les couleurs PDF en C++
-Abstract: Découvrez comment inspecter les boîtes de page, la rotation, les nombres de pages et les types de couleurs à l’aide de Aspose.PDF for C++. Les exemples permettent également de calculer le nombre de pages d’un document généré avant l’enregistrement.
+Abstract: Découvrez comment inspecter les boîtes de page, la rotation, les nombres de pages et les types de couleurs à l’aide d’Aspose.PDF for C++++. Les exemples permettent également de calculer le nombre de pages d’un document généré avant l’enregistrement.
 ---
 
-Inspection des nombres de pages, des boîtes de page, de la rotation et des types de couleurs, et calcul du nombre de pages d’un document généré avant l’enregistrement à l’aide de Aspose.PDF for C++.
+Inspection des nombres de pages, des boîtes de page, de la rotation et des types de couleurs, et calcul du nombre de pages d’un document généré avant l’enregistrement à l’aide d’Aspose.PDF for C++++.
 
 ## Inspecter les boîtes de page et la rotation
 

@@ -4,7 +4,7 @@ linktitle: Opérations de base
 type: docs
 weight: 60
 url: /fr/cpp/basic-operations/
-description: Découvrez comment créer, ouvrir, enregistrer, fusionner, diviser et protéger des documents PDF à l’aide de Aspose.PDF for C++.
+description: Découvrez comment créer, ouvrir, enregistrer, fusionner, diviser et protéger des documents PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

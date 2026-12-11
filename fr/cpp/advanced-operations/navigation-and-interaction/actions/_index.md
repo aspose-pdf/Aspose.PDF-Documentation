@@ -4,7 +4,7 @@ linktitle: Actions
 type: docs
 weight: 20
 url: /fr/cpp/actions/
-description: Ajouter des actions de document et de page, des boutons de navigation, des boutons d’impression et de masquage, ainsi que des actions de soumission de formulaires à l’aide de Aspose.PDF for C++.
+description: Ajouter des actions de document et de page, des boutons de navigation, des boutons d’impression et de masquage, ainsi que des actions de soumission de formulaires à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

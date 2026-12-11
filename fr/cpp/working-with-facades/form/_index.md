@@ -4,7 +4,7 @@ linktitle: Classe Form
 type: docs
 weight: 140
 url: /fr/cpp/form-class/
-description: Remplir les champs, échanger des données FDF, XFDF et XML, ajouter des images de boutons, inspecter les valeurs, renommer les champs et aplatir les formulaires à l’aide de Aspose.PDF for C++.
+description: Remplir les champs, échanger des données FDF, XFDF et XML, ajouter des images de boutons, inspecter les valeurs, renommer les champs et aplatir les formulaires à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

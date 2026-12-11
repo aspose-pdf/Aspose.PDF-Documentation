@@ -4,17 +4,17 @@ linktitle: Modifier la taille des pages
 type: docs
 weight: 30
 url: /fr/cpp/change-page-size/
-description: Lire les dimensions des pages PDF, comparer les rectangles avec et sans rotation, et définir la taille des pages à l’aide de Aspose.PDF for C++.
+description: Lire les dimensions des pages PDF, comparer les rectangles avec et sans rotation, et définir la taille des pages à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Inspecter les dimensions des pages PDF et définir la taille des pages en C++
-Abstract: Découvrez comment lire les dimensions des pages PDF et comparer les rectangles de page avec et sans rotation à l’aide de Aspose.PDF for C++. L’exemple de redimensionnement définit les dimensions de la première page.
+Abstract: Découvrez comment lire les dimensions des pages PDF et comparer les rectangles de page avec et sans rotation à l’aide d’Aspose.PDF for C++++. L’exemple de redimensionnement définit les dimensions de la première page.
 ---
 
-Lire les dimensions des pages PDF, comparer les rectangles avec et sans rotation, et définir la taille des pages à l’aide de Aspose.PDF for C++.
+Lire les dimensions des pages PDF, comparer les rectangles avec et sans rotation, et définir la taille des pages à l’aide d’Aspose.PDF for C++++.
 
 ## Lire la taille de la première page
 

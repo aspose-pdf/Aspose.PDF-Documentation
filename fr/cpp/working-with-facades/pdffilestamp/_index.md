@@ -4,7 +4,7 @@ linktitle: Classe PdfFileStamp
 type: docs
 weight: 155
 url: /fr/cpp/pdffilestamp-class/
-description: Ajouter des en-têtes et pieds de page texte et image, des tampons image et des numéros de page avec une position et un style configurables à l’aide de Aspose.PDF for C++.
+description: Ajouter des en-têtes et pieds de page texte et image, des tampons image et des numéros de page avec une position et un style configurables à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

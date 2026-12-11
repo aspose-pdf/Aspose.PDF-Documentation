@@ -4,14 +4,14 @@ linktitle: Importation et exportation d'annotations
 type: docs
 weight: 80
 url: /fr/cpp/import-export-annotations/
-description: Copier les annotations de la première page d'un PDF vers un nouveau document PDF à l'aide de Aspose.PDF for C++.
+description: Copier les annotations de la première page d'un PDF vers un nouveau document PDF à l'aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Transfert d'annotations PDF entre documents en C++
-Abstract: Découvrez comment copier les annotations de la première page d'un PDF existant vers un nouveau document PDF à l'aide de Aspose.PDF for C++. L'exemple crée une page de destination, ajoute chaque annotation source à l'aide de AnnotationCollection::Add, puis enregistre le résultat.
+Abstract: Découvrez comment copier les annotations de la première page d'un PDF existant vers un nouveau document PDF à l'aide d’Aspose.PDF for C++++. L'exemple crée une page de destination, ajoute chaque annotation source à l'aide de AnnotationCollection::Add, puis enregistre le résultat.
 ---
 
 Aspose.PDF for C++ vous permet de transférer des annotations entre des documents PDF via la collection d'annotations de la page. L'exemple suivant copie les annotations de la première page d'un PDF existant vers une page d'un nouveau document.

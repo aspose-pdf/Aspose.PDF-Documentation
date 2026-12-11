@@ -4,17 +4,17 @@ linktitle: Travailler avec les couches PDF
 type: docs
 weight: 70
 url: /fr/cpp/working-with-layers/
-description: Examiner l’exemple fourni de création de couche et verrouiller, exporter, aplatir ou fusionner les couches sur la première page PDF à l’aide de Aspose.PDF for C++.
+description: Examiner l’exemple fourni de création de couche et verrouiller, exporter, aplatir ou fusionner les couches sur la première page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Verrouiller, exporter, aplatir et fusionner les couches PDF en C++
-Abstract: Découvrez comment inspecter et gérer les couches sur la première page PDF à l’aide de Aspose.PDF for C++. Les exemples démontrent le verrouillage, l’exportation, l’aplatissement et la fusion des couches, ainsi qu’un exemple de création de couche.
+Abstract: Découvrez comment inspecter et gérer les couches sur la première page PDF à l’aide d’Aspose.PDF for C++++. Les exemples démontrent le verrouillage, l’exportation, l’aplatissement et la fusion des couches, ainsi qu’un exemple de création de couche.
 ---
 
-Examiner l’exemple fourni de création de couche et verrouiller, exporter, aplatir ou fusionner les couches sur la première page PDF à l’aide de Aspose.PDF for C++.
+Examiner l’exemple fourni de création de couche et verrouiller, exporter, aplatir ou fusionner les couches sur la première page PDF à l’aide d’Aspose.PDF for C++++.
 
 ## Verrouiller la première couche
 

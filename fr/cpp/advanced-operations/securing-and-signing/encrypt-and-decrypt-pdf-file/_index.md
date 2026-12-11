@@ -4,14 +4,14 @@ linktitle: Chiffrer et déchiffrer PDF
 type: docs
 weight: 10
 url: /fr/cpp/set-privileges-encrypt-and-decrypt-pdf-file/
-description: Définir les permissions PDF, chiffrer ou déchiffrer des documents, modifier les mots de passe et tester les mots de passe candidats fournis à l’aide de Aspose.PDF for C++.
+description: Définir les permissions PDF, chiffrer ou déchiffrer des documents, modifier les mots de passe et tester les mots de passe candidats fournis à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Gérer les mots de passe, le chiffrement et les permissions PDF en C++
-Abstract: Découvrez comment appliquer le chiffrement par mot de passe et les privilèges de document à l’aide de Aspose.PDF for C++. Les exemples suppriment également le chiffrement, modifient les mots de passe et testent une liste fixe de mots de passe candidats.
+Abstract: Découvrez comment appliquer le chiffrement par mot de passe et les privilèges de document à l’aide d’Aspose.PDF for C++++. Les exemples suppriment également le chiffrement, modifient les mots de passe et testent une liste fixe de mots de passe candidats.
 ---
 
 ## Chiffrer un PDF avec des mots de passe

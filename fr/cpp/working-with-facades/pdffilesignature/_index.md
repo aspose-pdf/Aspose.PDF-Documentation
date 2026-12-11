@@ -4,7 +4,7 @@ linktitle: Classe PdfFileSignature
 type: docs
 weight: 60
 url: /fr/cpp/pdffilesignature-class/
-description: Signer ou certifier des documents PDF, inspecter et vérifier les signatures, extraire des certificats et supprimer une signature à l’aide de Aspose.PDF for C++.
+description: Signer ou certifier des documents PDF, inspecter et vérifier les signatures, extraire des certificats et supprimer une signature à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

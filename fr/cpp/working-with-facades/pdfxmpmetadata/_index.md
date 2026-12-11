@@ -4,7 +4,7 @@ linktitle: Classe PdfXmpMetadata
 type: docs
 weight: 130
 url: /fr/cpp/pdfxmpmetadata-class/
-description: Ajouter, mettre à jour, supprimer et lire les propriétés XMP, ainsi que déclarer un espace de noms de métadonnées personnalisé à l’aide de Aspose.PDF for C++.
+description: Ajouter, mettre à jour, supprimer et lire les propriétés XMP, ainsi que déclarer un espace de noms de métadonnées personnalisé à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

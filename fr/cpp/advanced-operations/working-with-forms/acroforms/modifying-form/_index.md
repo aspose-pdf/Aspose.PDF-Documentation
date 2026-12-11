@@ -4,17 +4,17 @@ linktitle: Modifier AcroForm
 type: docs
 weight: 50
 url: /fr/cpp/modifying-form/
-description: Lire et définir les limites des champs texte, modifier l’apparence des champs, supprimer un champ nommé et effacer le texte dans les objets X de forme sélectionnés à l’aide de Aspose.PDF for C++.
+description: Lire et définir les limites des champs texte, modifier l’apparence des champs, supprimer un champ nommé et effacer le texte dans les objets X de forme sélectionnés à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Mettre à jour les limites, les polices et le contenu des champs PDF en C++
-Abstract: Découvrez comment modifier les paramètres des champs texte et supprimer un champ nommé AcroForm à l’aide de Aspose.PDF for C++. Un exemple distinct efface le texte à l’intérieur des objets X de forme « Typewriter » correspondants sur la première page.
+Abstract: Découvrez comment modifier les paramètres des champs texte et supprimer un champ nommé AcroForm à l’aide d’Aspose.PDF for C++++. Un exemple distinct efface le texte à l’intérieur des objets X de forme « Typewriter » correspondants sur la première page.
 ---
 
-Lire et définir les limites des champs texte, modifier l’apparence des champs, supprimer un champ nommé et effacer le texte dans les objets X de forme sélectionnés à l’aide de Aspose.PDF for C++.
+Lire et définir les limites des champs texte, modifier l’apparence des champs, supprimer un champ nommé et effacer le texte dans les objets X de forme sélectionnés à l’aide d’Aspose.PDF for C++++.
 
 ## Lire la limite de texte du premier champ
 

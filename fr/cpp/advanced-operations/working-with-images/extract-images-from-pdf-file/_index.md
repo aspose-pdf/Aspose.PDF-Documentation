@@ -4,17 +4,17 @@ linktitle: Extraire des images
 type: docs
 weight: 30
 url: /fr/cpp/extract-images-from-pdf-file/
-description: Enregistrer une image intégrée dans PDF, extraire les images dont les placements se situent dans une région, et lire le texte alternatif des images à l’aide de Aspose.PDF for C++.
+description: Enregistrer une image intégrée dans PDF, extraire les images dont les placements se situent dans une région, et lire le texte alternatif des images à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Exporter les images PDF et lire le texte alternatif en C++
-Abstract: Découvrez comment enregistrer une image intégrée dans PDF et filtrer les placements d’images selon une région de page à l’aide de Aspose.PDF for C++. Un exemple distinct permet de lire le texte alternatif et d’afficher le premier élément renvoyé pour chaque placement détecté.
+Abstract: Découvrez comment enregistrer une image intégrée dans PDF et filtrer les placements d’images selon une région de page à l’aide d’Aspose.PDF for C++++. Un exemple distinct permet de lire le texte alternatif et d’afficher le premier élément renvoyé pour chaque placement détecté.
 ---
 
-Enregistrer une image intégrée dans PDF, extraire les images dont les placements se situent dans une région, et lire le texte alternatif des images à l’aide de Aspose.PDF for C++.
+Enregistrer une image intégrée dans PDF, extraire les images dont les placements se situent dans une région, et lire le texte alternatif des images à l’aide d’Aspose.PDF for C++++.
 
 ## Enregistrer la première image
 

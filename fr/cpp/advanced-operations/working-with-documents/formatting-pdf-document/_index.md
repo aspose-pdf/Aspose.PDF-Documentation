@@ -14,7 +14,7 @@ AlternativeHeadline: Configurer les préférences du visualiseur PDF, les police
 Abstract: Découvrez comment lire et configurer les préférences du visualiseur PDF avec Aspose.PDF for C++. Les exemples couvrent également l’incorporation de police, les sous-ensembles de police, les polices par défaut et le zoom à l’ouverture du document.
 ---
 
-Inspectez et configurez les préférences du visualisateur PDF, l’intégration des polices, les sous-ensembles de polices et le zoom d’ouverture à l’aide de Aspose.PDF for C++.
+Inspectez et configurez les préférences du visualisateur PDF, l’intégration des polices, les sous-ensembles de polices et le zoom d’ouverture à l’aide d’Aspose.PDF for C++++.
 
 ## Lire les préférences du téléspectateur
 

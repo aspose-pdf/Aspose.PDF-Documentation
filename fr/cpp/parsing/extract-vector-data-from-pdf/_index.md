@@ -4,7 +4,7 @@ linktitle: Extraire les données vectorielles depuis PDF
 type: docs
 weight: 80
 url: /fr/cpp/extract-vector-data-from-pdf/
-description: Inspecter les propriétés des graphiques vectoriels et exporter les graphiques de page ou d’élément au format SVG à l’aide de Aspose.PDF for C++.
+description: Inspecter les propriétés des graphiques vectoriels et exporter les graphiques de page ou d’élément au format SVG à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Inspecter les éléments vectoriels de PDF et exporter au f
 Abstract: Découvrez comment inspecter les limites, les positions et le nombre d’opérateurs des éléments graphiques à l’aide de GraphicsAbsorber dans Aspose.PDF for C++. Les exemples exportent les graphiques de page ou des éléments sélectionnés au format SVG et montrent comment combiner le contenu sérialisé de ces éléments.
 ---
 
-Inspecter les propriétés des graphiques vectoriels et exporter les graphiques de page ou d’élément au format SVG à l’aide de Aspose.PDF for C++.
+Inspecter les propriétés des graphiques vectoriels et exporter les graphiques de page ou d’élément au format SVG à l’aide d’Aspose.PDF for C++++.
 
 ## Inspecter les éléments graphiques
 

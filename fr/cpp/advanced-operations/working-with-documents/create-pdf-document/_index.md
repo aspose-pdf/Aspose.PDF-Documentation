@@ -4,7 +4,7 @@ linktitle: Créer des documents PDF
 type: docs
 weight: 10
 url: /fr/cpp/create-pdf-document/
-description: Créer des documents PDF à partir de texte et rendre les PDF numérisés consultables grâce à Tesseract OCR à l’aide de Aspose.PDF for C++.
+description: Créer des documents PDF à partir de texte et rendre les PDF numérisés consultables grâce à Tesseract OCR à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Créer des PDF texte et des documents numérisés consultab
 Abstract: Découvrez comment créer une page PDF contenant du texte avec Aspose.PDF for C++. Utilisez un rappel externe hOCR de Tesseract pour ajouter du texte consultable à un PDF numérisé, ou générez des pages en images et combinez la sortie PDF de Tesseract.
 ---
 
-Créer des documents PDF à partir de texte et rendre les PDF numérisés consultables grâce à Tesseract OCR à l’aide de Aspose.PDF for C++.
+Créer des documents PDF à partir de texte et rendre les PDF numérisés consultables grâce à Tesseract OCR à l’aide d’Aspose.PDF for C++++.
 
 Les exemples ci-dessous couvrent trois flux de travail : la création d’un nouveau document, l’ajout de texte OCR via un rappel hOCR et la recréation d’un document à partir des pages rendues. Chaque fonction accepte un chemin de PDF de sortie via `outputFile`. Les exemples d’OCR acceptent également un PDF existant via `inputFile`.
 

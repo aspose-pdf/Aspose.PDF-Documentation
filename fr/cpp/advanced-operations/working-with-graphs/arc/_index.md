@@ -4,14 +4,14 @@ linktitle: Ajouter un arc
 type: docs
 weight: 10
 url: /fr/cpp/add-arc/
-description: Dessiner des arcs colorés et construire un exemple d’arc rempli à l’intérieur des graphes PDF à l’aide de Aspose.PDF for C++.
+description: Dessiner des arcs colorés et construire un exemple d’arc rempli à l’intérieur des graphes PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Créer des dessins d’arcs colorés et remplis dans PDF avec C++
-Abstract: Apprendre à ajouter des formes d’arc à un graphique à l’aide de Aspose.PDF for C++. Les exemples configurent les couleurs de trait et combinent un arc à des segments de ligne pour obtenir un dessin rempli.
+Abstract: Apprendre à ajouter des formes d’arc à un graphique à l’aide d’Aspose.PDF for C++++. Les exemples configurent les couleurs de trait et combinent un arc à des segments de ligne pour obtenir un dessin rempli.
 ---
 
 ## Dessiner des arcs colorés

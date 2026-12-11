@@ -4,7 +4,7 @@ linktitle: Classe PdfConverter
 type: docs
 weight: 70
 url: /fr/cpp/pdfconverter-class/
-description: Rendre les pages PDF en images JPEG et combiner les images d'entrée en sortie JPEG, TIFF ou PDF à l'aide de Aspose.PDF for C++.
+description: Rendre les pages PDF en images JPEG et combiner les images d'entrée en sortie JPEG, TIFF ou PDF à l'aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

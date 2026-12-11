@@ -4,7 +4,7 @@ linktitle: Signer numériquement des fichiers PDF
 type: docs
 weight: 20
 url: /fr/cpp/digitally-sign-pdf-file/
-description: Signer des fichiers PDF avec des signatures PKCS#7 ou détachées et configurer un serveur d’horodatage à l’aide de Aspose.PDF for C++.
+description: Signer des fichiers PDF avec des signatures PKCS#7 ou détachées et configurer un serveur d’horodatage à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

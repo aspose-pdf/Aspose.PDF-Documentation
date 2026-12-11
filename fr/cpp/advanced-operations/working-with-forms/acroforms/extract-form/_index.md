@@ -4,7 +4,7 @@ linktitle: Extraire AcroForm
 type: docs
 weight: 30
 url: /fr/cpp/extract-form/
-description: Lire les valeurs des champs de formulaire PDF et exporter un objet JSON nom-valeur à l’aide de Aspose.PDF for C++.
+description: Lire les valeurs des champs de formulaire PDF et exporter un objet JSON nom-valeur à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Lire les valeurs AcroForm et exporter les données de champ
 Abstract: Découvrez comment énumérer les noms des champs et récupérer les valeurs via la facade Form dans Aspose.PDF for C++. L’exemple JSON échappe les chaînes de caractères, tandis qu’un second point d’entrée délègue à cette même implémentation.
 ---
 
-Lire les valeurs des champs de formulaire PDF et exporter un objet JSON nom-valeur à l’aide de Aspose.PDF for C++.
+Lire les valeurs des champs de formulaire PDF et exporter un objet JSON nom-valeur à l’aide d’Aspose.PDF for C++++.
 
 ## Impression des noms de champ et des valeurs
 

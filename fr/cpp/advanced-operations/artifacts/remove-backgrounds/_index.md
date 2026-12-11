@@ -4,7 +4,7 @@ linktitle: Supprimer les arrière-plans
 type: docs
 weight: 80
 url: /fr/cpp/remove-backgrounds/
-description: Supprimer les artifacts de pagination d’arrière-plan de la première page PDF à l’aide de Aspose.PDF for C++.
+description: Supprimer les artifacts de pagination d’arrière-plan de la première page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

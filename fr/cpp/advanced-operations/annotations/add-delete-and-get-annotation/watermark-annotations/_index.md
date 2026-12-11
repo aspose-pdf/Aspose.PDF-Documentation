@@ -4,7 +4,7 @@ linktitle: Annotations de filigrane
 type: docs
 weight: 70
 url: /fr/cpp/watermark-annotations/
-description: Ajouter une annotation de filigrane textuelle, inspecter son rectangle et supprimer les annotations de filigrane à partir d’une page PDF à l’aide de Aspose.PDF for C++.
+description: Ajouter une annotation de filigrane textuelle, inspecter son rectangle et supprimer les annotations de filigrane à partir d’une page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

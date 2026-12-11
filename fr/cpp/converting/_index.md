@@ -4,7 +4,7 @@ linktitle: Converter le document PDF
 type: docs
 weight: 70
 url: /fr/cpp/converting/
-description: Converter des fichiers en PDF, exporter des PDF vers des documents et des images, et travailler avec les normes PDF à l’aide de Aspose.PDF for C++.
+description: Converter des fichiers en PDF, exporter des PDF vers des documents et des images, et travailler avec les normes PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -21,7 +21,7 @@ Les guides ci-dessous couvrent également l'exportation PDF vers des documents m
 ## Convertir d'autres formats en PDF
 
 - [Convertir des images en PDF](/pdf/fr/cpp/convert-images-format-to-pdf/) — Convertir les images BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM et SVG en PDF en C++ à l'aide de Aspose.PDF.
-- [Convertir d'autres formats de fichiers en PDF](/pdf/fr/cpp/convert-other-files-to-pdf/) — Convertir du texte, du LaTeX, du Markdown, du PostScript, du XPS et du XML avec des feuilles de style XSL-FO en PDF à l'aide de Aspose.PDF for C++.
+- [Convertir d'autres formats de fichiers en PDF](/pdf/fr/cpp/convert-other-files-to-pdf/) — Convertir du texte, du LaTeX, du Markdown, du PostScript, du XPS et du XML avec des feuilles de style XSL-FO en PDF à l'aide d’Aspose.PDF for C++++.
 - [Convertir PDF/A en PDF](/pdf/fr/cpp/convert-pdfa-to-pdf/) — Supprimer les informations de conformité PDF/A et enregistrer un document PDF standard en C++ à l'aide de Aspose.PDF.
 
 

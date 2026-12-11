@@ -4,14 +4,14 @@ linktitle: Annotations interactives
 type: docs
 weight: 60
 url: /fr/cpp/interactive-annotations/
-description: Ajouter, inspecter et supprimer des liens PDF et créer des annotations de ligne, des boutons de navigation et un bouton d’impression à l’aide de Aspose.PDF for C++.
+description: Ajouter, inspecter et supprimer des liens PDF et créer des annotations de ligne, des boutons de navigation et un bouton d’impression à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Créer des liens PDF et des boutons de navigation en C++
-Abstract: Découvrez comment créer des liens URI, inspecter les rectangles des liens et supprimer les annotations de lien à l’aide de Aspose.PDF for C++. Les exemples ajoutent également une ligne avec une fenêtre contextuelle, des boutons de page précédente et suivante, ainsi qu’un bouton d’impression à l’aide d’actions nommées.
+Abstract: Découvrez comment créer des liens URI, inspecter les rectangles des liens et supprimer les annotations de lien à l’aide d’Aspose.PDF for C++++. Les exemples ajoutent également une ligne avec une fenêtre contextuelle, des boutons de page précédente et suivante, ainsi qu’un bouton d’impression à l’aide d’actions nommées.
 ---
 
 Ces exemples créent des liens URI, une ligne avec une fenêtre contextuelle, des boutons de navigation dans la page et un bouton d’impression. L’activation des liens et des actions de bouton nécessite un lecteur PDF prenant en charge les actions correspondantes.

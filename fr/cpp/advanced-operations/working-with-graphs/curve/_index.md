@@ -4,7 +4,7 @@ linktitle: Ajouter une courbe
 type: docs
 weight: 30
 url: /fr/cpp/add-curve/
-description: Tracer des courbes délimitées et remplies à partir de tableaux de points à l’aide de Aspose.PDF for C++.
+description: Tracer des courbes délimitées et remplies à partir de tableaux de points à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

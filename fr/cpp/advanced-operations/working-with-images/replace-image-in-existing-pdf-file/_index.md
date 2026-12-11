@@ -4,17 +4,17 @@ linktitle: Remplacer des images
 type: docs
 weight: 40
 url: /fr/cpp/replace-image-in-existing-pdf-file/
-description: Remplacer une ressource d’image ou le premier emplacement d’image détecté sur la première page PDF à l’aide de Aspose.PDF for C++.
+description: Remplacer une ressource d’image ou le premier emplacement d’image détecté sur la première page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Mettre à jour les ressources et emplacements d’images PDF en C++
-Abstract: Découvrez comment remplacer la première ressource d’image ou le premier emplacement d’image détecté sur une page PDF à l’aide de Aspose.PDF for C++. Les deux exemples chargent un JPEG de remplacement à partir du répertoire d’entrée PDF et enregistrent le document mis à jour.
+Abstract: Découvrez comment remplacer la première ressource d’image ou le premier emplacement d’image détecté sur une page PDF à l’aide d’Aspose.PDF for C++++. Les deux exemples chargent un JPEG de remplacement à partir du répertoire d’entrée PDF et enregistrent le document mis à jour.
 ---
 
-Remplacer une ressource d’image ou le premier emplacement d’image détecté sur la première page PDF à l’aide de Aspose.PDF for C++.
+Remplacer une ressource d’image ou le premier emplacement d’image détecté sur la première page PDF à l’aide d’Aspose.PDF for C++++.
 
 ## Remplacer une ressource image
 

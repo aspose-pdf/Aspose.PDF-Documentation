@@ -4,7 +4,7 @@ linktitle: Supprimer les objets X de formulaire
 type: docs
 weight: 70
 url: /fr/cpp/remove-form/
-description: Supprimer tous les objets X de formulaire ou les ressources de机器 à écrire sélectionnées de la première page du PDF à l'aide de Aspose.PDF for C++.
+description: Supprimer tous les objets X de formulaire ou les ressources de机器 à écrire sélectionnées de la première page du PDF à l'aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

@@ -4,17 +4,17 @@ linktitle: Supprimer des images
 type: docs
 weight: 20
 url: /fr/cpp/delete-images-from-pdf-file/
-description: Supprimer la première ressource d’image de la première page PDF à l’aide de Aspose.PDF for C++.
+description: Supprimer la première ressource d’image de la première page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Supprimer une ressource d’image intégrée d’un PDF en C++
-Abstract: Découvrez comment supprimer une ressource d’image d’une page PDF à l’aide de Aspose.PDF for C++. L’exemple supprime la première image de la première page et enregistre le document modifié.
+Abstract: Découvrez comment supprimer une ressource d’image d’une page PDF à l’aide d’Aspose.PDF for C++++. L’exemple supprime la première image de la première page et enregistre le document modifié.
 ---
 
-Supprimer la première ressource d’image de la première page PDF à l’aide de Aspose.PDF for C++.
+Supprimer la première ressource d’image de la première page PDF à l’aide d’Aspose.PDF for C++++.
 
 ## Supprimer la première ressource image
 

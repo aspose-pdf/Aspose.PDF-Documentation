@@ -4,7 +4,7 @@ linktitle: FAQ
 type: docs
 weight: 140
 url: /fr/cpp/faq/
-description: Trouvez des réponses aux questions fréquentes concernant la création, la conversion, l’extraction, les formulaires, l’optimisation, la sécurité et les signatures dans PDF à l’aide de Aspose.PDF for C++.
+description: Trouvez des réponses aux questions fréquentes concernant la création, la conversion, l’extraction, les formulaires, l’optimisation, la sécurité et les signatures dans PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

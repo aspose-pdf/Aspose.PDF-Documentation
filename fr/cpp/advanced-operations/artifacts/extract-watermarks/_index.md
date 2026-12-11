@@ -4,7 +4,7 @@ linktitle: Extraire les détails du filigrane
 type: docs
 weight: 50
 url: /fr/cpp/extract-watermarks/
-description: Lire le texte et le rectangle des artefacts de pagination de filigrane sur la première page PDF à l’aide de Aspose.PDF for C++.
+description: Lire le texte et le rectangle des artefacts de pagination de filigrane sur la première page PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

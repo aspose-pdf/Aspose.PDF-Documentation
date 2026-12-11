@@ -4,14 +4,14 @@ linktitle: Extraire les informations de signature
 type: docs
 weight: 40
 url: /fr/cpp/extract-image-and-signature-information/
-description: Lire les détails de l’algorithme de signature, extraire un certificat ou une image d’apparence de signature, et vérifier l’extraction du certificat à l’aide de Aspose.PDF for C++.
+description: Lire les détails de l’algorithme de signature, extraire un certificat ou une image d’apparence de signature, et vérifier l’extraction du certificat à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Lire les détails de la signature PDF et exporter les ressources de signature en C++
-Abstract: Apprendre à inspecter les informations de signature et à extraire les ressources à partir des champs de signature PDF à l’aide de Aspose.PDF for C++. Les exemples enregistrent le premier certificat ou la première image d’apparence disponibles et montrent une vérification distincte de la réussite de l’extraction du certificat.
+Abstract: Apprendre à inspecter les informations de signature et à extraire les ressources à partir des champs de signature PDF à l’aide d’Aspose.PDF for C++++. Les exemples enregistrent le premier certificat ou la première image d’apparence disponibles et montrent une vérification distincte de la réussite de l’extraction du certificat.
 ---
 
 ## Afficher les informations de l’algorithme de signature

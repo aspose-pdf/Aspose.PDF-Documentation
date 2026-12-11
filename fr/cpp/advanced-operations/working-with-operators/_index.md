@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Contrôler les flux de contenu PDF et réutiliser des XForms en C++
-Abstract: Découvrez comment manipuler les flux de contenu des pages à l’aide de Aspose.PDF for C++. Les exemples placent une image avec des opérateurs d’état graphique et de transformation, suppriment des opérateurs de remplissage de chemin sélectionnés, et dessinent deux fois une image via une XForm réutilisable.
+Abstract: Découvrez comment manipuler les flux de contenu des pages à l’aide d’Aspose.PDF for C++++. Les exemples placent une image avec des opérateurs d’état graphique et de transformation, suppriment des opérateurs de remplissage de chemin sélectionnés, et dessinent deux fois une image via une XForm réutilisable.
 ---
 
 Les opérateurs PDF sont des instructions situées dans un flux de contenu qui contrôlent la manière dont le texte, les images et les graphismes vectoriels sont rendus. Aspose.PDF for C++ expose ces instructions via la collection Contents de la page et les classes figurant dans l’espace de noms Aspose::Pdf::Operators.

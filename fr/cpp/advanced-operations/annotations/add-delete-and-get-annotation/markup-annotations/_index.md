@@ -4,7 +4,7 @@ linktitle: Annotations de balisage
 type: docs
 weight: 30
 url: /fr/cpp/markup-annotations/
-description: Ajouter, inspecter et supprimer des notes adhésives, des marqueurs de caret et des annotations groupées de remplacement dans des fichiers PDF à l’aide de Aspose.PDF for C++.
+description: Ajouter, inspecter et supprimer des notes adhésives, des marqueurs de caret et des annotations groupées de remplacement dans des fichiers PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"

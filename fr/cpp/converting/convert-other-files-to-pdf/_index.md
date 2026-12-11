@@ -4,7 +4,7 @@ linktitle: Convertir d'autres formats de fichiers en PDF
 type: docs
 weight: 80
 url: /fr/cpp/convert-other-files-to-pdf/
-description: Convertir du texte, du LaTeX, du Markdown, du PostScript, du XPS et du XML avec des feuilles de style XSL-FO en PDF à l’aide de Aspose.PDF for C++.
+description: Convertir du texte, du LaTeX, du Markdown, du PostScript, du XPS et du XML avec des feuilles de style XSL-FO en PDF à l’aide d’Aspose.PDF for C++++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Générer des PDF à partir de texte, LaTeX, Markdown et XP
 Abstract: Découvrez comment créer des PDF à partir de texte brut ou préformaté, de LaTeX, de Markdown, de PostScript, de XPS et de XML avec Aspose.PDF for C++. Les exemples couvrent les sauts de page, les dossiers personnalisés pour les polices PostScript et la conversion XML avec une feuille de style XSL-FO.
 ---
 
-Créez des documents PDF à partir de texte, de balisage et de formats de description de page à l’aide de Aspose.PDF for C++. Utilisez les options de chargement spécifiques aux formats LaTeX, Markdown, PostScript, XPS et XML avec une feuille de style XSL-FO, ou générez des paragraphes PDF à partir de fichiers texte.
+Créez des documents PDF à partir de texte, de balisage et de formats de description de page à l’aide d’Aspose.PDF for C++++. Utilisez les options de chargement spécifiques aux formats LaTeX, Markdown, PostScript, XPS et XML avec une feuille de style XSL-FO, ou générez des paragraphes PDF à partir de fichiers texte.
 
 ## Convertir du texte brut en PDF
 
