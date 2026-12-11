@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Leer y exportar valores de campos de formulario de PDF en C++
-Abstract: Aprenda a leer los nombres y valores de los campos AcroForm con Aspose.PDF for C++. Los ejemplos exportan los datos de los formularios a XML, FDF y XFDF, y escriben los valores de los campos en un archivo de estilo en formato JSON.
+Abstract: Aprenda a leer los nombres y valores de los campos AcroForm con Aspose.PDF for C++. Los ejemplos exportan los datos de los formularios a los formatos XML, FDF y XFDF, y escriben los valores de los campos en un archivo de estilo en formato JSON.
 ---
 
-Lea los campos de formulario PDF y exporte los valores a XML, FDF, XFDF, o a un archivo de estilo JSON usando Aspose.PDF for C++.
+Lea los campos de un formulario PDF y exporte sus valores a XML, FDF, XFDF o a un archivo de estilo JSON con Aspose.PDF for C++.
 
 ## Leer nombres y valores de campos
 
@@ -134,7 +134,7 @@ void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
 
 Construye un objeto que mapee nombres de campo a valores y escríbelo junto al PDF de entrada.
 
-El asistente solo escapa las barras invertidas y las comillas. Los valores que contienen caracteres de control, como saltos de línea, necesitan un escape JSON adicional. El ejemplo sobrescribe la ruta de salida JSON derivada.
+El asistente solo escapa las barras invertidas y las comillas. Los valores que contienen caracteres de control, como saltos de línea, requieren un escape JSON adicional. El ejemplo sobrescribe la ruta de salida JSON derivada.
 
 1. Cree una fachada [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) a partir del archivo de entrada.
 1. Lea FieldNames y recupere cada valor con [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
