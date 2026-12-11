@@ -14,12 +14,12 @@ AlternativeHeadline: Obtenga ayuda con Aspose.PDF for C++
 Abstract: Utilice el foro de soporte de Aspose.PDF o el canal de soporte de pago para obtener asistencia. Incluya un ejemplo mínimo, los archivos de entrada, los resultados esperados y los detalles del entorno al reportar un problema.
 ---
 
-Utilice el [Aspose.PDF foro de soporte](https://forum.aspose.com/c/pdf/10) para preguntas sobre el producto, problemas y solicitudes de funcionalidades. El [helpdesk de soporte pagado](https://helpdesk.aspose.com/) ofrece un canal de soporte independiente.
+Utilice el [foro de soporte de Aspose.PDF](https://forum.aspose.com/c/pdf/10) para preguntas sobre el producto, problemas y solicitudes de funcionalidades. El [helpdesk de soporte pagado](https://helpdesk.aspose.com/) ofrece un canal de soporte independiente.
 
 ## Antes de reportar un problema
 
 1. Verifique la [documentación](/pdf/es/cpp/) y la [API Reference](https://reference.aspose.com/pdf/cpp/) para la operación correspondiente.
-1. Revise las [release notes](https://releases.aspose.com/pdf/cpp/) y pruebe una versión actual cuando sea posible.
+1. Revise las [release notes](https://releases.aspose.com/pdf/cpp/) y pruebe la versión actual cuando sea posible.
 1. Reduzca el problema a un ejemplo pequeño en C++.
 
 ## Incluya detalles reproducibles
