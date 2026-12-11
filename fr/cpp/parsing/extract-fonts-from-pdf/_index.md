@@ -4,27 +4,27 @@ linktitle: Extraire les polices à partir de PDF
 type: docs
 weight: 30
 url: /fr/cpp/extract-fonts-from-pdf/
-description: Lister les noms des polices utilisées dans un document PDF à l’aide de Aspose.PDF for C++.
+description: Lister les noms des polices utilisées dans un document PDF à l’aide d’Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Lister les noms des polices utilisées dans des documents PDF en C++
-Abstract: Découvrez comment récupérer la collection de polices d’un document PDF à l’aide de Aspose.PDF for C++. Utilisez GetAllFonts() et FontName pour lister les noms de polices sans exporter les fichiers de police intégrés.
+Abstract: Découvrez comment extraire la collection de polices d’un document PDF à l’aide d’Aspose.PDF for C++. Utilisez GetAllFonts() et FontName pour lister les noms de polices sans exporter les fichiers de police intégrés.
 ---
 
-Lister les noms des polices utilisées dans un document PDF à l’aide de Aspose.PDF for C++.
+Lister les polices utilisées dans un document PDF à l’aide d’Aspose.PDF for C++.
 
 ## Liste des noms de police du document
 
-Inspectez la collection de polices du document et affichez chaque nom.
+Inspectez la collection de polices du document et affichez le nom de chaque police.
 
 L’exemple répertorie les noms de police ; il n’enregistre pas les fichiers de police intégrés.
 
 1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Appelez GetAllFonts() via les utilitaires de police du document.
-1. Parcourez les objets [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) et lire FontName.
+1. Parcourez les objets [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) et lisez la propriété FontName.
 1. Imprimez chaque nom de police.
 
 ```cpp
