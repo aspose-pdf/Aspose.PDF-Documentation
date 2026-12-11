@@ -4,32 +4,32 @@ linktitle: Creando un PDF complejo
 type: docs
 weight: 30
 url: /es/cpp/complex-pdf-example/
-description: Construye un PDF que contiene una imagen, encabezado con estilo y párrafo, y una tabla de dos columnas usando Aspose.PDF for C++.
+description: Crea un PDF que contenga una imagen, un encabezado con estilo, un párrafo y una tabla de dos columnas usando Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: Combina imágenes, texto con estilo y tablas en un C++ PDF
-Abstract: Crea un PDF con una imagen, un encabezado centrado, texto descriptivo y un horario formateado usando Aspose.PDF for C++. El ejemplo configura los bordes de la tabla, el relleno de celdas, los colores del encabezado y diez filas de horarios de salida de muestra.
+AlternativeHeadline: Combina imágenes, texto con estilo y tablas en un PDF de C++
+Abstract: Crea un PDF con una imagen, un encabezado centrado, texto descriptivo y un horario formateado usando Aspose.PDF for C++. El ejemplo configura los bordes de la tabla, el relleno de las celdas, los colores del encabezado y diez filas de horarios de salida de muestra.
 ---
 
-La función ComplexExample combina una imagen, un encabezado, texto descriptivo y una tabla de dos columnas en un nuevo PDF. Su encabezado de ferry y los horarios de salida son contenido de muestra.
+La función ComplexExample combina una imagen, un encabezado, un texto descriptivo y una tabla de dos columnas en un nuevo PDF. Su encabezado de ferry y los horarios de salida son contenido de muestra.
 
-Configure el SDK de Aspose.PDF for C++ y haga disponibles Arial, Times New Roman y Helvetica. Proporcione una ruta de imagen como imageFile y una ruta de PDF escribible como outputFile.
+Configure el SDK de Aspose.PDF for C++ y haga disponibles las fuentes Arial, Times New Roman y Helvetica. Proporcione una ruta de imagen como imageFile y una ruta de PDF escribible como outputFile.
 
 ## Construya el contenido del documento
 
 1. Cree un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) y agregue una página con [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
 1. Agregue imageFile con [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/) usando el [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) (20, 730, 120, 830).
 1. Cree un encabezado [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) con Arial a 24 puntos, alineación centrada y la posición de origen (130, 720).
-1. Agregue el encabezado a la colección de la página [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/).
-1. Cree la descripción [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) con Times New Roman a 14 puntos y alineación a la izquierda, luego añádela a la página.
-1. Cree un [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) con dos columnas, cada una de 200 unidades de ancho.
+1. Agregue el encabezado a la colección de párrafos de la página [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/).
+1. Cree la descripción [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) con Times New Roman a 14 puntos y alineación a la izquierda, luego añádala a la página.
+1. Cree una [Tabla](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) con dos columnas, cada una de 200 unidades de ancho.
 1. Configure los bordes de la tabla y de las celdas con [BorderInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/),, relleno con [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), y la fuente predeterminada de la celda a través de [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
-1. Añada una fila de encabezado mediante [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/) con celdas Departs City y Departs Island, fondos grises y texto WhiteSmoke.
+1. Añada una fila de encabezado mediante [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/), con celdas Departs City y Departs Island, fondo gris y texto WhiteSmoke.
 1. Añada diez filas de datos mediante [Rows](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) y [Cells](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/), comenzando a las 06:00 y avanzando 30 minutos después de cada celda.
-1. Añada la tabla a la página [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) colección.
+1. Añada la tabla a la colección de páginas [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/).
 1. Guarde el PDF con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
