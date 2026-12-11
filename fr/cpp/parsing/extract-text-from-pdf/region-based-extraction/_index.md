@@ -16,14 +16,14 @@ Abstract: Découvrez comment limiter l’extraction de texte PDF à un rectangle
 
 ## Extraire le texte à partir d’un rectangle
 
-Restreindre l'extraction à une région fournie sur une page sélectionnée.
+Restreindre l'extraction à une région fournie sur la page sélectionnée.
 
 Fournir un numéro de page valide et un rectangle dans le système de coordonnées de la page.
 
 1. Ouvrez le PDF en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Créez un [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) et un [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) à l’aide du [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/). fourni.
-1. Activer LimitToPageBounds et affecter les options de recherche.
-1. Sélectionnez pageNumber et appeler Accept() avec l’absorbeur.
+1. Créez un [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) et un [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) à l’aide du [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) fourni.
+1. Activer LimitToPageBounds et définir les options de recherche.
+1. Sélectionnez pageNumber, puis appelez Accept() avec l’absorbeur.
 1. Écrivez le texte extrait dans le fichier de sortie.
 
 ```cpp
