@@ -4,26 +4,26 @@ linktitle: Annotations et texte spécial
 type: docs
 weight: 40
 url: /fr/cpp/annotation-and-special-text/
-description: Lire le texte mis en surbrillance, le texte d’apparence des tampons et les indicateurs de texte en exposant ou en indice à partir de fichiers PDF avec Aspose.PDF for C++.
+description: Lire le texte mis en surbrillance, le texte en apposition des tampons et les indicateurs de texte en exposant ou en indice à partir de fichiers PDF avec Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Lire les surbrillances PDF, le texte des tampons et les indicateurs de texte en C++
-Abstract: Découvrez comment lire le texte mis en surbrillance et le texte d’apparence des tampons avec Aspose.PDF for C++. D’autres exemples supplémentaires extraient le texte des pages et inspectent les fragments de texte à la recherche d’indicateurs de texte en exposant ou en indice.
+Abstract: Découvrez comment lire le texte mis en surbrillance et le texte visible des tampons avec Aspose.PDF for C++. D’autres exemples supplémentaires extraient le texte des pages et inspectent les fragments de texte à la recherche d’indicateurs de texte en exposant ou en indice.
 ---
 
-Lire le texte mis en surbrillance, le texte d’apparence des tampons et les indicateurs de texte en exposant ou en indice à partir de fichiers PDF avec Aspose.PDF for C++.
+Lire le texte mis en surbrillance, le texte en apposition des tampons et les indicateurs de texte en exposant ou en indice à partir de fichiers PDF avec Aspose.PDF for C++.
 
 ## Extraire le texte mis en surbrillance
 
-Lire le texte marqué par les annotations de surbrillance sur la page 1.
+Lire le texte surligné à la page 1.
 
 1. Ouvrez l’entrée PDF en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Parcourez les annotations de la première page.
-1. Sélectionnez les annotations de surbrillance et les convertir en [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
-1. Appelez [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) et afficher le résultat.
+1. Sélectionnez les annotations surlignées, puis convertissez-les en [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
+1. Appelez [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) et affichez le résultat.
 
 ```cpp
 #include <system/console.h>
@@ -54,12 +54,12 @@ void ExtractHighlightedText(String inputFile) {
 
 Lire le texte à partir de l'apparence normale des annotations de tampon sur la page 1.
 
-Cela nécessite une apparence normale appropriée contenant du texte extrayable ; cela n'effectue pas de OCR sur des tampons uniquement image.
+Cela nécessite une apparence normale et appropriée contenant du texte extractible ; cela n'effectue pas d'OCR sur des tampons uniquement en image.
 
-1. Ouvrez l'PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Parcourez les annotations de la première page et sélectionner les tampons.
+1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Parcourez les annotations de la première page et sélectionnez les tampons.
 1. Créez un [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
-1. Obtenez l'entrée d'apparence normale N et la convertir en XForm.
+1. Obtenez l'entrée d'apparence normale N et convertissez-la en XForm.
 1. Visiter l'apparence avec l'absorbeur et afficher son texte.
 
 ```cpp
@@ -97,11 +97,11 @@ void ExtractStampText(String inputFile) {
 
 Extraire les fragments de texte d'une page sélectionnée et enregistrer leur texte combiné.
 
-Contrairement à ce que le nom de la fonction ExtractSuperSubText suggère, cet exemple extrait tout le texte de la page ; il ne filtre pas pour les exposants ou indices.
+Contrairement à ce que le nom de la fonction ExtractSuperSubText suggère, cet exemple extrait tout le texte de la page ; il ne filtre pas les exposants ni les indices.
 
 1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Créez un [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
-1. Sélectionnez pageNumber et appeler Accept() avec l’absorbeur.
+1. Sélectionnez pageNumber, puis appelez Accept() avec l’absorbeur.
 1. Écrivez le texte extrait dans le fichier de sortie.
 
 ```cpp
@@ -127,14 +127,14 @@ void ExtractSuperSubText(String inputFile, String outputFile, int pageNumber) {
 }
 ```
 
-## Inspecter les drapeaux exposant et indice.
+## Inspecter les drapeaux exposants et les indices.
 
-Rapporter les drapeaux de texte et de formatage pour chaque fragment sur la page sélectionnée.
+Rapporter les drapeaux de texte et de formatage pour chaque fragment de la page sélectionnée.
 
 1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Traiter le numéro de page avec [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
-1. Itérer à travers les fragments extraits.
-1. Lisez le texte de chaque fragment ainsi que les indicateurs d'exposant et de sous-script à partir de son état textuel.
+1. Itérer sur les fragments extraits.
+1. Lisez le texte de chaque fragment ainsi que les indicateurs d'exposant et de sous-script à partir de sa représentation textuelle.
 1. Écrivez les détails dans le fichier de sortie.
 
 ```cpp
