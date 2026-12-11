@@ -1,133 +1,135 @@
 ---
-title: Añadir sellos de imagen en PDF programáticamente
-linktitle: Sellos de imagen en archivo PDF
+title: Agregar sellos de imagen a PDF en C++
+linktitle: Sellos de imagen
 type: docs
-weight: 10
+weight: 100
 url: /es/cpp/image-stamps-in-pdf-page/
-description: Añade el sello de imagen en tu documento PDF utilizando la clase ImageStamp con la biblioteca Aspose.PDF para C++.
-lastmod: "2021-12-08"
+description: Agregar sellos de imagen con posición, tamaño, rotación, opacidad o ajustes de calidad y agregar una imagen de fondo de caja flotante usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Posición y estilo de los sellos de imagen PDF en C++
+Abstract: Aprenda cómo configurar la posición, dimensiones, rotación, opacidad y calidad del sello de imagen con Aspose.PDF for C++. Los ejemplos también añaden una imagen de fondo mediante un cuadro flotante.
 ---
 
-## Añadir sello de imagen en archivo PDF
+Añada sellos de imagen con posición, tamaño, rotación, opacidad o configuraciones de calidad y añada una imagen de fondo en un cuadro flotante usando Aspose.PDF for C++.
 
-Puedes usar la clase ImageStamp para añadir un sello de imagen a un archivo PDF. La clase ImageStamp proporciona las propiedades necesarias para crear un sello basado en imagen, como altura, ancho, opacidad, entre otros.
+## Añadir un sello de imagen posicionado
 
-Para añadir un sello de imagen:
-
-1. Crea un objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) y un objeto ImageStamp utilizando las propiedades requeridas.
-1. Llama al método [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) de la clase [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) para añadir el sello al PDF.
-
-El siguiente fragmento de código muestra cómo añadir un sello de imagen en el archivo PDF.
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree un [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) a partir de imageFile.
+1. Establezca el modo de fondo, la posición, las dimensiones, la rotación y la opacidad.
+1. Llame a [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) en la página 1.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStamp(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Background(true);
+    imageStamp->set_XIndent(100);
+    imageStamp->set_YIndent(100);
+    imageStamp->set_Height(300);
+    imageStamp->set_Width(300);
+    imageStamp->set_Rotate(Rotation::on270);
+    imageStamp->set_Opacity(0.5);
+
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Establecer la calidad del sello de imagen
+
+La configuración de baja calidad puede afectar la apariencia de la imagen. Revise la salida guardada.
+
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree un [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) a partir de imageFile.
+1. Establezca Calidad a 10.
+1. Llame a [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) en la página 1.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStampWithQualityControl(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Quality(10);
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Agregar una imagen de fondo de caja flotante
+
+Esto agrega una caja flotante basada en párrafos en lugar de llamar a AddStamp().
+
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Seleccione la página 1 y cree un [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/) de tamaño 200 por 100.
+1. Configure la posición, alineación, texto y borde.
+1. Cree un [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) y asígnalo como BackgroundImage.
+1. Establezca el color de fondo y añade la caja a los párrafos de la página.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddImageStampToPDFFile()
-{    
-    String _dataDir("C:\\Samples\\");
+void AddImageAsBackgroundInFloatingBox(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // String para el nombre del archivo de entrada
-    String inputFileName("AddImageStamp.pdf");
+    auto page = document->get_Pages()->idx_get(1);
+    auto box = MakeObject<FloatingBox>(200.0f, 100.0f);
+    box->set_Left(40);
+    box->set_Top(80);
+    box->set_HorizontalAlignment(HorizontalAlignment::Center);
+    box->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Text in Floating Box"));
+    box->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    String outputFileName("AddImageStamp_out.pdf");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Crear sello de imagen
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-    imageStamp->set_Background(true);
-    imageStamp->set_XIndent(100);
-    imageStamp->set_YIndent(100);
-    imageStamp->set_Height(48);
-    imageStamp->set_Width(225);
-    imageStamp->set_Rotate(Rotation::on270);
-    imageStamp->set_Opacity(0.5);
-   
-    // Agregar sello a una página en particular    
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
-
-    // Guardar documento de salida
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Controlar la calidad de la imagen al agregar un sello
-
-Al agregar una imagen como un objeto de sello, puede controlar la calidad de la imagen. La propiedad Quality de la clase [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) se utiliza para este propósito. Indica la calidad de la imagen en porcentajes (los valores válidos son 0..100).
-
-```cpp
-void ControlImageQualityWhenAddingStamp() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // String para el nombre del archivo de entrada
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("ControlImageQuality_out.pdf");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Crear sello de imagen
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    imageStamp->set_Quality(10);
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);    
-    document->Save(_dataDir + u"ControlImageQuality_out.pdf");
-}
-```
-
-## Sello de Imagen como Fondo en Caja Flotante
-
-La API de Aspose.PDF te permite añadir un sello de imagen como fondo en una caja flotante. La propiedad BackgroundImage de la clase FloatingBox se puede usar para establecer la imagen de fondo para un cuadro flotante como se muestra en el siguiente ejemplo de código.
-
-```cpp
-void ImageStampAsBackgroundInFloatingBox() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // String para el nombre del archivo de entrada
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("AddImageStampAsBackgroundInFloatingBox_out.pdf");
-
-    // Instanciar objeto Document
-    auto document = MakeObject<Document>();
-
-    // Agregar página al documento PDF
-    auto page = document->get_Pages()->Add();
-
-    // Crear objeto FloatingBox
-    auto aBox = MakeObject<FloatingBox>(200, 100);
-
-    // Establecer posición izquierda para FloatingBox
-    aBox->set_Left(40);
-    // Establecer posición superior para FloatingBox
-    aBox->set_Top(80);
-    // Establecer la alineación horizontal para FloatingBox
-    aBox->set_HorizontalAlignment(HorizontalAlignment::Center);
-    
-    // Agregar fragmento de texto a la colección de párrafos de FloatingBox    
-    aBox->get_Paragraphs()->Add(MakeObject<TextFragment>(u"main text"));
-
-    // Establecer borde para FloatingBox
-    aBox->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-
-    // Agregar imagen de fondo
     auto image = MakeObject<Image>();
-    image->set_File(_dataDir + u"aspose-logo.png");
-    aBox->set_BackgroundImage(image);
+    image->set_File(imageFile);
+    box->set_BackgroundImage(image);
+    box->set_BackgroundColor(Color::get_Yellow());
+    page->get_Paragraphs()->Add(box);
 
-    // Establecer color de fondo para FloatingBox
-    aBox->set_BackgroundColor(Color::get_Yellow());
-
-    // Agregar FloatingBox a la colección de párrafos del objeto página
-    page->get_Paragraphs()->Add(aBox);
-    // Guardar el documento PDF
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```

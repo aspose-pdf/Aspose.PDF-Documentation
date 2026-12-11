@@ -1,17 +1,21 @@
 ---
-title: Trabajando con Enlaces en PDF programáticamente
+title: Trabaja con enlaces PDF en C++
 linktitle: Enlaces
 type: docs
 weight: 10
 url: /es/cpp/links/
-description: Esta guía trata sobre cómo agregar un enlace a una página interna en PDF o insertar un hipervínculo a un sitio web externo en PDF en el lenguaje C++.
-lastmod: "2022-01-31"
+description: Crear, extraer y actualizar enlaces de página PDF, destinos web, enlaces remotos PDF y acciones de lanzamiento usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Administrar anotaciones de enlaces PDF y destinos en C++
+Abstract: Utiliza las clases LinkAnnotation y action en Aspose.PDF for C++ para conectar páginas PDF y recursos externos. Las guías cubren la creación de enlaces, la lectura de su geometría y objetivos URI, y la actualización de colores de enlace y destinos web.
 ---
 
-- [Crear Enlaces](/pdf/es/cpp/create-links/) - aprende simplemente una manera de crear enlaces en tu archivo PDF usando C++.
-- [Actualizar Enlaces](/pdf/es/cpp/update-links/) - intenta establecer el destino al PDF, intenta establecer el destino del enlace a una dirección web, intenta establecer el destino del enlace a otro archivo PDF, actualiza el color del texto del enlace.
-- [Extraer Enlaces](/pdf/es/cpp/extract-links) - extrae enlaces del archivo PDF usando la clase AnnotationSelector.
-```
+Una anotación de enlace define una región de página interactiva y una acción asociada. Los ejemplos en esta sección crean enlaces en la primera página o inspeccionan y actualizan los enlaces ya presentes allí.
+
+- [Crear enlaces](/pdf/es/cpp/create-links/) - Agregar enlaces internos, remotos PDF, URI y enlaces de lanzamiento de archivos.
+- [Actualizar enlaces](/pdf/es/cpp/update-links/) - Cambiar el color de la anotación, recolorear el texto en las regiones de enlace y actualizar los destinos web.
+- [Extraer enlaces](/pdf/es/cpp/extract-links/) - Leer índices de página de enlaces, rectángulos y URIs de destinos web.

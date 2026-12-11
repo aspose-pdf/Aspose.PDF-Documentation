@@ -1,20 +1,23 @@
 ---
-title: Asegurar y firmar documentos PDF
-linktitle: Asegurar y firmar en PDF
+title: Seguridad y firmado de archivos PDF en C++
+linktitle: Seguridad y firmado
 type: docs
-weight: 150
+weight: 210
 url: /es/cpp/securing-and-signing/
-description: Esta sección describe las características del uso de una firma y la seguridad de su documento PDF utilizando C++
-lastmod: "2021-12-15"
+description: Cifrado y descifrado de PDFs, gestión de permisos de documentos, firma de archivos, verificación de firmas y extracción de recursos de firma mediante Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Protección de archivos PDF y trabajo con firmas digitales en C++
+Abstract: Aprenda cómo aplicar protección con contraseña en PDF y trabajar con firmas digitales mediante Aspose.PDF for C++. Las guías cubren la firma, verificación, comprobaciones de certificados, extracción de recursos de firma y las limitaciones de los ejemplos de certificados locales proporcionados.
 ---
 
-Hoy en día, cada vez más documentos oficiales se almacenan en formato PDF. Y hay una necesidad de firmar dichos documentos electrónicos. Por supuesto, puedes imprimir tu PDF, firmarlo, escanearlo y enviarlo de vuelta a tu computadora. Pero hay una forma más nueva y rápida de firmar un documento PDF electrónico usando una firma digital. Tal oportunidad te la brinda la biblioteca **Aspose.PDF for C++**, que te proporcionará la misma oportunidad.
+- [Cifrado y descifrado de PDF](/pdf/es/cpp/set-privileges-encrypt-and-decrypt-pdf-file/) — establezca permisos de PDF, cifre o descifre documentos, cambie contraseñas y pruebe las contraseñas proporcionadas como candidatas mediante Aspose.PDF for C++.
+- [Firmar digitalmente PDF](/pdf/es/cpp/digitally-sign-pdf-file/) — firmar archivos PDF con PKCS#7 o firmas desvinculadas y configurar un servidor de marcas de tiempo usando Aspose.PDF for C++.
+- [Verificar firmas digitales](/pdf/es/cpp/verify-digital-signatures/) — verificar firmas PDF, comprobar los resultados de validación de certificados y examinar indicadores conocidos de compromiso de firmas usando Aspose.PDF for C++.
+- [Extraer información de la firma](/pdf/es/cpp/extract-image-and-signature-information/) — leer los detalles del algoritmo de firma, extraer un certificado o una imagen de apariencia de firma, y comprobar la extracción de certificados usando Aspose.PDF for C++.
+- [Certificados locales y tarjetas inteligentes](/pdf/es/cpp/sign-pdf-document-from-smart-card/) — revisar el asistente de certificado local suministrado y el comportamiento de reserva sin firma de los ejemplos de campo de firma y tarjeta inteligente en Aspose.PDF for C++.
 
-En este artículo, aprenderás cómo agregar firmas digitales a archivos PDF y firmar desde la tarjeta inteligente, cómo extraer información de imagen y firma de tu PDF. Además, este tema muestra cómo cifrar y descifrar documentos PDF.
 
-- [Firmar digitalmente archivo PDF](/pdf/es/cpp/digitally-sign-pdf-file/)
-- [Establecer privilegios, encriptar y desencriptar archivo PDF](/pdf/es/cpp/set-privileges-encrypt-and-decrypt-pdf-file/)
-- [Extraer información de imagen y firma](/pdf/es/cpp/extract-image-and-signature-information/)

@@ -1,21 +1,22 @@
 ---
-title: Extraer Texto de PDF
-linktitle: Extraer Texto de PDF
+title: Extraer texto de PDF en C++
+linktitle: Extraer texto de PDF
 type: docs
 weight: 10
 url: /es/cpp/extract-text-from-pdf/
-description: Aspose.PDF permite extraer diferentes tipos de información. Esta sección contiene artículos sobre la extracción de texto de documentos PDF usando Aspose.PDF en C++.
-lastmod: "2021-06-05"
+description: Extraer texto de páginas PDF, regiones, párrafos, disposiciones de varias columnas y anotaciones usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Leer texto de PDF de páginas, regiones y anotaciones en C++
+Abstract: Explorar ejemplos de extracción de texto para documentos PDF con Aspose.PDF for C++. Elegir flujos de trabajo para documentos completos, páginas individuales, párrafos, regiones rectangulares, disposiciones de varias columnas y texto de anotaciones.
 ---
 
-Los archivos PDF son excelentes para intercambiar archivos formateados entre plataformas y entre personas que no usan el mismo software, pero a veces necesitamos extraer texto de un archivo PDF para su uso posterior, como en documentos de texto, presentaciones, etc.
+Extraer texto de documentos PDF con Aspose.PDF for C++. Elegir extracción de documento completo, regiones de página, disposiciones de varias columnas o inspección de anotaciones y texto especial.
 
-Dependiendo de sus necesidades para la extracción de texto simple en una página, o en todo el documento, o tal vez necesite extraer un párrafo específico: use la biblioteca Aspose.PDf para C++ y elija la opción que mejor se adapte a usted.
-
-## Artículos en esta sección
-
-- [Extraer Texto de PDF](/pdf/es/cpp/extract-text-from-all-pdf/)
-- [Extraer Párrafo de PDF](/pdf/es/cpp/extract-paragraph-from-pdf/)
+- [Extracción de texto básica](/pdf/es/cpp/basic-text-extraction/) — Extraiga texto de todas las páginas, la primera página o los párrafos detectados usando Aspose.PDF for C++.
+- [Extracción basada en regiones](/pdf/es/cpp/region-based-extraction/) — Extraiga texto de un rectángulo de página y examine el ejemplo de geometría de párrafo suministrado usando Aspose.PDF for C++.
+- [Extracción de texto de PDFs multicolumna](/pdf/es/cpp/text-extraction-from-multi-column-pdf/) — Explore la reducción del tamaño de fuente y la configuración de escala de extracción para texto en diseños multicolumna PDF con Aspose.PDF for C++.
+- [Anotaciones y texto especial](/pdf/es/cpp/annotation-and-special-text/) — Lea texto resaltado, texto de apariencia de sello y banderas de superíndice o subíndice de PDFs con Aspose.PDF for C++.

@@ -1,58 +1,85 @@
 ---
-title: Recortar Páginas de PDF programáticamente C++
-linktitle: Recortar Páginas
+title: Recortar páginas PDF en C++
+linktitle: Recortar páginas
 type: docs
-weight: 80
+weight: 40
 url: /es/cpp/crop-pages/
-description: Puedes obtener propiedades de página, como el ancho, alto, bleed-, crop- y trimbox usando Aspose.PDF para C++.
-lastmod: "2021-12-09"
+description: Cambiar las cajas de página PDF o recortar la primera página a su primera ubicación de imagen detectada usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Establecer las cajas de página PDF y recortar a los límites de la imagen en C++
+Abstract: Aprenda cómo cambiar las cajas de página PDF a un rectángulo suministrado con Aspose.PDF for C++. Otro ejemplo recorta la primera página a los límites de su primera ubicación de imagen detectada.
 ---
 
-## Obtener Propiedades de Página
+Cambiar las cajas de página PDF o recortar la primera página a su primera ubicación de imagen detectada usando Aspose.PDF for C++.
 
-Cada página en un archivo PDF tiene una serie de propiedades, como el ancho, alto, bleed-, crop- y trimbox. Aspose.PDF te permite acceder a estas propiedades.
+## Establecer las cajas de página como un rectángulo
 
-- **Caja de medios**: La caja de medios es la caja de página más grande. Corresponde al tamaño de la página (por ejemplo, A4, A5, Carta US, etc.) seleccionado cuando el documento fue impreso a PostScript o PDF. En otras palabras, la caja de medios determina el tamaño físico del medio en el que se muestra o imprime el documento PDF.
-- **Caja de sangrado**: Si el documento tiene sangrado, el PDF también tendrá una caja de sangrado. Bleed es la cantidad de color (o arte) que se extiende más allá del borde de una página. Se utiliza para asegurarse de que cuando el documento se imprima y corte al tamaño ("recortado"), la tinta llegará hasta el borde de la página. Incluso si la página se corta mal - cortada ligeramente fuera de las marcas de recorte - no aparecerán bordes blancos en la página.
-- **Trim box**: El trim box indica el tamaño final de un documento después de imprimir y recortar.
-- **Art box**: El art box es la caja dibujada alrededor del contenido real de las páginas en sus documentos. Esta caja de página se utiliza al importar documentos PDF en otras aplicaciones.
-- **Crop box**: El crop box es el tamaño de "página" en el que se muestra su documento PDF en Adobe Acrobat. En vista normal, solo se muestran los contenidos del crop box en Adobe Acrobat. Para descripciones detalladas de estas propiedades, lea la especificación Adobe.Pdf, particularmente 10.10.1 Límites de Página.
-- **Page.Rect**: la intersección (comúnmente rectángulo visible) del MediaBox y DropBox. La imagen a continuación ilustra estas propiedades. Para más detalles, por favor visite [esta página](http://www.enfocus.com/manuals/ReferenceGuide/PP/10/enUS/en-us/concept/c_aa1095731.html).
+El ejemplo deja MediaBox sin cambios. Los cambios en las cajas de página afectan las regiones visibles o de producción y no eliminan el contenido fuera de las cajas.
 
-El fragmento a continuación muestra cómo recortar la página:
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree un [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) usando las coordenadas suministradas.
+1. Establezca CropBox, TrimBox, ArtBox y BleedBox en el primer [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CropPagesPDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPage(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("crop_page.pdf");
-    String outputFileName("crop_page_out.pdf");
+    auto document = MakeObject<Document>(inputFile);
 
-    // Abrir documento fuente
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_CropBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_TrimBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_ArtBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_BleedBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_MediaBox());
-
-    // Crear nuevo Rectángulo Box
-    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520);
+    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520, true);
     document->get_Pages()->idx_get(1)->set_CropBox(newBox);
     document->get_Pages()->idx_get(1)->set_TrimBox(newBox);
     document->get_Pages()->idx_get(1)->set_ArtBox(newBox);
     document->get_Pages()->idx_get(1)->set_BleedBox(newBox);
-
-    // Guardar documento actualizado
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
-In this example we used a sample file [here](crop_page.pdf). Initially our page looks like shown on the Figure 1.  
-![Figure 1. Cropped Page](crop_page.png)
 
-Después del cambio, la página se verá como en la Figura 2.  
-![Figure 2. Cropped Page](crop_page2.png)
+## Recortar a la primera ubicación de imagen
+
+Esto recorta solo a la primera ubicación de imagen; no calcula un cuadro delimitador para todo el texto, imágenes u otro contenido.
+
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree un [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/) y procese la página 1.
+1. Si existe una ubicación de imagen, asigne su rectángulo al primer [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) CropBox.
+1. De lo contrario, imprima que no se encontraron imágenes.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPageByContent(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto absorber = MakeObject<ImagePlacementAbsorber>();
+    document->get_Pages()->idx_get(1)->Accept(absorber);
+    if (absorber->get_ImagePlacements()->get_Count() > 0) {
+        document->get_Pages()->idx_get(1)->set_CropBox(absorber->get_ImagePlacements()->idx_get(1)->get_Rectangle());
+    } else {
+        std::cout << "No images found on the first page" << std::endl;
+    }
+    document->Save(outputFile);
+}
+```

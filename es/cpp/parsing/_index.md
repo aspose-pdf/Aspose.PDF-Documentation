@@ -1,27 +1,26 @@
 ---
-title: Analizar documentos PDF C/C++
-linktitle: Analizar documentos PDF
+title: Analizar documentos PDF
+linktitle: Analizar PDF documentos
 type: docs
-weight: 50
+weight: 80
 url: /es/cpp/parsing/
-description: ¿Quieres extraer datos de documentos PDF? Descubre varios métodos de extracción de datos PDF con Aspose.PDF para C++.
-lastmod: "2021-12-13"
+description: Extraer texto, imágenes, información de fuentes, tablas, valores AcroForm, y gráficos vectoriales de documentos PDF en C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Extraer e inspeccionar contenido PDF en C++
+Abstract: Explorar ejemplos de análisis de PDF con Aspose.PDF for C++ para extraer texto, recursos de imagen, datos de tablas y valores de AcroForm. Esta sección también cubre la inspección de las fuentes del documento y la exportación de gráficos vectoriales a formato SVG.
 ---
 
-## ¿Existe una biblioteca de C++ para extraer texto de un archivo PDF?
+Analizar documentos PDF con Aspose.PDF for C++ para leer texto, recursos de imagen, información de fuentes, datos de tablas, valores de formularios y gráficos vectoriales. Los ejemplos de esta sección ilustran tareas de extracción e inspección para este tipo de contenido.
 
-Una pregunta bastante común entre los usuarios y desarrolladores de C++.
+- [Extraer texto de PDF](/pdf/es/cpp/extract-text-from-pdf/) — Extraer texto de documentos, páginas, regiones y anotaciones.
+- [Extraer imágenes de PDF](/pdf/es/cpp/extract-images-from-the-pdf-file/) — Guardar un recurso de imagen incrustado en una página de un PDF como JPEG con Aspose.PDF for C++.
+- [Extraer fuentes de PDF](/pdf/es/cpp/extract-fonts-from-pdf/) — Enumerar los nombres de las fuentes utilizadas en un documento PDF con Aspose.PDF for C++.
+- [Extraer datos de tabla](/pdf/es/cpp/extract-data-from-table-in-pdf/) — Leer tablas de PDF detectadas, filtrarlas por una región marcada o convertir el documento a Excel con Aspose.PDF for C++.
+- [Extraer datos de AcroForm](/pdf/es/cpp/extract-data-from-acroform/) — Leer los campos de formulario PDF y exportar valores a XML, FDF, XFDF, o a un archivo estilo JSON usando Aspose.PDF for C++.
+- [Extraer datos vectoriales de PDF](/pdf/es/cpp/extract-vector-data-from-pdf/) — Inspeccionar las propiedades de los gráficos vectoriales y exportar los gráficos de página o de elemento a SVG con Aspose.PDF for C++
 
-**Biblioteca Aspose.PDF para C++** - analiza y extrae contenido, recursos y datos en C++. Analizar documentos PDF con C++ por Aspose es un analizador y extractor de contenido y metadatos PDF altamente eficiente y versátil. Según tus necesidades, puedes obtener la posibilidad de extraer datos del formulario, extraer imágenes, extraer texto de PDF y sellos utilizando C++.
 
-Analizar documentos PDF es un término relacionado con la extracción de diversos tipos de información de un archivo PDF. Esta sección cubre cómo:
-
-- [Extraer Texto de PDF](/pdf/es/cpp/extract-text-from-pdf/). Text Parsing o Extracción es la operación más popular con PDFs ya hechos. Aprenderás sobre el análisis de texto de un documento completo, una página en particular o una región particular en una página.
-
-- [Extraer Imágenes de PDF](/pdf/es/cpp/extract-images-from-the-pdf-file/). La Extracción de Imágenes hace lo mismo para las imágenes que la operación anterior para el texto.
-- [Extraer Datos del Formulario](/pdf/es/cpp/extract-data-from-acroform/). Si tienes un montón de documentos PDF con Formularios, probablemente necesites obtener los datos de esos formularios. Este artículo te ayudará a entender cómo extraer datos de AcroForms con Aspose.PDF para C++.
-- [Extraer Datos de la Tabla](/pdf/es/cpp/extract-data-from-table-in-pdf/). Extraer Tablas de PDF programáticamente.
-- [Extraer Texto de Estampillas usando C++](/pdf/es/cpp/extract-text-from-stamps/). Si tienes texto en una estampilla, dentro de tu pdf, puedes extraerlo fácilmente de allí.

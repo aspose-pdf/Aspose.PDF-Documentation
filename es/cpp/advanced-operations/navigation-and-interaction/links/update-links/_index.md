@@ -1,147 +1,152 @@
 ---
-title: Actualizar Enlaces en PDF
-linktitle: Actualizar Enlaces
+title: Actualizar enlaces PDF en C++
+linktitle: Actualizar enlaces
 type: docs
 weight: 20
 url: /es/cpp/update-links/
-description: Actualizar enlaces en PDF programáticamente con Aspose.PDF para C++. Esta guía trata sobre cómo actualizar enlaces en un archivo PDF.
-lastmod: "2022-01-31"
+description: Cambiar colores de enlaces PDF, recolorear texto en regiones de enlaces y actualizar URIs de destino web usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Modificar la apariencia del enlace PDF y los objetivos de URI en C++
+Abstract: Actualiza el color de la anotación de enlace, la apariencia del texto y los destinos web en la primera página con Aspose.PDF for C++. El ejemplo de color de texto amplía los rectángulos de enlace y busca en las regiones resultantes fragmentos de texto.
 ---
 
-## Actualizar Enlaces en un Archivo PDF
+Estos ejemplos modifican los enlaces existentes en la página 1. Utiliza un PDF que contenga anotaciones de enlace; la actualización de URI se aplica solo a los enlaces con GoToURIAction.
 
-Como se discutió en Agregar Hipervínculo en un Archivo PDF, la clase [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) permite agregar enlaces en un archivo PDF. También hay una clase similar utilizada para obtener enlaces existentes desde archivos PDF. Úsela si necesita actualizar un enlace existente. Para actualizar un enlace existente:
+Configura el SDK de Aspose.PDF for C++ y crea el directorio de salida antes de ejecutar los ejemplos que guardan un archivo. Los fragmentos conservan las inclusiones de origen, los parámetros de función, las coordenadas y la configuración de acciones, omitiendo el encabezado del ejecutor del proyecto.
 
-1. Cargue un archivo PDF.
-1. Vaya a una página específica en el archivo PDF.
-1. Especifique el destino del enlace usando la propiedad Destination del objeto [GoToAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_action).
-1. La página de destino se especifica usando el constructor [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.x_y_z_explicit_destination).
+## Cambiar el color de la anotación de enlace
 
-### Establecer el Destino del Enlace a una Página en el Mismo Documento
+Establezca cada anotación de enlace en la página 1 en rojo. A pesar del nombre de archivo, el ejemplo cambia solo el Color; no cambia el ancho del borde ni la configuración de guiones.
 
-El siguiente fragmento de código muestra cómo actualizar un enlace en un archivo PDF y establecer su destino en la segunda página del documento.
-
-```cpp
-void SetLinkTargetToAPageInTheSameDocument()
-{
-    String _dataDir("C:\\Samples\\");
-    // Crear instancia de Documento
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // Agregar página a la colección de páginas del archivo PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // Modificación del enlace: cambiar destino del enlace
-    auto goToAction = System::DynamicCast<Aspose::Pdf::Annotations::GoToAction>(link->get_Action());
-
-    // Especificar el destino para el objeto enlace
-    // Representa un destino explícito que muestra la página con las coordenadas (izquierda, arriba) posicionadas en la esquina superior izquierda de
-    // la ventana y los contenidos de la página ampliados por el factor de zoom.
-    // El 1er parámetro es el número de página de destino.
-    // El 2do es la coordenada izquierda
-    // El 3ro es la coordenada superior
-    // El 4to argumento es el factor de zoom al mostrar la página respectiva. Usar 2 significa que la página se mostrará con un zoom del 200%
-    goToAction->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(1, 1, 2, 2));
-
-    // Guardar el documento con el enlace actualizado
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-### Establecer Destino del Enlace a una Dirección Web
-
-Para actualizar el hipervínculo de modo que apunte a una dirección web, instancie el objeto [GoToURIAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_u_r_i_action) y páselo a la propiedad Action de LinkAnnotation. El siguiente fragmento de código muestra cómo actualizar un enlace en un archivo PDF y establecer su destino a una dirección web.
+1. Abra la entrada PDF con [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Filtre las anotaciones de la página 1 por [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Convierta los objetos coincidentes a [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. Establezca la anotación [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/set_color/) en rojo.
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SetLinkDestinationToWebAddress() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateBorder(System::String inputFile, System::String outputFile)
 {
-    // Cargar el archivo PDF
-    String _dataDir("C:\\Samples\\");
-    // Crear instancia de Documento
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            linkAnnotation->set_Color(Color::get_Red());
+        }
+    }
 
-    // Agregar página a la colección de páginas del archivo PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // Modificación del enlace: cambiar la acción del enlace y establecer el destino como dirección web
-    link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToURIAction>("www.aspose.com"));
-
-    // Guardar el documento con el enlace actualizado
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### Establecer el Destino del Enlace a Otro Archivo PDF
+## Cambiar el color del texto en regiones de enlace
 
-El siguiente fragmento de código muestra cómo actualizar un enlace en un archivo PDF y establecer su destino en otro archivo PDF.
+Para cada enlace de la página 1, expanda su rectángulo en 2 unidades por cada lado y establezca los fragmentos de texto coincidentes en rojo. El código modifica el propio rectángulo de la anotación y puede incluir texto cercano.
 
-```cpp
-void SetLinkTargetToAnotherPDFFile()
-{
-    // Cargar el archivo PDF
-    String _dataDir("C:\\Samples\\");
-    // Crear instancia de Documento
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // Agregar página a la colección de páginas del archivo PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto linkAnnot = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // Modificar enlace: cambiar la acción del enlace y establecer el destino como dirección web
-    auto goToR = System::DynamicCast<Aspose::Pdf::Annotations::GoToRemoteAction>(linkAnnot->get_Action());
-    // La siguiente línea actualiza el destino, no actualiza el archivo
-    goToR->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(2, 0, 0, 1.5));
-    // La siguiente línea actualiza el archivo
-    goToR->set_File(MakeObject<FileSpecification>(_dataDir + u"input.pdf"));
-
-    // Guardar el documento con el enlace actualizado
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-
-### Actualizar el color del texto de LinkAnnotation
-
-La anotación de enlace no contiene texto. En su lugar, el texto se coloca en el contenido de la página debajo de la anotación. Por lo tanto, para cambiar el color del texto, reemplace el color del texto de la página en lugar de intentar cambiar el color de la anotación. El siguiente fragmento de código muestra cómo actualizar el color de la anotación de enlace en un archivo PDF.
+1. Abra el archivo de entrada PDF con [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenga el rectángulo de cada anotación de enlace mediante [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/).
+1. Expanda sus coordenadas mediante las propiedades [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
+1. Cree un [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) y restrínjalo con [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/).
+1. Visite la página 1 y establezca el color de primer plano de cada fragmento [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) en rojo.
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void UpdateLinkAnnotationTextColor() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Text;
+
+void LinkAnnotationUpdateTextColor(System::String inputFile, System::String outputFile)
 {
-    // Cargar el archivo PDF
-    String _dataDir("C:\\Samples\\");
-
-    // Crear instancia de Document
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // Añadir página a la colección de páginas del archivo PDF
-    auto page = document->get_Pages()->idx_get(1);
-
-    for (auto annotation : page->get_Annotations())
-    {
-        if (annotation->get_AnnotationType() == Aspose::Pdf::Annotations::AnnotationType::Link)
-        {
-            // Buscar el texto debajo de la anotación
-            auto ta = MakeObject<Aspose::Pdf::Text::TextFragmentAbsorber>();
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link) {
+            auto absorber = MakeObject<TextFragmentAbsorber>();
             auto rect = annotation->get_Rect();
-            rect->set_LLX(rect->get_LLX() - 10);
-            rect->set_LLY(rect->get_LLY() - 10);
-            rect->set_URX(rect->get_URX() + 10);
-            rect->set_URY(rect->get_URY() + 10);
-
-            ta->set_TextSearchOptions(MakeObject<Aspose::Pdf::Text::TextSearchOptions>(rect));
-            ta->Visit(page);
-            // Cambiar el color del texto.
-            for (auto tf : ta->get_TextFragments())
-            {
-                tf->get_TextState()->set_ForegroundColor(Color::get_Red());
+            rect->set_LLX(rect->get_LLX() - 2);
+            rect->set_LLY(rect->get_LLY() - 2);
+            rect->set_URX(rect->get_URX() + 2);
+            rect->set_URY(rect->get_URY() + 2);
+            absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(rect));
+            absorber->Visit(document->get_Pages()->idx_get(1));
+            for (const auto& textFragment : absorber->get_TextFragments()) {
+                textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
             }
         }
-
     }
-    // Guardar el documento con el enlace actualizado
-    document->Save(_dataDir + u"UpdateLinkTextColor_out.pdf");
+
+    document->Save(outputFile);
+}
+```
+
+## Actualice los destinos de enlaces web
+
+Cambie los destinos GoToURIAction existentes en la página 1 a https://www.aspose.com.. Otros tipos de acciones de enlace se omiten.
+
+1. Abra el PDF de entrada con [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Filtre por objetos [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) en la página 1.
+1. Verifique cada acción para [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/).
+1. Establezca [URI](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/set_uri/) a la URL de reemplazo.
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateWebDestination(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                action->set_URI(u"https://www.aspose.com");
+            }
+        }
+    }
+    document->Save(outputFile);
 }
 ```

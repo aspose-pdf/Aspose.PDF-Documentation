@@ -1,30 +1,26 @@
 ---
-title: Trabajar con AcroForms en PDF usando Aspose.PDF para C++
+title: Trabaja con AcroForms de PDF en C++
 linktitle: AcroForms
 type: docs
 weight: 10
 url: /es/cpp/acroforms/
-description: Con Aspose.PDF para C++ puedes crear un formulario desde cero, llenar el campo del formulario en un documento PDF, extraer datos del formulario, añadir o eliminar campos en el formulario existente.
-lastmod: "2021-12-01"
+description: Crea, completa, lee, modifica e intercambia datos de campos de AcroForm usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Crea y gestiona campos interactivos de PDF con C++
+Abstract: Aprende cómo crear y rellenar AcroForms con Aspose.PDF for C++. Las guías también cubren la extracción de valores, el cambio de configuraciones de campos, la importación y exportación de datos, y la adición de controles de envío.
 ---
 
-**AcroForms** son los formularios rellenables originales de PDF-A basados en la arquitectura PDF. Los formularios XFA son formularios basados en XML incluidos en un archivo PDF. AcroForms es un formulario más antiguo que data de 1998 y todavía se refiere como el formulario PDF clásico hoy en día. Además de reajustar contenido, AcroForms puede hacer todo lo que los formularios XFA pueden hacer, y otras cosas que XFA no puede hacer. AcroForms tiene capacidades que no se encuentran en XFA y, por el contrario, XFA tiene algunas capacidades que no se encuentran en AcroForms. Por ejemplo:
+- [Crear AcroForm](/pdf/es/cpp/create-form/) \u2014 Crea campos de texto, casilla de verificación, selección, código de barras y firma sin firmar en documentos PDF usando Aspose.PDF for C++.
+- [Rellenar AcroForm](/pdf/es/cpp/fill-form/) — Rellenar los campos nombrados seleccionados en un PDF existente usando Aspose.PDF for C++.
+- [Extraer AcroForm](/pdf/es/cpp/extract-form/) — Leer los valores de campo del formulario PDF y exportar un objeto JSON de nombre a valor usando Aspose.PDF for C++.
+- [Importar y exportar datos de formulario](/pdf/es/cpp/import-export-form-data/) — Exportar e importar datos de formulario PDF en formatos FDF, XFDF y XML usando Aspose.PDF for C++.
+- [Modificar AcroForm](/pdf/es/cpp/modifying-form/) — Leer y establecer límites de campos de texto, cambiar la apariencia del campo, eliminar un campo nombrado y borrar texto en los Form XObjects seleccionados usando Aspose.PDF for C++.
+- [Publicar formularios](/pdf/es/cpp/posting-form/) — Añadir un botón de envío o configurar una SubmitFormAction explícita en un PDF usando Aspose.PDF for C++.
+- [Eliminar Form XObjects](/pdf/es/cpp/remove-form/) — Eliminar todos los Form XObjects o los recursos Typewriter seleccionados de la primera página de PDF usando Aspose.PDF for C++.
 
-- AcroForms soporta el concepto de "Plantillas", permitiendo que se añadan páginas adicionales al documento del formulario PDF para soportar el llenado del formulario con múltiples registros de bases de datos.
 
-- XFA admite el concepto de reflujo de documentos, lo que permite que un campo cambie de tamaño si es necesario para acomodar datos.
 
-Para un estudio más detallado de las posibilidades de trabajar con formularios, estudia los siguientes artículos en la sección:
-
-- [Crear AcroForm](/pdf/es/cpp/create-form/) - crear un formulario desde cero, agregando RadioButtonField, TextBoxField, Caption Field usando C++.
-
-- [Rellenar AcroForm](/pdf/es/cpp/fill-form/) - para llenar un campo de formulario, obtener el campo de la colección Form del objeto Document.
-
-- [Extraer Datos AcroForm](/pdf/es/cpp/extract-form/) - obtener valores de todos y de los campos individuales, etc.
-
-- [Modificar AcroForm](/pdf/es/cpp/modifing-form/) - obtener/establecer FieldLimit, eliminar campos en un formulario existente, establecer la fuente del campo de formulario diferente a las 14 fuentes principales de PDF con C++.
-
-- [Publicar Datos AcroForm](/pdf/es/cpp/posting-acroform-data/) - importar y exportar datos de formularios a y desde un archivo XML.

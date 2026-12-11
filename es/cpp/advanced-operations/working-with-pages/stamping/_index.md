@@ -1,20 +1,23 @@
 ---
-title: Stamping with Aspose.PDF using C++
-linktitle: Stamping
+title: Estampar páginas PDF en C++
+linktitle: Estampado
 type: docs
-weight: 120
+weight: 100
 url: /es/cpp/stamping/
-description: Esta sección describe cómo agregar sellos de imagen y sellos de texto a una página PDF.
-lastmod: "2021-06-05"
+description: Agregar imagen, texto, número de página y sellos de página PDF a páginas PDF usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Aplicar sellos de Imagen, Texto, Página y Número de PDF en C++.
+Abstract: Explore los flujos de trabajo de sellado de PDF con Aspose.PDF for C++. Las guías cubren sellos de imagen y texto, numeración de páginas y el uso de contenido de otra página PDF como sello.
 ---
 
-Un sello en un documento PDF es análogo a aplicar un sello de goma en un documento de papel. El sello en el archivo PDF proporciona información adicional para el archivo PDF, como proteger el archivo PDF para que no sea utilizado por otros y confirmar la seguridad del contenido del archivo PDF. **Aspose.PDF para C++** permite agregar sellos de imagen o texto en su documento PDF.
+Agregue sellos de imagen, texto, número de página y sellos de página-PDF a páginas PDF utilizando Aspose.PDF for C++.
 
-Consulte las siguientes secciones para aprender cómo agregar un sello con C++:
+- [Sellos de imagen](/pdf/es/cpp/image-stamps-in-pdf-page/) — Añade sellos de imagen con posición, tamaño, rotación, opacidad o ajustes de calidad y añade una imagen de fondo en una caja flotante usando Aspose.PDF for C++.
+- [Sellos de texto](/pdf/es/cpp/text-stamps-in-the-pdf-file/) — Añade un sello de texto a una página PDF y configura su fuente, color, posición y rotación usando Aspose.PDF for C++.
+- [Sellos de número de página](/pdf/es/cpp/add-page-number/) — Añade un sello de número de página a la primera página PDF o usa sellos de número romano en todas las páginas con Aspose.PDF for C++.
+- [Sellos de página](/pdf/es/cpp/page-stamps-in-the-pdf-file/) — Utiliza la primera página de otro PDF como un sello de fondo en la primera página de un PDF de destino con Aspose.PDF for C++.
 
-- [Añadir sellos de imagen en la página PDF](/pdf/es/cpp/image-stamps-in-pdf-page/) - añadir sello de imagen, controlar la calidad de la imagen, sello de imagen como fondo de su archivo PDF.
-
-- [Añadir sellos de texto en el archivo PDF](/pdf/es/cpp/text-stamps-in-the-pdf-file/) - añadir sello de texto, definir alineación para el objeto TextStamp, rellenar texto de trazo como sello en archivo PDF.

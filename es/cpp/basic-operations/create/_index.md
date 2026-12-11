@@ -1,48 +1,52 @@
 ---
-title: Crear Documento PDF usando C++
-linktitle: Crear
+title: Crear documento PDF programáticamente
+linktitle: Crear PDF
 type: docs
 weight: 10
 url: /es/cpp/create-document/
-description: La tarea más popular y básica al trabajar con un archivo PDF es crear un documento desde cero. Utilice la biblioteca Aspose.PDF para C++.
-lastmod: "2021-06-05"
+description: Crear un documento PDF en C++, agregar una página y texto, y guardarlo usando Aspose.PDF.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Generar una página de PDF con texto en C++
+Abstract: Aprenda cómo crear un documento PDF, agregar una página e insertar un TextFragment con Aspose.PDF for C++. El ejemplo guarda un documento de una sola página que contiene el texto ¡Hola Mundo!
 ---
 
-**Aspose.PDF para C++** API permite a los desarrolladores de aplicaciones C++ integrar la funcionalidad de procesamiento de documentos PDF en sus aplicaciones. Se puede utilizar para crear y leer archivos PDF sin la necesidad de tener instalado ningún otro software en la máquina subyacente. Aspose.PDF para C++ se puede usar en una variedad de tipos de aplicaciones C++ como QT, MFC y aplicaciones de consola.
+Crear archivos PDF programáticamente para informes, facturas y otros documentos generados.
 
-## Cómo crear un archivo PDF usando C++
+## Crear un PDF con texto
 
-Para crear un archivo PDF usando C++, se pueden seguir los siguientes pasos.
-
-1. Instanciar un objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document)
-1. Agregar una [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page/) al objeto del documento
-1. Crea un objeto [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment/)
-1. Añade [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment/) a la colección [Paragraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.paragraphs/) de la página
-1. Guarda el documento PDF resultante
+1. Cree un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). vacío.
+1. Añada una página al documento con [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Cree un [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) que contenga Hello World!.
+1. Agregue el fragmento de texto a la colección [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) de la página.
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void CreatePDF() {
-    // Cadena para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 
-    // Cadena para el nombre del archivo.
-    String filename("sample-new.pdf");
+using namespace System;
 
-    // Inicializar objeto de documento
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CreatePDF(String path_outfile) {
+    // Initialize document object
     auto document = MakeObject<Document>();
-    // Añadir página
+    // Add page
     auto page = document->get_Pages()->Add();
 
-    // Añadir texto a la nueva página
+    // Add text to new page
     auto textFragment = MakeObject<TextFragment>(u"Hello World!");
     page->get_Paragraphs()->Add(textFragment);
 
-    // Guardar PDF actualizado
-    String outputFileName = _dataDir + filename;
-
-    document->Save(outputFileName);
+    // Save updated PDF
+    document->Save(path_outfile);
 }
 ```
