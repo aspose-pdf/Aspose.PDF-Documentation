@@ -4,28 +4,28 @@ linktitle: Extraire des images à partir de PDF
 type: docs
 weight: 20
 url: /fr/cpp/extract-images-from-the-pdf-file/
-description: Enregistrer une ressource d’image intégrée à partir d’une page PDF au format JPEG à l’aide de Aspose.PDF for C++.
+description: Enregistrer une ressource d’image intégrée à partir d’une page PDF au format JPEG à l’aide d’Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Enregistrer une image PDF intégrée au format JPEG en C++
-Abstract: Découvrez comment accéder à la première ressource d’image située sur la première page PDF à l’aide de Aspose.PDF for C++. L’exemple enregistre cette XImage dans un flux de sortie à l’aide du codage JPEG.
+Abstract: Découvrez comment accéder à la première ressource d’image de la première page du PDF à l’aide d’Aspose.PDF for C++. L’exemple enregistre cette XImage dans un flux de sortie au format JPEG.
 ---
 
-Enregistrer une ressource d’image intégrée à partir d’une page PDF au format JPEG à l’aide de Aspose.PDF for C++.
+Enregistrer une ressource d’image intégrée à partir d’une page PDF au format JPEG à l’aide d’Aspose.PDF for C++.
 
 ## Extraire la première image de la page 1
 
-Exporter une image à partir de la collection de ressources de la première page.
+Exporter une image depuis la collection de ressources de la première page.
 
-L'entrée doit comporter la page 1 et au moins une ressource image sur celle-ci. L'exemple n'itére pas sur toutes les images.
+L'entrée doit comporter la page 1 et au moins une ressource image sur cette page. L'exemple n'itère pas sur toutes les images.
 
 1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Sélectionnez la page 1 et récupérer sa première ressource [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/).
+1. Sélectionnez la page 1 et récupérez sa première ressource [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/).
 1. Ouvrez un flux de sortie inscriptible.
-1. Enregistrez l'image à l'aide du codage JPEG.
+1. Enregistrez l'image au format JPEG.
 1. Fermez le flux.
 
 ```cpp
