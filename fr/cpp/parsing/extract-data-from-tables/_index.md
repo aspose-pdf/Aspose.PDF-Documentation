@@ -4,17 +4,17 @@ linktitle: Extraire des données à partir d'un tableau
 type: docs
 weight: 40
 url: /fr/cpp/extract-data-from-table-in-pdf/
-description: Lire les tables PDF détectées, les filtrer selon une région marquée ou convertir le document en Excel à l’aide de Aspose.PDF for C++.
+description: Lire les tableaux dans les fichiers PDF détectés, les filtrer selon une région marquée ou convertir le document en Excel à l’aide d’Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Lire les tables PDF détectées et exporter vers Excel en C++
-Abstract: Découvrez comment parcourir les tables, lignes et cellules détectées par TableAbsorber dans Aspose.PDF for C++. Les exemples filtrent également les tables selon une région annotée sous forme de carré et exportent un document PDF vers Excel.
+Abstract: Découvrez comment parcourir les tables, les lignes et les cellules détectées par TableAbsorber dans Aspose.PDF for C++. Les exemples filtrent également les tables selon une région annotée sous forme de carré et exportent un document PDF vers Excel.
 ---
 
-Lire les tables PDF détectées, les filtrer selon une région marquée ou convertir le document en Excel à l’aide de Aspose.PDF for C++.
+Lire les tableaux dans les PDF détectés, les filtrer selon une région marquée ou convertir le document en Excel à l’aide d’Aspose.PDF for C++.
 
 ## Lire les tableaux détectés
 
@@ -22,9 +22,9 @@ Afficher le texte provenant des tableaux détectés sur chaque page.
 
 1. Ouvrez le fichier PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Parcourez les pages.
-1. Créez un [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) et visiter chaque page.
+1. Créez un [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) et parcourez chaque page.
 1. Parcourir les tableaux détectés, les lignes, les cellules, les fragments et les segments.
-1. Joindre le texte des cellules et des fragments à l’aide de séparateurs et afficher chaque ligne.
+1. Joindre le texte des cellules et des fragments à l’aide de séparateurs, puis afficher chaque ligne.
 
 ```cpp
 #include <system/console.h>
@@ -89,8 +89,8 @@ Les vérifications des limites utilisent des inégalités strictes ; les tableau
 1. Ouvrez le PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Trouver la première annotation carrée de la page 1.
 1. Retourner si aucune annotation carrée n'est trouvée.
-1. Visitez la page avec [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
-1. Comparez chaque rectangle de table détecté avec le rectangle d'annotation.
+1. Visitez la page sur [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
+1. Comparez chaque rectangle de table détecté au rectangle d'annotation.
 1. Affichez les lignes uniquement pour les tableaux strictement contenus dans l'annotation.
 
 ```cpp
@@ -176,9 +176,9 @@ void ExtractTableFromSpecificArea(System::String inputFile) {
 
 ## Exporter un PDF vers Excel
 
-Enregistrez le contenu du document sous forme de XLSX à l'aide des options de conversion Excel.
+Enregistrez le contenu du document au format XLSX à l'aide des options de conversion d'Excel.
 
-Cela convertit le document en Excel ; cela n'exporte pas un résultat TableAbsorber sélectionné.
+Cela convertit le document en Excel ; cela n'exporte pas le résultat de TableAbsorber sélectionné.
 
 1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Créez [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) et définissez le format sur XLSX.
