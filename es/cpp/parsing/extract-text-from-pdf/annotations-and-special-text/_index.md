@@ -22,7 +22,7 @@ Lea el texto marcado con anotaciones de resaltado en la página 1.
 
 1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Itere a través de las anotaciones de la primera página.
-1. Seleccione anotaciones de resaltado y conviértalas a [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
+1. Seleccione las anotaciones de resaltado y conviértalas en [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
 1. Llame a [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) e imprima el resultado.
 
 ```cpp
@@ -52,7 +52,7 @@ void ExtractHighlightedText(String inputFile) {
 
 ## Extraer texto de la apariencia del sello
 
-Leer texto de la apariencia normal de las anotaciones de sello en la página 1.
+Leer el texto de la apariencia normal de las anotaciones de sello en la página 1.
 
 Esto requiere una apariencia normal adecuada que contenga texto extraíble; no realiza OCR en sellos que son solo imágenes.
 
