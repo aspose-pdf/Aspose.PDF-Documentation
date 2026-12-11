@@ -11,14 +11,14 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Découvrez les capacités natives de traitement des PDF en C++
-Abstract: Utilisez Aspose.PDF for C++ pour créer des documents, modifier le contenu des pages, extraire des ressources et configurer des fonctionnalités interactives. L’API prend également en charge la conversion, l’optimisation, le chiffrement et les signatures numériques.
+Abstract: Utilisez Aspose.PDF for C++ pour créer des documents, modifier le contenu des pages, extraire des ressources et configurer des fonctionnalités interactives. L’API prend également en charge la conversion, l’optimisation, le chiffrement et la signature numérique.
 ---
 
 Aspose.PDF for C++ est une bibliothèque native de traitement des PDF. Les applications peuvent créer et modifier des PDF sans avoir à installer Adobe Acrobat.
 
 ## Traitement de documents
 
-- Créer des pages avec du texte, des images, des tableaux et des graphiques vectoriels.
+- Créer des pages contenant du texte, des images, des tableaux et des graphiques vectoriels.
 - Fusionner, diviser, extraire, insérer et réorganiser les pages.
 - Optimiser les images et les ressources du document.
 - Lire ou mettre à jour les informations du document et les métadonnées XMP.
