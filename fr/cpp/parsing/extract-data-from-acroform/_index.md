@@ -4,17 +4,17 @@ linktitle: Extraire les données d’un AcroForm
 type: docs
 weight: 50
 url: /fr/cpp/extract-data-from-acroform/
-description: Lire les champs de formulaire PDF et exporter les valeurs vers XML, FDF, XFDF ou un fichier de type JSON à l’aide de Aspose.PDF for C++.
+description: Lire les champs d’un formulaire PDF et exporter leurs valeurs au format XML, FDF, XFDF ou JSON à l’aide d’Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Lire et exporter les valeurs des champs de formulaire PDF en C++
-Abstract: Découvrez comment lire les noms et les valeurs des champs AcroForm à l’aide de Aspose.PDF for C++. Les exemples exportent les données du formulaire vers XML, FDF et XFDF, et écrivent les valeurs des champs dans un fichier de type JSON.
+Abstract: Découvrez comment lire les noms et les valeurs des champs AcroForm avec Aspose.PDF for C++. Les exemples exportent les données du formulaire vers XML, FDF et XFDF, et écrivent les valeurs des champs dans un fichier de type JSON.
 ---
 
-Lire les champs de formulaire PDF et exporter les valeurs vers XML, FDF, XFDF ou un fichier de type JSON à l’aide de Aspose.PDF for C++.
+Lire les champs de formulaire PDF et exporter les valeurs vers XML, FDF, XFDF ou un fichier de type JSON à l’aide d’Aspose.PDF for C++.
 
 ## Lire les noms et valeurs des champs
 
@@ -22,7 +22,7 @@ Imprimer le nom partiel et la valeur de chaque champ de formulaire.
 
 1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Récupérez les champs de formulaire du document.
-1. Parcourez les champs et lire PartialName et Value.
+1. Parcourez les champs et lisez PartialName et Value.
 1. Imprimez chaque nom et valeur.
 
 ```cpp
@@ -132,12 +132,12 @@ void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
 
 ## Exporter les valeurs des champs vers un fichier de style JSON
 
-Construisez un mappage d'objets reliant les noms de champs aux valeurs et écrivez-le à côté du fichier PDF d'entrée.
+Construisez un mappage d'objets qui relie les noms de champs à leurs valeurs et écrivez-le à côté du fichier PDF d'entrée.
 
-L'assistant n'échappe que les antislashs et les guillemets. Les valeurs contenant des caractères de contrôle tels que les sauts de ligne nécessitent un échappement JSON supplémentaire. L'exemple remplace le chemin de sortie JSON dérivé.
+L'assistant n'échappe que les antislashs et les guillemets. Les valeurs contenant des caractères de contrôle, tels que les sauts de ligne, nécessitent un échappement JSON supplémentaire. L'exemple remplace le chemin de sortie JSON dérivé.
 
 1. Créez une facade [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) à partir du fichier d'entrée.
-1. Lisez les FieldNames et récupérer chaque valeur avec [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Lisez les FieldNames et récupérez chaque valeur avec [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
 1. Échapper les antislashs et les guillemets à l’aide de la fonction d’aide fournie.
 1. Construire le texte de l’objet à l’aide de StringBuilder.
 1. Enregistrez le texte dans inputFile.json.
