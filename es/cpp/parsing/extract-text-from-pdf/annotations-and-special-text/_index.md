@@ -4,21 +4,21 @@ linktitle: Anotaciones y Texto Especial
 type: docs
 weight: 40
 url: /es/cpp/annotation-and-special-text/
-description: Leer texto resaltado, texto de apariencia de sello y banderas de superíndice o subíndice de los PDFs con Aspose.PDF for C++.
+description: Leer texto resaltado, texto con apariencia de sello y banderas de superíndice o subíndice en los PDFs con Aspose.PDF for C++.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Leer resaltados de PDF, texto de sello y banderas de texto en C++
-Abstract: Aprenda cómo leer texto resaltado y texto de apariencia de sello con Aspose.PDF for C++. Ejemplos adicionales extraen texto de la página e inspeccionan fragmentos de texto para obtener indicadores de superíndice y subíndice.
+Abstract: Aprenda a leer texto resaltado y texto con apariencia de sello con Aspose.PDF for C++. Ejemplos adicionales extraen texto de la página e inspeccionan fragmentos de texto para obtener indicadores de superíndice y subíndice.
 ---
 
-Lea texto resaltado, texto de apariencia de sello y los indicadores de superíndice o subíndice de PDFs con Aspose.PDF for C++.
+Lea el texto resaltado, el texto con apariencia de sello y los indicadores de superíndice o subíndice en los archivos PDF con Aspose.PDF for C++.
 
 ## Extraer texto resaltado
 
-Lea el texto marcado por anotaciones de resaltado en la página 1.
+Lea el texto marcado con anotaciones de resaltado en la página 1.
 
 1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Itere a través de las anotaciones de la primera página.
@@ -57,10 +57,10 @@ Leer texto de la apariencia normal de las anotaciones de sello en la página 1.
 Esto requiere una apariencia normal adecuada que contenga texto extraíble; no realiza OCR en sellos que son solo imágenes.
 
 1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Iterar a través de las anotaciones de la primera página y seleccionar sellos.
+1. Iterar sobre las anotaciones de la primera página y seleccionar los sellos.
 1. Cree un [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
-1. Obtenga la entrada de apariencia normal N y convertirla a un XForm.
-1. Visitar la apariencia con el absorbente y imprimir su texto.
+1. Obtenga la entrada de apariencia normal N y conviértala a un XForm.
+1. Visitar la apariencia con el absorbente e imprimir su texto.
 
 ```cpp
 #include <system/console.h>
@@ -95,14 +95,14 @@ void ExtractStampText(String inputFile) {
 
 ## Extraer texto de la página incluyendo texto especial
 
-Extraer fragmentos de texto de una página seleccionada y guardar su texto combinado.
+Extraer fragmentos de texto de una página seleccionada y guardar el texto combinado.
 
-A pesar del nombre de la función ExtractSuperSubText, este ejemplo extrae todo el texto de la página; no filtra superíndice ni subíndice.
+A pesar del nombre de la función ExtractSuperSubText, este ejemplo extrae todo el texto de la página; no filtra los superíndices ni los subíndices.
 
 1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Cree un [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
 1. Seleccione pageNumber y llame a Accept() con el absorbente.
-1. Escriba el texto extraído al archivo de salida.
+1. Escriba el texto extraído en el archivo de salida.
 
 ```cpp
 #include <system/console.h>
@@ -129,12 +129,12 @@ void ExtractSuperSubText(String inputFile, String outputFile, int pageNumber) {
 
 ## Inspeccione los indicadores de superíndice y subíndice
 
-Informar texto y banderas de formato para cada fragmento en una página seleccionada.
+Informar el texto y las banderas de formato de cada fragmento en una página seleccionada.
 
 1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Procesar pageNumber con un [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
-1. Iterar a través de los fragmentos extraídos.
-1. Lea cada texto de fragmento y los indicadores de superíndice y subíndice de su estado de texto.
+1. Iterar sobre los fragmentos extraídos.
+1. Lea cada fragmento de texto y los indicadores de superíndice y subíndice de su estado de texto.
 1. Escriba los detalles en el archivo de salida.
 
 ```cpp
