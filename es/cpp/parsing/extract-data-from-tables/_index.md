@@ -11,14 +11,14 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Leer tablas PDF y exportar a Excel en C++
-Abstract: Aprenda cómo recorrer tablas, filas y celdas detectadas por TableAbsorber en Aspose.PDF for C++. Los ejemplos también filtran tablas por una región de anotación cuadrada y exportan un documento PDF a Excel.
+Abstract: Aprenda a recorrer tablas, filas y celdas detectadas por TableAbsorber en Aspose.PDF for C++. Los ejemplos también filtran tablas por una región de anotación cuadrada y exportan un documento PDF a Excel.
 ---
 
-Lea las tablas PDF detectadas, filtélas por una región marcada o convierta el documento a Excel con Aspose.PDF for C++.
+Lea las tablas en los archivos PDF detectados, filtélas por una región marcada o convierta el documento a Excel con Aspose.PDF for C++.
 
 ## Leer tablas detectadas
 
-Imprimir texto de las tablas detectadas en cada página.
+Imprimir el texto de las tablas detectadas en cada página.
 
 1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Itere a través de las páginas.
@@ -82,14 +82,14 @@ void ExtractTablesFromPdf(System::String inputFile) {
 
 ## Leer tablas dentro de una anotación cuadrada
 
-Usar la primera anotación cuadrada en la página 1 como filtro de región.
+Usar la primera anotación cuadrada de la página 1 como filtro de región.
 
 Las comprobaciones de límites usan desigualdades estrictas; las tablas que toquen el límite de la anotación se excluyen.
 
 1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Busque la primera anotación Square en la página 1.
-1. Regrese si no se encuentra ninguna anotación square.
-1. Visite la página con [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
+1. Busque la primera anotación de Square en la página 1.
+1. Regrese si no encuentra ninguna anotación de square.
+1. Visite la página de [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
 1. Compare cada rectángulo de tabla detectado con el rectángulo de anotación.
 1. Imprima filas solo para tablas que estén estrictamente contenidas dentro de la anotación.
 
@@ -176,11 +176,11 @@ void ExtractTableFromSpecificArea(System::String inputFile) {
 
 ## Exportar un PDF a Excel
 
-Guarde el contenido del documento como XLSX usando opciones de conversión de Excel.
+Guarde el contenido del documento en formato XLSX mediante las opciones de conversión de Excel.
 
-Esto convierte el documento a Excel; no exporta un resultado seleccionado TableAbsorber.
+Esto convierte el documento en Excel; no exporta el resultado seleccionado a TableAbsorber.
 
-1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)..
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Cree [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) y establezca el formato a XLSX.
 1. Pase la ruta de salida y las opciones de guardado a [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
