@@ -4,14 +4,14 @@ linktitle: Instalación
 type: docs
 weight: 40
 url: /es/cpp/installation/
-description: Instale o actualice el paquete Aspose.PDF.Cpp NuGet y prepare un proyecto C++ para el procesamiento de PDF.
+description: Instale o actualice el paquete Aspose.PDF.Cpp NuGet y prepare un proyecto en C++ para el procesamiento de PDF.
 lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Instale y haga referencia al SDK nativo C++ PDF
-Abstract: Agregue Aspose.PDF for C++ a un proyecto de Visual Studio a través de NuGet o use una distribución descargada del SDK. Restaure el paquete, configure el proyecto y verifique la configuración con un pequeño ejemplo de PDF.
+Abstract: Agregue Aspose.PDF for C++ a un proyecto de Visual Studio mediante NuGet o utilice una distribución del SDK descargada. Restaure el paquete, configure el proyecto y verifique la configuración con un pequeño ejemplo en PDF.
 ---
 
 # Instalar Aspose.PDF for C++ en Windows
@@ -21,7 +21,7 @@ Utilice el paquete nativo [Aspose.PDF.Cpp](https://www.nuget.org/packages/Aspose
 ## Instalar con NuGet
 
 1. Abra tu proyecto C++ en Visual Studio.
-1. Seleccione Herramientas > NuGet Administrador de paquetes > Consola del Administrador de paquetes.
+1. Seleccione Herramientas > Administrador de paquetes NuGet > Consola del Administrador de paquetes.
 1. Ejecute el siguiente comando:
 
 ```powershell
@@ -41,21 +41,21 @@ Ejecute el siguiente comando en la Consola del Administrador de paquetes:
 Update-Package Aspose.PDF.Cpp
 ```
 
-Reconstruye y verifica los flujos de trabajo PDF de la aplicación después de actualizar.
+Reconstruye y verifica los flujos de trabajo en PDF de la aplicación tras la actualización.
 
 ## Instalar desde una distribución
 
-Descargue un SDK adecuado desde [Aspose releases](https://releases.aspose.com/pdf/cpp/). Configure rutas de inclusión, rutas de biblioteca y despliegue en tiempo de ejecución utilizando las instrucciones proporcionadas con esa distribución.
+Descargue un SDK adecuado desde [Aspose releases](https://releases.aspose.com/pdf/cpp/). Configure las rutas de inclusión, las rutas de biblioteca y el despliegue en tiempo de ejecución utilizando las instrucciones proporcionadas con esa distribución.
 
 Revise [System Requirements](/pdf/es/cpp/system-requirements/) y [Licensing](/pdf/es/cpp/licensing/) antes del despliegue.
 
 # Instalar Aspose.PDF for C++ en Linux
 
-Instale el SDK de Aspose.PDF for C++ junto a su proyecto, enlace sus bibliotecas compartidas con CMake y genere un PDF para verificar la configuración. El ejemplo a continuación está dirigido a Linux x86-64.
+Instale el SDK de Aspose.PDF for C++ junto a su proyecto, vincule sus bibliotecas compartidas con CMake y genere un PDF para verificar la configuración. El ejemplo a continuación está dirigido a Linux x86-64.
 
 ## 1. Instala las herramientas de compilación y una fuente
 
-El ejemplo usa Clang con soporte C++17 y CMake 3.18 o posterior. En Ubuntu o Debian, instala las herramientas de compilación y la fuente de respaldo de la muestra:
+El ejemplo usa Clang con soporte para C++17 y CMake 3.18 o posterior. En Ubuntu o Debian, instala las herramientas de compilación y la fuente de respaldo de la muestra:
 
 ```sh
 sudo apt update
@@ -65,7 +65,7 @@ clang++ --version
 cmake --version
 ```
 
-Para este ejemplo x86-64, `uname -m` debería reportar `x86_64`. Verifique los requisitos del sistema y las notas de la versión del SDK que planea usar, especialmente al compilar en otra arquitectura. [Aspose.PDF para los requisitos del sistema C++](https://docs.aspose.com/pdf/es/cpp/system-requirements/)
+Para este ejemplo en x86-64, `uname -m` debería reportar `x86_64`. Verifique los requisitos del sistema y las notas de la versión del SDK que planea usar, especialmente al compilar para otra arquitectura. [Aspose.PDF para los requisitos del sistema C++](https://docs.aspose.com/pdf/es/cpp/system-requirements/)
 
 Instale el paquete de fuentes principales de Microsoft en la máquina que ejecuta el ejemplo. En Ubuntu y Debian, el paquete se llama `ttf-mscorefonts-installer`. Proporciona Times New Roman, que este ejemplo prueba primero, y Arial, que utiliza el ejemplo de lanzamiento del proveedor.
 
@@ -78,13 +78,13 @@ Esta muestra recurre a DejaVu Serif cuando Times New Roman no está disponible.
 
 ## 2. Añade el SDK de Linux a tu proyecto
 
-Descargue el Aspose.PDF para el archivo ZIP de Linux C++ de su versión elegida. [Aspose.PDF para descargas de C++](https://releases.aspose.com/pdf/cpp/)
+Descargue el archivo ZIP de Linux C++ de Aspose.PDF para la versión elegida. [Aspose.PDF para descargas de C++](https://releases.aspose.com/pdf/cpp/)
 
 Cree un directorio de proyecto y extraiga las carpetas `include/` y `lib/` del archivo ZIP en él. Mantenga la estructura de directorios dentro de ambas carpetas intacta.
 
 ## 3. Crear el proyecto CMake y el ejemplo
 
-Guarda este archivo como `CMakeLists.txt` junto a `include/` y `lib/`. Si tu versión del SDK usa nombres de biblioteca compartida diferentes, actualiza las dos rutas en `target_link_libraries` para que coincidan con los archivos en `lib/`.
+Guarda este archivo como `CMakeLists.txt` junto a `include/` y `lib/`. Si tu versión del SDK usa nombres de bibliotecas compartidas diferentes, actualiza ambas rutas en `target_link_libraries` para que coincidan con los nombres de los archivos en `lib/`.
 
 ```cmake
 cmake_minimum_required(VERSION 3.18)
@@ -106,7 +106,7 @@ target_link_libraries(aspose-pdf-example PRIVATE
 )
 ```
 
-Crea un directorio `src/` y guarda este archivo como `src/main.cpp`.
+Crea un directorio llamado `src/` y guarda este archivo como `src/main.cpp`.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
