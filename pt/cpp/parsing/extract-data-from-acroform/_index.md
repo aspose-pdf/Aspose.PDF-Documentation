@@ -1,129 +1,185 @@
 ---
-title:  Extrair dados de AcroForm
-linktitle:  Extrair dados de AcroForm
+title: Extraia dados de AcroForm em C++
+linktitle: Extraia dados de AcroForm
 type: docs
 weight: 50
 url: /pt/cpp/extract-data-from-acroform/
-description: Aspose.PDF facilita a extração de dados de campos de formulário de arquivos PDF. Aprenda a extrair dados de AcroForms e salvá-los em formato XML ou FDF.
-lastmod: "2021-12-13"
+description: Leia os campos do formulário PDF e exporte os valores para XML, FDF, XFDF ou um arquivo no estilo JSON usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Leia e exporte os valores dos campos do formulário PDF em C++
+Abstract: Aprenda a ler os nomes e valores dos campos AcroForm com Aspose.PDF for C++. Os exemplos exportam dados do formulário para XML, FDF e XFDF, além de gravar os valores dos campos em um arquivo no estilo JSON.
 ---
 
-## Extrair campos de formulário de documento PDF
+Leia os campos do formulário PDF e exporte os valores para XML, FDF, XFDF ou um arquivo no estilo JSON usando Aspose.PDF for C++.
 
-Aspose.PDF para C++ permite não apenas criar campos de formulário e preencher campos de formulário, mas também facilita a extração de dados de campos de formulário ou informações de campos de formulário de arquivos PDF.
+## Ler nomes e valores dos campos
 
-No exemplo de código abaixo, demonstramos como iterar sobre cada página em PDF para extrair informações sobre todos os AcroForms em PDF, bem como os valores dos campos de formulário. Este exemplo de código assume que você não conhece os nomes dos campos do formulário antecipadamente.
+Imprimir o nome parcial e o valor de cada campo de formulário.
+
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenha os campos de formulário do documento.
+1. Iterar pelos campos e ler PartialName e Value.
+1. Imprima cada nome e valor.
 
 ```cpp
-void ExtractFormFields() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
 
-    // String para nome do arquivo
-    String infilename("StudentInfoFormElectronic.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
 
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Obter valores de todos os campos
-    for (auto formField : document->get_Form()->get_Fields()) {
-        std::cout << "Nome do Campo :" << formField->get_PartialName() << std::endl;
-        std::cout << "Valor : " << formField->get_Value() << std::endl;
+void ExtractFormFields(System::String inputFile)
+{
+    // Open document
+    auto document = MakeObject<Document>(inputFile);
+
+    // Get values from all fields
+    for (auto& formField : document->get_Form()->get_Fields()) {
+        System::Console::WriteLine(u"Field Name : {0}", formField->get_PartialName());
+        System::Console::WriteLine(u"Value : {0}", formField->get_Value());
     }
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## Extrair Dados para XML de um Arquivo PDF
+## Exportar dados do formulário para XML
 
-A classe [Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) permite exportar dados para um arquivo XML a partir do arquivo PDF usando o método ExportXml. Para exportar dados para XML, você precisa criar um objeto da classe Form e então chamar o método ExportXml usando o objeto FileStream. Em seguida, você deve fechar o objeto FileStream e desfazer o objeto Form.
+Gravar os dados do formulário em um fluxo de saída XML.
 
-O trecho de código a seguir mostra como exportar dados para um arquivo XML.
+1. Crie uma interface [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) a partir do arquivo de entrada.
+1. Abra um fluxo de saída gravável.
+1. Chame [ExportXml()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) com o fluxo.
+1. Feche o fluxo de saída.
 
 ```cpp
-void ExtractFormFieldsToXML() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // String para nome do arquivo
-    String infilename(_dataDir + u"StudentInfoFormElectronic.pdf");
-    String xmlFileName(_dataDir + u"StudentInfoFormElectronic.xml");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
-    auto fdfOutputStream = System::IO::File::OpenWrite(xmlFileName);
+void ExtractFormFieldsToXML(System::String inputFile, System::String outputFile)
+{
 
-    // Exportar dados
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
+
+    // Export data
     form->ExportXml(fdfOutputStream);
 
-    // Fechar fluxo de arquivo
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## Exportar Dados para FDF a partir de um Arquivo PDF
+## Exportar dados de formulário para FDF
 
-A classe [Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) permite que você exporte dados para um arquivo FDF a partir de um arquivo PDF usando o método ExportFdf. Para exportar dados para FDF, você precisa criar um objeto da classe Form e então chamar o método ExportFdf usando o objeto FileStream. Depois, você pode salvar o arquivo PDF usando o método Save da classe Form.
+Gravar os dados do formulário em um fluxo de saída FDF.
 
-O seguinte trecho de código mostra como exportar dados para um arquivo FDF.
+1. Crie uma fachada [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) a partir do arquivo de entrada.
+1. Abra um fluxo de saída gravável.
+1. Chame [ExportFdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) com o fluxo.
+1. Feche o fluxo de saída.
 
 ```cpp
-void ExtractFormExportFDF() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para o nome do caminho
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // String para o nome do arquivo
-    String infilename(_dataDir + u"StudentInfoFormElectronic.pdf");
-    String fdfFileName(_dataDir+ u"StudentInfoFormElectronic.fdf");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    //String fdfFileName = Paths.get(_dataDir, "student.xfdf").toString();
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
+void ExtractFormExportFDF(System::String inputFile, System::String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
 
-    auto fdfOutputStream = System::IO::File::OpenWrite(fdfFileName);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
 
-    // Exportar dados
+    // Export data
     form->ExportFdf(fdfOutputStream);
 
-    // Fechar fluxo de arquivo
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## Exportar Dados para XFDF de um Arquivo PDF
+## Exportar dados de formulário para XFDF
 
-Aspose PDF para C++ com a classe [Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) permite que você exporte dados para um arquivo XFDF a partir do arquivo PDF usando o método ExportXfdf. Para exportar dados para XFDF, você precisa criar um objeto da classe Form e então chamar o método ExportXfdf usando o objeto FileStream.
+Gravar os dados do formulário em um fluxo de saída XFDF.
 
-No final, você pode salvar o arquivo PDF usando o método Save da classe Form.
-
-O trecho de código a seguir mostra como exportar dados para um arquivo XFDF.
+1. Crie uma fachada [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) a partir do arquivo de entrada.
+1. Abra um fluxo de saída gravável.
+1. Chame [ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) com o fluxo.
+1. Feche o fluxo de saída.
 
 ```cpp
-void ExtractFormExportXFDF() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // String para nome do arquivo
-    String infilename("StudentInfoFormElectronic.pdf");
-    String fdfFileName("StudentInfoFormElectronic.xfdf");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    //String fdfFileName = Paths.get(_dataDir, "student.xfdf").toString();
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
+void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
 
-    auto fdfOutputStream = System::IO::File::OpenWrite(fdfFileName);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
 
-    // Exportar dados
+    // Export data
     form->ExportXfdf(fdfOutputStream);
 
-    // Fechar fluxo de arquivo
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
+}
+```
+
+## Exportar os valores dos campos para um arquivo no estilo JSON
+
+Construa um mapeamento de objetos com os nomes dos campos para seus valores e grave-o ao lado do PDF de entrada.
+
+A função auxiliar apenas escape (escapa) barras invertidas e aspas. Valores contendo caracteres de controle, como quebras de linha, exigem um escape adicional em JSON. O exemplo sobrescreve o caminho derivado do arquivo de saída JSON.
+
+1. Crie uma fachada [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) a partir do arquivo de entrada.
+1. Leia FieldNames e recuperar cada valor com [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Escapar barras invertidas e aspas usando o auxiliar fornecido.
+1. Construa o texto do objeto com StringBuilder.
+1. Salve o texto em inputFile + .json.
+
+```cpp
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+
+using namespace System;
+using namespace Aspose::Pdf::Facades;
+
+static String escapeJson(String value) {
+    if (value == nullptr) {
+        return String::Empty;
+    }
+    return value
+        .Replace(u"\\", u"\\\\")
+        .Replace(u"\"", u"\\\"");
+}
+
+void ExtractFormFieldsToJSON(System::String inputFile)
+{
+    auto form = MakeObject<Form>(inputFile);
+
+    auto json = MakeObject<System::Text::StringBuilder>();
+    json->Append(u"{\n");
+    auto fieldNames = form->get_FieldNames();
+    for (int i = 0; i < fieldNames->get_Length(); i++) {
+        String fieldName = fieldNames[i];
+        json->Append(u"    \"")
+            ->Append(escapeJson(fieldName))
+            ->Append(u"\": \"")
+            ->Append(escapeJson(form->GetField(fieldName)))
+            ->Append(u"\"");
+        if (i < fieldNames->get_Length() - 1) {
+            json->Append(u",");
+        }
+        json->Append(u"\n");
+    }
+    json->Append(u"}\n");
+    System::IO::File::WriteAllText(inputFile + u".json", json->ToString());
 }
 ```

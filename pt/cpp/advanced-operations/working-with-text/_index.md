@@ -1,26 +1,25 @@
 ---
-title: Working with Text in PDF using C++
-linktitle: Working with Text
+title: Trabalhar com Texto em PDF usando C++
+linktitle: Trabalhando com Texto
 type: docs
 weight: 30
 url: /pt/cpp/working-with-text/
-description: Esta seção explica várias técnicas de manipulação de texto. Aprenda a adicionar, substituir, girar, pesquisar texto usando Aspose.PDF e C++.
-lastmod: "2021-12-10"
+description: Adicionar, pesquisar, extrair, formatar, substituir e girar o texto em PDF com exemplos em C++, incluindo dicas de ferramentas e layouts FloatingBox.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "monthly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Adicionar, formatar, pesquisar e modificar texto em PDF em C++
+Abstract: Trabalhar com texto em PDF usando Aspose.PDF for C++. Siga os guias para inserir e estilizar texto, criar dicas de ferramentas e layouts flutuantes, pesquisar e extrair conteúdo, substituir texto e girar fragmentos ou parágrafos.
 ---
 
-Esta seção da documentação mostra como adicionar e formatar texto em PDFs, como girar ou substituir texto, como adicionar uma dica de ferramenta em PDF no seu arquivo usando Aspose.PDF para C++.
+Use Aspose.PDF for C++ para criar conteúdo de texto em novos documentos PDF e inspecionar ou modificar texto em arquivos existentes. Escolha um guia abaixo para a tarefa que você precisa realizar. Cada guia explica os exemplos fornecidos em C++ e apresenta links para os tipos de API utilizados.
 
-Aspose.PDF tem a melhor biblioteca C++ para manipular conteúdo de texto dentro de documentos PDF.
-
-Você pode fazer o seguinte:
-
-- [Adicionar Texto ao arquivo PDF](/pdf/pt/cpp/add-text-to-pdf-file/) - adicionar texto ao seu PDF, usar fontes de stream e arquivos, adicionar string HTML, adicionar um hyperlink, etc.
-- [Dica de ferramenta em PDF](/pdf/pt/cpp/pdf-tooltip/) - você pode adicionar uma dica de ferramenta ao texto pesquisado adicionando um botão invisível usando C++.
-- [Formatação de Texto dentro do PDF](/pdf/pt/cpp/text-formatting-inside-pdf/) - Muitos recursos que você pode adicionar ao seu documento ao formatar o texto dentro dele. Adicionar indentação de linha, adicionar borda de texto, adicionar texto sublinhado, adicionar quebra de linha com a biblioteca Aspose.PDF.
-- [Substituir Texto no PDF](/pdf/pt/cpp/replace-text-in-pdf/) - para substituir texto em todas as páginas de um documento PDF. Primeiro, você precisa usar TextFragmentAbsorber.
-- [Rotacionar Texto Dentro do PDF](/pdf/pt/cpp/rotate-text-inside-pdf/) - rotacionar texto dentro do PDF usando a propriedade de rotação da Classe TextFragment.
-- [Pesquisar e Obter Texto das Páginas do Documento PDF](/pdf/pt/cpp/search-and-get-text-from-pdf/) - você pode usar a classe TextFragmentAbsorber para pesquisar e obter um texto das páginas.
-- [Determinar Quebra de Linha](/pdf/pt/cpp/determine-line-break/) - este tópico explica como rastrear a quebra de linha de fragmentos de texto multi-linha.
+- [Adicionar Texto ao PDF em C++](/pdf/pt/cpp/add-text-to-pdf-file/) - Inserir fragmentos e parágrafos, aplicar estilos de fonte e gradientes, adicionar HTML ou LaTeX, e usar fontes personalizadas.
+- [Adicionar Dicas de Ferramentas ao Texto do PDF em C++](/pdf/pt/cpp/pdf-tooltip/) - Adicionar dicas de ferramentas sobre texto pesquisado e exibir um campo oculto ao passar o mouse.
+- [Usar FloatingBox para Layout do PDF em C++](/pdf/pt/cpp/floating-box/) - Criar contêineres com bordas, colunas, fundos e blocos de texto posicionados.
+- [Substituir Texto no PDF com C++](/pdf/pt/cpp/replace-text-in-pdf/) - Substituir texto e fontes, ajustar conteúdo substituído, e remover texto de documentos, páginas ou regiões.
+- [Rotacionar Texto do PDF em C++](/pdf/pt/cpp/rotate-text-inside-pdf/) - Rotacionar fragmentos individuais, linhas de parágrafos e parágrafos completos.
+- [Pesquisar e Extrair Texto do PDF em C++](/pdf/pt/cpp/search-and-get-text-from-pdf/) - Extrair strings de texto, inspecionar detalhes dos fragmentos, pesquisar com padrões e transformar correspondências em links.
+- [ Formatar Texto em PDF em C++ ](/pdf/pt/cpp/text-formatting-inside-pdf/) - Definir espaçamento, criar listas, adicionar notas de rodapé e notas finais, e controlar conteúdo embutido e tabs.

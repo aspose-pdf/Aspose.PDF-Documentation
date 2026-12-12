@@ -1,140 +1,53 @@
 ---
-title: Trabalhando com Artefatos em C++
+title: Trabalhe com artefatos PDF em C++
 linktitle: Trabalhando com Artefatos
 type: docs
-weight: 110
+weight: 170
 url: /pt/cpp/artifacts/
-description: Esta página descreve como trabalhar com a classe Artifact usando Aspose.PDF para C++. Trechos de código mostram como adicionar uma imagem de fundo às páginas do PDF e como obter cada marca d'água na primeira página de um arquivo PDF.
-lastmod: "2021-11-22"
+description: Adicione, inspecione e remova artefatos PDF em C++, incluindo planos de fundo, marcas d'água, cabeçalhos, rodapés e numeração de páginas (Bates).
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Gerenciar Artefatos de Página PDF em C++
+Abstract: Escolha guias de tarefas para adicionar e remover artefatos PDF, ler detalhes de marcas d'água e contar subtipos de artefatos de paginação. Os exemplos utilizam as APIs nativas de artefatos em C++.
 ---
 
-## Como obter Marca d'Água em PDF?
+Artefatos PDF representam elementos de página, como planos de fundo decorativos, cabeçalhos e rodapés contínuos e marcas d'água. Em um PDF taggeado, os artefatos distinguem esses elementos do conteúdo significativo do documento.
 
-**O que é um artefato em PDF?**
+## Escolha um guia
 
-De acordo com a referência PDF / UA ISO, o conteúdo que não é importante ou não aparece no fundo não carrega informações relevantes, deve ser marcado como um artefato para que tecnologias assistivas possam ignorá-lo.
-Se os artefatos não puderem ser identificados no programa para criar, isso deve ser feito manualmente usando Aspose.PDF para C++.
+### Adicionar artefatos
 
-A classe [Artifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact) contém as seguintes propriedades:
+- [Adicionar Fundos](/pdf/pt/cpp/add-backgrounds/)
+- [Adicionar Marcas d'água](/pdf/pt/cpp/add-watermarks/)
+- [Adicionar Numeração de Bates](/pdf/pt/cpp/add-bates-numbering/)
+- [Adicionar Cabeçalhos e Rodapés](/pdf/pt/cpp/artifacts-header-footer/)
 
-- **Artifact.Type** – obtém o tipo de artefato (suporta valores da enumeração Artifact.ArtifactType onde os valores incluem Background, Layout, Page, Pagination e Undefined).
-- **Artifact.Subtype** – obtém o subtipo do artefato (suporta os valores da enumeração Artifact.ArtifactSubtype, onde os valores incluem Background, Footer, Header, Undefined, Watermark).
+### Inspecionar artefatos
 
-{{% alert color="primary" %}}
+- [Contar Paginação de Artefatos por Subtipo](/pdf/pt/cpp/counting-artifacts/)
+- [Extrair Detalhes da Marca d'Água](/pdf/pt/cpp/extract-watermarks/)
 
-Por favor, note que marcas d'água criadas com Adobe Acrobat têm o tipo Pagination e subtipo Watermark.
+### Remover artefatos
 
-{{% /alert %}}
+- [Remover Fundos](/pdf/pt/cpp/remove-backgrounds/)
+- [Remover Marca d'Água](/pdf/pt/cpp/remove-watermarks/)
+- [Remover numeração de Bates](/pdf/pt/cpp/remove-bates-numbering/)
+- [Remover cabeçalhos e rodapés](/pdf/pt/cpp/remove-headers-footers/)
 
-- **Artifact.Contents** – Obtém uma coleção de operadores internos do artefato. Seu tipo suportado é System.Collections.ICollection.
-- **Artifact.Form** – Obtém o XForm de um artefato (se XForm for usado). Marcas d'água, artefatos de cabeçalho e rodapé contêm XForm que mostra todo o conteúdo do artefato.
-- **Artifact.Image** – Obtém a imagem de um artefato (se uma imagem estiver presente, caso contrário, nulo).
-- **Artifact.Text** – Obtém o texto de um artefato.
-- **Artifact.Rectangle** – Obtém a posição de um artefato na página.
-- **Artifact.Rotation** – Obtém a rotação de um artefato (em graus, valor positivo indica rotação no sentido anti-horário).
-- **Artifact.Opacity** – Obtém a opacidade de um artefato. Valores possíveis estão na faixa de 0...1, onde 1 é completamente opaco.
+## Trabalhar com a API de artefatos
 
-Para um exemplo de trabalho com artefatos em um arquivo PDF, vamos pegar uma marca d'água.
+Usar [Page::get_Artifacts()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_artifacts/) para acessar um [ArtifactCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifactcollection/). A classe base [Artifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/) fornece propriedades comuns para [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/), [WatermarkArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/watermarkartifact/), [HeaderArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerartifact/), [FooterArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/footerartifact/), e [BatesNArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/batesnartifact/).
 
-Uma marca d'água criada com suporte para o Adobe Acrobat é referida como um artefato (conforme descrito em 14.8.2.2 Present Content and PDF Specification Artifacts). Para trabalhar com artefatos, Aspose.PDF contém 2 classes:
-[Artifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact) e [ArtifactCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact_collection).
+| Tarefa | Propriedades e métodos da API |
+| --- | --- |
+| Classificar um artefato | Inspecionar `get_Type()` e `get_Subtype()`. |
+| Ler detalhes da marca d'água | Usar `get_Text()` e `get_Rectangle()`. |
+| Configurar texto | Usar `get_TextState()` ou `SetTextAndState()`. |
+| Configurar posicionamento | Definir alinhamento e margens do artefato. |
+| Configurar aparência | Definir rotação e opacidade; utilize `set_IsBackground(true)` para posicionamento atrás do conteúdo da página. |
+| Adicionar ou excluir um artefato | Chame `ArtifactCollection::Add()` ou `Delete()`. |
 
-Para obter todos os artefatos em uma página específica, a classe [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) possui a propriedade Artifacts. Este tópico mostra como trabalhar com o artefato de Marca d'água em arquivos PDF.
-
-O trecho de código a seguir mostra como obter cada marca d'água na primeira página de um arquivo PDF com C++:
-
-```cpp
-using namespace System;
-using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Facades;
-void Artifacts::SetWatermark() {
-    String _dataDir("C:\\Samples\\");
-
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-    auto artifact = MakeObject<WatermarkArtifact>();
-    String text(u"WATERMARK");    
-    artifact->set_Text(text);
-    artifact->get_TextState()->set_ForegroundColor(Color::get_Blue());
-    artifact->get_TextState()->set_FontSize(72);
-    artifact->set_ArtifactHorizontalAlignment(HorizontalAlignment::Center);
-    artifact->set_ArtifactVerticalAlignment(VerticalAlignment::Center);
-    artifact->set_Rotation(45);
-    artifact->set_Opacity(0.5);
-    artifact->set_IsBackground(true);
-    document->get_Pages()->idx_get(1)->get_Artifacts()->Add(artifact);
-    document->Save(_dataDir + u"watermark.pdf");
-}
-```
-Imagens de fundo podem ser usadas para adicionar marcas d'água ou designs exclusivos a documentos PDF. O Aspose.PDF para C++ usa a classe [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.background_artifact) para adicionar uma imagem de fundo ao objeto da página.
-
-O próximo trecho de código mostra como adicionar uma imagem de fundo às páginas do PDF com o objeto BackgroundArtifact:
-
-```cpp
-void Artifacts::SetBackground() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto pdfDocument = MakeObject<Document>();
-
-    // Adicionar um MakeObject<page ao objeto do documento
-    auto page = pdfDocument->get_Pages()->Add();
-
-    // Criar objeto Background Artifact
-    auto background = MakeObject<BackgroundArtifact>();
-
-    // Especificar a imagem para o objeto backgroundartifact
-    background->set_BackgroundImage(System::IO::File::OpenRead(_dataDir + u"background.png"));
-
-    // Adicionar BackgroundArtifact à coleção de artefatos da página
-    page->get_Artifacts()->Add(background);
-
-    // Salvar PDF modificado
-    pdfDocument->Save(_dataDir + u"ImageAsBackground_out.pdf");
-}
-```
-
-### Exemplos de Programação: Obtendo Marcas d'Água
-
-O trecho de código a seguir mostra como obter cada marca d'água na primeira página de um arquivo PDF.
-
-```cpp
-void Artifacts::GettingWatermarks() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"watermark_new.pdf");
-    // Iterar e obter subtipo, texto e localização do artefato
-    for (auto artifact : pdfDocument->get_Pages()->idx_get(1)->get_Artifacts())
-    {
-        Console::WriteLine(u"{0} {1} {2}", artifact->get_Subtype(), 
-            artifact->get_Text(), artifact->get_Rectangle());
-    }
-
-}
-```
-
-### Exemplos de Programação: Contando Artefatos de um Tipo Particular
-
-Para calcular o total de artefatos de um tipo específico (por exemplo, o número total de marcas d'água), use o seguinte código:
-
-```cpp
-void Artifacts::CountingArtifacts() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"watermark_new.pdf");
-    int count = 0;
-    for (auto artifact : pdfDocument->get_Pages()->idx_get(1)->get_Artifacts())
-    {
-        // Se o tipo do artefato é marca d'água, aumentar o contador
-        if (artifact->get_Subtype() == Artifact::ArtifactSubtype::Watermark) count++;
-    }
-    Console::WriteLine(u"A página contém {0} marcas d'água", count);
-}
-```
+A maioria dos exemplos processa a primeira página. A numeração de Bates utiliza a coleção de páginas do documento; ambos os exemplos de adição em C++ também anexam duas páginas em branco. Os guias de remoção indicam as classificações de artefatos que excluem.

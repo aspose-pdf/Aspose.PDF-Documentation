@@ -1,0 +1,49 @@
+---
+title: Adicionar Anotação de Vídeo em C++
+linktitle: Adicionar Anotação de Vídeo
+type: docs
+weight: 10
+url: /pt/cpp/add-movie-annotation/
+description: Adicionar Anotação de Vídeo em C++ com a fachada PdfContentEditor no Aspose.PDF.
+lastmod: "2026-12-08"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Adicionar Anotação de Vídeo com a Fachada PdfContentEditor
+Abstract: Criar uma anotação de vídeo na página 1 usando o arquivo de vídeo e o retângulo de exibição fornecido.
+---
+
+Use [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/) para esta tarefa. Os exemplos abaixo mantêm o código C++ e as etapas da Referência da API originais.
+
+## Adicionar anotação de filme
+
+Criar uma anotação de vídeo na página 1 usando o arquivo de vídeo e o retângulo de exibição fornecido.
+
+1. Crie [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/).
+1. Vincule a entrada PDF com [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
+1. Crie a anotação de filme com [PdfContentEditor::CreateMovie()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/createmovie/).
+1. Salve o PDF resultante com [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)::`Save()`.
+
+```cpp
+#include <Aspose.PDF.Cpp/Facades/PdfContentEditor.h>
+#include <drawing/rectangle.h>
+#include <system/string.h>
+
+namespace Facades::Examples::PDF_ContentEditor
+{
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
+using Rectangle = System::Drawing::Rectangle;
+
+void AddMovieAnnotation(String inputFile, String movieFile, String outputFile)
+{
+    auto editor = MakeObject<PdfContentEditor>();
+
+    editor->BindPdf(inputFile);
+    editor->CreateMovie(Rectangle(80, 500, 220, 120), movieFile, 1);
+    editor->Save(outputFile);
+}
+} // namespace Facades::Examples::PDF_ContentEditor
+```

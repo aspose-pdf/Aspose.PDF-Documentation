@@ -1,30 +1,23 @@
 ---
-title: Trabalhando com AcroForms em PDF usando Aspose.PDF para C++
+title: Trabalhar com PDF AcroForms em C++
 linktitle: AcroForms
 type: docs
 weight: 10
 url: /pt/cpp/acroforms/
-description: Com Aspose.PDF para C++, você pode criar um formulário do zero, preencher o campo de formulário em um documento PDF, extrair dados do formulário, adicionar ou remover campos no formulário existente.
-lastmod: "2021-12-01"
+description: Criar, preencher, ler, modificar e trocar dados de campos AcroForm usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Criar e Gerenciar Campos Interativos PDF com C++
+Abstract: Aprenda a construir e preencher AcroForms com Aspose.PDF for C++. Os guias também abordam a extração de valores, alteração de configurações de campos, importação e exportação de dados e adição de controles de envio.
 ---
 
-**AcroForms** são os formulários preenchíveis PDF-A originais baseados na arquitetura PDF. Formulários XFA são formulários baseados em XML incluídos em um arquivo PDF. AcroForms é um formulário mais antigo que remonta a 1998 e ainda hoje é referido como o formulário PDF clássico. Além de reformular o conteúdo, AcroForms pode fazer tudo o que os formulários XFA podem fazer, e outras coisas que XFA não pode fazer. AcroForms têm capacidades que não são encontradas em XFA e, inversamente, XFA tem algumas capacidades que não são encontradas em AcroForms. Por exemplo:
-
-- AcroForms suportam o conceito de "Templates", permitindo que páginas adicionais sejam adicionadas ao documento de formulário PDF para suportar o preenchimento do formulário com múltiplos registros de banco de dados.
-
-- XFA suporta o conceito de reflow de documento, permitindo que um campo redimensione, se necessário, para acomodar dados.
-
-Para um estudo mais detalhado das possibilidades de trabalho com formulários, estude os seguintes artigos na seção:
-
-- [Criar AcroForm](/pdf/pt/cpp/create-form/) - criar formulário do zero, adicionando RadioButtonField, TextBoxField, Campo de Legenda usando C++.
-
-- [Preencher AcroForm](/pdf/pt/cpp/fill-form/) - para preencher um campo de formulário, obtenha o campo da coleção de Formulários do objeto Documento.
-
-- [Extrair Dados AcroForm](/pdf/pt/cpp/extract-form/) - obter valores de todos e de campos individuais, etc.
-
-- [Modificar AcroForm](/pdf/pt/cpp/modifing-form/) - obter/definir FieldLimit, remover campos em um formulário existente, definir fonte de campo de formulário diferente das 14 Fontes PDF Core com C++.
-
-- [Postar Dados AcroForm](/pdf/pt/cpp/posting-acroform-data/) - importar e exportar dados de formulário para e de um arquivo XML.
+- [Criar AcroForm](/pdf/pt/cpp/create-form/) — Criar campos de texto, caixa de seleção, escolha, código de barras e assinatura não assinada em documentos PDF usando Aspose.PDF for C++.
+- [Preencha AcroForm](/pdf/pt/cpp/fill-form/) — Preenche os campos nomeados selecionados em um formulário existente do PDF usando Aspose.PDF for C++.
+- [Extraia AcroForm](/pdf/pt/cpp/extract-form/) — Lê os valores dos campos de formulário do PDF e exporta um objeto JSON com mapeamento nome-valor usando Aspose.PDF for C++.
+- [Importação e Exportação de Dados de Formulário](/pdf/pt/cpp/import-export-form-data/) — Exporta e importa dados de formulário do PDF nos formatos FDF, XFDF e XML usando Aspose.PDF for C++.
+- [Modifique AcroForm](/pdf/pt/cpp/modifying-form/) — Lê e define limites de campo de texto, altera a aparência do campo, exclui um campo nomeado e limpa o texto em objetos X de formulário selecionados usando Aspose.PDF for C++.
+- [Envio de Formulários](/pdf/pt/cpp/posting-form/) — Adiciona um botão de envio ou configura uma @@SubmitFormAction@@ explícita em um PDF usando Aspose.PDF for C++.
+- [Remoção de Objetos X de Formulário](/pdf/pt/cpp/remove-form/) — Remove todos os Objetos X de Formulário ou recursos de ferramenta de digitação selecionados da primeira página do PDF usando Aspose.PDF for C++.

@@ -1,30 +1,25 @@
 ---
-title: Trabalhando com Documentos PDF
-linktitle: Trabalhando com Documentos
+title: Trabalhar com documentos PDF em C++
+linktitle: Trabalhando com documentos
 type: docs
 weight: 10
 url: /pt/cpp/working-with-documents/
-lastmod: "2021-06-05"
-description: Este artigo descreve quais manipulações podem ser feitas com o documento usando a biblioteca Aspose.PDF para C++.
+description: Criar, formatar, validar, mesclar, otimizar, dividir e gerenciar camadas em documentos PDF usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Criar, Combinar, Otimizar e Organizar Documentos PDF em C++
+Abstract: Explorar fluxos de trabalho de nível de documento PDF com Aspose.PDF for C++. Os guias abrangem criação, preferências do visualizador, validação, mesclagem, otimização, divisão e gerenciamento de camadas.
 ---
 
-PDF é um Formato de Documento Portátil desenvolvido pela Adobe. Um arquivo PDF exibe o mesmo conteúdo e layout, não importa qual sistema operacional, dispositivo ou aplicativo de software seja usado para visualizá-lo. E esta é sua principal característica.
+Usar Aspose.PDF for C++ para criar, formatar, validar, mesclar, otimizar e dividir documentos PDF e gerenciar camadas de página. Os guias abaixo abrangem operações de nível de documento usando os exemplos fornecidos em C++.
 
-Os arquivos PDF podem conter uma quantidade ilimitada de informações, mas podem ser comprimidos para um tamanho de arquivo que é fácil de compartilhar, enquanto mantém controle completo sobre o nível de qualidade da imagem.
-
-Hoje em dia, o formato PDF é muito popular, podendo conter imagens, gráficos, anotações, mídia, tabelas, formulários, etc. Todo o conteúdo de tal documento PDF deve ser capaz de editar, criar, excluir.
-
-Mas **Aspose.PDF para C++** pode ajudá-lo a lidar com a maioria das tarefas que surgem ao trabalhar com um documento PDF.
-
-You are able to do the following:
-
-- [Create PDF Document](/pdf/pt/cpp/create-pdf-document/) - criar PDF, criar documento PDF pesquisável.
-- [Formatting PDF Document](/pdf/pt/cpp/formatting-pdf-document/) - obter e definir propriedades do documento, incorporar fontes e outras operações com arquivos PDF.
-- [Manipulate PDF Document](/pdf/pt/cpp/manipulate-pdf-document/) - validar um documento PDF para o padrão PDF A, trabalhar com TOC, definir data de expiração do PDF, etc.
-- [Optimize PDF Documents](/pdf/pt/cpp/optimize-pdf/) - otimizar conteúdo da página, otimizar tamanho do arquivo, remover objetos não utilizados, comprimir todas as imagens para otimização bem-sucedida do documento.
-- [Merge PDF](/pdf/pt/cpp/merge-pdf-documents/) - mesclar vários arquivos PDF em um único documento PDF usando C++.
-- [Split PDF](/pdf/pt/cpp/split-pdf-document/) - dividir páginas PDF em arquivos PDF individuais em suas aplicações C++.
-- [Working with Headings](/pdf/pt/cpp/working-with-headings/) - você pode criar numeração em título do seu documento PDF com C++.
+- [Criar documentos PDF ](/pdf/pt/cpp/create-pdf-document/) — Criar um PDF a partir de texto ou adicionar texto pesquisável a um PDF digitalizado por meio de um retorno de chamada OCR externo com Aspose.PDF for C++.
+- [Formatar documentos PDF ](/pdf/pt/cpp/formatting-pdf-document/) — Inspecionar e configurar as preferências do visualizador de PDF, inclusão de fontes, subconjuntos de fontes e zoom de abertura com Aspose.PDF for C++.
+- [Manipular documentos PDF ](/pdf/pt/cpp/manipulate-pdf-document/) — Validar documentos PDF/A, criar e formatar uma tabela de conteúdos, adicionar um alerta de expiração e nivelar um PDF com Aspose.PDF for C++.
+- [Mesclar documentos PDF ](/pdf/pt/cpp/merge-pdf-documents/) — Combinar arquivos PDF em sequência, mesclar intervalos selecionados, inserir ou alternar páginas e adicionar separadores de seção e marcadores com Aspose.PDF for C++.
+- [Otimizar documentos PDF ](/pdf/pt/cpp/optimize-pdf/) — Otimizar recursos PDF, comprimir imagens, remover dados não utilizados, nivelar conteúdo interativo e converter páginas em tons de cinza com Aspose.PDF for C++.
+- [ Divisão de documentos PDF ](/pdf/pt/cpp/split-pdf-document/) — Divida documentos PDF em páginas individuais, partes equilibradas, intervalos de páginas, grupos personalizados ou páginas ímpares e pares com Aspose.PDF for C++.
+- [ Trabalhar com camadas PDF ](/pdf/pt/cpp/working-with-layers/) — Inspecione o exemplo fornecido de criação de camadas e trave, exporte, aplane ou funda camadas na primeira página PDF com Aspose.PDF for C++.
