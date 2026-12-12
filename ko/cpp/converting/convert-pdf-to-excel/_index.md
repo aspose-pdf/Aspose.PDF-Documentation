@@ -1,225 +1,224 @@
 ---
-title: C++에서 PDF를 Excel로 변환
-linktitle: PDF를 Excel로 변환
+title: "PDF를 C++에서 스프레드시트로 변환"
+linktitle: "PDF를 스프레드시트로 변환"
 type: docs
 weight: 20
 url: /ko/cpp/convert-pdf-to-excel/
-lastmod: "2021-11-19"
-description: Aspose.PDF for C++를 사용하면 C++를 통해 PDF를 Excel 형식으로 변환할 수 있습니다. 이 과정에서 PDF 파일의 개별 페이지가 Excel 워크시트로 변환됩니다.
+description: "PDF를 XLSX, XLSM, CSV, ODS 또는 SpreadsheetML로 내보내고 워크시트 및 열 옵션을 설정합니다."
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++를 사용하여 PDF를 스프레드시트로 내보내기"
+Abstract: "ExcelSaveOptions를 사용하여 스프레드시트 출력 형식을 선택합니다. XLSX变体(request a blank first column or fewer worksheets)는 첫 번째 열을 공란으로 설정하거나 워크시트 수를 줄이도록 요청하며, 기타 예제는 XLSM, CSV, ODS 및 SpreadsheetML 2003를 내보냅니다."
 ---
 
-## 개요
+PDF를 XLSX, XLSM, CSV, ODS 또는 SpreadsheetML로 내보내고 워크시트 및 열 옵션을 설정합니다.
 
-이 문서는 **C++를 사용하여 PDF를 Excel 형식으로 변환하는 방법**에 대해 설명합니다. 다음 주제를 다룹니다.
+이러한 함수를 실행하기 전에 Aspose.PDF for C++ SDK를 구성합니다. 기존 입력 파일과 쓰기 가능한 대상 경로를 전달하며, 먼저 필요한 모든 출력 디렉터리를 생성합니다. 각 함수는 독립적인 예제이며, 해당 옵션은 다른 예제로 이전되지 않습니다.
 
-_형식_: **XLS**
-- [C++ PDF를 XLS로](#cpp-pdf-to-xls)
-- [C++ PDF를 XLS로 변환](#cpp-pdf-to-xls)
-- [C++ PDF 파일을 XLS로 변환하는 방법](#cpp-pdf-to-xls)
+## PDF를 XLSX로 변환하기
 
-_형식_: **XLSX**
-- [C++ PDF를 XLSX로](#cpp-pdf-to-xlsx)
-- [C++ PDF를 XLSX로 변환](#cpp-pdf-to-xlsx)
-- [C++ PDF 파일을 XLSX로 변환하는 방법](#cpp-pdf-to-xlsx)
+ExcelSaveOptions::ExcelFormat::XLSX를 선택하세요.
 
-_형식_: **Microsoft Excel XLS 형식**
-- [C++ PDF를 Excel로](#cpp-pdf-to-excel-xls)
-- [C++ PDF를 Excel로 변환](#cpp-pdf-to-excel-xls)
-- [C++ PDF 파일을 Excel로 변환하는 방법](#cpp-pdf-to-excel-xls)
-
-_형식_: **Microsoft Excel XLSX 형식**
-- [C++ PDF를 Excel로](#cpp-pdf-to-excel-xlsx)
-- [C++ PDF를 Excel로 변환](#cpp-pdf-to-excel-xlsx)
-- [C++ PDF 파일을 Excel로 변환하는 방법](#cpp-pdf-to-excel-xlsx)
-
-Other topics covered by this article
-- [See Also](#see-also)
-
-## C++ PDF를 Excel로 변환
-
-**Aspose.PDF for C++**는 PDF 파일을 Excel 형식으로 변환하는 기능을 지원합니다.
-
-Aspose.PDF for C++는 PDF 조작 구성 요소로, PDF 파일을 Excel 워크북(XLS 파일)으로 렌더링하는 기능을 도입했습니다. 이 변환 과정에서 PDF 파일의 개별 페이지는 Excel 워크시트로 변환됩니다.
-
-PDF 파일을 <abbr title="Microsoft Excel Spreadsheet">XLS</abbr> 형식으로 변환하기 위해, Aspose.PDF에는 ExcelSaveOptions라는 클래스가 있습니다. ExcelSaveOptions 클래스의 객체는 Document.Save(..) 생성자에 두 번째 인수로 전달됩니다.
-
-다음 코드 스니펫은 Aspose.PDF for C++를 사용하여 PDF 파일을 XLS 형식으로 변환하는 과정을 보여줍니다.
-
-<a name="cpp-pdf-to-xls" id="cpp-pdf-to-xls"><strong>단계: C++에서 PDF를 XLS로 변환</strong></a> | <a name="cpp-pdf-to-excel-xls" id="cpp-pdf-to-excel-xls"><strong>단계: C++에서 PDF를 Excel XLS 형식으로 변환</strong></a>
-
-1. 소스 PDF 문서로 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 객체의 인스턴스를 만듭니다.
-2. **Document->Save()** 메서드를 호출하여 _XLS_ 형식으로 저장합니다.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 열기.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) 생성하기.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)에서 `Format`를 `ExcelSaveOptions::ExcelFormat::XLSX`로 설정하기.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하며, 출력 경로 및 옵션을 전달하세요.
 
 ```cpp
-void ConvertPDFtoExcel()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 파일 이름에 대한 문자열
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    try {
-    // 출력물을 XLS 형식으로 저장
-    document->Save(_dataDir + outfilename, SaveFormat::Excel);
-    }
-    catch (Exception ex) {
-    std::cerr << ex->get_Message();
-    }
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsx(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-## 제어 열로 PDF를 XLS로 변환
+## 빈 첫 번째 열 삽입하기
 
-PDF를 XLS 형식으로 변환할 때 출력 파일의 첫 번째 열로 빈 열이 추가됩니다. ExcelSaveOptions 클래스의 InsertBlankColumnAtFirst 옵션은 이 열을 제어하는 데 사용됩니다. 기본값은 true입니다.
+XLSX 출력에 대해 InsertBlankColumnAtFirst를 true로 설정하세요.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)(으)로 열기.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) 생성하기.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) 내에서 `Format`를 `ExcelSaveOptions::ExcelFormat::XLSX`(으)로 설정하기.
+1. `InsertBlankColumnAtFirst`를 `true`로 설정합니다([ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) 내).
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장합니다. 출력 경로와 옵션을 전달하세요.
+
 
 ```cpp
-void ConvertPDFtoExcel_Advanced_InsertBlankColumnAtFirst()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 파일 이름에 대한 문자열
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Excel 저장 옵션 객체 인스턴스화
-    auto excelSave = MakeObject<ExcelSaveOptions>();
-
-    // ExcelSaveOptions 클래스의 InsertBlankColumnAtFirst 옵션은 이 열을 제어하는 데 사용됩니다. 기본값은 true입니다.
-    excelSave->set_InsertBlankColumnAtFirst(false);
-
-    // 출력물을 XLS 형식으로 저장
-    document->Save(outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsxWithBlankColumn(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+	options->set_InsertBlankColumnAtFirst(true);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-## PDF를 단일 Excel 워크시트로 변환
+## 워크시트 수 최소화
 
-페이지가 많은 PDF 파일을 XLS로 내보낼 때 각 페이지가 Excel 파일의 다른 시트로 내보내집니다. 이것은 기본적으로 MinimizeTheNumberOfWorksheets 속성이 false로 설정되어 있기 때문입니다. 모든 페이지가 출력 Excel 파일의 하나의 시트로 내보내지도록 하려면 MinimizeTheNumberOfWorksheets 속성을 true로 설정하십시오.
+XLSX 출력 시 MinimizeTheNumberOfWorksheets를 true로 설정합니다. 예제는 워크시트 내용을 수동으로 병합하지 않고 더 적은 워크시트를 요청합니다.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)를 생성하세요.
+1. `Format`를 `ExcelSaveOptions::ExcelFormat::XLSX`로 설정합니다([ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) 내).
+1. `MinimizeTheNumberOfWorksheets`를 [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)의 `true`로 설정하세요.
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 결과를 저장하며, 출력 경로와 옵션을 전달하세요.
 
 ```cpp
-void ConvertPDFtoExcel_Advanced_MinimizeTheNumberOfWorksheets()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 파일 이름에 대한 문자열
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Excel 저장 옵션 객체 인스턴스화
-    auto excelSave = MakeObject<ExcelSaveOptions>();
-
-    excelSave->set_MinimizeTheNumberOfWorksheets(true);
-
-    // XLS 형식으로 출력 저장
-    document->Save(outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsxSingleWorksheet(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+	options->set_MinimizeTheNumberOfWorksheets(true);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-## XLSX 형식으로 변환
+## , PDF를 XLSM으로 변환합니다
 
-기본적으로 Aspose.PDF는 데이터를 저장하기 위해 XML Spreadsheet 2003을 사용합니다. PDF 파일을 XLSX 형식으로 변환하기 위해, Aspose.PDF는 'Format'이라는 [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.excel_save_options) 클래스를 가지고 있습니다. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.excel_save_options) 클래스의 객체는 [Save](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) 메서드의 두 번째 인수로 전달됩니다.
+, ExcelFormat::XLSM을 선택합니다. 이 예제는 VBA 매크로를 추가하지 않습니다.
 
-다음 코드 스니펫은 PDF 파일을 XLSX 형식으로 변환하는 과정을 보여줍니다.
-
-<a name="cpp-pdf-to-xlsx" id="cpp-pdf-to-xlsx"><strong>단계: C++에서 PDF를 XLSX로 변환</strong></a> | <a name="cpp-pdf-to-excel-xlsx" id="cpp-pdf-to-excel-xlsx"><strong>단계: C++에서 PDF를 Excel XLSX 형식으로 변환</strong></a>
-
-1. 소스 PDF 문서로 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 객체의 인스턴스를 생성합니다.
-2. 인스턴스를 만듭니다 [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.excel_save_options).
-3. 형식을 _ExcelSaveOptions::ExcelFormat::XLSX_로 설정합니다.
-4. **Document->Save()** 메서드를 호출하고 _ExcelSaveOptions_의 인스턴스를 전달하여 _XLSX_ 형식으로 저장합니다.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)를 생성하세요.
+1. `Format`를 [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)의 `ExcelSaveOptions::ExcelFormat::XLSM`로 설정하세요.
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 결과를 저장하며, 출력 경로와 옵션을 전달하세요.
 
 ```cpp
-void ConvertPDFtoExcel_Advanced_SaveXLSX()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 파일 이름에 대한 문자열
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // ExcelSave Option 객체 인스턴스화
-    auto excelSave = MakeObject<ExcelSaveOptions>();
-
-    excelSave->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
-
-    // XLS 형식으로 출력 저장
-    document->Save(outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsm(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSM);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-{{% alert color="success" %}}
+## PDF를 CSV로 변환하기
 
-**PDF를 Excel로 온라인 변환 시도**
-Aspose.PDF for C++는 ["PDF to XLSX"](https://products.aspose.app/pdf/conversion/pdf-to-xlsx)라는 무료 온라인 애플리케이션을 제공합니다. 여기서 기능과 작동 품질을 조사해 볼 수 있습니다.
+타뷸러 출력을 저장하려면 ExcelFormat::CSV를 선택하세요.
 
-[![Aspose.PDF Convertion PDF to Excel with Free App](pdf_to_xlsx.png)](https://products.aspose.app/pdf/conversion/pdf-to-xlsx)
-{{% /alert %}}
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)를 생성하세요.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)에서 `Format`를 `ExcelSaveOptions::ExcelFormat::CSV`로 설정하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하며, 출력 경로 및 옵션을 전달하세요.
 
-## See Also
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
 
-이 문서에서는 다음 주제도 다룹니다. 코드는 위와 동일합니다.
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-_Format_: **Microsoft Excel XLS 형식**
-- [C++ PDF to Excel XLS Code](#cpp-pdf-to-excel-xls)
-- [C++ PDF to Excel XLS Programmatically](#cpp-pdf-to-excel-xls)
-- [C++ PDF to Excel XLS Library](#cpp-pdf-to-excel-xls)
-- [C++ Save PDF as Excel XLS](#cpp-pdf-to-excel-xls)
-- [C++ Generate Excel XLS from PDF](#cpp-pdf-to-excel-xls)
-- [C++ Create Excel XLS from PDF](#cpp-pdf-to-excel-xls)
-- [C++ PDF to Excel XLS Converter](#cpp-pdf-to-excel-xls)
+	void ConvertPdfToCsv(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<ExcelSaveOptions>();
+		options->set_Format(ExcelSaveOptions::ExcelFormat::CSV);
+		document->Save(outputFile, options);
+	}
+}
+```
 
-_Format_: **Microsoft Excel XLSX 형식**
-- [C++ PDF to Excel XLSX Code](#cpp-pdf-to-excel-xlsx)
+## PDF를 ODS로 변환
 
-- [C++ PDF to Excel XLSX Programmatically](#cpp-pdf-to-excel-xlsx)
-- [C++ PDF를 Excel XLSX 라이브러리로](#cpp-pdf-to-excel-xlsx)
-- [C++ PDF를 Excel XLSX로 저장](#cpp-pdf-to-excel-xlsx)
-- [C++ PDF에서 Excel XLSX 생성](#cpp-pdf-to-excel-xlsx)
-- [C++ PDF에서 Excel XLSX 생성](#cpp-pdf-to-excel-xlsx)
-- [C++ PDF를 Excel XLSX 변환기](#cpp-pdf-to-excel-xlsx)
+OpenDocument 스프레드시트 출력을 위해 ExcelFormat::ODS를 선택합니다.
 
-_형식_: **XLS**
-- [C++ PDF를 XLS 코드로](#cpp-pdf-to-xls)
-- [C++ PDF를 XLS로 프로그래밍](#cpp-pdf-to-xls)
-- [C++ PDF를 XLS 라이브러리로](#cpp-pdf-to-xls)
-- [C++ PDF를 XLS로 저장](#cpp-pdf-to-xls)
-- [C++ PDF에서 XLS 생성](#cpp-pdf-to-xls)
-- [C++ PDF에서 XLS 생성](#cpp-pdf-to-xls)
-- [C++ PDF를 XLS 변환기](#cpp-pdf-to-xls)
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)를 생성하세요.
+1. `Format`를 [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) 내의 `ExcelSaveOptions::ExcelFormat::ODS`로 설정하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하되, 출력 경로 및 옵션을 전달하세요.
 
-_형식_: **XLSX**
-- [C++ PDF를 XLSX 코드로](#cpp-pdf-to-xlsx)
-- [C++ PDF를 XLSX로 프로그래밍](#cpp-pdf-to-xlsx)
-- [C++ PDF를 XLSX 라이브러리로](#cpp-pdf-to-xlsx)
-- [C++ PDF를 XLSX로 저장](#cpp-pdf-to-xlsx)
-- [C++ PDF에서 XLSX 생성](#cpp-pdf-to-xlsx)
-- [C++ PDF에서 XLSX 생성](#cpp-pdf-to-xlsx)
-- [C++ PDF를 XLSX 변환기](#cpp-pdf-to-xlsx)
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToOds(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<ExcelSaveOptions>();
+		options->set_Format(ExcelSaveOptions::ExcelFormat::ODS);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## PDF를 SpreadsheetML로 변환합니다
+
+XML 스프레드시트 형식으로 ExcelFormat::XMLSpreadSheet2003을 선택합니다.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)를 생성하세요.
+1. `Format`를 [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) 내의 `ExcelSaveOptions::ExcelFormat::XMLSpreadSheet2003`로 설정하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하되, 출력 경로 및 옵션을 전달하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToSpreadsheetMl(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<ExcelSaveOptions>();
+		options->set_Format(ExcelSaveOptions::ExcelFormat::XMLSpreadSheet2003);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## 관련 변환 가이드
+
+- [PDF 변환](/pdf/ko/cpp/converting/)

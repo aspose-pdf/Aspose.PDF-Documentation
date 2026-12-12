@@ -1,150 +1,202 @@
 ---
-title: PDF에서 테이블 데이터 추출
-linktitle: 테이블 데이터 추출
+title: "PDF에서 C++로 테이블 데이터 추출"
+linktitle: "테이블에서 데이터 추출"
 type: docs
 weight: 40
 url: /ko/cpp/extract-data-from-table-in-pdf/
-description: Aspose.PDF for C++를 사용하여 PDF에서 테이블 형식을 추출하는 방법을 배우십시오.
-lastmod: "2021-06-05"
+description: "감지된 PDF 테이블을 읽어 마크된 영역으로 필터링하거나 Aspose.PDF for C++를 사용하여 문서를 Excel로 변환합니다."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++로 PDF 테이블 읽기 및 Excel로 내보내기"
+Abstract: "Aspose.PDF for C++에서 TableAbsorber가 감지한 테이블, 행 및 셀을 순회하는 방법을 학습합니다. 예제는 또한 정사각형 주석 영역으로 테이블을 필터링하고 PDF 문서를 Excel로 내보냅니다."
 ---
 
-## PDF에서 프로그래밍 방식으로 테이블 추출
+감지된 PDF 테이블을 읽어 마크된 영역으로 필터링하거나 Aspose.PDF for C++를 사용하여 문서를 Excel로 변환합니다.
 
-PDF는 문서를 교환하는 가장 일반적인 형식이기 때문에 여러 데이터 세트가 분석이 필요한 문서를 고려해 보겠습니다. 이 기사에서는 PDF에서 테이블을 추출하는 방법을 설명합니다.
+## 감지된 테이블 읽기
 
-**Aspose.PDF for C++**는 개발자에게 PDF 문서의 테이블에서 데이터를 추출하는 데 필요한 도구를 제공합니다.
+각 페이지에서 검색된 테이블에서 텍스트를 인쇄합니다.
 
-이 예제는 PDF 파일의 테이블에서 표 형식 데이터를 검색하기 위해 [TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.table_absorber) 클래스를 사용하는 방법을 보여줍니다.
-
-다음 예제는 모든 페이지에서 테이블 추출을 보여줍니다:
+1. 입력 파일 PDF을(를) [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 페이지를 반복합니다.
+1. [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/)을(를) 생성하고 각 페이지를 방문하세요.
+1. 검색된 테이블, 행, 셀, 프래그먼트 및 세그먼트를 탐색합니다.
+1. 셀 및 프래그먼트 텍스트를 구분자로 결합하고 각 행을 인쇄합니다.
 
 ```cpp
-void ExtractTable() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름을 위한 문자열
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
 
-    // 파일 이름을 위한 문자열
-    String infilename("sample-table.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    auto absorber = MakeObject<TableAbsorber>();
-
-    // 페이지 스캔
-    for (auto page : document->get_Pages()) {
+void ExtractTablesFromPdf(System::String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    for (auto& page : document->get_Pages()) {
+        auto absorber = MakeObject<TableAbsorber>();
         absorber->Visit(page);
-        for (auto table : absorber->get_TableList()) {
-        std::cout << "Table" << std::endl;
-        // 행 목록 반복
-        for (auto row : table->get_RowList()) {
-            // 셀 목록 반복
-            for (auto cell : row->get_CellList()) {
-                String sb;
-                for (auto fragment : cell->get_TextFragments()) {
-                sb += fragment->get_Text();
+
+        for (auto& table : absorber->get_TableList()) {
+            System::Console::WriteLine(u"Table");
+            for (auto& row : table->get_RowList()) {
+                auto rowText = MakeObject<System::Text::StringBuilder>();
+                for (auto& cell : row->get_CellList()) {
+                    if (rowText->get_Length() > 0) {
+                        rowText->Append(u"|");
+                    }
+                    auto cellText = MakeObject<System::Text::StringBuilder>();
+                    for (auto& fragment : cell->get_TextFragments()) {
+                        auto fragmentText = MakeObject<System::Text::StringBuilder>();
+                        for (auto& segment : fragment->get_Segments()) {
+                            fragmentText->Append(segment->get_Text());
+                        }
+                        if (cellText->get_Length() > 0) {
+                            cellText->Append(u"|");
+                        }
+                        cellText->Append(fragmentText);
+                    }
+                    rowText->Append(cellText);
                 }
-                std::cout << sb << "|";
+                System::Console::WriteLine(rowText);
             }
-            std::cout << std::endl;
-        }
         }
     }
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## PDF 페이지의 특정 영역에서 테이블 추출
+## 사각 주석 내부의 테이블을 읽습니다
 
-각 흡수된 테이블은 페이지에서 테이블의 위치를 설명하는 [Rectangle](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.rectangle/) 속성을 가지고 있습니다.
+1페이지의 첫 번째 사각 주석을 영역 필터로 사용합니다.
 
-따라서 특정 지역에 위치한 테이블을 추출하려면 특정 좌표를 사용해야 합니다.
+경계 검사는 엄격한 부등호를 사용하며, 주석 경계에 닿은 테이블은 제외됩니다.
 
-다음 예제는 사각형 주석으로 표시된 테이블을 추출하는 방법을 보여줍니다:
+1. 입력 파일 PDF을(를) [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)(으)로 여세요.
+1. 1쪽에서 처음 등장하는 사각형 주석을 찾습니다.
+1. 사각형 주석이 발견되지 않으면 반환합니다.
+1. [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/)를 사용하여 페이지를 방문하세요.
+1. 감지된 각 테이블 사각형을 주석 사각형과 비교하세요.
+1. 주석 내에 정확히 포함된 테이블에 대해서만 행을 인쇄합니다.
 
 ```cpp
-void ExtractMarkedTable()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름을 위한 문자열
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
+#include <system/text/string_builder.h>
 
-    // 파일 이름을 위한 문자열
-    String infilename("sample-table.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
 
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    auto absorber = MakeObject<TableAbsorber>();
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
 
+void ExtractTableFromSpecificArea(System::String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
     auto page = document->get_Pages()->idx_get(1);
-    auto sqa = MakeObject<Aspose::Pdf::Annotations::SquareAnnotation>(page, Rectangle::get_Trivial());
-    auto annotationSelector = MakeObject<Aspose::Pdf::Annotations::AnnotationSelector>(sqa);
 
+    SharedPtr<Annotation> squareAnnotation = nullptr;
+    for (auto& annotation : page->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Square) {
+            squareAnnotation = annotation;
+            break;
+        }
+    }
 
-    auto list = annotationSelector->get_Selected();
-    if (list->get_Count() == 0) {
-        std::cerr << "표시된 테이블을 찾을 수 없습니다.." << std::endl;
+    if (squareAnnotation == nullptr) {
+        System::Console::WriteLine(u"No square annotation found.");
         return;
     }
 
-    auto squareAnnotation = System::DynamicCast<Aspose::Pdf::Annotations::SquareAnnotation>(list->idx_get(1));
-
+    auto absorber = MakeObject<TableAbsorber>();
     absorber->Visit(page);
 
-    for (auto table : absorber->get_TableList())
-    {
-        auto isInRegion =
-        (squareAnnotation->get_Rect()->get_LLX() < table->get_Rectangle()->get_LLX()) &&
-        (squareAnnotation->get_Rect()->get_LLY() < table->get_Rectangle()->get_LLY()) &&
-        (squareAnnotation->get_Rect()->get_URX() > table->get_Rectangle()->get_URX()) &&
-        (squareAnnotation->get_Rect()->get_URY() > table->get_Rectangle()->get_URY());
+    for (auto& table : absorber->get_TableList()) {
+        auto tableRect = table->get_Rectangle();
+        auto annotationRect = squareAnnotation->get_Rect();
 
-        if (isInRegion)
-        {
-        for (auto row : table->get_RowList()) {
-            // 셀의 목록을 반복
-            for (auto cell : row->get_CellList()) {
-                String sb;
-                for (auto fragment : cell->get_TextFragments()) {
-                sb += fragment->get_Text();
+        bool isInRegion = annotationRect->get_LLX() < tableRect->get_LLX()
+            && annotationRect->get_LLY() < tableRect->get_LLY()
+            && annotationRect->get_URX() > tableRect->get_URX()
+            && annotationRect->get_URY() > tableRect->get_URY();
+
+        if (isInRegion) {
+            for (auto& row : table->get_RowList()) {
+                auto rowText = MakeObject<System::Text::StringBuilder>();
+                for (auto& cell : row->get_CellList()) {
+                    if (rowText->get_Length() > 0) {
+                        rowText->Append(u"|");
+                    }
+                    auto cellText = MakeObject<System::Text::StringBuilder>();
+                    for (auto& fragment : cell->get_TextFragments()) {
+                        auto fragmentText = MakeObject<System::Text::StringBuilder>();
+                        for (auto& segment : fragment->get_Segments()) {
+                            fragmentText->Append(segment->get_Text());
+                        }
+                        if (cellText->get_Length() > 0) {
+                            cellText->Append(u"|");
+                        }
+                        cellText->Append(fragmentText);
+                    }
+                    rowText->Append(cellText);
                 }
-                std::cout << sb << "|";
+                System::Console::WriteLine(rowText);
             }
-            std::cout << std::endl;
-        }
         }
     }
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## PDF에서 테이블 데이터 추출하여 CSV 파일에 저장하기
+## PDF를 Excel로 내보내기
 
-다음 예제는 테이블을 추출하여 CSV 파일로 저장하는 방법을 보여줍니다. PDF를 Excel 스프레드시트로 변환하는 방법은 [PDF를 Excel로 변환](/pdf/ko/cpp/convert-pdf-to-excel/) 기사를 참조하십시오.
+Excel 변환 옵션을 사용하여 문서 내용을 XLSX로 저장합니다.
+
+이 기능은 문서를 Excel로 변환하며, 선택된 TableAbsorber 결과를 내보내지는 않습니다.
+
+1. 입력 파일 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/)를 생성하고 포맷을 XLSX로 설정하세요.
+1. 출력 경로 및 저장 옵션을 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)에 전달하세요.
 
 ```cpp
-void ExtractTableSaveCSV()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
 
-    // 파일 이름에 대한 문자열
-    String infilename("sample-table.pdf");
-    String outfilename("PDFToXLS_out.csv");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
 
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace Aspose::Pdf;
+using namespace System;
 
-    // Excel 저장 옵션 객체 인스턴스화
+void ExportTablesToExcel(System::String inputFile, System::String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
     auto excelSave = MakeObject<ExcelSaveOptions>();
-    excelSave->set_Format(ExcelSaveOptions::ExcelFormat::CSV);
-
-    // XLS 형식으로 출력 저장
-    document->Save(_dataDir + outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+    excelSave->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+    document->Save(outputFile, excelSave);
 }
 ```

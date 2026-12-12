@@ -1,20 +1,21 @@
 ---
-title: PDF 문서 보안 및 서명
-linktitle: PDF의 보안 및 서명
+title: "C++에서 PDF 파일 보안 및 서명"
+linktitle: "보안 및 서명"
 type: docs
-weight: 150
+weight: 210
 url: /ko/cpp/securing-and-signing/
-description: 이 섹션에서는 C++를 사용하여 PDF 문서에 서명하고 보안을 설정하는 기능에 대해 설명합니다.
-lastmod: "2021-12-15"
+description: "Aspose.PDF for C++를 사용하여 PDF 암호화 및 복호화, 문서 권한 관리, 파일 서명, 서명 확인, 서명 리소스 추출 수행"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 파일 보호 및 디지털 서명 작업"
+Abstract: "PDF 암호 보호 적용 방법 및 Aspose.PDF for C++를 사용한 디지털 서명 작업 학습. 가이드는 서명, 확인, 인증서 검사, 서명 리소스 추출, 제공된 로컬 인증서 예제의 제한 사항을 다룹니다."
 ---
 
-오늘날 점점 더 많은 공식 문서들이 PDF 형식으로 저장되고 있습니다. 그리고 이러한 전자 문서에 서명할 필요가 있습니다. 물론, PDF를 인쇄하고, 서명하고, 스캔하여 다시 컴퓨터로 보내는 방법도 있습니다. 그러나 디지털 서명을 사용하여 전자 PDF 문서에 서명하는 더 새로운 방법이 있습니다. 이러한 기회는 **Aspose.PDF for C++** 라이브러리를 통해 제공되며, 같은 기회를 제공합니다.
-
-이 기사에서는 PDF 파일에 디지털 서명을 추가하고 스마트 카드에서 서명하는 방법, PDF에서 이미지와 서명 정보를 추출하는 방법을 배웁니다. 또한 이 주제에서는 PDF 문서를 암호화하고 복호화하는 방법도 보여줍니다.
-
-- [PDF 파일에 디지털 서명하기](/pdf/ko/cpp/digitally-sign-pdf-file/)
-- [권한 설정, PDF 파일 암호화 및 해독](/pdf/ko/cpp/set-privileges-encrypt-and-decrypt-pdf-file/)
-- [이미지 및 서명 정보 추출](/pdf/ko/cpp/extract-image-and-signature-information/)
+- [PDF 암호화 및 복호화](/pdf/ko/cpp/set-privileges-encrypt-and-decrypt-pdf-file/) — PDF 권한 설정, 문서 암호화/복호화, 암호 변경, Aspose.PDF for C++를 사용하여 제공된 암호 후보 테스트
+- [디지털 서명 PDF](/pdf/ko/cpp/digitally-sign-pdf-file/) — PKCS#7 또는 분리형 서명을 사용하여 PDF 파일에 서명하고, Aspose.PDF for C++를 사용하여 타임스탬프 서버를 구성합니다.
+- [디지털 서명 검증](/pdf/ko/cpp/verify-digital-signatures/) — PDF 서명을 검증하고, 인증서 유효성 검사 결과를 확인하며, Aspose.PDF for C++를 사용하여 알려진 서명 침해 징후를 검사합니다.
+- [서명 정보 추출](/pdf/ko/cpp/extract-image-and-signature-information/) — 서명 알고리즘 세부 정보를 읽고, 인증서 또는 서명 외관 이미지를 추출하며, Aspose.PDF for C++를 사용하여 인증서 추출을 확인합니다.
+- [로컬 인증서 및 스마트 카드](/pdf/ko/cpp/sign-pdf-document-from-smart-card/) — 제공된 로컬 인증서 헬퍼를 검토하고, Aspose.PDF for C++ 내의 서명 필드 및 스마트 카드 예제의 서명되지 않은 폴백 동작을 검토합니다.

@@ -1,133 +1,135 @@
 ---
-title: PDF에 이미지 스탬프 프로그래밍 방식으로 추가하기
-linktitle: PDF 파일의 이미지 스탬프
+title: "C++에서 PDF에 이미지 스탬프 추가"
+linktitle: "이미지 스탬프"
 type: docs
-weight: 10
+weight: 100
 url: /ko/cpp/image-stamps-in-pdf-page/
-description: Aspose.PDF for C++ 라이브러리의 ImageStamp 클래스를 사용하여 PDF 문서에 이미지 스탬프를 추가합니다.
-lastmod: "2021-12-08"
+description: "위치, 크기, 회전, 불투명도 또는 품질 설정을 사용하여 이미지 스탬프를 추가하고, Aspose.PDF for C++를 사용하여 플로팅 박스 배경 이미지를 추가합니다."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 이미지 스탬프의 위치 및 스타일 설정"
+Abstract: "Aspose.PDF for C++를 사용하여 이미지 스탬프의 위치, 치수, 회전, 불투명도 및 품질을 구성하는 방법을Learn 합니다. 예제에서는 플로팅 박스를 통해 배경 이미지를 추가하기도 합니다."
 ---
 
-## PDF 파일에 이미지 스탬프 추가하기
+위치, 크기, 회전, 불투명도 또는 품질 설정을 사용하여 이미지 스탬프를 추가하고, Aspose.PDF for C++를 사용하여 플로팅 박스 배경 이미지를 추가합니다.
 
-ImageStamp 클래스를 사용하여 PDF 파일에 이미지 스탬프를 추가할 수 있습니다. ImageStamp 클래스는 높이, 너비, 불투명도 등 이미지 기반 스탬프를 생성하는 데 필요한 속성을 제공합니다.
+## 위치 지정된 이미지 스탬프 추가
 
-이미지 스탬프를 추가하려면:
-
-1. 필요한 속성을 사용하여 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 객체와 ImageStamp 객체를 만듭니다.
-1. [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) 클래스의 [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) 메서드를 호출하여 PDF에 스탬프를 추가합니다.
-
-다음 코드 스니펫은 PDF 파일에 이미지 스탬프를 추가하는 방법을 보여줍니다.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. imageFile에서 [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/)를 생성하세요.
+1. 배경 모드, 위치, 치수, 회전 및 불투명도를 설정하세요.
+1. 1페이지에서 [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/)를 호출하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStamp(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Background(true);
+    imageStamp->set_XIndent(100);
+    imageStamp->set_YIndent(100);
+    imageStamp->set_Height(300);
+    imageStamp->set_Width(300);
+    imageStamp->set_Rotate(Rotation::on270);
+    imageStamp->set_Opacity(0.5);
+
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## 이미지 스탬프 품질을 설정합니다
+
+저품질 설정은 이미지 외관에 영향을 줄 수 있습니다. 저장된 출력 내용을 검토하십시오.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 이미지 파일에서 [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/)를 생성하세요.
+1. 품질을 10으로 설정하세요.
+1. 1페이지에서 [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/)를 호출하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)(으)로 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStampWithQualityControl(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Quality(10);
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## 플로팅-박스 배경 이미지 추가
+
+여기서는 AddStamp()를 호출하는 대신 문단 기반의 플로팅 박스를 추가합니다.
+
+1. 입력 PDF을(를) [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)(으)로 여세요.
+1. 1페이지를 선택하고 200×100 크기의 [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/)를 생성하세요.
+1. 위치, 정렬, 텍스트 및 테두리를 구성하세요.
+1. [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/)를 생성하고 이를 BackgroundImage로 지정하세요.
+1. 배경 색상을 설정하고, 페이지 문단에 이 박스를 추가하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)(으)로 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddImageStampToPDFFile()
-{    
-    String _dataDir("C:\\Samples\\");
+void AddImageAsBackgroundInFloatingBox(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // String for input file name
-    String inputFileName("AddImageStamp.pdf");
+    auto page = document->get_Pages()->idx_get(1);
+    auto box = MakeObject<FloatingBox>(200.0f, 100.0f);
+    box->set_Left(40);
+    box->set_Top(80);
+    box->set_HorizontalAlignment(HorizontalAlignment::Center);
+    box->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Text in Floating Box"));
+    box->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    String outputFileName("AddImageStamp_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Create image stamp
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-    imageStamp->set_Background(true);
-    imageStamp->set_XIndent(100);
-    imageStamp->set_YIndent(100);
-    imageStamp->set_Height(48);
-    imageStamp->set_Width(225);
-    imageStamp->set_Rotate(Rotation::on270);
-    imageStamp->set_Opacity(0.5);
-   
-    // Add stamp to particular page    
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
-
-    // Save output document
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## 스탬프 추가 시 이미지 품질 제어
-
-이미지를 스탬프 객체로 추가할 때 이미지의 품질을 제어할 수 있습니다. [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) 클래스의 Quality 속성은 이 목적을 위해 사용됩니다. 이는 퍼센트로 이미지의 품질을 나타냅니다 (유효한 값은 0..100입니다).
-
-```cpp
-void ControlImageQualityWhenAddingStamp() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // 입력 파일 이름에 대한 문자열
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("ControlImageQuality_out.pdf");
-
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // 이미지 스탬프 생성
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    imageStamp->set_Quality(10);
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);    
-    document->Save(_dataDir + u"ControlImageQuality_out.pdf");
-}
-```
-
-## 플로팅 박스 내 배경으로 이미지 스탬프
-
-Aspose.PDF API는 플로팅 박스 내 배경으로 이미지 스탬프를 추가할 수 있게 합니다. FloatingBox 클래스의 BackgroundImage 속성은 다음 코드 샘플과 같이 플로팅 박스의 배경 이미지 스탬프를 설정하는 데 사용될 수 있습니다.
-
-```cpp
-void ImageStampAsBackgroundInFloatingBox() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // 입력 파일 이름에 대한 문자열
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("AddImageStampAsBackgroundInFloatingBox_out.pdf");
-
-    // Document 객체 인스턴스화
-    auto document = MakeObject<Document>();
-
-    // PDF 문서에 페이지 추가
-    auto page = document->get_Pages()->Add();
-
-    // FloatingBox 객체 생성
-    auto aBox = MakeObject<FloatingBox>(200, 100);
-
-    // FloatingBox의 왼쪽 위치 설정
-    aBox->set_Left(40);
-    // FloatingBox의 상단 위치 설정
-    aBox->set_Top(80);
-    // FloatingBox의 수평 정렬 설정
-    aBox->set_HorizontalAlignment(HorizontalAlignment::Center);
-    
-    // FloatingBox의 단락 컬렉션에 텍스트 조각 추가    
-    aBox->get_Paragraphs()->Add(MakeObject<TextFragment>(u"main text"));
-
-    // FloatingBox의 테두리 설정
-    aBox->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-
-    // 배경 이미지 추가
     auto image = MakeObject<Image>();
-    image->set_File(_dataDir + u"aspose-logo.png");
-    aBox->set_BackgroundImage(image);
+    image->set_File(imageFile);
+    box->set_BackgroundImage(image);
+    box->set_BackgroundColor(Color::get_Yellow());
+    page->get_Paragraphs()->Add(box);
 
-    // FloatingBox의 배경색 설정
-    aBox->set_BackgroundColor(Color::get_Yellow());
-
-    // 페이지 객체의 단락 컬렉션에 FloatingBox 추가
-    page->get_Paragraphs()->Add(aBox);
-    // PDF 문서 저장
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```

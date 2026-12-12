@@ -1,21 +1,22 @@
 ---
-title: PDF에서 텍스트 추출
-linktitle: PDF에서 텍스트 추출
+title: "C++에서 PDF에서 텍스트 추출"
+linktitle: "PDF에서 텍스트 추출"
 type: docs
 weight: 10
 url: /ko/cpp/extract-text-from-pdf/
-description: Aspose.PDF는 다양한 종류의 정보를 추출할 수 있습니다. 이 섹션에는 C++에서 Aspose.PDF를 사용하여 PDF 문서에서 텍스트를 추출하는 방법에 대한 기사가 포함되어 있습니다.
-lastmod: "2021-06-05"
+description: "Aspose.PDF for C++를 사용하여 PDF 문서의 페이지, 영역, 문단, 다단 레이아웃 및 주석에서 텍스트를 추출합니다."
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 페이지, 영역 및 주석에서 PDF 텍스트 읽기"
+Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서의 텍스트 추출 예제를 탐색합니다. 전체 문서, 개별 페이지, 문단, 직사각형 영역, 다단 레이아웃 및 주석 텍스트를 위한 워크플로우를 선택하세요."
 ---
 
-PDF 파일은 플랫폼 간 및 동일한 소프트웨어를 사용하지 않는 사람들 간에 형식화된 파일을 교환하는 데 유용하지만, 때로는 PDF 파일에서 텍스트를 추출하여 텍스트 문서, 프레젠테이션 등에서 추가로 사용할 필요가 있습니다.
+Aspose.PDF for C++를 사용하여 PDF 문서에서 텍스트를 추출합니다. 전체 문서 추출, 페이지 영역, 다단 레이아웃, 주석 및 특수 텍스트 검사를 선택하세요.
 
-단순한 텍스트 추출이 한 페이지인지, 전체 문서인지, 특정 단락을 추출해야 하는지에 따라 Aspose.PDf for C++ 라이브러리를 사용하여 가장 적합한 옵션을 선택하십시오.
-
-## 이 섹션의 기사
-
-- [PDF에서 텍스트 추출](/pdf/ko/cpp/extract-text-from-all-pdf/)
-- [PDF에서 단락 추출](/pdf/ko/cpp/extract-paragraph-from-pdf/)
+- [기본 텍스트 추출](/pdf/ko/cpp/basic-text-extraction/) — Aspose.PDF for C++를 사용하여 모든 페이지, 첫 페이지 또는 감지된 단락에서 텍스트 추출하기.
+- [영역 기반 추출](/pdf/ko/cpp/region-based-extraction/) — Aspose.PDF for C++를 사용하여 페이지 사각형 내에서 텍스트를 추출하고 제공된 단락 기하 구조 예제를 검토하기.
+- [다중 컬럼 PDF에서 텍스트 추출하기](/pdf/ko/cpp/text-extraction-from-multi-column-pdf/) — Aspose.PDF for C++를 사용하여 다중 컬럼 PDF 레이아웃에서 텍스트에 대한 글꼴 크기 축소 및 추출 배율 설정을 탐색하기.
+- [주석 및 특수 텍스트](/pdf/ko/cpp/annotation-and-special-text/) — Aspose.PDF for C++를 사용하여 PDF에서 강조된 텍스트, 스탬프 외형 텍스트, 그리고 상천자 또는 하천자 플래그 읽기.

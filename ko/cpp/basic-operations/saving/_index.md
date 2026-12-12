@@ -1,88 +1,111 @@
 ---
-title: C++를 사용하여 PDF 문서 저장
-linktitle: 저장
+title: "프로그래밍 방식으로 PDF 문서 저장"
+linktitle: "PDF 저장"
 type: docs
 weight: 30
 url: /ko/cpp/save-pdf-document/
-description: Aspose.PDF for C++ 라이브러리를 사용하여 PDF 파일을 저장하는 방법을 배우세요.
-lastmod: "2021-11-01"
+description: "C++에서 PDF 문서를 파일 또는 스트림에 저장하고 Aspose.PDF를 사용하여 PDF/A-3u(으)로 변환"
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF를 파일 또는 스트림에 저장하고 PDF/A(으)로 변환"
+Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서 변경 사항을 파일 또는 스트림에 저장하는 방법을 학습합니다. 별도의 예제는 PDF/A-3u(으)로 문서를 변환하여 저장합니다."
 ---
 
-## 파일 시스템에 PDF 문서 저장
+[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 사용하여 PDF에 대한 변경 사항을 영구 저장합니다.
 
-[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스의 Save 메서드를 사용하여 생성되거나 조작된 PDF 문서를 파일 시스템에 저장할 수 있습니다.
+## PDF를 파일에 저장
+
+1. 입력 파일 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 형태로 여세요.
+1. [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/)를 사용해 빈 페이지를 추가하세요.
+1. 수정된 문서를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)를 사용해 출력 경로에 저장하세요.
 
 ```cpp
-void SaveDocument()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+
+
+//Save PDF document
+void SaveDocument(String path_infile, String path_outfile)
 {
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\");
-
-    String originalFileName("SimpleResume.pdf");
-    String modifiedFileName("SimpleResumeModified.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + originalFileName);
-    // 일부 조작 수행, 예: 새로운 빈 페이지 추가
+    // String for path name
+    auto document = MakeObject<Document>(path_infile);
+    // make some manipation, i.g add new empty page
     document->get_Pages()->Add();
-    document->Save(_dataDir + modifiedFileName);
+    document->Save(path_outfile);
 }
 ```
 
-## 스트림에 PDF 문서 저장
+## 스트림에 PDF를 저장합니다
 
-Save 메서드의 오버로드를 사용하여 생성되거나 조작된 PDF 문서를 스트림에 저장할 수도 있습니다.
+1. 입력 파일 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 형태로 여세요.
+1. [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/)를 사용해 빈 페이지를 추가하세요.
+1. [System::IO::File::OpenWrite()](https://reference.aspose.com/pdf/cpp/system.io/file/)를 사용해 쓰기 가능한 파일 스트림을 여세요.
+1. 스트림을 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)에 전달하세요.
 
 ```cpp
-void SaveDocumentStream()
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+
+//Save PDF document to stream
+
+void SaveDocumentStream(String path_infile, String path_outfile)
 {
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>(path_infile);
 
-    String originalFileName("SimpleResume.pdf");
-    String modifiedFileName("SimpleResumeModified.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + originalFileName);
-
-    // 일부 조작 수행, 예: 새로운 빈 페이지 추가
+    // make some manipation, i.g add new empty page
     document->get_Pages()->Add();
 
-    auto fileStream = System::IO::File::OpenWrite(_dataDir + modifiedFileName);
+    auto fileStream = System::IO::File::OpenWrite(path_outfile);
     document->Save(fileStream);
 }
 ```
 
-## PDF/A 또는 PDF/X 형식으로 저장
+## 변환 및 PDF/A-3u(으)로 저장
 
-PDF/A는 전자 문서의 보관 및 장기 보존을 위해 사용되는 휴대용 문서 형식(PDF)의 ISO 표준화 버전입니다. PDF/A는 폰트 연결(폰트 임베딩과 반대) 및 암호화와 같은 장기 보관에 적합하지 않은 기능을 금지한다는 점에서 PDF와 다릅니다. PDF/A 뷰어에 대한 ISO 요구 사항에는 색상 관리 지침, 임베디드 폰트 지원 및 임베디드 주석을 읽기 위한 사용자 인터페이스가 포함됩니다.
-
-PDF/X는 PDF ISO 표준의 하위 집합입니다. PDF/X의 목적은 그래픽 교환을 용이하게 하는 것이며, 따라서 표준 PDF 파일에는 적용되지 않는 일련의 인쇄 관련 요구 사항이 있습니다.
-
-두 경우 모두, [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.pdf_format_conversion_options)를 사용하여 문서를 준비하는 동안 저장 방법을 사용하여 문서를 저장합니다.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)(으)로 여세요.
+1. [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformatconversionoptions/)를 [PdfFormat::PDF_A_3U](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformat/)(으)로 생성하세요.
+1. 문서를 [Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/)를 사용하여 변환하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)를 사용하여 저장하세요.
 
 ```cpp
-void SaveDocumentAsPDFx()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/PdfFormatConversionOptions.h>
+
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+
+// Save PDF/A or PDF/X format
+
+void SaveDocumentAsPDFx(String path_infile, String path_outfile)
 {
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\");
-
-    // 파일 이름에 대한 문자열
-    String infilename("SimpleResume.pdf");
-    String outfilename("SimpleResume_A3U.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    auto options = new PdfFormatConversionOptions(Aspose::Pdf::PdfFormat::PDF_A_3U);
-    try
-    {
-        document->Convert(options);
-    }
-    catch (const std::exception& e)
-    {
-        std::cerr << e.what();
-    }
-
-    document->Save(_dataDir + outfilename);
+    auto document = MakeObject<Document>(path_infile);
+    auto options = MakeObject<PdfFormatConversionOptions>(Aspose::Pdf::PdfFormat::PDF_A_3U);
+    document->Convert(options);
+    document->Save(path_outfile);
 }
 ```

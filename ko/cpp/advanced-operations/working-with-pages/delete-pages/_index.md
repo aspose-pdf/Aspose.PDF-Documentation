@@ -1,36 +1,69 @@
 ---
-title: PDF 페이지 프로그래밍 방식으로 삭제
-linktitle: PDF 페이지 삭제
+title: "C++에서 PDF 문서에서 페이지 삭제"
+linktitle: "페이지 삭제"
 type: docs
-weight: 30
+weight: 50
 url: /ko/cpp/delete-pages/
-description: C++ 라이브러리를 사용하여 PDF 파일에서 페이지를 삭제할 수 있습니다.
-lastmod: "2021-12-09"
+description: "Aspose.PDF for C++를 사용하여 PDF 문서에서 단일 페이지 또는 선택한 페이지 집합을 제거합니다."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF에서 단일 페이지 또는 다중 페이지 제거"
+Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서에서 단일 페이지 또는 선택한 페이지 집합을 삭제하는 방법을 알아보세요. 지정된 페이지를 제거한 후 수정된 문서를 저장합니다."
 ---
 
-Aspose.PDF for C++를 사용하여 PDF 파일에서 페이지를 삭제할 수 있습니다. [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) 컬렉션에서 특정 페이지를 삭제합니다.
+Aspose.PDF for C++를 사용하여 PDF 문서에서 단일 페이지 또는 선택한 페이지 집합을 제거합니다.
 
-## PDF 파일에서 페이지 삭제
+## 단일 페이지 삭제
 
-1. [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a02bb7a96e66ef6e10bcf4930b299b3b7) 메서드를 호출하고 페이지의 인덱스를 지정합니다.
-1. Save 메서드를 호출하여 업데이트된 PDF 파일을 저장합니다.
-다음 코드 스니펫은 C++를 사용하여 PDF 파일에서 특정 페이지를 삭제하는 방법을 보여줍니다.
+입력 PDF는 2페이지를 포함해야 합니다.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 2페이지에 대해 [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)에서 [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/)를 호출하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
 
 ```cpp
-void DeletePDFPages() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("DeleteParticularPage.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 특정 페이지 삭제
+void DeletePage(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
     document->get_Pages()->Delete(2);
+    document->Save(outputFile);
+}
+```
 
-    // 업데이트된 PDF 저장
-    document->Save(_dataDir + inputFileName);
+## 여러 페이지 삭제
+
+입력 PDF는 최소 네 페이지를 포함해야 합니다.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 2, 3, 4페이지 번호를 포함하는 배열을 생성하세요.
+1. [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)에서 [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/)(으)로 배열을 전달하세요.
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)(으)로 결과를 저장하세요.
+
+```cpp
+#include <system/array.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void DeleteBunchPages(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Delete(MakeArray<int32_t>({2, 3, 4}));
+    document->Save(outputFile);
 }
 ```

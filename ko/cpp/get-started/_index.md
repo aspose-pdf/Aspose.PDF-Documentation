@@ -1,49 +1,33 @@
 ---
-title: C++ 시작하기
-linktitle: 시작하기
+title: "C++에서 PDF 생성 시작하기"
+linktitle: "시작하기"
 type: docs
 weight: 30
 url: /ko/cpp/get-started/
-description: 이 섹션에서는 작업의 기본 원칙과 DOM API 사용에 대해 설명합니다. 또한 C++를 사용하여 PDF 문서를 생성하는 간단하고 복잡한 예제를 보여줍니다.
-is_node: true
-lastmod: "2021-11-01"
+description: "PDF 문서를 C++에서 예제를 통해 생성하기 시작하세요. 여기에는 스타일이 적용된 텍스트, 이미지 배치, 단락 및 표를 위한 Aspose.PDF 사용 예제가 포함되어 있습니다."
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 최초의 PDF 문서 만들기"
+Abstract: "Aspose.PDF for C++에서 기본 문서 생성 워크플로우를 배워보세요. 스타일이 적용된 \"Hello, world!\" 텍스트 조각으로 시작하여, 이미지, 설명 텍스트 및 서식이 적용된 표를 포함하는 문서를 구성해보세요."
 ---
 
-이 시작하기 섹션에서는 Aspose.PDF for C++ 라이브러리의 가장 기본적인 기능과 요구사항을 조사합니다.
+[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 생성하고 페이지 및 콘텐츠를 추가한 뒤 결과를 저장하여 PDF 문서를 만드는 방법에 대해 알아보세요. 본 섹션의 예제는 텍스트를 추가하는 두 가지 방법을 소개합니다: TextBuilder를 사용하여 조각을 배치하는 방법과 페이지 Paragraphs 컬렉션에 콘텐츠를 추가하는 방법입니다.
 
-Aspose.PDF에 대해 더 알아보려면 적절한 섹션을 선택하세요:
+## 시작하기 전에
 
-[왜 Aspose.PDF인가](/pdf/ko/cpp/why-aspose-pdf/) – Microsoft Office Automation이나 Open XML SDK와 같은 다른 제품 대신 Aspose 제품을 사용하는 것이 더 나을 수 있는 이유를 설명합니다.
+Aspose.PDF for C++ SDK 헤더 및 라이브러리를 사용하여 C++ 프로젝트를 구성합니다. 예제는 SDK에 포함된 System 형식을 사용합니다.
 
-[설치](/pdf/ko/cpp/installation/) – Aspose.PDF를 설치하는 방법에 대한 정보를 제공합니다.
+쓰기 가능한 출력 경로 PDF를 선택합니다. ‘Hello World’ 예제는 Times New Roman 글꼴을 사용하며, 복합 예제는 Arial, Times New Roman, Helvetica 글꼴을 사용합니다. 이러한 글꼴을 실행 환경에서 사용할 수 있도록 준비해야 합니다. 복합 예제의 경우, 읽을 수 있는 이미지 파일도 제공해야 합니다.
 
-[시스템 요구사항](/pdf/ko/cpp/system-requirements/) – 시스템 및 개발 환경 요구사항에 대한 정보를 제공합니다.
+## 다음 튜토리얼부터 시작하세요
 
-[헬로 월드](/pdf/ko/cpp/hello-world-example/) – C++ 및 Aspose.PDF를 사용하여 간단한 PDF 문서를 만드는 방법에 대한 정보를 제공합니다.
+- [Hello World 예제](/pdf/ko/cpp/hello-world-example/) - 위치와 서식이 지정된 텍스트가 포함된 PDF를 생성합니다.
+- [복합 PDF 생성](/pdf/ko/cpp/complex-pdf-example/) - 이미지, 제목, 문단 및 서식이 적용된 표를 조합합니다.
 
-[How to Run the Examples](/pdf/ko/cpp/how-to-run-other-examples/) – 예제를 다운로드하고 실행하는 방법과 필요한 소프트웨어 요구 사항을 설명합니다
+## PDF 처리 계속하기
 
-[Complex PDF](/pdf/ko/cpp/complex-pdf-example/) – C++ 라이브러리를 사용하여 더 복잡한 문서를 만드는 방법을 설명합니다
-
-[Supported Document Formats](/pdf/ko/cpp/supported-file-formats/) – 지원되는 형식에 대한 정보를 제공합니다
-
-[Supported Features](/pdf/ko/cpp/key-features/) – 다양한 형식으로 문서를 로드하거나 저장할 때 지원되는 기능에 대한 정보를 제공합니다
-
-[Licensing and Subscription](/pdf/ko/cpp/licensing/) – 라이센스를 적용하고 여러 Aspose 제품을 사용하는 방법에 대한 정보를 제공합니다
-
-[Technical Support](/pdf/ko/cpp/technical-support/) – 이 페이지는 작업을 빠르고 품질 있게 해결하기 위한 권장 사항을 제공합니다
-
-[Work with PDF Documents in Qt](/pdf/ko/cpp/work-with-pdf-documents-in-qt/) – 교차 플랫폼 애플리케이션 개발 프레임워크 Qt에 대한 정보를 제공합니다
-
-[Basics of Aspose.PDF DOM API](/pdf/ko/cpp/basics-of-dom-api/) – 이 섹션에서는 DOM 작업의 기능과 객체 지향 모델로 구조화된 문서의 표현 형태를 보여줍니다
-
-### 자세히 알아보기
-
-- [DOM API의 기초](/pdf/ko/cpp/basics-of-dom-api/)
-- ["Hello, World" C++ 예제](/pdf/ko/cpp/hello-world-example/)
-- [복잡한 PDF](/pdf/ko/cpp/complex-pdf-example/)
-- [다른 예제 실행 방법](/pdf/ko/cpp/how-to-run-other-examples/)
-```
+- [문서 작업](/pdf/ko/cpp/working-with-documents/) - PDF 생성, 서식 지정, 유효성 검사, 병합, 최적화 및 분할
+- [문서 및 이미지를 PDF(으)로 변환](/pdf/ko/cpp/converting/) - 다른 파일 형식을 불러오고 PDF 출력을 저장합니다.

@@ -1,118 +1,99 @@
 ---
-title: Add Pages in PDF with C++
-linktitle: Add Pages
+title: "PDF 페이지를 C++로 추가"
+linktitle: "페이지 추가"
 type: docs
 weight: 10
 url: /ko/cpp/add-pages/
-description: 이 문서는 원하는 위치의 PDF 파일에 페이지를 삽입(추가)하는 방법을 가르칩니다. C++를 사용하여 PDF 파일에서 페이지를 이동, 제거(삭제)하는 방법을 알아보세요.
-lastmod: "2021-12-08"
+description: "Aspose.PDF for C++를 사용하여 빈 페이지 추가, 특정 위치에 페이지 삽입, 또는 다른 PDF에서 페이지 복사"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++로 PDF에 페이지 추가, 삽입 및 복사"
+Abstract: "Aspose.PDF for C++를 사용하여 빈 PDF 페이지를 끝에 추가하거나 지정된 위치에 삽입하는 방법을 배웁니다. 별도의 예제는 다른 PDF 문서에서 페이지를 복사합니다."
 ---
 
-이 섹션은 **Aspose.PDF for C++** 라이브러리를 사용하여 PDF에 페이지를 추가하는 방법을 보여줍니다.
+Aspose.PDF for C++를 사용하여 빈 페이지 추가, 특정 위치에 페이지 삽입, 또는 다른 PDF에서 페이지 복사
 
-Aspose.PDF for C++ API는 C++를 사용하여 PDF 문서의 페이지를 작업하는 데 완전한 유연성을 제공합니다.
+## 끝에 빈 페이지 추가
 
-PDF 문서의 모든 페이지를 [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection)에서 유지하며, 이를 사용하여 PDF 페이지를 작업할 수 있습니다.
-Aspose.PDF for C++는 파일의 원하는 위치에 PDF 문서에 페이지를 삽입할 수 있을 뿐만 아니라 PDF 파일의 끝에 페이지를 추가할 수 있습니다.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 문서 [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)에 대해 [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/)를 호출하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
 
-## PDF 파일에 페이지 추가 또는 삽입
-
-Aspose.PDF for C++는 파일의 원하는 위치에 PDF 문서에 페이지를 삽입할 수 있을 뿐만 아니라 PDF 파일의 끝에 페이지를 추가할 수 있습니다.
-
-### 원하는 위치에 PDF 파일에 빈 페이지 삽입하기
-
-다음 코드 샘플은 PDF 문서에 페이지를 추가하는 방법을 설명합니다.
-
-1. 입력 PDF 파일로 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스 객체를 생성합니다.
-1. 지정된 인덱스로 [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) 컬렉션의 [Insert](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#a1fb1fe44df4d325df5ad41b691501bb2) 메서드를 호출합니다.
-1. 출력 PDF를 저장합니다.
-
-다음 코드 스니펫은 PDF 파일에 페이지를 삽입하는 방법을 보여줍니다.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddEmptyPageToEnd(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Add();
+    document->Save(outputFile);
+}
+```
+
+## 빈 페이지를 삽입합니다
+
+최소 한 페이지 이상을 갖는 입력 PDF를 사용합니다.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)의 2번째 위치에서 [Insert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/insert/)를 호출하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void InsertEmptyPage(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Insert(2);
+    document->Save(outputFile);
+}
+```
+
+## 다른 문서에서 페이지 복사하기
+
+출력 결과는 복사된 페이지 앞에 새로운 텍스트 페이지가 포함됩니다.
+
+1. 출력 결과 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 생성하고 입력 파일 PDF를 여세요.
+1. [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)를 사용하여 첫 페이지를 추가하세요.
+1. [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)를 호출하여 입력된 PDF의 1페이지를 추가하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
+void AddPageFromAnotherDocument(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto anotherDocument = MakeObject<Document>(inputFile);
 
-void InsertEmptyPageAtDesiredLocation() {
-    // 문서 열기
-    String _dataDir("C:\\Samples\\");
-
-    // 입력 파일 이름을 위한 문자열
-    String inputFileName("InsertEmptyPage.pdf");
-
-    String outputFileName("InsertEmptyPage_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // PDF에 빈 페이지 삽입
-    document->get_Pages()->Insert(2);
-
-    // 출력 파일 저장
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-다음 코드 예제에서는 지정된 페이지의 매개변수를 복사하여 원하는 위치에 빈 페이지를 삽입할 수 있습니다.
-
-```cpp
-void InsertEmptyPageAtDesiredLocation2() {
-    // 문서 열기
-    String _dataDir("C:\\Samples\\");
-
-    // 입력 파일 이름에 대한 문자열
-    String inputFileName("InsertEmptyPage.pdf");
-
-    String outputFileName("InsertEmptyPage_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-    auto page = document->get_Pages()->idx_get(1);
-    // PDF에 빈 페이지 삽입
-    auto pageNew = document->get_Pages()->Insert(2);
-
-    // 페이지 1에서 페이지 매개변수 복사
-    pageNew->set_ArtBox(page->get_ArtBox());
-    pageNew->set_BleedBox(page->get_BleedBox());
-    pageNew->set_CropBox(page->get_CropBox());
-    pageNew->set_MediaBox(page->get_MediaBox());
-    pageNew->set_TrimBox(page->get_TrimBox());
-
-    // 출력 파일 저장
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-### PDF 파일의 끝에 빈 페이지 추가
-
-때로는 문서가 빈 페이지로 끝나도록 보장하고 싶습니다. 이 주제는 PDF 문서의 끝에 빈 페이지를 삽입하는 방법을 설명합니다.
-
-PDF 파일의 끝에 빈 페이지를 삽입하려면:
-
-1. 입력 PDF 파일로 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스 객체를 생성합니다.
-1. [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) 컬렉션의 [Add](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) 메서드를 매개변수 없이 호출합니다.
-1. Save 메서드를 사용하여 출력 PDF를 저장합니다.
-
-다음 코드 스니펫은 PDF 파일의 끝에 빈 페이지를 삽입하는 방법을 보여줍니다.
-
-```cpp
-void AddEmptyPageEnd() {
-    // 문서 열기
-    String _dataDir("C:\\Samples\\");
-
-    // 입력 파일 이름을 위한 문자열
-    String inputFileName("InsertEmptyPageAtEnd.pdf");
-    String outputFileName("InsertEmptyPageAtEnd_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // PDF 파일의 끝에 빈 페이지를 삽입합니다
-    document->get_Pages()->Add();
-
-    // 출력 파일 저장
-    document->Save(_dataDir + outputFileName);
+    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"This is first page!"));
+    document->get_Pages()->CopyPage(anotherDocument->get_Pages()->idx_get(1));
+    document->Save(outputFile);
 }
 ```

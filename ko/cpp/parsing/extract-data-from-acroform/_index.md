@@ -1,129 +1,185 @@
 ---
-title: AcroForm에서 데이터 추출
-linktitle: AcroForm에서 데이터 추출
+title: "AcroForm 데이터를 C++로 추출"
+linktitle: "AcroForm에서 데이터 추출"
 type: docs
 weight: 50
 url: /ko/cpp/extract-data-from-acroform/
-description: Aspose.PDF는 PDF 파일에서 양식 필드 데이터를 쉽게 추출할 수 있도록 합니다. AcroForms에서 데이터를 추출하고 이를 XML 또는 FDF 형식으로 저장하는 방법을 알아보십시오.
-lastmod: "2021-12-13"
+description: "PDF 양식 필드를 읽고 XML, FDF, XFDF 또는 Aspose.PDF for C++를 사용해 JSON 스타일 파일로 값 내보내기"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++로 PDF 양식 필드 값을 읽고 내보내기"
+Abstract: "Aspose.PDF for C++를 사용해 AcroForm 필드 이름과 값을 읽는 방법 배우기. 예제에서는 양식 데이터를 XML, FDF 및 XFDF로 내보내고 필드 값을 JSON 스타일 파일에 씁니다."
 ---
 
-## PDF 문서에서 양식 필드 추출
+PDF 양식 필드를 읽고 XML, FDF, XFDF 또는 Aspose.PDF for C++를 사용해 JSON 스타일 파일로 값 내보내기
 
-Aspose.PDF for C++는 양식 필드를 생성하고 양식 필드를 채울 수 있을 뿐만 아니라 PDF 파일에서 양식 필드 데이터 또는 양식 필드 정보를 쉽게 추출할 수 있도록 합니다.
+## 필드 이름과 값 읽기
 
-아래 코드 예제에서는 PDF의 각 페이지를 반복하여 PDF의 모든 AcroForms 및 양식 필드 값에 대한 정보를 추출하는 방법을 보여줍니다. 이 코드 예제는 양식 필드의 이름을 미리 알지 못한다고 가정합니다.
+각 양식 필드의 부분 이름과 값을 인쇄합니다.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 문서 양식 필드를 가져오세요.
+1. 필드를 반복하면서 PartialName과 Value를 읽으세요.
+1. 각 이름과 값을 인쇄합니다.
 
 ```cpp
-void ExtractFormFields() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름을 위한 문자열
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
 
-    // 파일 이름을 위한 문자열
-    String infilename("StudentInfoFormElectronic.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
 
-    // 문서 열기
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 모든 필드에서 값 가져오기
-    for (auto formField : document->get_Form()->get_Fields()) {
-        std::cout << "Field Name :" << formField->get_PartialName() << std::endl;
-        std::cout << "Value : " << formField->get_Value() << std::endl;
+void ExtractFormFields(System::String inputFile)
+{
+    // Open document
+    auto document = MakeObject<Document>(inputFile);
+
+    // Get values from all fields
+    for (auto& formField : document->get_Form()->get_Fields()) {
+        System::Console::WriteLine(u"Field Name : {0}", formField->get_PartialName());
+        System::Console::WriteLine(u"Value : {0}", formField->get_Value());
     }
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## PDF 파일에서 XML로 데이터 추출
+## 양식 데이터를 XML로 내보냅니다
 
-[Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) 클래스는 ExportXml 메서드를 사용하여 PDF 파일에서 XML 파일로 데이터를 내보낼 수 있게 해줍니다. XML로 데이터를 내보내려면 Form 클래스의 객체를 생성한 다음 FileStream 객체를 사용하여 ExportXml 메서드를 호출해야 합니다. 그 다음 FileStream 객체를 닫고 Form 객체를 해제해야 합니다.
+양식 데이터를 XML 출력 스트림에 작성합니다.
 
-다음 코드 조각은 XML 파일로 데이터를 내보내는 방법을 보여줍니다.
+1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) facade를 생성하세요.
+1. 쓰기 가능한 출력 스트림을 여세요.
+1. 스트림으로 [ExportXml()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
+1. 출력 스트림을 닫으세요.
 
 ```cpp
-void ExtractFormFieldsToXML() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름을 위한 문자열
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // 파일 이름을 위한 문자열
-    String infilename(_dataDir + u"StudentInfoFormElectronic.pdf");
-    String xmlFileName(_dataDir + u"StudentInfoFormElectronic.xml");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
-    auto fdfOutputStream = System::IO::File::OpenWrite(xmlFileName);
+void ExtractFormFieldsToXML(System::String inputFile, System::String outputFile)
+{
 
-    // 데이터 내보내기
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
+
+    // Export data
     form->ExportXml(fdfOutputStream);
 
-    // 파일 스트림 닫기
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## PDF 파일에서 FDF로 데이터 내보내기
+## 양식 데이터를 FDF(으)로 내보내기
 
-[Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) 클래스는 ExportFdf 메서드를 사용하여 PDF 파일에서 FDF 파일로 데이터를 내보낼 수 있습니다. 데이터를 FDF로 내보내기 위해서는 Form 클래스의 객체를 생성한 후 FileStream 객체를 사용하여 ExportFdf 메서드를 호출해야 합니다. 그 후 Form 클래스의 Save 메서드를 사용하여 PDF 파일을 저장할 수 있습니다.
+양식 데이터를 FDF 출력 스트림에 기록합니다.
 
-다음 코드 스니펫은 데이터를 FDF 파일로 내보내는 방법을 보여줍니다.
+1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 파사드를 생성하세요.
+1. 쓰기 가능한 출력 스트림을 여세요.
+1. 스트림으로 [ExportFdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
+1. 출력 스트림을 닫으세요.
 
 ```cpp
-void ExtractFormExportFDF() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름을 위한 문자열
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // 파일 이름을 위한 문자열
-    String infilename(_dataDir + u"StudentInfoFormElectronic.pdf");
-    String fdfFileName(_dataDir+ u"StudentInfoFormElectronic.fdf");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    //String fdfFileName = Paths.get(_dataDir, "student.xfdf").toString();
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
+void ExtractFormExportFDF(System::String inputFile, System::String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
 
-    auto fdfOutputStream = System::IO::File::OpenWrite(fdfFileName);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
 
-    // 데이터 내보내기
+    // Export data
     form->ExportFdf(fdfOutputStream);
 
-    // 파일 스트림 닫기
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## PDF 파일에서 XFDF로 데이터 내보내기
+## 양식 데이터를 XFDF(으)로 내보내기
 
-Aspose PDF for C++의 [Form](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.form) 클래스는 ExportXfdf 메서드를 사용하여 PDF 파일에서 XFDF 파일로 데이터를 내보낼 수 있습니다. XFDF로 데이터를 내보내려면 Form 클래스의 객체를 생성한 후 FileStream 객체를 사용하여 ExportXfdf 메서드를 호출해야 합니다.
+양식 데이터를 XFDF 출력 스트림에 기록합니다.
 
-마지막으로, Form 클래스의 Save 메서드를 사용하여 PDF 파일을 저장할 수 있습니다.
-
-다음 코드 스니펫은 XFDF 파일로 데이터를 내보내는 방법을 보여줍니다.
+1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 페이스드를 생성하세요.
+1. 쓰기 가능한 출력 스트림을 여세요.
+1. 스트림을 사용하여 [ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
+1. 출력 스트림을 닫으세요.
 
 ```cpp
-void ExtractFormExportXFDF() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // 경로 이름에 대한 문자열
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/io/file.h>
 
-    // 파일 이름에 대한 문자열
-    String infilename("StudentInfoFormElectronic.pdf");
-    String fdfFileName("StudentInfoFormElectronic.xfdf");
+#include <Aspose.PDF.Cpp/Facades/Form.h>
 
-    //String fdfFileName = Paths.get(_dataDir, "student.xfdf").toString();
-    auto form = MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + infilename);
+void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
 
-    auto fdfOutputStream = System::IO::File::OpenWrite(fdfFileName);
+    auto fdfOutputStream = System::IO::File::OpenWrite(outputFile);
 
-    // 데이터 내보내기
+    // Export data
     form->ExportXfdf(fdfOutputStream);
 
-    // 파일 스트림 닫기
+    // Close file stream
     fdfOutputStream->Close();
-    std::clog << __func__ << ": Finish" << std::endl;
+}
+```
+
+## 필드 값을 JSON 스타일 파일로 내보냅니다
+
+필드 이름을 값에 매핑하는 객체를 구축하여 입력 PDF 옆에 기록합니다.
+
+도우미는 역슬래시 및 따옴표만 이스케이프합니다. 줄바꿈과 같은 제어 문자를 포함하는 값은 추가적인 JSON 이스케이프가 필요합니다. 예제는 파생된 JSON 출력 경로를 덮어씁니다.
+
+1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 파사드를 생성하세요.
+1. 필드 이름을 읽고 [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용하여 각 값을 검색합니다.
+1. 제공된 헬퍼를 사용하여 역슬래시와 따옴표를 이스케이프 처리합니다.
+1. StringBuilder을 사용하여 객체 텍스트를 빌드합니다.
+1. 텍스트를 inputFile + .json 파일로 저장하세요.
+
+```cpp
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+
+using namespace System;
+using namespace Aspose::Pdf::Facades;
+
+static String escapeJson(String value) {
+    if (value == nullptr) {
+        return String::Empty;
+    }
+    return value
+        .Replace(u"\\", u"\\\\")
+        .Replace(u"\"", u"\\\"");
+}
+
+void ExtractFormFieldsToJSON(System::String inputFile)
+{
+    auto form = MakeObject<Form>(inputFile);
+
+    auto json = MakeObject<System::Text::StringBuilder>();
+    json->Append(u"{\n");
+    auto fieldNames = form->get_FieldNames();
+    for (int i = 0; i < fieldNames->get_Length(); i++) {
+        String fieldName = fieldNames[i];
+        json->Append(u"    \"")
+            ->Append(escapeJson(fieldName))
+            ->Append(u"\": \"")
+            ->Append(escapeJson(form->GetField(fieldName)))
+            ->Append(u"\"");
+        if (i < fieldNames->get_Length() - 1) {
+            json->Append(u",");
+        }
+        json->Append(u"\n");
+    }
+    json->Append(u"}\n");
+    System::IO::File::WriteAllText(inputFile + u".json", json->ToString());
 }
 ```

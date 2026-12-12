@@ -1,191 +1,143 @@
-```
-title: 북마크 추가 및 삭제
-linktitle: 북마크 추가 및 삭제
+---
+title: "C++에서 PDF 책갈피 추가 및 삭제"
+linktitle: "책갈피 추가 및 삭제"
 type: docs
 weight: 10
 url: /ko/cpp/add-and-delete-bookmark/
-description: 이 주제는 C++ 라이브러리를 사용하여 PDF 문서에 북마크를 추가하는 방법을 설명합니다. 또한 PDF 문서에서 모든 북마크 또는 특정 북마크를 삭제할 수 있습니다.
-lastmod: "2022-01-31"
+description: "Aspose.PDF for C++를 사용하여 책갈피 및 부모-자식 개요 계층 구조 생성 후, 하나 또는 모든 책갈피 삭제"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 책갈피 계층 구조 구축 및 제거"
+Abstract: "OutlineItemCollection 및 OutlineCollection을 사용하여 PDF 책갈피 추가 및 삭제. 예제는 페이지 대상을 생성하고 부모-자식 계층 구조를 구성한 후 제목으로 책갈피 삭제 또는 전체 개요 트리 제거"
 ---
 
-## PDF 문서에 북마크 추가
+PDF 책갈피는 문서의 개요 트리에 있는 항목입니다. 이 예제들은 1페이지를 대상으로 하는 책갈피를 추가하고, 부모-자식 계층 구조를 구성한 후 개요 항목을 제거합니다.
 
-북마크는 Document 객체의 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection/) 컬렉션에 포함되어 있으며, 이는 [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) 컬렉션에 포함되어 있습니다.
+파일 저장이 포함된 예제를 실행하기 전에 Aspose.PDF for C++ SDK를 설정하고 출력 디렉터리를 생성합니다. 코드 스니펫은 소스 포함 파일, 함수 매개변수, 좌표 및 동작 설정을 그대로 유지하며, 프로젝트 러너 헤더는 생략합니다.
 
-PDF에 북마크를 추가하려면:
+## 책갈피 추가
 
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) 객체를 사용하여 PDF 문서를 엽니다.
-1. 북마크를 생성하고 그 속성을 정의합니다.
-1.
-``` [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) 컬렉션을 Outlines 컬렉션에 추가합니다.
+1쪽을 대상으로 하는 볼드체, 이탤릭체 테스트 개요 책갈피 생성
 
-다음 코드 스니펫은 PDF 문서에 책갈피를 추가하는 방법을 보여줍니다.
+1. 입력PDF을(를) [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 열기
+1. 문서 개요 트리 내에 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) 생성
+1. 제목, 이탤릭체 플래그, 볼드체 플래그 설정
+1. 1쪽을 대상으로 하는 [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) 할당
+1. [OutlineCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/add/)으로(로) 항목 추가
+1. 결과물을 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)으로(로) 저장
 
 ```cpp
-void AddBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void AddBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto pdfOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfOutline->set_Title(u"Test Outline");
+    pdfOutline->set_Italic(true);
+    pdfOutline->set_Bold(true);
+    pdfOutline->set_Action(MakeObject<GoToAction>(document->get_Pages()->idx_get(1)));
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"AddBookmark.pdf");
-
-
-// Create a bookmark object
-
-auto pdfOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfOutline->set_Title(u"Test Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-
-// Set the destination page number
-
-pdfOutline->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Add a bookmark in the document's outline collection.
-
-pdfDocument->get_Outlines()->Add(pdfOutline);
-
-
-// Save the update document
-
-pdfDocument->Save(_dataDir + u"AddBookmark_out.pdf");
+    document->get_Outlines()->Add(pdfOutline);
+    document->Save(outputFile);
 }
 ```
 
-## PDF 문서에 자식 책갈피 추가하기
+## 자식 북마크 추가
 
-책갈피는 중첩될 수 있으며, 이는 부모와 자식 책갈피 간의 계층적 관계를 나타냅니다. 이 문서에서는 PDF에 두 번째 수준의 책갈피인 하위 책갈피를 추가하는 방법을 설명합니다.
+중첩된 자식 개요를 포함하는 부모 개요 생성. 이 예제에서는 각 항목에 대상이나 동작을 할당하지 않고 계층 구조를 구성합니다.
 
-PDF 파일에 하위 책갈피를 추가하려면 먼저 상위 책갈피를 추가합니다:
-
-1. 문서를 엽니다.
-1. [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection/)에 책갈피를 추가하고, 속성을 정의합니다.
-1. OutlineItemCollection을 Document 객체의 [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) 컬렉션에 추가합니다.
-
-하위 책갈피는 앞서 설명한 상위 책갈피와 동일한 방식으로 생성되지만, 상위 책갈피의 Outlines 컬렉션에 추가됩니다.
-
-다음 코드 스니펫은 PDF 문서에 하위 책갈피를 추가하는 방법을 보여줍니다.
+1. 입력PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 상위 및 하위 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) 객체를 생성하세요.
+1. 제목 및 텍스트 스타일을 설정하세요.
+1. 하위 객체를 [OutlineItemCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/add/)를 사용하여 상위 객체에 추가하세요.
+1. 상위 객체를 문서에 [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/)를 사용하여 추가하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)를 사용하여 저장하세요.
 
 ```cpp
-void AddChildBookmark() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void AddChildBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto pdfOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfOutline->set_Title(u"Parent Outline");
+    pdfOutline->set_Italic(true);
+    pdfOutline->set_Bold(true);
 
-// 문서 열기
+    auto pdfChildOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfChildOutline->set_Title(u"Child Outline");
+    pdfChildOutline->set_Italic(true);
+    pdfChildOutline->set_Bold(true);
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"AddChildBookmark.pdf");
-
-
-// 상위 책갈피 객체 생성
-
-auto pdfOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfOutline->set_Title(u"Parent Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-
-// 하위 책갈피 객체 생성
-
-auto pdfChildOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfChildOutline->set_Title(u"Child Outline");
-
-pdfChildOutline->set_Italic(true);
-
-pdfChildOutline->set_Bold(true);
-
-
-// 상위 책갈피의 컬렉션에 하위 책갈피 추가
-
-pdfOutline->Add(pdfChildOutline);
-
-// 문서의 개요 컬렉션에 상위 책갈피 추가.
-
-pdfDocument->get_Outlines()->Add(pdfOutline);
-
-
-// 출력 저장
-
-pdfDocument->Save(_dataDir + u"AddChildBookmark_out.pdf");
-}
-```
-## PDF 문서에서 모든 북마크 삭제하기
-
-모든 북마크는 [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) 컬렉션에 저장됩니다. 이 글에서는 PDF 파일에서 모든 북마크를 삭제하는 방법을 설명합니다.
-
-PDF 파일에서 모든 북마크를 삭제하려면:
-
-1. [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) 컬렉션의 Delete 메서드를 호출합니다.
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) 객체의 Save 메서드를 사용하여 수정된 파일을 저장합니다.
-
-다음 코드 스니펫은 PDF 문서에서 모든 북마크를 삭제하는 방법을 보여줍니다.
-
-```cpp
-void DeleteAllBookmarksFromPDFDocument() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// 문서 열기
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"DeleteAllBookmarks.pdf");
-
-
-// 모든 북마크 삭제
-
-pdfDocument->get_Outlines()->Delete();
-
-
-// 업데이트된 파일 저장
-
-pdfDocument->Save(_dataDir + u"DeleteAllBookmarks_out.pdf");
+    pdfOutline->Add(pdfChildOutline);
+    document->get_Outlines()->Add(pdfOutline);
+    document->Save(outputFile);
 }
 ```
 
+## 제목으로 북마크 삭제
 
-## PDF 문서에서 특정 북마크 삭제하기
+제목 기반 오버로드를 사용하여 'Child Outline'이라는 개요 항목을 삭제합니다.
 
-[PDF 문서에서 모든 첨부 파일 삭제](https://docs.aspose.com/pdf/cpp/working-with-attachments/)는 PDF 파일에서 모든 첨부 파일을 삭제하는 방법을 보여줍니다. 특정 첨부 파일만 제거하는 것도 가능합니다.
-
-PDF 파일에서 특정 책갈피를 삭제하려면:
-
-1. [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) 컬렉션의 Delete 메서드에 책갈피의 제목을 매개변수로 전달합니다.
-1. 그런 다음 Document 객체의 Save 메서드를 사용하여 업데이트된 파일을 저장합니다.
-
-[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) 클래스는 [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) 컬렉션을 제공합니다. [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection#a04f36a1f4f7c4fde3189399eb046a98b) 메서드는 메서드에 전달된 제목을 가진 모든 책갈피를 제거합니다.
-
-다음 코드 스니펫은 PDF 문서에서 특정 책갈피를 삭제하는 방법을 보여줍니다.
+1. PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)(으)로 여세요.
+1. 문서 [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/)를 가져오세요.
+1. 자식 개요와 함께 [OutlineCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/delete/)를 호출하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)(으)로 저장하세요.
 
 ```cpp
-void DeleteParticularBookmarkPDFDocument() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void DeleteBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Outlines()->Delete(u"Child Outline");
+    document->Save(outputFile);
+}
+```
 
-// 문서 열기
+## 모든 북마크를 삭제합니다
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"DeleteParticularBookmark.pdf");
+인수가 없는 Delete() 오버로드를 사용하여 문서 개요 항목을 제거합니다.
 
+1. PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)(으)로 여세요.
+1. 문서 개요 컬렉션에서 [OutlineCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/delete/)를 호출하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)와 함께 저장하세요.
 
-// 제목으로 특정 개요 삭제
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-pdfDocument->get_Outlines()->Delete(u"Child Outline");
+using namespace System;
+using namespace Aspose::Pdf;
 
-
-// 업데이트된 파일 저장
-
-pdfDocument->Save(_dataDir + u"DeleteParticularBookmark_out.pdf");
+void DeleteBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Outlines()->Delete();
+    document->Save(outputFile);
 }
 ```

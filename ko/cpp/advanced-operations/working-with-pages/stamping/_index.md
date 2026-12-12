@@ -1,20 +1,22 @@
 ---
-title: Aspose.PDF를 사용한 C++ 도장 찍기
-linktitle: Stamping
+title: "PDF 페이지에 C++에서 스탬프 적용"
+linktitle: "스탬핑"
 type: docs
-weight: 120
+weight: 100
 url: /ko/cpp/stamping/
-description: 이 섹션에서는 PDF 페이지에 이미지 도장과 텍스트 도장을 추가하는 방법을 설명합니다.
-lastmod: "2021-06-05"
+description: "Aspose.PDF for C++를 사용하여 PDF 페이지에 이미지, 텍스트, 페이지 번호 및 PDF 페이지 스탬프 추가"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 이미지, 텍스트, 페이지 및 번호 스탬프 적용"
+Abstract: "Aspose.PDF for C++와 함께 PDF 스탬핑 워크플로우 탐색. 이 가이드는 이미지 및 텍스트 스탬프, 페이지 번호 매기기, 그리고 다른 PDF 페이지의 콘텐츠를 스탬프로 사용하는 방법을 다룹니다."
 ---
 
-PDF 문서의 도장은 종이 문서에 고무 도장을 찍는 것과 유사합니다. PDF 파일의 도장은 다른 사람이 사용하는 것을 방지하고 PDF 파일의 내용 보안을 확인하는 등의 추가 정보를 제공합니다. **Aspose.PDF for C++**는 PDF 문서에 이미지 또는 텍스트 도장을 추가할 수 있습니다.
+Aspose.PDF for C++를 사용하여 PDF 페이지에 이미지, 텍스트, 페이지 번호 및 PDF 페이지 스탬프 추가
 
-C++로 도장을 추가하는 방법을 배우려면 다음 섹션을 확인하십시오:
-
-- [PDF 페이지에 이미지 도장 추가](/pdf/ko/cpp/image-stamps-in-pdf-page/) - 이미지 도장 추가, 이미지 품질 제어, PDF 파일의 배경으로 이미지 도장 사용.
-
-- [PDF 파일에 텍스트 도장 추가](/pdf/ko/cpp/text-stamps-in-the-pdf-file/) - 텍스트 도장 추가, TextStamp 객체의 정렬 정의, PDF 파일에서 도장으로 채우기 및 선 텍스트.
+- [이미지 스탬프](/pdf/ko/cpp/image-stamps-in-pdf-page/) — 위치, 크기, 회전 각도, 불투명도 또는 화질 설정을 통해 이미지 스탬프를 추가하고, Aspose.PDF for C++를 사용하여 플로팅 박스 배경 이미지를 추가합니다.
+- [텍스트 스탬프](/pdf/ko/cpp/text-stamps-in-the-pdf-file/) — PDF 페이지에 텍스트 스탬프를 추가하고, Aspose.PDF for C++를 사용하여 글꼴, 색상, 위치 및 회전 각도를 구성합니다.
+- [페이지 번호 스탬프](/pdf/ko/cpp/add-page-number/) — PDF의 첫 번째 페이지에 페이지 번호 스탬프를 추가하거나, 모든 페이지에 로마자 숫자 스탬프를 Aspose.PDF for C++를 사용하여 추가합니다.
+- [페이지 스탬프](/pdf/ko/cpp/page-stamps-in-the-pdf-file/) — PDF의 첫 번째 페이지를 다른 PDF의 첫 번째 페이지에 배경 스탬프로 사용하려면 Aspose.PDF for C++를 사용합니다.

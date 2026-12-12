@@ -1,113 +1,107 @@
 ---
-title: PDF 페이지를 프로그래밍 방식으로 이동 C++
-linktitle: PDF 페이지 이동
+title: "C++에서 PDF 페이지 이동"
+linktitle: "페이지 이동"
 type: docs
-weight: 20
+weight: 80
 url: /ko/cpp/move-pages/
-description: Aspose.PDF for C++를 사용하여 원하는 위치 또는 PDF 파일의 끝으로 페이지를 이동해 보세요.
-lastmod: "2021-12-09"
+description: "Aspose.PDF for C++를 사용하여 페이지를 새 PDF로 이동하거나 페이지를 원래 문서의 끝으로 이동합니다."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 페이지 전송 및 문서 재정렬"
+Abstract: "Aspose.PDF for C++를 사용하여 하나 이상의 페이지를 새 PDF로 이동하는 방법을 알아보세요. 또 다른 예제는 두 번째 페이지를 원래 문서의 끝으로 이동합니다."
 ---
 
-## 한 PDF 문서에서 다른 문서로 페이지 이동
+Aspose.PDF for C++를 사용하여 페이지를 새 PDF로 이동하거나 페이지를 원래 문서의 끝으로 이동합니다.
 
-문서 내에서 PDF 페이지를 이동하는 것은 매우 흥미롭고 인기 있는 작업입니다.
-이 주제에서는 C++를 사용하여 한 PDF 문서에서 다른 문서의 끝으로 페이지를 이동하는 방법을 설명합니다.
-페이지를 이동하려면 다음을 수행해야 합니다:
+## 페이지를 새 문서로 이동
 
-1. 원본 PDF 파일로 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스 객체를 생성합니다.
-1. [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) 컬렉션에서 페이지를 가져옵니다.
-1. 대상 문서에 페이지를 [추가](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1)합니다.
-1. Save 메서드를 사용하여 출력 PDF를 저장합니다.
-1. [삭제](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15) 소스 문서의 페이지.
-1. 저장 메서드를 사용하여 소스 PDF를 저장합니다.
+서로 다른 sourceOutputFile 및 outputFile 경로를 지정합니다. 입력 파일에는 2페이지가 포함되어 있어야 합니다.
 
-다음 코드 스니펫은 한 페이지를 이동하는 방법을 보여줍니다.
+1. 입력 PDF을 열고 출력 대상 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 생성하세요.
+1. [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)를 호출하여 2페이지를 출력 대상으로 복사하세요.
+1. [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/)를 호출하여 원본에서 2페이지를 제거하세요.
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)를 사용하여 수정된 원본과 출력 대상을 별도의 경로로 저장하세요.
 
 ```cpp
-void MovePage()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MovePageFromOneDocumentToAnother(System::String inputFile, System::String sourceOutputFile, System::String outputFile)
 {
-    // 문서 열기
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<파일 이름 입력>");
-    String dstFileName("<파일 이름 입력>");
+    auto document = MakeObject<Document>(inputFile);
+    auto anotherDocument = MakeObject<Document>();
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
-    auto dstDocument = MakeObject<Document>();
-
-    auto page = srcDocument->get_Pages()->idx_get(2);
-    dstDocument->get_Pages()->Add(page);
-    // 출력 파일 저장
-    dstDocument->Save(srcFileName);
-    srcDocument->get_Pages()->Delete(2);
-    srcDocument->Save(dstFileName);
+    anotherDocument->get_Pages()->CopyPage(document->get_Pages()->idx_get(2));
+    document->get_Pages()->Delete(2);
+    document->Save(sourceOutputFile);
+    anotherDocument->Save(outputFile);
 }
 ```
 
-## 한 PDF 문서에서 다른 PDF 문서로 여러 페이지 이동
+## 여러 페이지를 새 문서로 이동합니다
 
-1. 소스 PDF 파일로 [문서](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스 객체를 만듭니다.
-1. 이동할 페이지 번호가 포함된 배열을 정의합니다.
-1. 배열을 반복 실행:
-1. [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) 컬렉션에서 페이지 가져오기.
-1. 페이지를 대상 문서에 [추가](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1).
-1. Save 메서드를 사용하여 출력 PDF 저장.
-1. 원본 문서에서 페이지 [삭제](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15).
-1. Save 메서드를 사용하여 원본 PDF 저장.
+적어도 두 페이지 이상을 포함하고 서로 다른 출력 경로를 갖는 PDF를 사용합니다.
 
-다음 코드 스니펫은 PDF 파일의 끝에 빈 페이지를 삽입하는 방법을 보여줍니다.
+1. 입력 PDF을 열고 출력 대상 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 생성하세요.
+1. 소스에서 대상으로 1쪽과 2쪽을 복사합니다. [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)를 사용하세요.
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)를 사용하여 대상을 저장하세요.
+1. 선택된 페이지 배열을 소스의 [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/)에 전달하세요.
+1. 수정된 소스를 sourceOutputFile에 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
 
 ```cpp
-void MoveBunchPages()
-{
-    // 문서 열기
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<enter file name>");
-    String dstFileName("<enter file name>");
+#include <system/array.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MoveBunchPagesFromOneDocumentToAnother(System::String inputFile, System::String sourceOutputFile, System::String outputFile)
+{
+    auto srcDocument = MakeObject<Document>(inputFile);
     auto dstDocument = MakeObject<Document>();
 
-
-    auto pages = MakeArray<int>({ 1,3 });
-
-    for (auto pageIndex : pages)
-    {
-        auto page = srcDocument->get_Pages()->idx_get(pageIndex);
-        dstDocument->get_Pages()->Add(page);
+    auto pages = MakeArray<int32_t>({1, 2});
+    for (int pageIndex : pages) {
+        dstDocument->get_Pages()->CopyPage(srcDocument->get_Pages()->idx_get(pageIndex));
     }
-    // 출력 파일 저장
-    dstDocument->Save(srcFileName);
-    srcDocument->get_Pages()->Delete();
-    srcDocument->Save(dstFileName);
+    dstDocument->Save(outputFile);
+    srcDocument->get_Pages()->Delete(pages);
+    srcDocument->Save(sourceOutputFile);
 }
 ```
-## 현재 PDF 문서에서 페이지를 새 위치로 이동
 
-1. 소스 PDF 파일로 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스 객체를 생성합니다.
-1. [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) 컬렉션에서 페이지를 가져옵니다.
-1. 페이지를 새 위치로 [추가](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1)합니다 (예: 끝으로).
-1. 이전 위치에서 페이지를 [삭제](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15)합니다.
-1. Save 메서드를 사용하여 출력 PDF를 저장합니다.
+## 2쪽을 끝으로 이동합니다
+
+이 예제는 2쪽을 끝으로 이동하며, 임의의 대상 위치는 받지 않습니다.
+
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)를 사용하여 2쪽의 복사본을 추가하세요.
+1. [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/)를 사용하여 원본 2쪽을 제거하세요.
+1. 결과를 [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
 
 ```cpp
-void MovePagesInOnePDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MovePageInNewLocationInSameDocument(System::String inputFile, System::String outputFile)
 {
-    // 문서 열기
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<enter file name>");
-    String dstFileName("<enter file name>");
+    auto srcDocument = MakeObject<Document>(inputFile);
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
-    auto dstDocument = MakeObject<Document>();
-
-    auto page = srcDocument->get_Pages()->idx_get(2);
-    srcDocument->get_Pages()->Add(page);
+    srcDocument->get_Pages()->CopyPage(srcDocument->get_Pages()->idx_get(2));
     srcDocument->get_Pages()->Delete(2);
-
-    // 출력 파일 저장
-    srcDocument->Save(dstFileName);
+    srcDocument->Save(outputFile);
 }
 ```

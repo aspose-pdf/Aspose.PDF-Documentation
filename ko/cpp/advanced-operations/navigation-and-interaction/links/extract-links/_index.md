@@ -1,47 +1,95 @@
 ---
-title: PDF 파일에서 링크 추출
-linktitle: 링크 추출
+title: "C++에서 PDF 링크 추출하기"
+linktitle: "링크 추출"
 type: docs
 weight: 30
 url: /ko/cpp/extract-links/
-description: C#으로 PDF에서 링크를 추출합니다. 이 주제는 AnnotationSelector 클래스를 사용하여 링크를 추출하는 방법을 설명합니다.
-lastmod: "2021-06-05"
+description: "첫 번째 PDF 페이지에서 링크 주석 위치를 읽고 Aspose.PDF for C++를 사용해 웹 대상 URI를 추출합니다."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 링크 사각형 및 웹 대상 읽기"
+Abstract: "Aspose.PDF for C++를 사용하여 첫 페이지의 LinkAnnotation 개체를 확인합니다. 한 예제는 링크 위치를 출력하고, 다른 예제는 GoToURIAction 개체를 필터링하여 웹 링크의 대상을 출력합니다."
 ---
 
-## PDF 파일에서 링크 추출
+이 읽기 전용 예제는 첫 번째 페이지를 검사하고 결과를 출력합니다. 모든 페이지를 스캔하거나 수정된 PDF를 저장하지 않습니다.
 
-링크는 PDF 파일에서 주석으로 표현되므로, 링크를 추출하려면 모든 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) 객체를 추출해야 합니다.
+이 예제를 실행하기 전에 Aspose.PDF for C++ SDK를 구성해야 합니다. 코드 스니펫은 소스 포함, 함수 매개변수, 좌표 및 액션 설정을 유지하며, 프로젝트 러너 헤더는 생략합니다.
 
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 객체를 생성합니다.
-1. 링크를 추출하려는 [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page)를 가져옵니다.
-1. 문서의 지정된 페이지에서 모든 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) 객체를 추출하기 위해 [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 클래스를 사용하십시오.
-1. [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 객체를 Page 객체의 Accept 메서드에 전달합니다.
-1. [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 객체의 Selected 속성을 사용하여 모든 선택된 링크 주석을 IList 객체에 가져옵니다.
+## 링크 주석 위치 읽기
 
-다음 코드 스니펫은 PDF 파일에서 링크를 추출하는 방법을 보여줍니다.
+1페이지를 검사하여 각 링크 주석의 페이지 인덱스와 사각형을 인쇄합니다. 이 예제는 링크의 가시적 텍스트를 추출하지 않습니다.
+
+1. PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 첫 번째 페이지 [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/)를 반복합니다.
+1. [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/)로 필터링하여 일치하는 개체를 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/)로 캐스팅합니다.
+1. 각 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/)에서 페이지 인덱스와 사각형을 인쇄합니다.
 
 ```cpp
-void ExtractLinksFromThePDFFile() {
-   
-    // PDF 파일 로드
-    String _dataDir("C:\\Samples\\");
+#include <iostream>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // Document 인스턴스 생성
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-    // PDF 파일의 페이지 컬렉션에 페이지 추가
-    auto page = document->get_Pages()->idx_get(1);
+void ExtractLinkAnnotation(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            std::cout << "Page: " << linkAnnotation->get_PageIndex()
+            << ", location: " << linkAnnotation->get_Rect()->ToString() << std::endl;
+        }
+    }
+}
+```
 
+## 웹 대상 추출
 
-    auto selector = MakeObject<Aspose::Pdf::Annotations::AnnotationSelector>(MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, Rectangle::get_Trivial()));
-    page->Accept(selector);
-    auto list = selector->get_Selected();
-    for (auto annot : list)
-    {
-        Console::WriteLine(u"Annotation located: {0}", annot->get_Rect());
+1페이지의 링크를 검사하여 동작이 GoToURIAction인 것만 인쇄하며, 각 URI와 페이지 인덱스를 포함합니다.
+
+1. PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 첫 번째 페이지 [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/)를 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) 개체에 대해 필터링합니다.
+1. 동작을 확인하고 [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/)(으)로 캐스팅합니다.
+1. [get_URI()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/get_uri/)에서 URI와 링크 페이지 인덱스를 출력하세요.
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void ExtractHyperlinks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                std::cout << "Page " << linkAnnotation->get_PageIndex() << ", URI:" << action->get_URI() << std::endl;
+            }
+        }
     }
 }
 ```

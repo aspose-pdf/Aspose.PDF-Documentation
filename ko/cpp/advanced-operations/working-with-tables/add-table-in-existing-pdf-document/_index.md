@@ -1,564 +1,886 @@
 ---
-title: PDF에 테이블 생성 또는 추가
-linktitle: 테이블 생성 또는 추가
+title: "C++에서 PDF에 테이블 추가하기"
+linktitle: "테이블 추가"
 type: docs
 weight: 10
 url: /ko/cpp/add-table-in-existing-pdf-document/
-description: Aspose.PDF for C++는 PDF 테이블을 생성, 읽기 및 편집하는 데 사용되는 라이브러리입니다. 이 라이브러리를 사용하여 C++로 PDF 페이지에 테이블을 페이지 매김할 수 있습니다.
-lastmod: "2021-11-11"
+description: "C++으로PDF 테이블 셀 병합, 이미지, 테두리, 패딩 및 반복 헤더 생성하기"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++으로 PDF 테이블 생성 및 서식 지정하기"
+Abstract: "서식화된 셀, 이미지 및 LaTeX 스니펫으로 테이블 빌드. 열 크기 조정, 페이지 나누기 및 반복 행 또는 열 제어."
 ---
 
-## C++를 사용하여 테이블 생성
+## 기본 테이블 생성
 
-PDF 문서를 작업할 때 테이블은 중요합니다. 테이블은 체계적인 방식으로 정보를 표시하는 훌륭한 기능을 제공합니다.
+### 테이블 생성
 
-PDF 문서의 테이블은 데이터를 체계적인 방식으로 행과 열로 구성합니다. Aspose.PDF for C++ API를 사용하면 C++ 응용 프로그램에서 PDF 문서에 테이블을 추가하고, 행과 열을 추가할 수 있습니다. [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table/) 클래스는 문서에 테이블을 추가하는 데 사용됩니다. 다음 단계는 C++를 사용하여 PDF 문서에 테이블을 추가하는 방법입니다.
+생성된 PDF는 세 개의 열을 가진 표와 샘플 텍스트 10개 행을 포함합니다.
 
-### 기존 PDF 문서에 테이블 추가
-
-Aspose.PDF for C++를 사용하여 기존 PDF 파일에 테이블을 추가하려면 다음 단계를 따르십시오:
-
-1. 소스 파일을 불러옵니다.
-1. 테이블을 초기화하고 열과 행을 설정합니다.
-1. 테이블 설정을 설정합니다 (우리는 경계를 설정했습니다).
-1. 테이블을 채웁니다.
-1. 페이지에 테이블을 추가합니다.
-1. 파일을 저장합니다.
-
-다음 코드 스니펫은 기존 PDF 파일에 텍스트를 추가하는 방법을 보여줍니다.
-
->헤더
+1. [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 생성하고 페이지를 추가한 후 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하세요.
+2. [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/)를 사용하여 표와 그 셀에 밝은 회색 테두리를 설정하세요.
+3. [`Rows`](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) 및 [`Cells`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/)를 통해 텍스트 셀 3개씩으로 구성된 10개의 행 추가.
+4. 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 테이블 추가 후 PDF 저장.
 
 ```cpp
-#include <system/date_time.h>
-#include <system/io/file.h>
-#include <system/console.h>
-#include <data/data_table.h>
-#include <data/data_column_collection.h>
-#include <system/type_info.h>
-
+#include <Aspose.PDF.Cpp/Color.h>
 #include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
-#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
-#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
-#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
-#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
-#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
-#include <Aspose.PDF.Cpp/Generator/GraphInfo.h>
-#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
-#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
-#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
-#include <Aspose.PDF.Cpp/Generator/Image.h>
-#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
-
-#include <Aspose.PDF.Cpp/Text/TextFragment.h>
-
-#include <Aspose.PDF.Cpp/Color.h>
-
-#include <Aspose.PDF.Cpp/Table/Table.h>
-#include <Aspose.PDF.Cpp/Table/Row.h>
-#include <Aspose.PDF.Cpp/Table/Rows.h>
 #include <Aspose.PDF.Cpp/Table/Cell.h>
 #include <Aspose.PDF.Cpp/Table/Cells.h>
-```
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
->Sample
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
 
-void AddingTableInExistingPDFDocument() {
-    
-    String _dataDir("C:\\Samples\\");
-    
-    // 소스 PDF 문서 로드
-    auto document = MakeObject<Document>(_dataDir + u"AddTable.pdf");
-    
-    // Table의 새 인스턴스 초기화
+void CreateTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    
-    // 테이블 테두리 색상을 LightGray로 설정
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-    // 테이블 셀의 테두리 설정
-    table->set_DefaultCellBorder (MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-
-    // 10개의 행을 추가하는 루프 생성
-    for (int row_count = 1; row_count < 10; row_count++)
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    for (int rowCount = 0; rowCount < 10; rowCount++)
     {
-        // 테이블에 행 추가
         auto row = table->get_Rows()->Add();
-        // 테이블 셀 추가
-        row->get_Cells()->Add(String::Format(u"열 ({0}, 1)", row_count));
-        row->get_Cells()->Add(String::Format(u"열 ({0}, 2)", row_count));
-        row->get_Cells()->Add(String::Format(u"열 ({0}, 3)", row_count));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-
-    // 입력 문서의 첫 번째 페이지에 테이블 객체 추가
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    
-    // 테이블 객체가 포함된 업데이트된 문서 저장
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-### ColSpan and RowSpan in Tables
+### 표 셀에 이미지 추가
 
-Aspose.PDF for C++는 테이블의 열을 병합하기 위한 [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) 속성과 행을 병합하기 위한 [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) 속성을 제공합니다.
+두 열로 구성된 표는 소스 파일 경로와 함께 50×50포인트 크기의 이미지 미리보기를 표시합니다.
 
-우리는 [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell) 객체에 [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) 또는 [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) 속성을 사용하여 테이블 셀을 생성합니다. 필요한 속성을 적용한 후 생성된 셀을 테이블에 추가할 수 있습니다.
+1. 두 열의 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하고 행을 추가하세요.
+2. 입력 이미지 경로를 첫 번째 셀에 [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)로 입력합니다.
+3. 파일을 [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/)에 로드하고, 너비와 높이를 50포인트로 설정한 후 두 번째 셀의 단락에 추가하세요.
+4. 테이블을 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 추가하고 PDF를 저장하세요.
 
 ```cpp
-void AddTable_RowColSpan()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
 
-    // 소스 PDF 문서 로드
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add();
-
-    // 테이블의 새 인스턴스 초기화
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // 테이블 테두리 색상을 LightGray로 설정
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Color::get_Black()));
-        // 테이블 셀의 테두리 설정
-    table->set_DefaultCellBorder(
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, .5f, 
-            Color::get_Black()));
-    
+    table->set_ColumnWidths(u"200 100");
 
-    // 테이블에 첫 번째 행 추가
+    auto row = table->get_Rows()->Add();
+    row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(inputFile));
+    auto image = MakeObject<Image>();
+    image->set_File(inputFile);
+    image->set_FixWidth(50);
+    image->set_FixHeight(50);
+    row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+
+}
+```
+
+### SVG 이미지를 테이블에 추가합니다
+
+각 파일에 자체 행과 경로, 미리보기를 제공하여 PDF 내에 SVG 카탈로그를 구축합니다.
+
+1. 세 개의 지정된 SVG 파일이 포함된 디렉터리를 입력 경로로 지정하세요.
+2. 두 열의 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하고 각 파일마다 행을 추가하세요.
+3. 첫 번째 셀에 파일 경로를 추가하고, 두 번째 셀에 [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/)와 `Svg` 파일 유형 및 고정된 크기를 가진 요소를 추가하세요.
+4. 테이블을 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 추가하고 PDF를 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <system/io/path.h>
+#include <vector>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddSvgImage(String inputFile, String outputFile)
+{
+    std::vector<String> imageFiles;
+    for (const auto &name : {u"genetic-algorithm-svgrepo-com.svg", u"genetic-research-svgrepo-com.svg",
+                             u"gene-structure-svgrepo-com.svg"})
+        imageFiles.push_back(System::IO::Path::Combine(inputFile, name));
+
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(u"200 100");
+    for (const auto &imageFile : imageFiles)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(imageFile));
+        auto image = MakeObject<Image>();
+        image->set_FileType(ImageFileType::Svg);
+        image->set_File(imageFile);
+        image->set_FixWidth(50);
+        image->set_FixHeight(50);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### 행 및 열 병합
+
+한 셀은 두 개의 열을 병합하고, 다른 셀은 두 개의 행을 병합하여 셀을 병합하는 두 가지 방법을 보여줍니다.
+
+1. 다섯 개의 행과 네 개의 열 레이아웃을 가진 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하세요.
+2. 두 번째 행에서 두 개의 열을 병합하려면 [`Cell::set_ColSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_colspan/)를 사용하세요.
+3. [`Cell::set_RowSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_rowspan/)를 사용하여 네 번째와 다섯 번째 행을 연결하고, 다섯 번째 행을 채울 때 점유된 열을 건너뜁니다.
+4. 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 테이블을 추가하고 PDF를 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRowspanOrColspan(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+
     auto row1 = table->get_Rows()->Add();
     for (int cellCount = 1; cellCount < 5; cellCount++)
     {
-        // 테이블 셀 추가
-        row1->get_Cells()->Add(String::Format(u"Test 1 {0}", cellCount));
+        row1->get_Cells()->Add(String(u"Test 1") + String::Format(u"{0}", cellCount));
     }
 
-    // 테이블에 두 번째 행 추가
     auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"Test 2 1");
     auto cell = row2->get_Cells()->Add(u"Test 2 2");
     cell->set_ColSpan(2);
     row2->get_Cells()->Add(u"Test 2 4");
 
-    // 테이블에 세 번째 행 추가
     auto row3 = table->get_Rows()->Add();
     row3->get_Cells()->Add(u"Test 3 1");
     row3->get_Cells()->Add(u"Test 3 2");
     row3->get_Cells()->Add(u"Test 3 3");
     row3->get_Cells()->Add(u"Test 3 4");
 
-    // 테이블에 네 번째 행 추가
     auto row4 = table->get_Rows()->Add();
     row4->get_Cells()->Add(u"Test 4 1");
     cell = row4->get_Cells()->Add(u"Test 4 2");
-    cell->set_RowSpan (2);
+    cell->set_RowSpan(2);
     row4->get_Cells()->Add(u"Test 4 3");
     row4->get_Cells()->Add(u"Test 4 4");
 
-
-    // 테이블에 다섯 번째 행 추가
     auto row5 = table->get_Rows()->Add();
     row5->get_Cells()->Add(u"Test 5 1");
     row5->get_Cells()->Add(u"Test 5 3");
     row5->get_Cells()->Add(u"Test 5 4");
 
-    // 입력 문서의 첫 번째 페이지에 테이블 객체 추가
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-
-    // 테이블 객체가 포함된 업데이트된 문서 저장
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-코드 실행 결과는 다음 이미지에 묘사된 표입니다:
+### 테이블 및 셀에 테두리 적용
 
-![ColSpan and RowSpan demo](colspan_rowspan.png)
+더 두꺼운 외부 테두리가 셀 그리드를 감싸며, 하나의 셀은 텍스트 줄 바꿈이 비활성화된 상태로 텍스트를 표시합니다.
 
-## 테두리, 여백 및 패딩 작업
-
-또한 테이블의 테두리, 여백 및 셀 패딩 설정 기능도 지원한다는 점에 유의하십시오. 먼저 아래 다이어그램에 제시된 테두리, 여백 및 패딩의 개념을 이해해 봅시다:
-
-![Borders, margins and padding](set-border-style-margins-and-padding-of-table_1.png)
-
-그림을 자세히 확인하십시오. 테이블, 행 및 셀의 테두리가 겹쳐져 있음을 보여줍니다. Aspose.PDF for C++를 사용하여 테이블에 여백을 설정하고 셀을 들여쓰기할 수 있습니다. 셀 여백을 설정하려면 셀 패딩을 설정해야 합니다.
-
-## 테두리
-
-Table, [Row](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.row) 및 [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell) 객체의 테두리를 설정하려면 Table.Border, Row.Border 및 Cell.Border 속성을 사용하십시오. 셀 테두리는 [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) 또는 Row 클래스의 DefaultCellBorder 속성을 사용하여 설정할 수도 있습니다. 위에서 논의한 모든 테두리 관련 속성은 생성자를 호출하여 생성된 Row 클래스의 인스턴스에 할당됩니다. Row 클래스는 테두리를 사용자 정의하는 데 필요한 거의 모든 매개변수를 수용하는 많은 오버로드를 가지고 있습니다.
-
-## 여백 또는 패딩
-
-셀 패딩은 Table 클래스의 [DefaultCellPadding](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#ac64196de6dfed7550c3278892ed9dbe0) 속성을 사용하여 관리할 수 있습니다. 모든 패딩 관련 속성은 `Left`, `Right`, `Top` 및 `Bottom` 매개변수에 대한 정보를 수집하여 사용자 정의 여백을 만드는 [MarginInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.margin_info/) 클래스의 인스턴스에 할당됩니다.
-
-![PDF 테이블에서의 여백과 테두리](margin-border.png)
+1. 세 열짜리 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하여 페이지에 추가하세요.
+2. [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/)를 사용하여 1포인트 외곽 테두리와 0.1포인트 기본 셀 테두리를 설정하세요.
+3. [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/)를 사용하여 기본 셀 패딩을 설정하고, 두 행을 채운 후 첫 번째 행의 세 번째 [`Cell`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/)에서 줄 바꿈을 비활성화하세요.
+4. [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 출력PDF에 저장하세요.
 
 ```cpp
-void AddTable_MergingPadding() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // 빈 생성자를 호출하여 Document 객체를 인스턴스화합니다.
+void AddBorders(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // 테이블 객체를 인스턴스화합니다.
-    auto tab1 = MakeObject<Table>();
-    // 원하는 섹션의 단락 컬렉션에 테이블을 추가합니다.
-    page->get_Paragraphs()->Add(tab1);
-    // 테이블의 열 너비를 설정합니다.
-    tab1->set_ColumnWidths (u"50 50 50");
-    // BorderInfo 객체를 사용하여 기본 셀 테두리를 설정합니다.
-    tab1->set_DefaultCellBorder (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 0.1F));
-    // 다른 맞춤화된 BorderInfo 객체를 사용하여 테이블 테두리를 설정합니다.
-    tab1->set_Border (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // MarginInfo 객체를 생성하고 왼쪽, 아래, 오른쪽 및 위쪽 여백을 설정합니다.
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top (5.0f);
-    margin->set_Left (5.0f);
-    margin->set_Right (5.0f);
-    margin->set_Bottom (5.0f);
-
-    // MarginInfo 객체에 기본 셀 패딩을 설정합니다.
-    tab1->set_DefaultCellPadding (margin);
-    // 테이블에서 행을 생성하고 행에서 셀을 생성합니다.
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add();
-
-    auto mytext = MakeObject<Aspose::Pdf::Text::TextFragment>(u"col3 with large text string");
-        
-    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(mytext);
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
     row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
-    
 
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // PDF를 저장합니다.
-    document->Save(_dataDir + u"MarginsOrPadding_out.pdf");
+    document->Save(outputFile);
 }
 ```
-테이블을 둥근 모서리로 만들기 위해 [BorderInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info) 클래스의 [RoundedBorderRadius](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info#a6a2bed69dd034fba9ce439dcbe1fd3de) 값을 사용하고 테이블 모서리 스타일을 둥글게 설정하십시오.
+
+## 테이블 레이아웃 및 크기 조정
+
+### 테이블 여백 및 셀 패딩 설정
+
+테이블 여백은 테이블 주변의 공간을 제어하며, 셀 패딩은 셀 테두리와 콘텐츠 사이의 공간을 설정합니다.
+
+1. 바깥 테두리와 셀 테두리를 가진 세 열 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)을(를) 생성하세요.
+2. [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/)을(를) 사용하여 외부 테이블 여백과 기본 셀 패딩을 개별적으로 설정하세요.
+3. 두 행을 채우고 첫 번째 행의 세 번째 셀에서 줄 바꿈을 비활성화한 후 PDF을(를) 저장합니다.
 
 ```cpp
-void AddTable_RoundedBorderRadius()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddMarginsOrPadding(String inputFile, String outputFile)
 {
-    // 문서 디렉토리 경로.
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 10, 5, 15));
+    table->set_Margin(MakeObject<MarginInfo>(3, 3, 3, 3));
 
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
+    auto row1 = table->get_Rows()->Add();
+    row1->get_Cells()->Add(u"col1");
+    row1->get_Cells()->Add(u"col2");
+    row1->get_Cells()->Add();
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
+    row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
 
-    auto graph = MakeObject<GraphInfo>();
-    graph->set_Color(Color::get_Red());
-    // 빈 BorderInfo 객체 생성
-    auto bInfo = MakeObject<BorderInfo>(BorderSide::All, graph);
-
-    // 반경이 15인 둥근 테두리를 설정합니다.
-    bInfo->set_RoundedBorderRadius(15);
-    // 테이블 모서리 스타일을 둥글게 설정합니다.
-    tab1->set_CornerStyle (Aspose::Pdf::BorderCornerStyle::Round);
-    // 테이블 테두리 정보를 설정합니다.
-    tab1->set_Border(bInfo);
+    auto row2 = table->get_Rows()->Add();
+    row2->get_Cells()->Add(u"item1");
+    row2->get_Cells()->Add(u"item2");
+    row2->get_Cells()->Add(u"item3");
+    document->Save(outputFile);
 }
 ```
 
-### ColumnAdjustmentType 열거형의 AutoFitToWindow 속성
+### 열을 사용 가능한 너비에 맞춤
+
+자동 열 크기 조정은 세 열 테이블을 사용 가능한 페이지 너비에 맞춥니다.
+
+1. 페이지에 세 컬럼 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 추가하고 초기 컬럼 너비를 지정하세요.
+2. [`ColumnAdjustment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/columnadjustment/) 모드를 `AutoFitToWindow`로 설정하세요.
+3. 테두리와 패딩을 설정하고, 두 행을 채운 후 PDF를 저장하세요.
 
 ```cpp
-void AddTable_AutoFitToWindow() {
-    
-    // 문서 디렉터리 경로입니다.
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // 빈 생성자를 호출하여 Pdf 객체를 인스턴스화합니다.
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AutoFit(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToWindow);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // Pdf 객체에 섹션을 만듭니다.
-    auto sec1 = document->get_Pages()->Add();
-
-    // 테이블 객체를 인스턴스화합니다.
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
-    // 원하는 섹션의 단락 컬렉션에 테이블을 추가합니다.
-    sec1->get_Paragraphs()->Add(tab1);
-
-    // 테이블의 열 너비를 설정합니다.
-    tab1->set_ColumnWidths (u"50 50 50");
-    tab1->set_ColumnAdjustment (ColumnAdjustment::AutoFitToWindow);
-
-    // BorderInfo 객체를 사용하여 기본 셀 테두리를 설정합니다.
-    tab1->set_DefaultCellBorder(MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 0.1F));
-
-    // 다른 사용자 정의 BorderInfo 객체를 사용하여 테이블 테두리를 설정합니다.
-    tab1->set_Border (MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // MarginInfo 객체를 생성하고 왼쪽, 아래쪽, 오른쪽 및 위쪽 마진을 설정합니다.
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top(5.0f);
-    margin->set_Left(5.0f);
-    margin->set_Right(5.0f);
-    margin->set_Bottom(5.0f);
-
-    // MarginInfo 객체에 기본 셀 패딩을 설정합니다.
-    tab1->set_DefaultCellPadding(margin);
-
-    // 테이블에 행을 만들고 행에 셀을 추가합니다.
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add(u"col3");
-
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // 테이블 객체를 포함한 업데이트된 문서를 저장합니다.
-    document->Save(_dataDir + u"AutoFitToWindow_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### 테이블 너비 가져오기
+### 병합된 헤더와 반복되는 열 결합
 
-테이블의 너비를 동적으로 가져와야 하는 작업이 있습니다. [Aspose.PDF.Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) 클래스에는 이러한 목적을 위한 [GetWidth] 메서드가 있습니다 (https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#a3361cc8d4af87eec2e3da616c474ac1c). 예를 들어, 테이블 열의 너비를 명시적으로 설정하지 않았고, [ColumnAdjustment] (https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#afc01382935026dd569c96d77d09dc3a4)를 AutoFitToContent로 설정하지 않았습니다. 이 경우, 다음 테이블 너비를 가져올 수 있습니다.
+색상이 지정된 헤더 셀은 넓은 테이블에서 여러 열에 걸쳐 확장되며, 이 테이블이 분할될 때 처음 두 열이 반복됩니다.
 
-```cpp
-void GetTableWidth() {
-    // 새 문서 생성
-    auto document = MakeObject<Document>();
-    
-    // 문서에 페이지 추가
-    auto page = document->get_Pages()->Add();
-
-    // 새 테이블 초기화
-    auto table = MakeObject<Table>();
-    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
-    
-    // 테이블에 행 추가
-    auto row = table->get_Rows()->Add();
-
-    // 테이블에 셀 추가
-    auto cell = row->get_Cells()->Add(u"셀 1 텍스트");
-    cell = row->get_Cells()->Add(u"셀 2 텍스트");
-    // 테이블 너비 가져오기
-    Console::WriteLine(table->GetWidth());
-}
-```
-
-## 테이블 셀에 SVG 이미지 추가
-
-Aspose.PDF for C++를 사용하면 PDF 파일에 테이블 셀을 추가할 수 있습니다. 테이블을 생성할 때 셀에 텍스트나 이미지를 추가할 수 있습니다. 또한, 이 API는 SVG 파일을 PDF로 변환하는 기능도 제공합니다. 이러한 기능을 결합하여 SVG 이미지를 로드하고 테이블 셀에 추가할 수 있습니다.
-
-다음 코드 스니펫은 테이블을 인스턴스화하고 테이블 셀에 SVG 이미지를 추가하는 단계를 보여줍니다.
+1. 페이지에 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 추가하고, 수직 분할을 구성한 후 처음 두 열을 반복하도록 설정하세요.
+2. 셀에 기본 [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/)를 설정하고, 두 개 또는 세 개의 열에 걸쳐 색상이 지정된 셀로 구성된 헤더를 빌드합니다.
+3. 각각 17개의 셀을 가진 세 줄을 추가하고 PDF를 저장하세요.
 
 ```cpp
-void InsertSVGObject() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddTableHideBorders(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Document 객체 인스턴스화
     auto document = MakeObject<Document>();
-    // 이미지 인스턴스 생성
-    auto img = MakeObject<Aspose::Pdf::Image>();
-
-    // 이미지 유형을 SVG로 설정
-    img->set_FileType(Aspose::Pdf::ImageFileType::Svg);
-    // 소스 파일 경로
-    img->set_File (_dataDir + u"SVGToPDF.svg");
-    // 이미지 인스턴스의 너비 설정
-    img->set_FixWidth (50);
-    // 이미지 인스턴스의 높이 설정
-    img->set_FixHeight(50);
-    // 테이블 인스턴스 생성
-    auto table = MakeObject<Aspose::Pdf::Table>();
-    // 테이블 셀의 너비 설정
-    table->set_ColumnWidths (u"100 100");
-    // 행 객체 생성 및 테이블 인스턴스에 추가
-    auto row = table->get_Rows()->Add();
-    // 셀 객체 생성 및 행 인스턴스에 추가
-    auto cell = row->get_Cells()->Add();
-    // 텍스트 조각을 셀 객체의 단락 컬렉션에 추가
-    cell->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"First cell"));
-    // 행 객체에 다른 셀 추가
-    cell = row->get_Cells()->Add();
-    // 최근 추가된 셀 인스턴스의 단락 컬렉션에 SVG 이미지 추가
-    cell->get_Paragraphs()->Add(img);
-    // 페이지 객체 생성 및 문서 인스턴스의 페이지 컬렉션에 추가
     auto page = document->get_Pages()->Add();
-    // 페이지 객체의 단락 컬렉션에 테이블 추가
-    page->get_Paragraphs()->Add(table);    
-    // PDF 파일 저장
-    document->Save(_dataDir + u"AddSVGObject_out.pdf");
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All));
+    table->set_RepeatingColumnsCount(2);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    auto cell = row->get_Cells()->Add(u"header 1");
+    cell->set_ColSpan(2);
+    cell->set_BackgroundColor(Color::get_LightGray());
+    row->get_Cells()->Add(u"header 3");
+    auto cell2 = row->get_Cells()->Add(u"header 4");
+    cell2->set_ColSpan(2);
+    cell2->set_BackgroundColor(Color::get_LightBlue());
+    row->get_Cells()->Add(u"header 6");
+    auto cell3 = row->get_Cells()->Add(u"header 7");
+    cell3->set_ColSpan(2);
+    cell3->set_BackgroundColor(Color::get_LightGreen());
+    auto cell4 = row->get_Cells()->Add(u"header 9");
+    cell4->set_ColSpan(3);
+    cell4->set_BackgroundColor(Color::get_LightCoral());
+    for (int i = 12; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 0; rowCounter < 3; rowCounter++)
+    {
+        auto row1 = table->get_Rows()->Add();
+        for (int i = 1; i < 18; i++)
+        {
+            row1->get_Cells()->Add(String(u"col ") + String::Format(u"{0}", rowCounter) + String(u", ") +
+                                   String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
 }
 ```
 
-## 테이블 안에 HTML 태그 사용하기
+### 표의 모서리를 둥글게 만듭니다
 
-일부 작업에서는 데이터베이스 내용을 일부 HTML 태그와 함께 가져와서 테이블 객체에 내용을 가져와야 합니다. 내용을 가져올 때 HTML 태그는 PDF 문서 안에 표시되어야 합니다.
+15포인트 반경은 PDF 표의 외부 모서리를 둥글게 만듭니다.
 
-다음 코드 스니펫에서는 테이블 테두리 색상을 설정하고 테이블 셀의 테두리를 설정할 수 있습니다. 그런 다음 10개의 행을 추가하는 루프를 생성합니다. 입력 문서의 첫 페이지에 테이블 객체를 추가하고 업데이트된 문서를 저장합니다.
+1. [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하고 [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/)를 반경이 15포인트인 모서리 모양으로 구성하세요.
+2. 표의 모서리 스타일을 `Round`로 설정하고 테두리를 할당합니다.
+3. 각각 세 개의 셀을 가진 10줄을 추가하고 표를 페이지에 연결한 후 PDF를 저장하세요.
 
 ```cpp
-void AddHTMLFragmentToTableCell() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");    
-    // 테이블의 새 인스턴스를 초기화합니다.
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CreateTableWithRoundCorner(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // 테이블 테두리 색상을 연회색으로 설정합니다.
-    table->set_Border(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // 테이블 셀의 테두리를 설정합니다.
-    table->set_DefaultCellBorder(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // 10개의 행을 추가하는 루프를 생성합니다.       
-    for (int row_count = 1; row_count < 10; row_count++) {
-        SmartPtr<Cell> cell;
-        // 테이블에 행을 추가합니다.
+    auto borderInfo = MakeObject<BorderInfo>(BorderSide::All);
+    borderInfo->set_RoundedBorderRadius(15);
+    table->set_CornerStyle(BorderCornerStyle::Round);
+    table->set_Border(borderInfo);
+    for (int rowCount = 0; rowCount < 10; rowCount++)
+    {
         auto row = table->get_Rows()->Add();
-        // 테이블 셀을 추가합니다.
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <strong>({0}, 1)</strong>", row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <span style='color:red'>({0}, 2)</span>",row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <span style='text-decoration: underline'>([0}, 3)</span>", row_count)));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-    // 입력 문서의 첫 페이지에 테이블 객체를 추가합니다.
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    // 테이블 객체를 포함하는 업데이트된 문서를 저장합니다.
-    document->Save(_dataDir + u"AddHTMLObject_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-## 테이블 행 사이에 페이지 나누기 삽입
+## 셀에 서식이 적용된 콘텐츠 추가
 
-일반적으로 PDF 내에서 테이블을 생성할 때, 테이블이 하단 여백에 도달하면 다음 페이지로 흐릅니다. 하지만 특정 행 수가 테이블에 추가될 때 페이지 나누기를 강제로 삽입해야 하는 요구사항이 있을 수 있습니다. 다음 코드 스니펫은 테이블에 10개의 행을 추가하면서 페이지 나누기를 삽입하는 단계를 보여줍니다.
+### 셀에 LaTeX 문단 추가
 
-다음 코드 스니펫은 테이블에 10개의 행이 추가될 때 페이지 나누기를 삽입하는 단계를 보여줍니다.
+LaTeX 문단은 생성된 PDF 테이블의 셀 내에서 렌더링됩니다.
+
+1. 연한 회색 외곽선 및 셀 테두리를 가진 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하세요.
+2. 9개의 행을 추가하고 각 3개의 셀에 [`TeXFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/)를 삽입하여 서식이 적용된 텍스트를 렌더링하세요.
+3. 테이블을 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 추가하고 PDF를 저장하세요.
 
 ```cpp
-void InsertPageBreak() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // Document 인스턴스를 인스턴스화
-    auto document = MakeObject<Document>();
-    
-    // PDF 파일의 페이지 컬렉션에 페이지 추가
-    auto page = document->get_Pages()->Add();
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // 테이블 인스턴스 생성
-    auto tab = MakeObject<Table>();
-
-    // 테이블에 대한 테두리 스타일 설정
-    tab->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // 테두리 색상을 빨간색으로 하여 테이블에 기본 테두리 스타일 설정
-    tab->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // 테이블 열 너비 지정
-    tab->set_ColumnWidths(u"100 100");
-
-    // 테이블에 200개의 행을 추가하기 위한 루프 생성
-    for (int counter = 0; counter <= 200; counter++) {
-        auto row = MakeObject<Row>();
-        tab->get_Rows()->Add(row);
-        auto cell1 = MakeObject<Cell>();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 0", counter)));
-        row->get_Cells()->Add(cell1);
-
-        auto cell2 = new Cell();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 1", counter)));
-        row->get_Cells()->Add(cell2);
-        // 10개의 행이 추가되면 새 페이지에 새 행 렌더링
-        if (counter % 10 == 0 && counter != 0)
-            row->set_IsInNewPage(true);
-    }
-    // PDF 파일의 단락 컬렉션에 테이블 추가
-    page->get_Paragraphs()->Add(tab);
-
-    // PDF 문서 저장
-    document->Save(_dataDir + u"InsertPageBreak_out.pdf");
+void AddLatexFragments(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto table = MakeObject<Table>();
+	table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	for (int rowCount = 1; rowCount < 10; rowCount++)
+	{
+		auto row = table->get_Rows()->Add();
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\mathbf{(") + String::Format(u"{0}", rowCount) + String(u", 1)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(
+			MakeObject<TeXFragment>(String(u"Column \\tiny{(") +String::Format(u"{0}", rowCount) + String(u", 2)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\underline{(") + String::Format(u"{0}", rowCount) + String(u", 3)}$")));
+	}
+	page->get_Paragraphs()->Add(table);
+	document->Save(outputFile);
 }
 ```
 
-## 새 페이지에 테이블 렌더링
+## 테이블 나누기 제어
 
-기본적으로 단락은 페이지 객체의 Paragraphs 컬렉션에 추가됩니다. 그러나 페이지에서 이전에 추가된 단락 수준 객체 바로 뒤에 테이블을 렌더링하는 대신 새 페이지에 테이블을 렌더링하는 것도 가능합니다.
+### 시작 시 선택한 표 행을 새 페이지에서 시작합니다
 
-### 샘플: C++를 사용하여 새 페이지에 테이블 렌더링하는 방법
+두 단 열 표의 선택된 행이 새 페이지에서 시작됩니다.
 
-새 페이지에 테이블을 렌더링하려면 [BaseParagraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph) 클래스의 [IsInNewPage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph#a614946048d22afb9dce4cd42346c7561) 속성을 사용하십시오. 다음 코드 스니펫은 그 방법을 보여줍니다.
+1. 붉은 테두리를 가진 두 단 열 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하세요.
+2. 201개의 행을 채우고,[`Row::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/set_isinnewpage/)를 10, 20, ..., 200 행 인덱스에서 호출합니다.
+3. 표를 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 추가하고 PDF를 저장하세요.
 
 ```cpp
-void RenderTableOnNewPage()
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void InsertPageBreak(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>();
-    auto pageInfo = document->get_PageInfo();
-    auto marginInfo = pageInfo->get_Margin();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_ColumnWidths(u"100 100");
+    for (int counter = 0; counter < 201; counter++)
+    {
+        auto row = MakeObject<Row>();
+        table->get_Rows()->Add(row);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 0")));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 1")));
+        if (counter % 10 == 0 && counter != 0)
+        {
+            row->set_IsInNewPage(true);
+        }
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
 
-    marginInfo->set_Left (37);
-    marginInfo->set_Right (37);
-    marginInfo->set_Top (37);
-    marginInfo->set_Bottom (37);
+### 새 페이지에 두 번째 표를 시작합니다
 
-    pageInfo->set_IsLandscape(true);
+가로 방향 PDF에서, 두 번째 표는 새 페이지에서 시작됩니다.
 
-    auto table = MakeObject<Aspose::Pdf::Table>();
+1. [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 문서 페이지를 가로 방향으로 설정하고, 여백을 37포인트로 설정한 후, 페이지를 추가하세요.
+2. 고정 높이가 120행인 두 단순 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 추가한 후, 10행짜리 두 번째 테이블을 생성하세요.
+3. 두 번째 테이블에서 [`BaseParagraph::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/set_isinnewpage/)를 호출하여 동일한 단락 컬렉션에 추가한 후, PDF를 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddTableOnNewPage(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    document->get_PageInfo()->get_Margin()->set_Left(37);
+    document->get_PageInfo()->get_Margin()->set_Right(37);
+    document->get_PageInfo()->get_Margin()->set_Top(37);
+    document->get_PageInfo()->get_Margin()->set_Bottom(37);
+    document->get_PageInfo()->set_IsLandscape(true);
+
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
     table->set_ColumnWidths(u"50 100");
-    // 페이지 추가됨.
-    auto curPage = document->get_Pages()->Add();
-    for (int i = 1; i <= 120; i++)
+    for (int i = 1; i < 121; i++)
     {
         auto row = table->get_Rows()->Add();
         row->set_FixedRowHeight(15);
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Content 1"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"HHHHH"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 1"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 2"));
     }
-    auto paragraphs = curPage->get_Paragraphs();
-    paragraphs->Add(table);
+    page->get_Paragraphs()->Add(table);
 
-    //-------------------------------------
-
-    auto document = MakeObject<Document>();
-    auto table1 = MakeObject<Aspose::Pdf::Table>();
+    auto table1 = MakeObject<Table>();
     table1->set_ColumnWidths(u"100 100");
-
-    String _dataDir("C:\\Samples\\");
-
-    for (int i = 1; i <= 10; i++)
+    for (int i = 1; i < 11; i++)
     {
         auto row = table1->get_Rows()->Add();
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAAAAAA"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAGGGGGG"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 3"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 4"));
     }
-    
-    table1->set_IsInNewPage (true);
-    // 테이블 1을 다음 페이지에 유지하고 싶습니다...
-    paragraphs->Add(table1);
-    
-    document->Save(_dataDir + u"IsNewPageProperty_Test_out.pdf");
+    table1->set_IsInNewPage(true);
+    page->get_Paragraphs()->Add(table1);
+    document->Save(outputFile);
 }
 ```
+
+### 헤더 행을 여러 페이지에 걸쳐 반복합니다
+
+첫 번째 두 행은 헤더로 사용되며, 각 이어지는 페이지에 반복됩니다.
+
+1. [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) 끊김 모드를 `Vertical`(으)로 설정하고 첫 두 행을 반복하도록 구성하세요.
+2. [`TextState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/)을(를) 사용하여 반복 행을 12점 크기의 빨간색 타임스 뉴 로만(Times New Roman) 글꼴로 서식 지정합니다. 런타임 환경에서 해당 글꼴이 사용 가능해야 합니다.
+3. 배경색이 서로 다른 헤더 행 두 개를 추가한 후, 데이터 행 100개를 추가하세요.
+4. 표를 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 추가하고 PDF을(를) 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddRepeatingRows(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_RepeatingRowsCount(2);
+    auto textState = MakeObject<TextState>();
+    textState->set_FontSize(12);
+    textState->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    textState->set_ForegroundColor(Color::get_Red());
+    table->set_RepeatingRowsStyle(textState);
+    table->set_ColumnWidths(u"100 100 100");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1, Color::get_Black()));
+
+    auto headerRow1 = table->get_Rows()->Add();
+    headerRow1->get_Cells()->Add(u"Header 1-1");
+    headerRow1->get_Cells()->Add(u"Header 1-2");
+    headerRow1->get_Cells()->Add(u"Header 1-3");
+    for (auto cell : headerRow1->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    auto headerRow2 = table->get_Rows()->Add();
+    headerRow2->get_Cells()->Add(u"Header 2-1");
+    headerRow2->get_Cells()->Add(u"Header 2-2");
+    headerRow2->get_Cells()->Add(u"Header 2-3");
+    for (auto cell : headerRow2->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightBlue());
+    }
+    for (int i = 1; i < 101; i++)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-1"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-2"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-3"));
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### 표가 가로로 분할될 때 열을 반복합니다
+
+광대 테이블이 가로 방향 A5 페이지에서 섹션으로 나누어질 때, 구성된 열이 반복됩니다.
+
+1. 가로 방향 A5 페이지를 추가하고 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 `VerticalInSamePage` 브레이크 모드로 생성하세요.
+2. `AutoFitToContent`를 사용하여 처음 다섯 열을 반복되도록 설정하세요.
+3. 헤더 행과 데이터 행 다섯 줄에 걸쳐 17개의 열을 채우고, 반복되는 열을 색상으로 칠한 후 PDF를 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/PageSize.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRepeatingColumns(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    page->SetPageSize(PageSize::get_A5()->get_Height(), PageSize::get_A5()->get_Width());
+    auto border = MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray());
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::VerticalInSamePage);
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
+    table->set_RepeatingColumnsCount(5);
+    table->set_Border(border);
+    table->set_DefaultCellBorder(border);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    for (int i = 1; i < 6; i++)
+    {
+        auto cell = row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    for (int i = 6; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 1; rowCounter < 6; rowCounter++)
+    {
+        row = table->get_Rows()->Add();
+        for (int i = 1; i < 6; i++)
+        {
+            auto cell = row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) +
+                                              String(u",") + String::Format(u"{0}", i));
+            cell->set_BackgroundColor(Color::get_LightGray());
+        }
+        for (int i = 6; i < 18; i++)
+        {
+            row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) + String(u",") +
+                                  String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
+}
+```
+
+### 테이블 셀 내부 텍스트 회전
+
+인접한 네 셀에 각각 0도, 90도, 180도, 270도로 회전된 중앙 정렬 텍스트를 표시합니다.
+
+1. 테두리가 있는 [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하고 최소 높이가 200포인트인 [`Row`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/)를 하나 추가하세요.
+2. 셀 네 개를 추가하고, 각 셀에 [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)를 중앙 정렬하세요.
+3. [`TextFragmentState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/)의 회전각을 각각 0도, 90도, 180도, 270도로 설정하세요.
+4. 테이블을 페이지의 [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 추가하고 PDF를 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RotatedTextTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    auto row = table->get_Rows()->Add();
+    row->set_MinRowHeight(200);
+    for (int cellCount = 0; cellCount < 4; cellCount++)
+    {
+        auto cell = row->get_Cells()->Add();
+        auto textFragment =
+            MakeObject<TextFragment>(String(u"Cell 1 ") + String::Format(u"{0}", (cellCount - 1)));
+        textFragment->get_TextState()->set_Rotation(90 * cellCount);
+        textFragment->set_HorizontalAlignment(HorizontalAlignment::Center);
+        cell->get_Paragraphs()->Add(textFragment);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+## 관련 테이블 주제
+
+- [테이블 작업](/pdf/ko/cpp/working-with-tables/)
+- [표 추출](/pdf/ko/cpp/extract-table-from-existing-pdf-document/)
+- [데이터 소스와 함께 표 통합](/pdf/ko/cpp/integrate-table/)
+- [표 조작](/pdf/ko/cpp/manipulate-tables-in-existing-pdf/)
+- [테이블 제거](/pdf/ko/cpp/remove-tables-from-existing-pdf/)

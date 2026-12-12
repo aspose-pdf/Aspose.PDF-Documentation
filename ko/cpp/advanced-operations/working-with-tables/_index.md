@@ -1,25 +1,23 @@
 ---
-title: C++를 사용하여 PDF에서 표 작업하기
-linktitle: 표 작업하기
+title: "C++를 사용하여 PDF에서 테이블 작업하기"
+linktitle: "테이블 작업"
 type: docs
 weight: 50
 url: /ko/cpp/working-with-tables/
-description: 이 섹션에서는 C++ 라이브러리를 사용하여 표를 추가하고 추출하며, 표를 조작하고 통합하는 방법을 설명합니다.
-lastmod: "2021-11-11"
+description: "C++에서 PDF 테이블 생성, 추출, 업데이트 및 제거 및 CSV 데이터 가져오기"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 테이블 생성 및 관리"
+Abstract: "C++ 테이블 API를 사용하여 PDF 테이블을 생성하고 페이지 내 배치 방식을 제어합니다. 기존 PDF에서 테이블을 찾아 텍스트를 추출하거나 셀을 업데이트하거나 테이블을 제거합니다."
 ---
 
-데이터는 텍스트나 이미지 형태뿐만 아니라 보고서나 스프레드시트에 포함된 표로도 제공될 수 있으며, 이는 PDF 파일로 저장될 수 있습니다.
+Aspose.PDF for C++를 사용하여 PDF 보고서에 테이블을 추가하거나, CSV 데이터를 PDF 테이블로 변환하거나, 기존 문서 내 테이블을 처리합니다.
 
-그리고 물론, 이러한 표와 작업해야 할 것입니다.
-
-**Aspose.PDF for C++**는 PDF 파일에서 고급 표 작업을 가능하게 합니다. 이 이상적인 도구는 실제 데이터의 표를 추출하여 PDF의 단순성을 극복하는 데 도움이 됩니다. C++ 라이브러리 자원을 사용하면 기존 PDF에 표를 쉽게 생성하거나 추가하고, 표를 추출하고, 데이터 소스와 표를 통합하며, 기존 PDF에서 표를 제거할 수 있습니다.
-
-다음 작업을 수행할 수 있습니다:
-
-- [기존 PDF 문서에 표 생성 또는 추가하기](/pdf/ko/cpp/add-table-in-existing-pdf-document/) - 테두리, 여백 및 패딩을 고려하여 열 또는 행을 병합하여 PDF 파일에 표를 생성합니다.
-- [기존 PDF 문서에서 테이블 추출](/pdf/ko/cpp/extract-table-from-existing-pdf-document/) - PDF 파일에서 테이블을 추출하거나 테이블 테두리를 이미지로 추출할 수 있습니다.
-- [기존 PDF의 테이블 조작](/pdf/ko/cpp/manipulate-tables-in-existing-pdf/) - TableAbsorber를 사용하여 PDF의 테이블을 조작합니다.
-- [기존 PDF에서 테이블 제거](/pdf/ko/cpp/remove-tables-from-existing-pdf/) - PDF 문서에서 테이블 또는 여러 테이블을 제거합니다.
+- [테이블 추가](/pdf/ko/cpp/add-table-in-existing-pdf-document/) – 셀 병합, 이미지, 테두리, 패딩 및 반복 헤더를 포함한 PDF 테이블 생성
+- [테이블 추출](/pdf/ko/cpp/extract-table-from-existing-pdf-document/) – 기존 PDF에서 테이블 행, 셀 및 텍스트 세그먼트 읽기
+- [테이블을 데이터 소스와 통합](/pdf/ko/cpp/integrate-table/) – 선택한 CSV 열을 읽어 PDF에 테이블 작성
+- [테이블 조작](/pdf/ko/cpp/manipulate-tables-in-existing-pdf/) – PDF의 첫 번째 페이지에서 셀 텍스트 변경 또는 감지된 테이블 교체
+- [테이블 제거](/pdf/ko/cpp/remove-tables-from-existing-pdf/) – 선택된 PDF 페이지에서 감지된 첫 번째 테이블 또는 모든 감지된 테이블을 제거합니다.

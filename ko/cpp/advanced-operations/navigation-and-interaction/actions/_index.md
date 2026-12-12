@@ -1,367 +1,369 @@
 ---
-title: PDF에서 동작 작업하기
-linktitle: 동작
+title: "C++에서 PDF 작업 사용"
+linktitle: "작업"
 type: docs
 weight: 20
 url: /ko/cpp/actions/
-description: 이 섹션에서는 C++로 문서 및 양식 필드에 동작을 프로그래밍적으로 추가하는 방법을 설명합니다.
-lastmod: "2022-01-25"
+description: "Aspose.PDF for C++를 사용하여 문서 및 페이지 작업, 내비게이션 버튼, 인쇄 및 숨기기 버튼, 폼 제출 작업을 추가합니다."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++에서 PDF 작업 및 대화형 버튼 구성"
+Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서 및 페이지 작업을 생성합니다. 예제에는 내비게이션 컨트롤과 인쇄, 체크박스 숨기기, 폼 데이터 제출용 버튼도 추가됩니다."
 ---
 
-## PDF 파일에 하이퍼링크 추가하기
+PDF 작업은 출력 파일에 저장되며 지원되는 뷰어에서 트리거되면 실행됩니다. 자바스크립트 및 제출 예제는 로컬 서비스 http://localhost:3000.를 참조합니다. 페이지 작업 추가 또는 제거에는 최소 세 개의 입력 페이지가 필요합니다.
 
-PDF 문서는 정보를 공유하는 훌륭한 방법입니다. 읽기, 편집 및 배포가 쉽습니다. 그러나 PDF 문서에 링크를 만드는 것은 어려울 수 있습니다. 방법을 보여드리겠습니다.
+예제를 실행하여 파일을 저장하기 전에 Aspose.PDF for C++ SDK를 구성하고 출력 디렉터리를 생성합니다. 스니펫은 소스 포함, 함수 매개변수, 좌표 및 작업 설정을 유지하며, 프로젝트 러너 헤더는 생략합니다.
 
-PDF 파일에 하이퍼링크를 추가하여 독자가 PDF의 다른 부분으로 이동하거나 외부 콘텐츠로 이동할 수 있습니다.
+## 문서 JavaScript 작업 추가
 
-예를 들어, 전자책에 클릭 가능한 목차를 추가하거나, 기사에 외부 리소스를 인용하거나, 주제에 대한 추가 정보를 얻기 위해 웹사이트의 다른 페이지로 독자를 빠르게 이동시키고 싶을 수 있습니다.
+PDF의 열기, 저장 및 인쇄에 대한 JavaScript 작업 설정. 기능 이름과 달리, 이 예제는 LaunchAction 객체가 아닌 JavaScriptAction 객체를 생성합니다. URLs는 http://localhost:3000.에서 로컬 서비스를 대상으로 합니다.
 
-몇 번의 클릭으로 하이퍼링크를 만들려면 다음 간단한 단계를 따르세요:
-
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스 객체를 생성합니다.  
-1. 링크를 추가하고자 하는 [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) 클래스를 가져옵니다.  
-1. Page 및 [Rectangle](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.rectangle/) 객체를 사용하여 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) 객체를 생성합니다. Rectangle 객체는 링크가 추가될 페이지의 위치를 지정하는 데 사용됩니다.  
-1. 원격 URI의 위치를 지정하는 [GoToURIAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_u_r_i_action) 객체로 Action 속성을 설정합니다.  
-1. 하이퍼링크 텍스트를 표시하려면 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation) 객체가 배치된 위치와 유사한 위치에 텍스트 문자열을 추가합니다.  
-1. 자유 텍스트를 추가하려면:
-
-- [FreeTextAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.free_text_annotation) 객체를 인스턴스화합니다. Page 및 Rectangle 객체를 인수로 허용하므로 LinkAnnotation 생성자에 지정된 동일한 값을 제공할 수 있습니다.
-- [FreeTextAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.free_text_annotation) 객체의 Contents 속성을 사용하여 출력 PDF에 표시될 문자열을 지정합니다.
-- 선택적으로 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) 및 FreeTextAnnotation 객체의 테두리 너비를 0으로 설정하여 PDF 문서에 나타나지 않도록 할 수 있습니다.
-- [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) 및 [FreeTextAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.free_text_annotation) 객체가 정의되면 이러한 링크를 [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) 객체의 Annotations 컬렉션에 추가합니다.
-
-- 마지막으로 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 객체의 Save 메서드를 사용하여 업데이트된 PDF를 저장합니다.
-다음 코드 스니펫은 PDF 파일에 하이퍼링크를 추가하는 방법을 보여줍니다.
+1. 입력 PDF을(를) [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 각 launchURL 스크립트에 대해 [JavascriptAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/javascriptaction/)를 생성하세요.
+1. 문서 [OpenAction](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_openaction/)를 설정하세요.
+1. BeforeSaving 및 BeforePrinting을(를) [DocumentActionCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/documentactioncollection/)를 통해 설정하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DocumentActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/JavascriptAction.h>
+#include <Aspose.PDF.Cpp/PageActionCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
 
-void AddHyperlinkInPDFFile() {
-
-String _dataDir("C:\\Samples\\");
-
-// 문서 열기
-
-auto document = MakeObject<Document>(_dataDir + u"AddHyperlink.pdf");
-
-// 링크 생성
-
-auto page = document->get_Pages()->idx_get(1);
-
-// 링크 주석 객체 생성
-
-auto link = MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, MakeObject<Rectangle>(100, 100, 300, 300));
-
-// LinkAnnotation을 위한 경계 객체 생성
-
-auto border = MakeObject<Aspose::Pdf::Annotations::Border>(link);
-
-// 경계 너비 값을 0으로 설정
-
-border->set_Width(0);
-
-// LinkAnnotation에 경계 설정
-
-link->set_Border(border);
-
-// 링크 유형을 원격 URI로 지정
-
-link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToURIAction>("www.aspose.com"));
-
-// PDF 파일의 첫 페이지의 주석 컬렉션에 링크 주석 추가
-
-page->get_Annotations()->Add(link);
-
-
-// 자유 텍스트 주석 생성
-
-auto textAnnotation = MakeObject<Aspose::Pdf::Annotations::FreeTextAnnotation>(
-
-
-page,
-
-
-MakeObject<Rectangle>(100, 100, 300, 300),
-
-
-MakeObject<Aspose::Pdf::Annotations::DefaultAppearance>(
-
-
-
-FontRepository::FindFont(u"TimesNewRoman"), 10, Color::get_Blue()));
-
-
-// 자유 텍스트로 추가될 문자열
-
-textAnnotation->set_Contents(u"Link to Aspose website");
-
-// 자유 텍스트 주석에 경계 설정
-
-textAnnotation->set_Border(border);
-
-// 문서의 첫 페이지의 주석 컬렉션에 FreeText 주석 추가
-
-page->get_Annotations()->Add(textAnnotation);
-
-
-// 업데이트된 문서 저장
-
-document->Save(_dataDir + u"AddHyperlink_out.pdf");
-
-}
-```
-
-## 동일한 PDF의 페이지에 하이퍼링크 생성
-
-Aspose.PDF for C++는 PDF 생성 및 조작에 훌륭한 기능을 제공합니다. 또한 PDF 페이지에 링크를 추가하는 기능을 제공하며, 링크는 다른 PDF 파일의 페이지로 직접 연결되거나 웹 URL, 애플리케이션 실행 링크 또는 동일한 PDF 파일의 페이지로 연결될 수 있습니다. 로컬 하이퍼링크(동일한 PDF 파일의 페이지로의 링크)를 추가하기 위해 [LocalHyperlink](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.local_hyperlink)라는 클래스가 Aspose.PDF 네임스페이스에 추가되었으며, 이 클래스에는 하이퍼링크의 대상/목적 페이지를 지정하는 데 사용되는 TargetPageNumber라는 속성이 있습니다.
-
-로컬 하이퍼링크를 추가하기 위해, 링크가 TextFragment와 연결될 수 있도록 TextFragment를 생성해야 합니다. [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.te_x_fragment) 클래스에는 LocalHyperlink 인스턴스를 연결하는 데 사용되는 Hyperlink이라는 속성이 있습니다. 다음 코드 스니펫은 이 요구 사항을 달성하는 단계를 보여줍니다.
-
-```cpp
-void CreateHyperlinkToPagesInSamePDF() {
-
-String _dataDir("C:\\Samples\\");
-
-
-// 문서 인스턴스 생성
-
-auto document = MakeObject<Document>();
-
-
-// PDF 파일의 페이지 컬렉션에 페이지 추가
-
-auto page = document->get_Pages()->Add();
-
-
-// Text Fragment 인스턴스 생성
-
-auto text = MakeObject<TextFragment>(u"link page number test to page 2");
-
-
-// 로컬 하이퍼링크 인스턴스 생성
-
-auto link = MakeObject<LocalHyperlink>();
-
-
-// 링크 인스턴스에 대상 페이지 설정
-
-link->set_TargetPageNumber(2);
-
-
-// TextFragment 하이퍼링크 설정
-
-text->set_Hyperlink(link);
-
-
-// 페이지의 단락 컬렉션에 텍스트 추가
-
-page->get_Paragraphs()->Add(text);
-
-
-// 새로운 TextFragment 인스턴스 생성
-
-text = new TextFragment(u"link page number test to page 1");
-
-
-// TextFragment는 새 페이지에 추가되어야 함
-
-text->set_IsInNewPage(true);
-
-
-// 또 다른 로컬 하이퍼링크 인스턴스 생성
-
-link = new LocalHyperlink();
-
-
-// 두 번째 하이퍼링크에 대한 대상 페이지 설정
-
-link->set_TargetPageNumber(1);
-
-
-// 두 번째 TextFragment에 대한 링크 설정
-
-text->set_Hyperlink(link);
-
-
-// 페이지 객체의 단락 컬렉션에 텍스트 추가
-
-page->get_Paragraphs()->Add(text);
-
-
-// 업데이트된 문서 저장
-
-document->Save(_dataDir + u"CreateLocalHyperlink_out.pdf");
-}
-```
-## PDF 하이퍼링크 대상 (URL) 가져오기
-
-링크는 PDF 파일에서 주석으로 표시되며 추가, 업데이트 또는 삭제할 수 있습니다. Aspose.PDF for C++는 또한 PDF 파일에서 하이퍼링크의 대상(URL)을 가져오는 것을 지원합니다.
-
-링크의 URL을 가져오려면:
-
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 객체를 생성합니다.
-1. 링크를 추출하려는 [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page)를 가져옵니다.
-1. [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 클래스를 사용하여 지정된 페이지에서 모든 [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation) 객체를 추출합니다.
-1. [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 객체를 [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) 객체의 Accept 메서드에 전달합니다.
-1. 모든 선택된 링크 주석을 [AnnotationSelector](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation_selector/) 객체의 Selected 속성을 사용하여 IList 객체로 가져옵니다.  
-1. 마지막으로, LinkAnnotation Action을 GoToURIAction으로 추출합니다.
-
-다음 코드 스니핏은 PDF 파일에서 하이퍼링크 목적지(URL)를 가져오는 방법을 보여줍니다.
-
-```cpp
-void GetPDFHyperlinkDestination() {
-
-String _dataDir("C:\\Samples\\");
-
-
-auto document = new Document(_dataDir + u"Aspose-app-list.pdf");
-
-// 작업 추출
-
-auto page = document->get_Pages()->idx_get(1);
-
-
-auto selector = MakeObject<Aspose::Pdf::Annotations::AnnotationSelector>(
-
-
-MakeObject<Aspose::Pdf::Annotations::LinkAnnotation>(page, Rectangle::get_Trivial()));
-
-page->Accept(selector);
-
-
-auto list = selector->get_Selected();
-
-// 리스트 내부의 개별 항목 반복
-
-if (list->get_Count() == 0)
-
-
-Console::WriteLine(u"No Hyperlinks found...");
-
-else {
-
-
-// 모든 북마크를 반복
-
-
-for (auto annot : list) {
-
-
-
-auto la = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(annot);
-
-
-
-if (la != nullptr) {
-
-
-
-
-auto action = System::DynamicCast<Aspose::Pdf::Annotations::GoToURIAction>(la->get_Action());
-
-
-
-
-// 목적지 URL 출력
-
-
-
-
-Console::WriteLine(u"Destination: " + action->get_URI());
-
-
-
-}
-
-
-}
-
-} // end else
-}
-```
-## 하이퍼링크 텍스트 가져오기
-
-하이퍼링크는 문서에 표시되는 텍스트와 대상 URL의 두 부분으로 구성됩니다. 경우에 따라 필요한 것은 URL이 아니라 텍스트입니다.
-
-PDF 파일의 텍스트와 주석/작업은 서로 다른 엔티티로 표현됩니다. 페이지의 텍스트는 단지 단어와 문자 세트일 뿐이며, 주석은 하이퍼링크에 내재된 것과 같은 상호작용성을 제공합니다.
-
-URL 내용을 찾으려면 주석과 텍스트 모두를 작업해야 합니다. [주석](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.annotation) 객체는 자체적으로 텍스트를 가지지 않지만 페이지의 텍스트 아래에 위치합니다. 따라서 텍스트를 얻으려면 주석이 URL의 경계를 제공하고, 텍스트 객체가 URL 내용을 제공합니다. 다음 코드 스니펫을 참조하십시오.
-
-## PDF 파일에서 문서 열기 동작 제거하기
-
-[문서 보기 시 PDF 페이지 지정 방법](#how-to-specify-pdf-page-when-viewing-document)에서는 문서가 첫 페이지가 아닌 다른 페이지에서 열리도록 지시하는 방법을 설명했습니다. 여러 문서를 연결할 때, 하나 이상의 문서에 GoTo 동작이 설정되어 있다면 이를 제거하고 싶을 것입니다. 예를 들어, 두 개의 문서를 결합할 때 두 번째 문서에 GoTo 동작이 설정되어 두 번째 페이지로 이동하게 되면, 출력 문서는 결합된 문서의 첫 페이지가 아닌 두 번째 문서의 두 번째 페이지에서 열리게 됩니다. 이러한 동작을 피하려면, 열기 동작 명령을 제거해야 합니다.
-
-열기 동작을 제거하려면:
-
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 객체의 [OpenAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a24b876bb6bee957feac48ac8031dc28e) 속성을 null로 설정합니다.
-1. Document 객체의 Save 메서드를 사용하여 업데이트된 PDF를 저장합니다.
-
-다음 코드 스니펫은 PDF 파일에서 문서 열기 동작을 제거하는 방법을 보여줍니다.
-
-```cpp
-void RemoveDocumentOpenActionFromPDFFile()
+void AddLaunchActions(System::String inputFile, System::String outputFile)
 {
+    auto document = MakeObject<Document>(inputFile);
+    document->set_OpenAction(MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/open');"));
+    document->get_Actions()->set_BeforeSaving(
+    MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/save');"));
+    document->get_Actions()->set_BeforePrinting(
+    MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/print');"));
 
-String _dataDir("C:\\Samples\\");
-
-// 문서 열기
-
-auto document = new Document(_dataDir + u"RemoveOpenAction.pdf");
-
-// 문서 열기 작업 제거
-
-document->set_OpenAction(nullptr);
-
-
-// 업데이트된 문서 저장
-
-document->Save(_dataDir + u"RemoveOpenAction_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## 문서 보기 시 PDF 페이지 지정 방법 {#how-to-specify-pdf-page-when-viewing-document}
+## 페이지 열기 및 닫기 작업 추가
 
-Adobe Reader와 같은 PDF 뷰어에서 PDF 파일을 볼 때 파일은 일반적으로 첫 페이지에서 열립니다. 그러나 다른 페이지에서 파일을 열도록 설정할 수 있습니다.
+최소 3페이지를 필요로 하며, 3페이지에서 동작을 설정합니다. 해당 페이지를 열 때는 XYZ 목적지를 갖는 GoToAction을 사용하고, 닫을 때는 JavaScript를 통해 로컬 URL을 호출합니다.
 
-'XYZExplicitDestination' 클래스는 열고자 하는 PDF 파일의 페이지를 지정할 수 있도록 합니다. GoToAction 객체 값을 [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) 클래스 OpenAction 속성에 전달하면, 문서는 XYZExplicitDestination 객체에 대해 지정된 페이지에서 열립니다. 다음 코드 스니펫은 문서 열기 작업으로 페이지를 지정하는 방법을 보여줍니다.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) 개수를 확인하고, 3 미만일 경우 반환합니다.
+1. 3쪽을 선택하고 줌 1에서 [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/)를 생성하며, 이때 [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/)를 사용하세요.
+1. OnOpen 및 OnClose를 [PageActionCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/)를 통해 할당합니다.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
 
 ```cpp
-void HowToSpecifyPDFPageWhenViewingDocument()
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DocumentActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/JavascriptAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/XYZExplicitDestination.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageActionCollection.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void AddPageActions(System::String inputFile, System::String outputFile)
 {
+    auto document = MakeObject<Document>(inputFile);
+    if (document->get_Pages()->get_Count() < 3) {
+        std::cout << "Error: The document does not have at least 3 pages." << std::endl;
+        return;
+    }
 
-String _dataDir("C:\\Samples\\");
+    auto page = document->get_Pages()->idx_get(3);
+    auto action = MakeObject<GoToAction>(page);
+    action->set_Destination(MakeObject<XYZExplicitDestination>(page, 0, page->get_PageInfo()->get_Height(), 1));
+    page->get_Actions()->set_OnOpen(action);
+    page->get_Actions()->set_OnClose(
+    MakeObject<JavascriptAction>(u"app.launchURL('http://localhost:3000/page/3');"));
 
-// PDF 파일 로드
+    document->Save(outputFile);
+}
+```
 
-auto document = new Document(_dataDir + u"SpecifyPageWhenViewing.pdf");
+## 페이지 동작 제거
 
-// 문서의 두 번째 페이지 인스턴스 가져오기
+3쪽에 연결된 동작을 제거합니다. PDF의 쪽 수가 3보다 적다면 메시지를 출력하고 저장하지 않고 종료합니다.
 
-auto page2 = document->get_Pages()->idx_get(2);
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/)의 쪽 수를 확인하세요.
+1. 페이지 3을 선택하고 [PageActionCollection::RemoveActions()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/removeactions/)를 호출하세요.
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)를 사용하여 결과를 저장하세요.
 
-// 대상 페이지의 확대 비율을 설정할 변수 생성
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DocumentActionCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageActionCollection.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-double zoom = 1;
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-// GoToAction 인스턴스 생성
+void RemovePageActions(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    if (document->get_Pages()->get_Count() < 3) {
+        std::cout << "Error: The document does not have at least 3 pages." << std::endl;
+        return;
+    }
 
-auto action = MakeObject<Aspose::Pdf::Annotations::GoToAction>(page2);
+    auto page = document->get_Pages()->idx_get(3);
+    page->get_Actions()->RemoveActions();
 
-// 2페이지로 이동
+    document->Save(outputFile);
+}
+```
 
-action->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(page2, 0, page2->get_Rect()->get_Height(), zoom));
+## 페이지 탐색 버튼 추가
 
-// 문서 열기 작업 설정
+각 페이지에 첫 페이지, 이전 페이지, 다음 페이지, 마지막 페이지 버튼을 추가하세요. 첫 페이지에서는 첫 페이지 및 이전 페이지 버튼이 읽기 전용이며, 마지막 페이지에서는 다음 페이지 및 마지막 페이지 버튼이 읽기 전용입니다.
 
-document->set_OpenAction(action);
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 사용하여 입력 PDF를 여세요.
+1. 문서 [Pages](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_pages/)를 반복 처리하세요.
+1. 각 페이지에 [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) 개체를 네 개 생성하고, 레이블 및 외관을 구성하세요.
+1. [Field](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/field/) 속성을 통해 문서 경계에서 읽기 전용(ReadOnly)을 설정하세요.
+1. 해당 [PredefinedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/predefinedaction/) 값에 대해 [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) 개체를 할당합니다.
+1. [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/)와 함께 필드를 추가하세요.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)와 함께 저장하세요.
 
-// 업데이트된 문서 저장
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/NamedAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/PredefinedAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
 
-document->Save(_dataDir + u"goto2page_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddNavigationButtons(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    int totalPages = document->get_Pages()->get_Count();
+
+    for (const auto& page : document->get_Pages()) {
+        auto firstPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(10, 10, 110, 40, true));
+        firstPageButton->set_PartialName(u"First Page");
+        firstPageButton->set_Value(u"First Page");
+        firstPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        firstPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        firstPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == 1);
+        firstPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::FirstPage));
+        document->get_Form()->Add(System::StaticCast<Field>(firstPageButton));
+
+        auto previousPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(120, 10, 220, 40, true));
+        previousPageButton->set_PartialName(u"Previous Page");
+        previousPageButton->set_Value(u"Previous Page");
+        previousPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        previousPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        previousPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == 1);
+        previousPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::PrevPage));
+        document->get_Form()->Add(System::StaticCast<Field>(previousPageButton));
+
+        auto nextPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(230, 10, 330, 40, true));
+        nextPageButton->set_PartialName(u"Next Page");
+        nextPageButton->set_Value(u"Next Page");
+        nextPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        nextPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        nextPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == totalPages);
+        nextPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::NextPage));
+        document->get_Form()->Add(System::StaticCast<Field>(nextPageButton));
+
+        auto lastPageButton = MakeObject<ButtonField>(page, MakeObject<Rectangle>(340, 10, 440, 40, true));
+        lastPageButton->set_PartialName(u"Last Page");
+        lastPageButton->set_Value(u"Last Page");
+        lastPageButton->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+        lastPageButton->get_Characteristics()->set_Background(Color::get_Orange()->ToRgb());
+        lastPageButton->set_ReadOnly(document->get_Pages()->IndexOf(page) == totalPages);
+        lastPageButton->get_Actions()->set_OnReleaseMouseBtn(
+        MakeObject<NamedAction>(PredefinedAction::LastPage));
+        document->get_Form()->Add(System::StaticCast<Field>(lastPageButton));
+    }
+
+    document->Save(outputFile);
+}
+```
+
+## 인쇄 버튼 추가
+
+페이지 1에 1단위 테두리를 가진 인쇄 버튼을 만들고, 동작 이름을 File_Print로 지정하세요.
+
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 사용하여 입력 PDF를 여세요.
+1. 페이지 1에 [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/)를 생성하세요.
+1. [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/)를 File_Print와 연결하여 마우스 버튼 해제 이벤트에 할당하세요.
+1. [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/)를 구성하고 [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/)를 통해 필드를 추가하세요.
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)를 사용하여 결과를 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/NamedAction.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/PredefinedAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddNamedActionPrint(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+
+    auto rect = MakeObject<Rectangle>(10, 10, 100, 40, true);
+    auto printButton = MakeObject<ButtonField>(page, rect);
+    printButton->set_PartialName(u"printButton");
+    printButton->set_Value(u"Print");
+    printButton->get_Actions()->set_OnReleaseMouseBtn(
+    MakeObject<NamedAction>(PredefinedAction::File_Print));
+
+    auto border = MakeObject<Border>(printButton);
+    border->set_Width(1);
+    printButton->set_Border(border);
+
+    document->get_Form()->Add(printButton, 1);
+    document->Save(outputFile);
+}
+```
+
+## 체크박스를 숨기는 버튼 추가
+
+체크박스 필드를 수집하여 1쪽에 ‘체크박스 숨기기’ 버튼을 생성합니다. 이 버튼은 소스 함수 이름에 NamedAction이 포함되어 있음에도 불구하고 HideAction을 사용합니다.
+
+1. PDF 입력을 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 양식에서 [CheckboxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/checkboxfield/) 개체를 수집하세요.
+1. 1쪽에 [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/)를 생성하세요.
+1. 숨기기 플래그가 true로 설정된 [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/)를 수집된 주석에 할당합니다.
+1. [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/)를 사용하여 버튼을 추가하세요.
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 결과를 저장하세요.
+
+```cpp
+#include <system/collections/list.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/CheckboxField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/HideAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddNamedActionHide(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto checkboxes = MakeObject<System::Collections::Generic::List<SharedPtr<Annotation>>>();
+    for (const auto& field : document->get_Form()) {
+        if (System::ExplicitCast<CheckboxField>(field)) {
+            checkboxes->Add(System::ExplicitCast<WidgetAnnotation>(field));
+        }
+    }
+
+    auto rect = MakeObject<Rectangle>(10, 410, 140, 440, true);
+    auto hideButton = MakeObject<ButtonField>(document->get_Pages()->idx_get(1), rect);
+    hideButton->set_PartialName(u"HideButton");
+    hideButton->set_Value(u"Hide Checkboxes");
+	auto checkboxArray = checkboxes->ToArray();
+	auto hideAction = MakeObject<HideAction>(checkboxArray, true);
+    hideButton->get_Actions()->set_OnReleaseMouseBtn(hideAction);
+
+    document->get_Form()->Add(hideButton, 1);
+    document->Save(outputFile);
+}
+```
+
+## 양식 제출 버튼 추가하기
+
+http://localhost:3000/submit.를 대상으로 하는 제출 버튼 추가하기. PDF를 생성해도 데이터가 제출되지 않습니다. 이 버튼은 ExportFormat 및 SubmitCoordinates 플래그를 결합하는 작업을 수행합니다.
+
+1. 입력 필드 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [SubmitFormAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/submitformaction/)를 생성하세요.
+1. URL을 [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/)로 설정하고 액션에 할당합니다.
+1. [SubmitFormAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/submitformaction/)에 플래그를 설정하세요.
+1. [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/)를 생성하고, 해당 릴리스 이벤트에 액션을 할당한 후 [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/)에 등록합니다.
+1. 결과를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장하세요.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/FileSpecification.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationActionCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/WidgetAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ButtonField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Field.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/SubmitFormAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddSubmitAction(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto submitAction = MakeObject<SubmitFormAction>();
+    auto submitUrl = MakeObject<FileSpecification>();
+    submitUrl->set_FileSystem(u"URL");
+    submitUrl->set_Name(u"http://localhost:8080/submit");
+    submitAction->set_Url(submitUrl);
+    submitAction->set_Flags(SubmitFormAction::ExportFormat | SubmitFormAction::SubmitCoordinates);
+
+    auto rect = MakeObject<Rectangle>(10, 10, 100, 40, true);
+    auto submitButton = MakeObject<ButtonField>(document->get_Pages()->idx_get(1), rect);
+    submitButton->set_PartialName(u"SubmitButton");
+    submitButton->set_Value(u"Submit");
+    submitButton->get_Actions()->set_OnReleaseMouseBtn(submitAction);
+
+    document->get_Form()->Add(submitButton, 1);
+    document->Save(outputFile);
 }
 ```
