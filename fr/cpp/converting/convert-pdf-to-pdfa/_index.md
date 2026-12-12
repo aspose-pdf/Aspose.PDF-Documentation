@@ -1,219 +1,231 @@
 ---
-title: Convertir des PDF aux formats PDF/A
-linktitle: Convertir des PDF aux formats PDF/A
+title: Convertir PDF en PDF/A en C++
+linktitle: Convertir PDF en PDF/A
 type: docs
 weight: 100
 url: /fr/cpp/convert-pdf-to-pdfa/
-lastmod: "2021-11-01"
-description: Ce sujet vous montre comment Aspose.PDF permet de convertir un fichier PDF en un fichier PDF conforme à PDF/A.
+description: Convertir des PDF en PDF/A-1b, PDF/A-3a ou PDF/A-4 avec journalisation, substitution de police, pièces jointes et balisage automatique.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Exporter PDF vers PDF/A à l’aide de C++
+Abstract: Créer une sortie PDF/A avec des rapports de conversion et une substitution de police, une intégration de pièces jointes ou un balisage automatique (facultatifs). Un exemple séparé valider PDF/A-1b sans enregistrer de PDF converti.
 ---
 
-**Aspose.PDF pour C++** vous permet de convertir un fichier PDF en un fichier PDF conforme à <abbr title="Portable Document Format / A">PDF/A</abbr>. Avant de le faire, le fichier doit être validé. Ce sujet explique comment.
+Convertir des PDF en PDF/A-1b, PDF/A-3a ou PDF/A-4 avec journalisation, substitution des polices, pièces jointes et balisage automatique.
 
-{{% alert color="primary" %}}
+Configurez le Aspose.PDF for C++ avant d’exécuter ces fonctions. Transmettez un fichier d’entrée existant et un chemin de destination accessible en écriture ; créez d’abord les répertoires de sortie nécessaires. Chaque fonction constitue un exemple indépendant, et ses options ne sont pas transférées aux autres exemples.
 
-Veuillez noter que nous suivons Adobe Preflight pour valider la conformité PDF/A. Tous les outils sur le marché ont leur propre « représentation » de la conformité PDF/A. Veuillez consulter cet article sur les outils de validation PDF/A à titre de référence. Nous avons choisi les produits Adobe pour vérifier comment Aspose.PDF produit des fichiers PDF car Adobe est au centre de tout ce qui est lié au PDF.
+Les exemples de conversion utilisent `ConvertErrorAction::Delete`, qui permet de supprimer des éléments ne pouvant pas respecter la norme sélectionnée. Examinez le journal de conversion et validez le PDF sauvegardé avant de vous fonder sur sa conformité. Les exemples ne vérifient pas la valeur de retour de `Convert()`.
 
-{{% /alert %}}
+## Convertir PDF en PDF/A-1b
 
-Convertissez le fichier à l'aide de la méthode Convert de la classe Document. Avant de convertir le PDF en un fichier conforme à PDF/A, validez le PDF en utilisant la méthode Validate. Le résultat de la validation est stocké dans un fichier XML et ce résultat est ensuite passé à la méthode Convert. Vous pouvez également spécifier l'action pour les éléments qui ne peuvent pas être convertis en utilisant l'énumération ConvertErrorAction.
+Convertir en PDF_A_1B et générer un rapport de conversion .log.xml à côté du fichier PDF généré.
 
-## Convertir un fichier PDF en PDF/A-1b
-
-Le snippet de code suivant montre comment convertir des fichiers PDF en PDF conformes à PDF/A-1b.
-
-```cpp
-void ConverttoPDFA_1b()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.pdf");
-    // Chaîne pour le nom du fichier journal
-    String logfilename("log.xml");
-    // Chaîne pour le nom du fichier de sortie
-    String outfilename("PDFToPDFA_out.pdf");
-
-    // Ouvrir le document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convertir en document conforme à PDF/A
-    // Pendant le processus de conversion, la validation est également effectuée
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
-}
-```
-Pour effectuer uniquement la validation, utilisez la ligne de code suivante :
+1. Ouvrez le PDF d’entrée comme [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Déduisez le chemin du rapport `.log.xml` à partir de `outputFile`.
+1. Sélectionnez `PdfFormat::PDF_A_1B` pour [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) et utilisez `ConvertErrorAction::Delete`.
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_1b_Validation()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.pdf");
-    // Chaîne pour le nom du fichier de log
-    String logfilename("log.xml");
-
-    // Ouvrir le document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convertir en document conforme PDF/A
-    // Pendant le processus de conversion, la validation est également effectuée
-    document->Validate(_dataDir + logfilename, PdfFormat::PDF_A_1B);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfA(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## Convertir un fichier PDF en PDF/A-3b
+## Remplacer une police manquante
 
-Aspose.PDF pour C++ prend également en charge la fonctionnalité de conversion d'un fichier PDF au format PDF/A-3b.
+Tentez de localiser AgencyFB. S’il est absent, enregistrez une substitution de police simple de AgencyFB vers Arial avant la conversion vers PDF/A-1b. Assurez-vous qu’Arial est installé.
+
+1. Rechercher AgencyFB avec [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).. Si elle est manquante, ajouter une [SimpleFontSubstitution](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/simplefontsubstitution/) à partir d’AgencyFB vers Arial.
+1. Ouvrez l’entrée PDF en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Dériver le chemin du rapport de conversion et sélectionner `PdfFormat::PDF_A_1B`.
+1. Appelez [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) avec le format sélectionné et `ConvertErrorAction::Delete`.
+1. Sauvegarder le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_3b()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Exceptions/FontNotFoundException.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/FontSubstitutions/SimpleFontSubstitution.h>
+#include <Aspose.PDF.Cpp/CommonData/Text/Fonts/FontSubstitutions/FontSubstitutionCollection.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.pdf");
-    // Chaîne pour le nom du fichier de log
-    String logfilename("log.xml");
-    // Chaîne pour le nom du fichier de sortie
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // Ouvrir le document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convertir en document conforme PDF/A
-    // Pendant le processus de conversion, la validation est également effectuée
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_3B, ConvertErrorAction::Delete);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfAWithFontSubstitution(String inputFile, String outputFile)
+	{
+		try {
+			Aspose::Pdf::Text::FontRepository::FindFont(u"AgencyFB");
+		}
+		catch (FontNotFoundException&) {
+			Aspose::Pdf::Text::FontRepository::get_Substitutions()->Add(MakeObject<Aspose::Pdf::Text::SimpleFontSubstitution>(u"AgencyFB", u"Arial"));
+		}
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## Convertir un fichier PDF en PDF/A-2u
+## Convertir PDF avec une pièce jointe
 
-Aspose.PDF pour C++ prend également en charge la fonctionnalité de conversion d'un fichier PDF au format PDF/A-2u.
+Ouvrir attachmentFile, l’intégrer avec son nom de fichier d’origine et la description « Image attachment », puis le convertir en PDF_A_3A. Conserver le flux de pièce jointe disponible jusqu’à la sauvegarde.
+
+1. Ouvrez l’entrée PDF comme [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Dériver le chemin du rapport de conversion et ouvrir `attachmentFile` comme un flux lisible.
+1. Créez un [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/) avec le nom d’origine de la pièce jointe et l’ajouter à la [EmbeddedFileCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/embeddedfilecollection/). du document.
+1. Convertissez en `PdfFormat::PDF_A_3A` avec [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/).
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_2u()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/FileSpecification.h>
+#include <Aspose.PDF.Cpp/EmbeddedFileCollection.h>
+#include <system/io/file.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.pdf");
-    // Chaîne pour le nom du fichier journal
-    String logfilename("log.xml");
-    // Chaîne pour le nom du fichier de sortie
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // Ouvrir le document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convertir en document conforme PDF/A
-    // Pendant le processus de conversion, la validation est également effectuée
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_2U, ConvertErrorAction::Delete);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToPdfAWithAttachment(String inputFile, String attachmentFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		auto attachment = System::IO::File::OpenRead(attachmentFile);
+		auto attachmentName = System::IO::Path::GetFileName(attachmentFile);
+		document->get_EmbeddedFiles()->Add(MakeObject<FileSpecification>(attachment, attachmentName, u"Image attachment"));
+		document->Convert(logFile, PdfFormat::PDF_A_3A, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## Convertir un fichier PDF en PDF/A-3u
+## Activer le balisage automatique
 
-Aspose.PDF pour C++ prend également en charge la fonctionnalité de conversion d'un fichier PDF au format PDF/A-3u.
+Configurez PdfFormatConversionOptions pour PDF_A_1B, activez AutoTaggingSettings et choisissez HeadingRecognitionStrategy::Auto avant la conversion.
+
+1. Ouvrez l’PDF d’entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Créez [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformatconversionoptions/) avec le chemin du rapport, `PDF_A_1B` et `ConvertErrorAction::Delete`.
+1. Créez [AutoTaggingSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/autotaggingsettings/), définir `EnableAutoTagging` sur `true`, et sélectionner `HeadingRecognitionStrategy::Auto`.
+1. Assigner les paramètres de balisage aux options de conversion et transmettre les options à [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/).
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_3u()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/AutoTaggingSettings.h>
+#include <Aspose.PDF.Cpp/PdfToMarkdown/MarkdownOptions/HeadingRecognitionStrategy.h>
+#include <Aspose.PDF.Cpp/PdfFormatConversionOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Début" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.pdf");
-    // Chaîne pour le nom du fichier journal
-    String logfilename("log.xml");
-    // Chaîne pour le nom du fichier de sortie
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // Ouvrir le document
-    auto document = new Document(_dataDir + infilename);
-
-    // Convertir en document conforme PDF/A
-    // Lors du processus de conversion, la validation est également effectuée
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_2U, ConvertErrorAction::Delete);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Fin" << std::endl;
+	void ConvertPdfToPdfAWithAutomaticTagging(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		auto options = MakeObject<PdfFormatConversionOptions>(logFile, PdfFormat::PDF_A_1B, ConvertErrorAction::Delete);
+		auto tagging = MakeObject<AutoTaggingSettings>();
+		tagging->set_EnableAutoTagging(true);
+		tagging->set_HeadingRecognitionStrategy(HeadingRecognitionStrategy::Auto);
+		options->set_AutoTaggingSettings(tagging);
+		document->Convert(options);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## Ajouter une pièce jointe au fichier PDF/A
+## Convertir PDF en PDF/A-4
 
-Dans le cas où vous auriez besoin de joindre des fichiers au format de conformité PDF/A, nous recommandons d'utiliser la valeur PDF_A_3A de l'énumération Aspose.PDF.PdfFormat.
+Convertir d’abord en PDF version 2.0, puis en PDF_A_4. L’exemple génère des rapports séparés .pdf20.log.xml et .log.xml.
 
-PDF/A_3a est le format qui offre la possibilité de joindre n'importe quel format de fichier en tant que pièce jointe à un fichier conforme PDF/A.
+1. Ouvrez l’entrée PDF en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Dériver des chemins de rapports `.pdf20.log.xml` et `.log.xml` distincts à partir de `outputFile`.
+1. Appelez [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) pour `PdfFormat::v_2_0`, puis pour `PdfFormat::PDF_A_4`, en utilisant `ConvertErrorAction::Delete` pour les deux appels.
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConverttoPDFA_AddAttachment()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/ConvertErrorAction.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Début" << std::endl;
-    // Chaîne pour le nom du chemin
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // Chaîne pour le nom du fichier d'entrée
-    String infilename("sample.pdf");
-    // Chaîne pour le nom du fichier de log
-    String logfilename("log.xml");
-    // Chaîne pour le nom du fichier de sortie
-    String outfilename("PDFToPDFA3b_out.pdf");
-
-    // Ouvrir le document
-    auto document = new Document(_dataDir + infilename);
-
-    // Configurer un nouveau fichier à ajouter en tant que pièce jointe
-    auto fileSpecification = MakeObject<FileSpecification>(_dataDir + String("aspose-logo.jpg"), String("Fichier image de grande taille"));
-    // Ajouter la pièce jointe à la collection de pièces jointes du document
-    document->get_EmbeddedFiles()->Add(fileSpecification);
-
-    // Convertir en document conforme à PDF/A
-    // Pendant le processus de conversion, la validation est également effectuée
-    document->Convert(_dataDir + logfilename, PdfFormat::PDF_A_3A, ConvertErrorAction::Delete);
-
-    // Enregistrer le document de sortie
-    document->Save(_dataDir + outfilename);
-    std::clog << __func__ << ": Fin" << std::endl;
+	void ConvertPdfToPdfA4(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto logFile = System::IO::Path::ChangeExtension(outputFile, u".log.xml");
+		document->Convert(System::IO::Path::ChangeExtension(outputFile, u".pdf20.log.xml"), PdfFormat::v_2_0, ConvertErrorAction::Delete);
+		document->Convert(logFile, PdfFormat::PDF_A_4, ConvertErrorAction::Delete);
+		document->Save(outputFile);
+	}
 }
 ```
 
-## Remplacer les polices manquantes par des polices alternatives
+## Valider la conformité PDF/A-1b
 
-Conformément aux normes PDFA, les polices doivent être intégrées dans le document PDFA. Cependant, si les polices ne sont pas intégrées dans le document source ou n'existent pas sur la machine, alors le PDFA échoue à la validation. Dans ce cas, nous avons besoin de remplacer les polices manquantes par des polices alternatives de la machine. Nous pouvons substituer les polices manquantes en utilisant la méthode SimpleFontSubstitution comme suit lors de la conversion de PDF en PDFA.
+Appelez Validate() pour PDF_A_1B et affichez son résultat booléen. Ici, outputFile est le chemin du rapport de validation, et non un fichier PDF ; l’exemple ne modifie pas et n’enregistre pas le fichier PDF d’entrée.
 
-{{% alert color="primary" %}}
-**Essayez de convertir PDF en PDF/A en ligne**
+1. Ouvrez le PDF d'entrée.
+1. Appelez [Document::Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) avec le chemin du rapport et [PdfFormat](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformat/)::PDF_A_1B.
+1. Affichez si la validation a réussi.
 
-Aspose.PDF pour C++ vous présente une application en ligne gratuite ["PDF to PDF/A-1A"](https://products.aspose.app/pdf/conversion/pdf-to-pdfa1a), où vous pouvez essayer d'étudier la fonctionnalité et la qualité de son fonctionnement.
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <iostream>
 
-[![Conversion Aspose.PDF PDF vers PDF/A avec Application Gratuite](pdf_to_pdfa.png)](https://products.aspose.app/pdf/conversion/pdf-to-pdfa1a)
-{{% /alert %}}
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ValidatePdfA(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		const bool isValid = document->Validate(outputFile, PdfFormat::PDF_A_1B);
+		std::cout << (isValid ? "Conforms to PDF/A." : "Does not conform to PDF/A.") << std::endl;
+	}
+}
+```
+
+## Guides de conversion associés
+
+- [Conversion PDF](/pdf/fr/cpp/converting/)
+- [ Supprimer PDF/A Informations de conformité ](/pdf/fr/cpp/convert-pdfa-to-pdf/)

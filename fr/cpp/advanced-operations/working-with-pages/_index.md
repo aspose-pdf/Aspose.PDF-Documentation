@@ -1,36 +1,28 @@
 ---
 title: Travailler avec les pages PDF en C++
-linktitle: Travailler avec les pages
+linktitle: Travail sur les pages
 type: docs
 weight: 20
 url: /fr/cpp/working-with-pages/
-description: Comment ajouter des pages, ajouter des en-têtes et des pieds de page, ajouter des filigranes, vous pouvez le savoir dans cette section. Aspose.PDF pour C++ vous explique tous les détails sur ce sujet.
-lastmod: "2021-12-03"
+description: Ajouter, supprimer, extraire, déplacer, redimensionner, rogner, faire pivoter et tamponner les pages PDF, ainsi que configurer les en-têtes et pieds de page à l’aide d’Aspose.PDF for C++++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Organiser, redimensionner, faire pivoter et tamponner les pages PDF en C++
+Abstract: Explorer les opérations PDF au niveau des pages avec Aspose.PDF for C++, notamment l’ajout, la suppression, l’extraction et le déplacement des pages. Les guides couvrent également les propriétés des pages, leur taille, le rognage, la rotation, les tampons, les en-têtes et les pieds de page.
 ---
 
-**Aspose.PDF pour C++** vous permet d'effectuer diverses manipulations avec les pages de votre document PDF.
-Vous serez en mesure d'insérer une page dans un document PDF n'importe où dans le fichier, ainsi que d'ajouter des pages à la fin du fichier PDF.
+Ajouter, supprimer, extraire, déplacer, redimensionner, rogner, faire pivoter et tamponner les pages PDF, ainsi que configurer les en-têtes et pieds de page à l’aide d’Aspose.PDF for C++++.
 
-Cette section vous montre comment ajouter des pages au PDF sans utiliser Acrobat Reader.
-De plus, avec la bibliothèque Aspose.PDF pour C++, vous pourrez faire pivoter les pages, les supprimer, changer la taille des pages, et bien plus encore.
-
-Vous pouvez ajouter du texte ou des images aux en-têtes et pieds de page de votre PDF, et vous pouvez sélectionner différents en-têtes dans votre document avec C++.
-
-Ajoutez des filigranes, numérotez vos pages, ajoutez des arrière-plans aux pages de votre PDF. Le Aspose.PDF pour C++ vous permettra de résoudre toutes ces tâches.
-
-Vous êtes capable de faire ce qui suit :
-
-- [Ajouter des Pages](/pdf/fr/cpp/add-pages/) - ajouter des pages à l'emplacement souhaité ou à la fin d'un fichier PDF et supprimer une page de votre document.
-- [Déplacer des Pages](/pdf/fr/cpp/move-pages/) - déplacer des pages d'un document à un autre.
-- [Supprimer des Pages](/pdf/fr/cpp/delete-pages/) - supprimer une page de votre fichier PDF en utilisant la collection PageCollection.
-- [Changer la Taille de la Page](/pdf/fr/cpp/change-page-size) - vous pouvez changer la taille de la page PDF avec un extrait de code en utilisant la bibliothèque Aspose.PDF.
-- [Faire Pivoter les Pages](/pdf/fr/cpp/rotate-pages/) - vous pouvez changer l'orientation des pages dans un fichier PDF existant.
-- [Ajouter des En-têtes et/ou Pieds de page](/pdf/fr/cpp/add-headers-and-footers-of-pdf-file/) - ajouter du texte ou des images dans les en-têtes et pieds de page de votre fichier PDF.
-- [Rogner des Pages](/pdf/fr/cpp/crop-pages/) - vous pouvez rogner des pages dans un document PDF de manière programmée avec différentes Propriétés de Page.
-
-- [Ajouter des Filigranes](/pdf/fr/cpp/add-watermarks/) - ajouter des filigranes dans votre fichier PDF avec la Classe Artifact.- [Add Page Numbering in PDF File](/pdf/fr/cpp/add-page-number/) - La classe PageNumberStamp vous aidera à ajouter un numéro de page dans votre fichier PDF.
-- [Add Backgrounds](/pdf/fr/cpp/add-backgrounds/) - Des images de fond peuvent être utilisées pour ajouter un filigrane.
-- [Stamping](/pdf/fr/cpp/stamping/) - Vous pouvez utiliser la classe ImageStamp pour ajouter un tampon d'image à un fichier PDF et la classe TextStamp pour ajouter un texte.
+- [Ajouter des pages](/pdf/fr/cpp/add-pages/) — Ajouter des pages vierges, insérer une page à une position spécifique ou copier une page à partir d’un autre PDF à l’aide d’Aspose.PDF for C++++.
+- [Ajouter des en-têtes et pieds de page](/pdf/fr/cpp/add-headers-and-footers-of-pdf-file/) — Ajouter du texte, des images, du HTML, du LaTeX, des tableaux et des espaces réservés pour les numéros de page aux en-têtes et pieds de page d’un PDF à l’aide d’Aspose.PDF for C++++.
+- [Modifier la taille des pages](/pdf/fr/cpp/change-page-size/) — Lire les dimensions des pages d’un PDF, comparer les rectangles avec et sans rotation, et définir une taille de page à l’aide d’Aspose.PDF for C++++.
+- [Rogner des pages](/pdf/fr/cpp/crop-pages/) — Modifier les boîtes de page d’un PDF ou rogner la première page selon le premier placement d’image détecté à l’aide d’Aspose.PDF for C++++.
+- [Supprimer des pages](/pdf/fr/cpp/delete-pages/) — Supprimer une page ou un ensemble sélectionné de pages à partir d’un document PDF à l’aide d’Aspose.PDF for C++++.
+- [Extraire des pages](/pdf/fr/cpp/extract-pages/) — Copier les pages sélectionnées d’un PDF vers un nouveau document tout en conservant le fichier d’entrée à l’aide d’Aspose.PDF for C++++.
+- [Obtenir et définir les propriétés des pages](/pdf/fr/cpp/get-and-set-page-properties/) — Inspecter les nombres de pages, les boîtes de page, la rotation et les types de couleur, et calculer le nombre de pages d’un document généré avant de l’enregistrer avec Aspose.PDF for C++.
+- [Déplacer des pages](/pdf/fr/cpp/move-pages/) — Déplacer des pages vers un nouveau PDF ou déplacer une page à la fin de son document original à l’aide d’Aspose.PDF for C++++.
+- [Rotation des pages](/pdf/fr/cpp/rotate-pages/) — Définir la rotation de chaque page PDF à 90 degrés à l’aide d’Aspose.PDF for C++++.
+- [Tamponnage](/pdf/fr/cpp/stamping/) — Ajouter des tampons d’image, de texte, de numéro de page et de page PDF.

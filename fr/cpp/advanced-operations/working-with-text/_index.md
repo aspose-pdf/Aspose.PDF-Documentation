@@ -1,26 +1,25 @@
 ---
-title: Travailler avec du texte dans un PDF en C++
-linktitle: Travailler avec du texte
+title: Travaillez avec le texte dans PDF à l’aide de C++
+linktitle: Travail avec le texte
 type: docs
 weight: 30
 url: /fr/cpp/working-with-text/
-description: Cette section explique diverses techniques de gestion du texte. Apprenez à ajouter, remplacer, faire pivoter, rechercher du texte en utilisant Aspose.PDF et C++.
-lastmod: "2021-12-10"
+description: Ajouter, rechercher, extraire, formater, remplacer et faire pivoter le texte PDF à l’aide de C++, avec des exemples, notamment des info-bulles et des mises en page FloatingBox.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "monthly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Ajouter, formater, rechercher et modifier le texte PDF en C++
+Abstract: Travaillez avec le texte PDF à l’aide d’Aspose.PDF for C++++. Suivez les guides pour insérer et styliser le texte, créer des info-bulles et des mises en page flottantes, rechercher et extraire du contenu, remplacer du texte, et faire pivoter des fragments ou des paragraphes.
 ---
 
-Cette section de la documentation vous montre comment ajouter et formater du texte dans les PDF, comment faire pivoter ou remplacer du texte, comment ajouter une info-bulle PDF dans votre fichier en utilisant Aspose.PDF pour C++.
+Utilisez Aspose.PDF for C++ afin de créer du contenu textuel dans de nouveaux documents PDF, et inspectez ou modifiez le texte dans les fichiers existants. Choisissez un guide ci-dessous en fonction de la tâche à effectuer. Chaque guide explique les exemples C++ fournis et renvoie vers les types d’API qu’ils utilisent.
 
-Aspose.PDF dispose de la meilleure bibliothèque C++ pour manipuler le contenu textuel à l'intérieur des documents PDF.
-
-Vous pouvez faire les actions suivantes :
-
-- [Ajouter du texte au fichier PDF](/pdf/fr/cpp/add-text-to-pdf-file/) - ajoutez du texte à votre PDF, utilisez des polices à partir de flux et de fichiers, ajoutez une chaîne HTML, ajoutez un lien hypertexte, etc.
-- [Info-bulle PDF](/pdf/fr/cpp/pdf-tooltip/) - vous pouvez ajouter une info-bulle au texte recherché en ajoutant un bouton invisible en utilisant C++.
-- [Mise en forme du texte à l'intérieur du PDF](/pdf/fr/cpp/text-formatting-inside-pdf/) - De nombreuses fonctionnalités peuvent être ajoutées à votre document lors de la mise en forme du texte à l'intérieur. Ajouter un retrait de ligne, ajouter une bordure de texte, souligner le texte, ajouter un saut de ligne avec la bibliothèque Aspose.PDF.
-- [Remplacer le texte dans un PDF](/pdf/fr/cpp/replace-text-in-pdf/) - pour remplacer le texte dans toutes les pages d'un document PDF. Vous devez d'abord utiliser TextFragmentAbsorber.
-- [Faire pivoter le texte à l'intérieur du PDF](/pdf/fr/cpp/rotate-text-inside-pdf/) - faites pivoter le texte à l'intérieur du PDF en utilisant la propriété de rotation de la classe TextFragment.
-- [Rechercher et obtenir du texte depuis les pages d'un document PDF](/pdf/fr/cpp/search-and-get-text-from-pdf/) - vous pouvez utiliser la classe TextFragmentAbsorber pour rechercher et obtenir du texte depuis les pages.
-- [Déterminer le saut de ligne](/pdf/fr/cpp/determine-line-break/) - ce sujet explique comment suivre le saut de ligne des fragments de texte multi-lignes.
+- [Ajouter du texte au PDF en C++](/pdf/fr/cpp/add-text-to-pdf-file/) – Insérer des fragments et des paragraphes, appliquer des styles de police et des dégradés, ajouter du HTML ou du LaTeX, et utiliser des polices personnalisées.
+- [Ajouter des info-bulles au texte du PDF en C++](/pdf/fr/cpp/pdf-tooltip/) – Ajouter des info-bulles au-dessus du texte recherché et afficher un champ caché au survol.
+- [Utiliser FloatingBox pour la mise en page du PDF en C++](/pdf/fr/cpp/floating-box/) – Créer des conteneurs bordés, des colonnes, des arrière-plans et des blocs de texte positionnés.
+- [Remplacer du texte dans le PDF en C++](/pdf/fr/cpp/replace-text-in-pdf/) – Remplacer du texte et des polices, ajuster le contenu remplaçant, et supprimer du texte à partir de documents, de pages ou de régions.
+- [Rotater le texte du PDF en C++](/pdf/fr/cpp/rotate-text-inside-pdf/) – Faire pivoter des fragments individuels, des lignes de paragraphes et des paragraphes entiers.
+- [Rechercher et extraire le texte du PDF en C++](/pdf/fr/cpp/search-and-get-text-from-pdf/) – Extraire des chaînes de caractères, analyser les détails des fragments, effectuer des recherches selon des motifs, et transformer les correspondances en liens.
+- [Format PDF Texte en C++](/pdf/fr/cpp/text-formatting-inside-pdf/) – Définir les espacements, créer des listes, ajouter des notes de bas de page et des notes finales, et contrôler les contenus en ligne et les tabulations.
