@@ -1,56 +1,47 @@
 ---
-title: Конвертировать PDF/A в формат PDF
-linktitle: Конвертировать PDF/A в формат PDF
+title: "Преобразование PDF/A в стандартный PDF в C++"
+linktitle: "Преобразование PDF/A в PDF"
 type: docs
-weight: 110
+weight: 120
 url: /ru/cpp/convert-pdfa-to-pdf/
-lastmod: "2021-11-19"
-description: Эта тема показывает, как Aspose.PDF позволяет конвертировать файл PDF/A в документ PDF с помощью библиотеки C++.
+description: "Удалите информацию о соответствии PDF/A и сохраните стандартный PDF-документ на C++ с помощью Aspose.PDF."
+lastmod: "2026-12-10"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Удалите информацию о соответствии PDF/A и сохраняйте обычные PDF-файлы на C++"
+Abstract: "Изучите, как открыть существующий PDF/A документ и удалить его информацию о соответствии с помощью Aspose.PDF for C++. Пример использует API документа для сохранения результата как обычный PDF."
 ---
 
-## Конвертировать документ PDF/A в PDF
+Используйте Aspose.PDF for C++ для удаления информации о соответствии PDF/A из существующего PDF/A документа и сохранения результата как обычный PDF. В следующем примере используется API документа вместо специфичного для формата варианта загрузки.
 
-Конвертация документа PDF/A в PDF означает удаление ограничения <abbr title="Portable Document Format Archive
-">PDF/A</abbr> из оригинального документа. Класс [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) имеет метод 'RemovePdfaCompliance', чтобы удалить информацию о соответствии PDF из входного/исходного файла. После чего [Save](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) входной файл.
+## Удаление информации о соответствии PDF/A
 
-```cpp
-void ConvertPDFAtoPDF()
-{
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
+Открыть PDF/A документ и удалить его информацию о соответствии PDF/A перед сохранением.
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
+Данная операция удаляет информацию о соответствии PDF/A. Она не конвертирует документ в другой архивный PDF стандарт.
 
-    // Удалить информацию о соответствии PDF/A
-    document->RemovePdfaCompliance();
-
-    // Сохранить обновленный документ
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
-}
-```
-
-Этот документ также удаляется, если вы вносите какие-либо изменения (например, добавляете страницы). В следующем примере выходной документ теряет соответствие PDF/A после добавления страницы.
+1. Откройте файл PDF/A в качестве [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Вызов [RemovePdfaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfacompliance/).
+1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertPDFAtoPDFAdvanced()
+#include <Aspose.PDF.Cpp/Document.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    // Добавление новой (пустой) страницы удаляет информацию о соответствии PDF/A.
-
-    document->get_Pages()->Add();
-    // Сохранить обновленный документ
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
+	void ConvertPDFAtoPDF(String path_infile, String path_outfile)
+	{
+		auto document = MakeObject<Document>(path_infile);
+		// Remove PDF/A compliance information
+		document->RemovePdfaCompliance();
+		// Save updated document
+		document->Save(path_outfile);
+	}
 }
 ```

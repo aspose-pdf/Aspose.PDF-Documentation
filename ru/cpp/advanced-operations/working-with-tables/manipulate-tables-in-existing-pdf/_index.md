@@ -1,122 +1,124 @@
 ---
-title: Манипуляции с таблицами в существующем PDF
-linktitle: Манипуляции с таблицами
+title: "Обновление таблиц в существующих PDF-документах на C++"
+linktitle: "Обработка таблиц"
 type: docs
 weight: 40
 url: /ru/cpp/manipulate-tables-in-existing-pdf/
-description: Этот раздел охватывает различные методы изменения таблиц с использованием Aspose.PDF для C++
-lastmod: "2021-11-11"
+description: "Изменение текста ячейки или замена обнаруженной таблицы на первой странице PDF на C++."
+lastmod: "2026-12-10"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Редактировать PDF Текст таблицы и заменить таблицы в C++"
+Abstract: "Использовать TableAbsorber для определения таблиц на PDF-странице. Обновить фрагмент ячейки или заменить обнаруженную таблицу новой, построенной таблицей."
 ---
 
-## Манипуляции с таблицами в существующем PDF
+## Замена текста в ячейке таблицы
 
-Aspose.PDF для C++ позволяет быстро и эффективно работать с таблицами, а именно, создавать их с нуля или добавлять в существующие PDF документы.
+Для обновления одной ячейки код изменяет второй текстовый фрагмент в верхней левой ячейке первой обнаруженной таблицы на странице 1 и сохраняет PDF.
 
-Вы также получаете возможность интегрировать таблицу с базой данных (DOM) для создания динамических таблиц на основе содержимого базы данных.
-
-Класс [Aspose.PDF.Text.TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table) позволяет искать и анализировать простые таблицы, которые уже существуют на странице PDF документа. Следующий фрагмент кода показывает шаги по обновлению содержимого в конкретной ячейке таблицы.
-
->Заголовки:
+1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выбрать страницу 1.
+2. Вызовите [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) для поиска таблиц на этой странице.
+3. Выберите первую таблицу, первую строку и первую [`AbsorbedCell`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedcell/).
+4. Установите текст второго [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) в `New Value`. Образец требует как минимум два текстовых фрагмента в этой ячейке.
+5. Сохраните [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) в выходной PDF.
 
 ```cpp
-#include <system/date_time.h>
-#include <system/io/file.h>
-#include <system/console.h>
-#include <data/data_table.h>
-#include <data/data_column_collection.h>
-#include <system/type_info.h>
-
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
-#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
-#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
-
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
 #include <Aspose.PDF.Cpp/Text/TextFragment.h>
 #include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <system/collections/list.h>
+#include <stdexcept>
 
-#include <Aspose.PDF.Cpp/Color.h>
-
-#include <Aspose.PDF.Cpp/Table/Table.h>
-#include <Aspose.PDF.Cpp/Table/Row.h>
-#include <Aspose.PDF.Cpp/Table/Rows.h>
-#include <Aspose.PDF.Cpp/Table/Cell.h>
-#include <Aspose.PDF.Cpp/Table/Cells.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
-#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
-```
-
->Примеры:
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-#include "Table-Manipulate.h"
-
-void ManipulateTables() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Загрузить существующий PDF файл
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");
-
-    // Создать объект TableAbsorber для поиска таблиц
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // Обойти первую страницу с абсорбером
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // Получить доступ к первой таблице на странице, ее первой ячейке и фрагментам текста в ней
-    auto fragment = absorber->get_TableList()->idx_get(0)->get_RowList()->idx_get(0)->get_CellList()->idx_get(0)->get_TextFragments()->idx_get(1);
-
-    // Изменить текст первого текстового фрагмента в ячейке
-    fragment->set_Text(u"hi world");
-    document->Save(_dataDir + u"ManipulateTable_out.pdf");
+void ReplaceCells(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    auto rows = absorber->get_TableList()->idx_get(0)->get_RowList();
+    if (rows->get_Count() == 0)
+        throw std::runtime_error("The target table has no rows");
+    auto cells = rows->idx_get(0)->get_CellList();
+    if (cells->get_Count() == 0)
+        throw std::runtime_error("The target row has no cells");
+    auto fragments = cells->idx_get(0)->get_TextFragments();
+    if (fragments->get_Count() == 0)
+        throw std::runtime_error("The target cell has no text fragments");
+    fragments->idx_get(1)->set_Text(u"New Value");
+    document->Save(outputFile);
 }
 ```
 
-## Заменить старую таблицу на новую в PDF документе
+## Замена существующей таблицы
 
-Если вам нужно найти конкретную таблицу и заменить ее на нужную, вы можете использовать метод Replace() класса [TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table) для этого.
+Новая двухстрочная, трехстолбцовная таблица заменяет первую обнаруженную таблицу на странице 1.
 
-Следующий пример демонстрирует функциональность замены таблицы в PDF документе:
+1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выбрать страницу 1.
+2. Вызовите [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) для поиска таблиц на этой странице.
+3. Создайте новую [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с двумя строками, тремя столбцами и стандартными границами ячеек.
+4. Вызовите [`TableAbsorber::Replace()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/replace/) для замены первой обнаруженной таблицы, затем сохраните PDF.
 
 ```cpp
-void ReplaceOldTable() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <system/collections/list.h>
+#include <stdexcept>
+#include <initializer_list>
 
-    // Загрузить существующий PDF файл
-    auto document = MakeObject<Document>(_dataDir + u"Table_input2.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Создать объект TableAbsorber для поиска таблиц
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // Посетить первую страницу с поглотителем
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // Получить первую таблицу на странице
-    auto table = absorber->get_TableList()->idx_get(0);
-
-    // Создать новую таблицу
-    auto newTable = MakeObject<Table>();
-    newTable->set_ColumnWidths(u"100 100 100");
-    newTable->set_DefaultCellBorder (MakeObject<BorderInfo>(BorderSide::All, 1.0F));
-
-    auto row = newTable->get_Rows()->Add();
-    row->get_Cells()->Add(u"Col 1");
-    row->get_Cells()->Add(u"Col 2");
-    row->get_Cells()->Add(u"Col 3");
-
-    // Заменить таблицу новой
-    absorber->Replace(document->get_Pages()->idx_get(1), table, newTable);
-
-    // Сохранить документ
-    document->Save(_dataDir + u"TableReplaced_out.pdf");
+void ReplaceTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(u"100 100 100");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 1.0f));
+    auto row = table->get_Rows()->Add();
+    for (const auto &text : {u"Col 1", u"Col 2", u"Col 3"})
+        row->get_Cells()->Add(text);
+    row = table->get_Rows()->Add();
+    for (const auto &text : {u"Col 12", u"Col 22", u"Col 32"})
+        row->get_Cells()->Add(text);
+    absorber->Replace(page, absorber->get_TableList()->idx_get(0), table);
+    document->Save(outputFile);
 }
 ```
+
+## Связанные темы таблиц
+
+- [Работа с таблицами](/pdf/ru/cpp/working-with-tables/)
+- [Добавление таблиц](/pdf/ru/cpp/add-table-in-existing-pdf-document/)
+- [Извлечение таблиц](/pdf/ru/cpp/extract-table-from-existing-pdf-document/)
+- [Интеграция таблиц с источниками данных](/pdf/ru/cpp/integrate-table/)
+- [Удаление таблиц](/pdf/ru/cpp/remove-tables-from-existing-pdf/)

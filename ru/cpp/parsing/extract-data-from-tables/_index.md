@@ -1,150 +1,202 @@
 ---
-title: Извлечение данных из таблицы в PDF
-linktitle: Извлечение данных из таблицы
+title: "Извлечение табличных данных из PDF на C++"
+linktitle: "Извлечение данных из таблицы"
 type: docs
 weight: 40
 url: /ru/cpp/extract-data-from-table-in-pdf/
-description: Узнайте, как извлечь таблицы из PDF с использованием Aspose.PDF для C++.
-lastmod: "2021-06-05"
+description: "Считайте обнаруженные таблицы PDF, отфильтруйте их по помеченному региону или преобразуйте документ в Excel с помощью Aspose.PDF for C++."
+lastmod: "2026-12-10"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Считайте таблицы PDF и экспортируйте их в Excel на C++"
+Abstract: "Узнайте, как перебирать таблицы, строки и ячейки, обнаруженные TableAbsorber в Aspose.PDF for C++. Примеры также демонстрируют фильтрацию таблиц по квадратной аннотации и экспорт документа PDF в Excel."
 ---
 
-## Программное извлечение таблиц из PDF
+Считайте обнаруженные таблицы PDF, отфильтруйте их по помеченному региону или преобразуйте документ в Excel с помощью Aspose.PDF for C++.
 
-Поскольку PDF является наиболее распространенным форматом для обмена документами, давайте рассмотрим документ с несколькими наборами данных, которые нуждаются в анализе. В этой статье мы опишем извлечение таблиц из PDF.
+## Считать обнаруженные таблицы
 
-**Aspose.PDF для C++** предоставляет разработчикам инструменты, необходимые для извлечения данных из таблиц в документах PDF.
+Вывести текст из таблиц, обнаруженных на каждой странице.
 
-Этот пример демонстрирует использование класса [TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.table_absorber) для получения табличных данных из таблиц в файле PDF.
-
-Следующий пример показывает извлечение таблицы со всех страниц:
+1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Последовательно пройтись по страницам.
+1. Создайте [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) и посетить каждую страницу.
+1. Обойти обнаруженные таблицы, строки, ячейки, фрагменты и сегменты.
+1. Объединить текст ячеек и фрагментов с использованием разделителей и вывести каждую строку.
 
 ```cpp
-void ExtractTable() {
-    std::clog << __func__ << ": Start" << std::endl;
-    // Строка для имени пути
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
 
-    // Строка для имени файла
-    String infilename("sample-table.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    auto absorber = MakeObject<TableAbsorber>();
-
-    // Сканирование страниц
-    for (auto page : document->get_Pages()) {
+void ExtractTablesFromPdf(System::String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    for (auto& page : document->get_Pages()) {
+        auto absorber = MakeObject<TableAbsorber>();
         absorber->Visit(page);
-        for (auto table : absorber->get_TableList()) {
-        std::cout << "Table" << std::endl;
-        // Итерация по списку строк
-        for (auto row : table->get_RowList()) {
-            // Итерация по списку ячеек
-            for (auto cell : row->get_CellList()) {
-                String sb;
-                for (auto fragment : cell->get_TextFragments()) {
-                sb += fragment->get_Text();
+
+        for (auto& table : absorber->get_TableList()) {
+            System::Console::WriteLine(u"Table");
+            for (auto& row : table->get_RowList()) {
+                auto rowText = MakeObject<System::Text::StringBuilder>();
+                for (auto& cell : row->get_CellList()) {
+                    if (rowText->get_Length() > 0) {
+                        rowText->Append(u"|");
+                    }
+                    auto cellText = MakeObject<System::Text::StringBuilder>();
+                    for (auto& fragment : cell->get_TextFragments()) {
+                        auto fragmentText = MakeObject<System::Text::StringBuilder>();
+                        for (auto& segment : fragment->get_Segments()) {
+                            fragmentText->Append(segment->get_Text());
+                        }
+                        if (cellText->get_Length() > 0) {
+                            cellText->Append(u"|");
+                        }
+                        cellText->Append(fragmentText);
+                    }
+                    rowText->Append(cellText);
                 }
-                std::cout << sb << "|";
+                System::Console::WriteLine(rowText);
             }
-            std::cout << std::endl;
-        }
         }
     }
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## Извлечение таблицы в определенной области страницы PDF
+## Считать таблицы внутри квадратной аннотации
 
-Каждая поглощенная таблица имеет свойство [Rectangle](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.rectangle/), которое описывает положение таблицы на странице.
+Использовать первую квадратную аннотацию на странице 1 в качестве фильтра региона.
 
-Таким образом, если вам нужно извлечь таблицы, расположенные в конкретной области, вам необходимо работать с конкретными координатами.
+Проверки границ используют строгие неравенства; таблицы, касающиеся границы аннотации, исключаются.
 
-Следующий пример показывает, как извлечь таблицу, обозначенную квадратной аннотацией:
+1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Найдите первую аннотацию в виде квадрата на странице 1.
+1. Вернуть, если аннотация в виде квадрата не найдена.
+1. Перейдите на страницу с [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
+1. Сопоставьте каждый обнаруженный прямоугольник таблицы с прямоугольником аннотации.
+1. Выведите строки только для таблиц, полностью расположенных внутри аннотации.
 
 ```cpp
-void ExtractMarkedTable()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // Строка для имени пути
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
+#include <system/text/string_builder.h>
 
-    // Строка для имени файла
-    String infilename("sample-table.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
 
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/TextSegmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedRow.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedCell.h>
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    auto absorber = MakeObject<TableAbsorber>();
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+using namespace Aspose::Pdf::Annotations;
 
+void ExtractTableFromSpecificArea(System::String inputFile) {
+    auto document = MakeObject<Document>(inputFile);
     auto page = document->get_Pages()->idx_get(1);
-    auto sqa = MakeObject<Aspose::Pdf::Annotations::SquareAnnotation>(page, Rectangle::get_Trivial());
-    auto annotationSelector = MakeObject<Aspose::Pdf::Annotations::AnnotationSelector>(sqa);
 
+    SharedPtr<Annotation> squareAnnotation = nullptr;
+    for (auto& annotation : page->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Square) {
+            squareAnnotation = annotation;
+            break;
+        }
+    }
 
-    auto list = annotationSelector->get_Selected();
-    if (list->get_Count() == 0) {
-        std::cerr << "Обозначенные таблицы не найдены.." << std::endl;
+    if (squareAnnotation == nullptr) {
+        System::Console::WriteLine(u"No square annotation found.");
         return;
     }
 
-    auto squareAnnotation = System::DynamicCast<Aspose::Pdf::Annotations::SquareAnnotation>(list->idx_get(1));
-
+    auto absorber = MakeObject<TableAbsorber>();
     absorber->Visit(page);
 
-    for (auto table : absorber->get_TableList())
-    {
-        auto isInRegion =
-        (squareAnnotation->get_Rect()->get_LLX() < table->get_Rectangle()->get_LLX()) &&
-        (squareAnnotation->get_Rect()->get_LLY() < table->get_Rectangle()->get_LLY()) &&
-        (squareAnnotation->get_Rect()->get_URX() > table->get_Rectangle()->get_URX()) &&
-        (squareAnnotation->get_Rect()->get_URY() > table->get_Rectangle()->get_URY());
+    for (auto& table : absorber->get_TableList()) {
+        auto tableRect = table->get_Rectangle();
+        auto annotationRect = squareAnnotation->get_Rect();
 
-        if (isInRegion)
-        {
-        for (auto row : table->get_RowList()) {
-            // Перебор списка ячеек
-            for (auto cell : row->get_CellList()) {
-                String sb;
-                for (auto fragment : cell->get_TextFragments()) {
-                sb += fragment->get_Text();
+        bool isInRegion = annotationRect->get_LLX() < tableRect->get_LLX()
+            && annotationRect->get_LLY() < tableRect->get_LLY()
+            && annotationRect->get_URX() > tableRect->get_URX()
+            && annotationRect->get_URY() > tableRect->get_URY();
+
+        if (isInRegion) {
+            for (auto& row : table->get_RowList()) {
+                auto rowText = MakeObject<System::Text::StringBuilder>();
+                for (auto& cell : row->get_CellList()) {
+                    if (rowText->get_Length() > 0) {
+                        rowText->Append(u"|");
+                    }
+                    auto cellText = MakeObject<System::Text::StringBuilder>();
+                    for (auto& fragment : cell->get_TextFragments()) {
+                        auto fragmentText = MakeObject<System::Text::StringBuilder>();
+                        for (auto& segment : fragment->get_Segments()) {
+                            fragmentText->Append(segment->get_Text());
+                        }
+                        if (cellText->get_Length() > 0) {
+                            cellText->Append(u"|");
+                        }
+                        cellText->Append(fragmentText);
+                    }
+                    rowText->Append(cellText);
                 }
-                std::cout << sb << "|";
+                System::Console::WriteLine(rowText);
             }
-            std::cout << std::endl;
-        }
         }
     }
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```
 
-## Извлечение данных таблицы из PDF и сохранение их в файл CSV
+## Экспорт PDF в Excel
 
-Следующий пример показывает, как извлечь таблицу и сохранить её как файл CSV. Чтобы узнать, как конвертировать PDF в электронную таблицу Excel, пожалуйста, ознакомьтесь со статьей [Конвертировать PDF в Excel](/pdf/ru/cpp/convert-pdf-to-excel/).
+Сохранить содержимое документа в формате XLSX с использованием параметров преобразования Excel.
+
+Это преобразует документ в Excel; при этом не экспортируется выбранный результат TableAbsorber.
+
+1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Создайте [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) и установите формат XLSX.
+1. Передайте выходной путь и параметры сохранения в [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExtractTableSaveCSV()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // Строка для пути
-    String _dataDir("C:\\Samples\\Parsing\\");
+#include <system/console.h>
 
-    // Строка для имени файла
-    String infilename("sample-table.pdf");
-    String outfilename("PDFToXLS_out.csv");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
 
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + infilename);
+using namespace Aspose::Pdf;
+using namespace System;
 
-    // Создать объект параметров сохранения в Excel
+void ExportTablesToExcel(System::String inputFile, System::String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
     auto excelSave = MakeObject<ExcelSaveOptions>();
-    excelSave->set_Format(ExcelSaveOptions::ExcelFormat::CSV);
-
-    // Сохранить вывод в формате XLS
-    document->Save(_dataDir + outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+    excelSave->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+    document->Save(outputFile, excelSave);
 }
 ```

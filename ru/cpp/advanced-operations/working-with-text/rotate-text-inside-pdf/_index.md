@@ -1,216 +1,267 @@
 ---
-title: Поворот текста внутри PDF с использованием C++
-linktitle: Поворот текста внутри PDF
+title: "Повернуть PDF текст на C++"
+linktitle: "Повернуть текст"
 type: docs
 weight: 50
 url: /ru/cpp/rotate-text-inside-pdf/
-description: Узнайте о различных способах поворота текста в PDF. Aspose.PDF позволяет поворачивать текст на любой угол, поворачивать фрагмент текста или целый абзац.
-lastmod: "2021-12-13"
+description: "Повернуть отдельные PDF фрагменты текста и целые абзацы с помощью TextBuilder и абзацев страницы на C++."
+lastmod: "2026-12-10"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Управление PDF поворотом фрагментов текста и абзацев на C++"
+Abstract: "Создать повёрнутый PDF текст с помощью TextFragmentState и TextParagraph. Сравните позиционированные фрагменты, отдельно повёрнутые строки абзацев, поток абзацев страницы и поворот целых многострочных абзацев."
 ---
 
-## Поворот текста внутри PDF с использованием свойства Rotation
+Применить поворот к фрагменту через его TextState или повернуть целый TextParagraph. Эти примеры создают новые документы с повёрнутым текстом; они не поворачивают существующий текст в входном PDF.
 
-Используя свойство Rotation класса [TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment/), вы можете поворачивать текст под различными углами. Поворот текста может использоваться в различных сценариях генерации документов. Вы можете указать угол поворота в градусах, чтобы повернуть текст в соответствии с вашими требованиями. Пожалуйста, ознакомьтесь с различными сценариями, в которых можно реализовать поворот текста.
+## Перед началом
 
-## Реализация поворота с использованием TextFragment и TextBuilder
+Настройте проект C++ с Aspose.PDF for C++ и примените вашу лицензию, если она доступна. Примеры являются независимыми функциями, адаптированными из предоставленных примеров: заголовок пример-проекта и квалификация пространства имен были удалены, в то время как операции PDF сохранены. Включите заголовки, показанные с каждой функцией, и вызывайте ее из вашего приложения. При необходимости включены вспомогательные функции в том же блоке.
+
+Передайте путь назначения PDF как `outputFile`. Большинство функций создают свой собственный текст и не используют `inputFile`; исключения, которые читают текст, изображения или шрифты, описаны ниже. Убедитесь, что шрифты, указанные в каждом примере, доступны.
+
+Основные API, используемые здесь: [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/), [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/), [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/), [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+
+## Повернуть фрагменты текста
+
+### Поверните расположенные фрагменты с помощью TextBuilder
+
+Создайте три фрагмента в разных горизонтальных позициях. Оставьте первый неповернутым и поверните следующие два на 45 и 90 градусов, затем добавьте каждый с помощью TextBuilder.
+
+1. Создайте страницу и установите позиции и шрифты трех текстовых фрагментов.
+1. Оставьте первый фрагмент неповернутым и установите повороты других фрагментов на 45 и 90 градусов.
+1. Добавьте каждый фрагмент с [TextBuilder::AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
+1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void ImplementRotationUsingTextFragmentAndTextBuilder() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Инициализация объекта документа
+void RotateTextInsidePdf1(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Получить конкретную страницу
     auto page = document->get_Pages()->Add();
-    // Создать фрагмент текста
-    auto textFragment1 = MakeObject<TextFragment>("main text");
+
+    auto textFragment1 = MakeObject<TextFragment>(String(u"main text"));
     textFragment1->set_Position(MakeObject<Position>(100, 600));
-
-    // Установить свойства текста
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // Создать повернутый фрагмент текста
-    auto textFragment2 = MakeObject<TextFragment>("rotated text");
+    auto textFragment2 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment2->set_Position(MakeObject<Position>(200, 600));
-    // Установить свойства текста
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment2->get_TextState()->set_Rotation(45);
 
-    // Создать повернутый фрагмент текста
-    auto textFragment3 = MakeObject<TextFragment>("rotated text");
+    auto textFragment3 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment3->set_Position(MakeObject<Position>(300, 600));
-
-    // Установить свойства текста
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(90);
 
-    // создать объект TextBuilder
-    auto textBuilder = MakeObject<TextBuilder>(page);
-    // Добавить фрагмент текста на страницу PDF
-    textBuilder->AppendText(textFragment1);
-    textBuilder->AppendText(textFragment2);
-    textBuilder->AppendText(textFragment3);
+    auto builder = MakeObject<TextBuilder>(page);
+    builder->AppendText(textFragment1);
+    builder->AppendText(textFragment2);
+    builder->AppendText(textFragment3);
 
-    // Сохранить документ
-    document->Save(_dataDir + u"TextFragmentTests_Rotated1_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## Реализация вращения с использованием TextParagraph и TextBuilder (Повернутые фрагменты)
+### Поверните отдельные строки абзаца
+
+Добавьте три фрагмента в абзац в позиции (200, 600). Поверните первый фрагмент на 45 градусов и третий на -45 градусов, оставив средний фрагмент неповернутым.
+
+1. Создайте страницу и разместите [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/) в точке (200, 600).
+1. Поверните первый и третий фрагменты на 45 и -45 градусов соответственно, оставив средний фрагмент неповёрнутым.
+1. Добавьте три фрагмента в виде строк и добавьте абзац с [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ImplementRotationUsingTextParagraphAndTextBuilder_RotatedFragments() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Инициализация объекта документа
+void RotateTextInsidePdf2(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Получить конкретную страницу
     auto page = document->get_Pages()->Add();
     auto paragraph = MakeObject<TextParagraph>();
     paragraph->set_Position(MakeObject<Position>(200, 600));
 
-    // Создать текстовый фрагмент
-    auto textFragment1 = MakeObject<TextFragment>("повернутый текст");
-    // Установить свойства текста
+    auto textFragment1 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-    // Установить вращение
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment1->get_TextState()->set_Rotation(45);
 
-    // Создать текстовый фрагмент
-    auto textFragment2 = MakeObject<TextFragment>("основной текст");
-    // Установить свойства текста
+    auto textFragment2 = MakeObject<TextFragment>(String(u"main text"));
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // Создать текстовый фрагмент
-    auto textFragment3 = MakeObject<TextFragment>("еще один повернутый текст");
-    // Установить свойства текста
+    auto textFragment3 = MakeObject<TextFragment>(String(u"another rotated text"));
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-    // Установить вращение
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(-45);
 
-    // Добавить текстовые фрагменты в абзац
     paragraph->AppendLine(textFragment1);
     paragraph->AppendLine(textFragment2);
     paragraph->AppendLine(textFragment3);
-    // Создать объект TextBuilder
-    auto textBuilder = MakeObject<TextBuilder>(page);
-    // Добавить текстовый абзац на страницу PDF
-    textBuilder->AppendParagraph(paragraph);
-    // Сохранить документ
-    document->Save(_dataDir + u"TextFragmentTests_Rotated2_out.pdf");
 
+    auto textBuilder = MakeObject<TextBuilder>(page);
+    textBuilder->AppendParagraph(paragraph);
+
+    document->Save(outputFile);
 }
 ```
 
-## Реализация Поворота с Использованием TextFragment и Page.Paragraphs
+### Поверните фрагменты в потоке абзацев страницы
+
+Добавьте три фрагмента напрямую в абзацы страницы. Оставьте первый неповёрнутым и установите повороты на 315 и 270 градусов для остальных двух.
+
+1. Создайте [page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) и оформите три текстовых фрагмента.
+1. Оставьте первый фрагмент неповёрнутым и установите повороты для остальных на 315 и 270 градусов.
+1. Добавьте фрагменты напрямую в абзацы страницы.
+1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ImplementRotationUsingTextFragmentAndPageParagraphs() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Инициализация объекта документа
+void RotateTextInsidePdf3(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Получение определенной страницы
     auto page = document->get_Pages()->Add();
-    // Создание текстового фрагмента
-    auto textFragment1 = MakeObject<TextFragment>("главный текст");
-    // Установка свойств текста
+
+    auto textFragment1 = MakeObject<TextFragment>(String(u"main text"));
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // Создание текстового фрагмента
-    auto textFragment2 = MakeObject<TextFragment>("повернутый текст");
-
-    // Установка свойств текста
+    auto textFragment2 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-
-    // Установка поворота
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment2->get_TextState()->set_Rotation(315);
 
-    // Создание текстового фрагмента
-    auto textFragment3 = MakeObject<TextFragment>("повернутый текст");
-    // Установка свойств текста
+    auto textFragment3 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-
-    // Установка поворота
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(270);
+
     page->get_Paragraphs()->Add(textFragment1);
     page->get_Paragraphs()->Add(textFragment2);
     page->get_Paragraphs()->Add(textFragment3);
 
-    // Сохранение документа
-    document->Save(_dataDir + u"TextFragmentTests_Rotated3_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## Реализация вращения с использованием TextParagraph и TextBuilder (вращается весь абзац)
+## Поверните весь абзац
+
+### Поверните многострочные абзацы
+
+Используйте встроенный помощник rotatedLine для создания трех стилизованных строк на каждый абзац. Нарисуйте четыре абзаца в точке (200, 600), повернутых на 45, 135, 225 и 315 градусов.
+
+1. Создайте страницу и используйте `rotatedLine()` для создания стилизованных фрагментов текста.
+1. Создайте четыре абзаца в точке (200, 600) с поворотами на 45, 135, 225 и 315 градусов.
+1. Добавьте три строки к каждому абзацу и добавьте абзацы с помощью [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
+1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ImplementRotationUsingTextParagraphAndTextBuilder() {
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Инициализация объекта документа
+static SharedPtr<TextFragment> rotatedLine(String text, bool underline)
+{
+    auto fragment = MakeObject<TextFragment>(text);
+    fragment->get_TextState()->set_FontSize(12);
+    fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
+    fragment->get_TextState()->set_BackgroundColor(Color::get_LightGray());
+    fragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
+    fragment->get_TextState()->set_Underline(underline);
+    return fragment;
+}
+
+void RotateTextInsidePdf4(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // Получить конкретную страницу
     auto page = document->get_Pages()->Add();
-    for (int i = 0; i < 4; i++) {
+
+    for (int i = 0; i < 4; i++)
+    {
         auto paragraph = MakeObject<TextParagraph>();
         paragraph->set_Position(MakeObject<Position>(200, 600));
-        // Указать вращение
         paragraph->set_Rotation(i * 90 + 45);
-        // Создать текстовый фрагмент
-        auto textFragment1 = MakeObject<TextFragment>("Paragraph Text");
-        // Создать текстовый фрагмент
-        textFragment1->get_TextState()->set_FontSize(12);
-        textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment1->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment1->get_TextState()->set_ForegroundColor(Color::get_Blue());
 
-        // Создать текстовый фрагмент
-        auto textFragment2 = MakeObject<TextFragment>("Second line of text");
-        // Установить свойства текста
-        textFragment2->get_TextState()->set_FontSize(12);
-        textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment2->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment2->get_TextState()->set_ForegroundColor(Color::get_Blue());
-
-        // Создать текстовый фрагмент
-        auto textFragment3 = MakeObject<TextFragment>("And some more text...");
-        // Установить свойства текста
-        textFragment3->get_TextState()->set_FontSize(12);
-        textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment3->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment3->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment3->get_TextState()->set_Underline(true);
+        auto textFragment1 = rotatedLine(String(u"Paragraph Text"), false);
+        auto textFragment2 = rotatedLine(String(u"Second line of text"), false);
+        auto textFragment3 = rotatedLine(String(u"And some more text..."), true);
 
         paragraph->AppendLine(textFragment1);
         paragraph->AppendLine(textFragment2);
         paragraph->AppendLine(textFragment3);
-        // Создать объект TextBuilder
-        auto textBuilder = MakeObject<TextBuilder>(page);
-        // Добавить текстовый фрагмент на страницу PDF
-        textBuilder->AppendParagraph(paragraph);
+
+        auto builder = MakeObject<TextBuilder>(page);
+        builder->AppendParagraph(paragraph);
     }
-    // Сохранить документ
-    document->Save(_dataDir + u"TextFragmentTests_Rotated4_out.pdf");
+
+    document->Save(outputFile);
 }
 ```
+
+## Связанные темы текста
+
+- [Работа с текстом](/pdf/ru/cpp/working-with-text/)
+- [Добавление текста в PDF на C++](/pdf/ru/cpp/add-text-to-pdf-file/)
+- [Добавление подсказок к тексту PDF на C++](/pdf/ru/cpp/pdf-tooltip/)
+- [Использование FloatingBox для PDF макета на C++](/pdf/ru/cpp/floating-box/)
+- [Заменить текст в PDF на C++](/pdf/ru/cpp/replace-text-in-pdf/)
+- [Поиск и извлечение PDF Текста в C++](/pdf/ru/cpp/search-and-get-text-from-pdf/)
+- [Форматирование PDF Текста в C++](/pdf/ru/cpp/text-formatting-inside-pdf/)
+
+Для дополнительных типов и членов см. [Aspose.PDF для справочника API C++](https://reference.aspose.com/pdf/cpp/).

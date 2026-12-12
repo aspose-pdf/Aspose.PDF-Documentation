@@ -1,184 +1,184 @@
 ---
-title: Работа с операторами в C++
-linktitle: Работа с операторами
+title: "Работа с операторами PDF в C++"
+linktitle: "Работа с операторами"
 type: docs
-weight: 170
+weight: 80
 url: /ru/cpp/operators/
-description: Эта тема объясняет, как использовать операторы с Aspose.PDF в C++. Классы операторов предоставляют отличные возможности для манипуляции с PDF.
-lastmod: "2021-12-14"
+description: "Используйте операторы PDF для добавления изображений, удаления выбранных графических инструкций и рисования переиспользуемых XForms с помощью Aspose.PDF for C++."
+lastmod: "2026-12-10"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Управление PDF потоками содержимого и переиспользование XForms в C++"
+Abstract: "Изучите, как манипулировать потоками содержимого страницы с помощью Aspose.PDF for C++. Примеры помещают изображение с операторами состояния графики и трансформации, удаляют выбранные операторы рисования путей и рисуют изображение дважды через переиспользуемый XForm."
 ---
 
-## Введение в операторы PDF и их использование
+Операторы PDF — это инструкции в потоке содержимого, которые управляют тем, как текст, изображения и векторные графики рисуются. Aspose.PDF for C++ раскрывает эти инструкции через коллекцию Contents страницы и классы в пространстве имен Aspose::Pdf::Operators.
 
-Оператор — это ключевое слово PDF, указывающее на действие, которое должно быть выполнено, например, рисование графической формы на странице. Ключевое слово оператора отличается от именованного объекта отсутствием начального символа наклонной черты (2Fh). Операторы имеют смысл только внутри потока содержимого.
+Используйте операторы, когда вам требуется прямой контроль над инструкциями рисования и трансформациями. В следующих примерах модифицируется первая страница существующего PDF. Каждая функция принимает входной PDF путь и выходной PDF путь.
 
-Поток содержимого — это объект потока PDF, данные которого состоят из инструкций, описывающих графические элементы, которые должны быть нарисованы на странице. Более подробную информацию об операторах PDF можно найти в [спецификации PDF](https://opensource.adobe.com/dc-acrobat-sdk-docs/).
+## Добавление изображения с помощью PDF операторов
 
-### Подробности реализации
+В этом примере загружается PDFOperators.jpg из того же каталога, что и входной PDF, и добавляется в ресурсы первой страницы. Затем к нему добавляются операторы для рисования изображения.
 
-Эта тема объясняет, как использовать операторы с Aspose.PDF. Выбранный пример добавляет изображение в PDF файл для иллюстрации концепции. Чтобы добавить изображение в PDF файл, необходимы различные операторы. В этом примере используются [GSave](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_save), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.concatenate_matrix), [Do](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.do) и [GRestore](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_restore).
+GSave сохраняет текущее состояние графики, ConcatenateMatrix масштабирует и позиционирует изображение, Do рисует ресурс с именем изображения, а GRestore восстанавливает предыдущее состояние. Матрица указывает размещение 100 на 100, смещённое на (100, 100) в текущей системе координат.
 
-- Оператор **GSave** сохраняет текущие графические состояния PDF.
-- Оператор **ConcatenateMatrix** (конкатенация матрицы) используется для определения того, как изображение должно быть размещено на странице PDF.
-- Оператор **Do** рисует изображение на странице.
-- Оператор **GRestore** восстанавливает графическое состояние.
-
-Чтобы добавить изображение в PDF файл:
-
-1. Создайте объект [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) и откройте входной PDF документ.
-1. Получите конкретную страницу, на которую будет добавлено изображение.
-1. Добавьте изображение в коллекцию ресурсов страницы.
-1. Используйте операторы, чтобы разместить изображение на странице:
-   - Сначала используйте оператор GSave, чтобы сохранить текущее графическое состояние.
-   - Затем используйте оператор ConcatenateMatrix, чтобы указать, где должно быть размещено изображение.
-   - Используйте оператор Do, чтобы нарисовать изображение на странице.
-1. Наконец, используйте оператор GRestore, чтобы сохранить обновленное графическое состояние.
-
-Следующий фрагмент кода показывает, как использовать операторы PDF.
+1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте PDFOperators.jpg как поток файла.
+1. Получите первую страницу и добавьте изображение в её [Resources.Images](https://reference.aspose.com/pdf/cpp/aspose.pdf/resources/get_images/) коллекцию.
+1. Добавьте [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), чтобы сохранить состояние графики.
+1. Добавьте [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/) для установки масштаба и позиции изображения.
+1. Добавьте [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) с именем возвращаемого ресурса изображения.
+1. Добавьте [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) для восстановления графического состояния.
+1. Сохраните выход PDF с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) и закройте поток изображения.
 
 ```cpp
-void ExampleUsingOperators()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+#include <system/collections/list.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void AddImage(String inputFile, String outputFile)
 {
-    // Открыть документ
-    String _dataDir("C:\\Samples\\");
-
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + u"PDFOperators.pdf");
-
-    // Установить координаты
-    int lowerLeftX = 100;
-    int lowerLeftY = 100;
-    int upperRightX = 200;
-    int upperRightY = 200;
-
-    // Получить страницу, на которую нужно добавить изображение
+    auto document = MakeObject<Document>(inputFile);
+    auto image = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"PDFOperators.jpg"));
     auto page = document->get_Pages()->idx_get(1);
-
-    // Загрузить изображение в поток
-    auto imageStream = System::IO::File::OpenRead(_dataDir + u"PDFOperators.jpg");
-    // Добавить изображение в коллекцию изображений ресурсов страницы
-    page->get_Resources()->get_Images()->Add(imageStream);
-
-    // Использование оператора GSave: этот оператор сохраняет текущее графическое состояние
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // Создать объекты Rectangle и Matrix
-    auto rectangle = MakeObject<Rectangle>(lowerLeftX, lowerLeftY, upperRightX, upperRightY);
-    auto matrix = MakeObject<Matrix>(
-        new double[] {
-            rectangle->get_URX() - rectangle->get_LLX(), 0, 0,
-            rectangle->get_URY() - rectangle->get_LLY(),
-            rectangle->get_LLX(),  rectangle->get_LLY() });
-    // Использование оператора ConcatenateMatrix (конкатенация матрицы): определяет, как должно быть размещено изображение
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(matrix));
-    auto ximage = page->get_Resources()->get_Images()->idx_get(page->get_Resources()->get_Images()->get_Count());
-    // Использование оператора Do: этот оператор рисует изображение
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
-    // Использование оператора GRestore: этот оператор восстанавливает графическое состояние
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-
-    // Сохранить обновленный документ
-    document->Save(_dataDir + u"PDFOperators_out.pdf");
-}
-```
-## Нарисовать XForm на странице с использованием операторов
-
-Эта тема демонстрирует, как использовать операторы GSave/GRestore, оператор ContatenateMatrix для позиционирования xForm и оператор Do для рисования xForm на странице.
-
-Код ниже оборачивает существующее содержимое PDF-файла парой операторов GSave/GRestore. Этот подход помогает получить начальное состояние графики в конце существующего содержимого. Без этого подхода нежелательные преобразования могут остаться в конце существующей цепочки операторов.
-
-```cpp
-void DrawXFormOnPageUsingOperators() {
-    // Открыть документ
-    String _dataDir("C:\\Samples\\");
-
-    String imageFile(_dataDir + u"aspose-logo.jpg");
-    String inFile(_dataDir + u"DrawXFormOnPage.pdf");
-    String outFile(_dataDir + u"blank-sample2_out.pdf");
-
-    auto document = MakeObject<Document>(inFile);
-    auto pageContents = document->get_Pages()->idx_get(1)->get_Contents();
-
-    // Пример демонстрирует
-    // использование операторов GSave/GRestore
-    // использование оператора ContatenateMatrix для позиционирования xForm
-    // использование оператора Do для рисования xForm на странице
-
-    // Обернуть существующее содержимое парой операторов GSave/GRestore
-    //        это необходимо для получения начального состояния графики в конце существующего содержимого
-    //        иначе могут остаться нежелательные преобразования в конце существующей цепочки операторов
-    pageContents->Insert(1, MakeObject<Aspose::Pdf::Operators::GSave>());
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // Добавить оператор сохранения состояния графики для правильной очистки состояния графики после новых команд
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-
-    // Создать xForm
-
-    auto form = XForm::CreateNewForm(document->get_Pages()->idx_get(1), document);
-    document->get_Pages()->idx_get(1)->get_Resources()->get_Forms()->Add(form);
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // Определить ширину и высоту изображения
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(200, 0, 0, 200, 0, 0));
-    // Загрузить изображение в поток
-    auto imageStream = System::IO::File::OpenRead(imageFile);
-    // Добавить изображение в коллекцию Images ресурсов XForm
-    form->get_Resources()->get_Images()->Add(imageStream);
-    auto ximage = form->get_Resources()->get_Images()->idx_get(form->get_Resources()->get_Images()->get_Count());
-    // Использование оператора Do: этот оператор рисует изображение
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // ----------------------------------------------------
-
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // Разместить форму на координатах x=100 y=500
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(1, 0, 0, 1, 100, 500));
-    // Нарисовать форму с помощью оператора Do
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::Do>(form->get_Name()));
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // Разместить форму на координатах x=100 y=300
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(1, 0, 0, 1, 100, 300));
-    // Нарисовать форму с помощью оператора Do
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::Do>(form->get_Name()));
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // Восстановить состояние графики с помощью GRestore после GSave
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-    document->Save(outFile);
+    auto name = page->get_Resources()->get_Images()->Add(image);
+    page->get_Contents()->Add(MakeObject<GSave>());
+    page->get_Contents()->Add(MakeObject<ConcatenateMatrix>(100, 0, 0, 100, 100, 100));
+    page->get_Contents()->Add(MakeObject<Do>(name));
+    page->get_Contents()->Add(MakeObject<GRestore>());
+    document->Save(outputFile);
+    image->Close();
 }
 ```
 
-## Удаление графических объектов с использованием классов операторов
+## Удаление выбранных графических операторов
 
-Классы операторов предоставляют отличные возможности для манипуляции PDF. Когда файл PDF содержит графику, которую нельзя удалить с помощью метода [DeleteImage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_content_editor#af7d23ef932737bf606f008ad5ec48380) класса [PdfContentEditor](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_content_editor), можно использовать классы операторов для их удаления.
+В этом примере собираются операторы Stroke, ClosePathStroke и Fill из первого потока содержимого страницы и удаляются после перечисления. Сбор операторов сначала позволяет избежать изменения коллекции во время итерации по ней.
 
-Следующий фрагмент кода показывает, как удалить графику. Обратите внимание, что если в PDF-файле содержатся текстовые метки для графики, они могут остаться в файле PDF при использовании этого подхода. Поэтому найдите графические операторы для альтернативного метода удаления таких изображений.
+В этом примере удаляются только эти типы операторов из потока содержимого страницы. Он не удаляет ресурсы изображений, рекурсивно редактирует XForms или охватывает все операторы рисования путей. Проверьте результат по сравнению с исходным документом, поскольку другие инструкции в потоке остаются.
+
+1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Получите коллекцию [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/) для первой страницы.
+1. Создайте список для хранения объектов [Operator](https://reference.aspose.com/pdf/cpp/aspose.pdf/operator/), которые необходимо удалить.
+1. Проходите по потоку содержимого и собирайте операторы [Stroke](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/stroke/), [ClosePathStroke](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/closepathstroke/) и [Fill](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/fill/).
+1. Вызовите [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/operatorcollection/delete/) для удаления собранных операторов из [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/).
+1. Сохраните обновлённый PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void RemoveGraphicsObjects() {
-    // Открыть документ
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+#include <system/collections/list.h>
 
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + u"RemoveGraphicsObjects.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
 
-    auto page = document->get_Pages()->idx_get(2);
-    auto oc = page->get_Contents();
+void RemoveGraphics(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto contents = document->get_Pages()->idx_get(1)->get_Contents();
+    auto removed = MakeObject<System::Collections::Generic::List<SharedPtr<Operator>>>();
+    for (auto& item : contents)
+    {
+        if (System::ExplicitCast<Stroke>(item)
+            || System::ExplicitCast<ClosePathStroke>(item)
+            || System::ExplicitCast<Fill>(item))
+            removed->Add(item);
+    }
+    contents->Delete(removed);
+    document->Save(outputFile);
+}
+```
 
-    // Используемые операторы рисования пути
-    auto operators = MakeArray<System::SmartPtr<Operator>>({
-            MakeObject<Aspose::Pdf::Operators::Stroke>(),
-            MakeObject<Aspose::Pdf::Operators::ClosePathStroke>(),
-            MakeObject<Aspose::Pdf::Operators::Fill>()
-    });
+## Нарисуйте переиспользуемый XForm на странице
 
-    oc->Delete(operators);
-    document->Save(_dataDir + u"No_Graphics_out.pdf");
+XForm — это форм-объект, содержимый потока которого может быть нанесен более одного раза. В этом примере создается XForm, содержащий sample-cover.jpg, и он рисуется дважды на первой странице.
+
+Файл изображения должен находиться в той же директории, что и входной PDF. Матрица внутри формы масштабирует изображение до размеров 200 на 200 единиц. Затем операторы страницы перемещают форму в позиции (100, 500) и (100, 300), переиспользуя тот же ресурс формы.
+
+1. Откройте входной PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и поток изображения sample-cover.jpg.
+1. Получите первую страницу и её коллекцию [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/).
+1. Вставьте [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) перед существующим содержимым страницы и добавьте [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) после него, чтобы изолировать его графическое состояние.
+1. Добавьте [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) для новых операций рисования.
+1. Создайте [XForm](https://reference.aspose.com/pdf/cpp/aspose.pdf/xform/) с [XForm::CreateNewForm](https://reference.aspose.com/pdf/cpp/aspose.pdf/xform/createnewform/) и зарегистрируйте его в коллекции страницы [Resources.Forms](https://reference.aspose.com/pdf/cpp/aspose.pdf/resources/get_forms/).
+1. Добавьте изображение в ресурсы формы с [XImageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/add/).
+1. Добавьте [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) и [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) в поток содержимого формы.
+1. Нарисуйте форму в каждом положении с отдельной последовательностью [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) и [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/).
+1. Восстановите графическое состояние страницы.
+1. Сохраните выход PDF с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) и закройте поток изображения.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+
+void DrawXForm(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto image = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"sample-cover.jpg"));
+    auto page = document->get_Pages()->idx_get(1);
+    auto contents = page->get_Contents();
+    contents->Insert(1, MakeObject<GSave>());
+    contents->Add(MakeObject<GRestore>());
+    contents->Add(MakeObject<GSave>());
+    auto form = XForm::CreateNewForm(page, document);
+    page->get_Resources()->get_Forms()->Add(form);
+    form->get_Contents()->Add(MakeObject<GSave>());
+    form->get_Contents()->Add(MakeObject<ConcatenateMatrix>(200, 0, 0, 200, 0, 0));
+    auto name = form->get_Resources()->get_Images()->Add(image);
+    form->get_Contents()->Add(MakeObject<Do>(name));
+    form->get_Contents()->Add(MakeObject<GRestore>());
+    for (int y : {500, 300})
+    {
+        contents->Add(MakeObject<GSave>());
+        contents->Add(MakeObject<ConcatenateMatrix>(1, 0, 0, 1, 100, y));
+        contents->Add(MakeObject<Do>(form->get_Name()));
+        contents->Add(MakeObject<GRestore>());
+    }
+    contents->Add(MakeObject<GRestore>());
+    document->Save(outputFile);
+    image->Close();
 }
 ```

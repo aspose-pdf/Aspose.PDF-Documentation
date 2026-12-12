@@ -1,565 +1,886 @@
 ---
-title: Создать или Добавить Таблицу в PDF
-linktitle: Создать или Добавить Таблицу
+title: "Добавление таблиц в PDF на C++"
+linktitle: "Добавление таблиц"
 type: docs
 weight: 10
 url: /ru/cpp/add-table-in-existing-pdf-document/
-description: Aspose.PDF для C++ - это библиотека, используемая для создания, чтения и редактирования таблиц PDF. С помощью этой библиотеки вы можете разбивать таблицу на страницы PDF, используя C++.
-lastmod: "2021-11-11"
+description: "Создайте PDF таблицы с объединением ячеек, изображениями, границами, отступами и повторяющимися заголовками на C++."
+lastmod: "2026-12-10"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Создание и форматирование PDF таблиц на C++"
+Abstract: "Создайте таблицы с отформатированными ячейками, изображениями и фрагментами LaTeX. Управляйте размером столбцов, разрывами страниц и повторяющимися строками или столбцами."
 ---
 
-## Создание Таблицы с использованием C++
+## Создание базовых таблиц
 
-Таблицы важны при работе с PDF-документами. Они предоставляют отличные возможности для отображения информации систематическим образом.
+### Создание таблицы
 
-Таблицы в PDF-документе организуют данные в строки и столбцы систематическим образом. API Aspose.PDF для C++ позволяет добавлять таблицы в PDF-документ и добавлять в них строки и столбцы в ваших C++ приложениях. Класс [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table/) используется для добавления таблицы в документ. Следующие шаги можно выполнить, чтобы добавить таблицу в PDF-документ, используя C++.
+Сгенерированный PDF содержит таблицу из трех столбцов с десятью строками примерного текста.
 
-### Добавление Таблицы в Существующий PDF Документ
-
-Чтобы добавить таблицу в существующий PDF-файл с помощью Aspose.PDF для C++, выполните следующие шаги:
-
-1. Загрузите исходный файл.
-1. Инициализируйте таблицу и задайте ее столбцы и строки.
-1. Установите настройки таблицы (мы установили границы).
-1. Заполните таблицу.
-1. Добавьте таблицу на страницу.
-1. Сохраните файл.
-
-Следующие фрагменты кода показывают, как добавить текст в существующий PDF файл.
-
->Заголовки
+1. Создайте [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), добавьте страницу и создайте [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/).
+2. Используйте [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) для установки светло-серых границ для таблицы и ее ячеек.
+3. Добавьте 10 строк с тремя текстовыми ячейками каждая через [`Rows`](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) и [`Cells`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/).
+4. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
 
 ```cpp
-#include <system/date_time.h>
-#include <system/io/file.h>
-#include <system/console.h>
-#include <data/data_table.h>
-#include <data/data_column_collection.h>
-#include <system/type_info.h>
-
+#include <Aspose.PDF.Cpp/Color.h>
 #include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
-#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
-#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
-#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
-#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
-#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
-#include <Aspose.PDF.Cpp/Generator/GraphInfo.h>
-#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
-#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
-#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
-#include <Aspose.PDF.Cpp/Generator/Image.h>
-#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
-
-#include <Aspose.PDF.Cpp/Text/TextFragment.h>
-
-#include <Aspose.PDF.Cpp/Color.h>
-
-#include <Aspose.PDF.Cpp/Table/Table.h>
-#include <Aspose.PDF.Cpp/Table/Row.h>
-#include <Aspose.PDF.Cpp/Table/Rows.h>
 #include <Aspose.PDF.Cpp/Table/Cell.h>
 #include <Aspose.PDF.Cpp/Table/Cells.h>
-```
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
->Sample
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
 
-void AddingTableInExistingPDFDocument() {
-    
-    String _dataDir("C:\\Samples\\");
-    
-    // Загрузить исходный PDF документ
-    auto document = MakeObject<Document>(_dataDir + u"AddTable.pdf");
-    
-    // Инициализирует новый экземпляр Table
+void CreateTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    
-    // Установить цвет границы таблицы как LightGray
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-    // Установить границу для ячеек таблицы
-    table->set_DefaultCellBorder (MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-
-    // Создать цикл для добавления 10 строк
-    for (int row_count = 1; row_count < 10; row_count++)
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    for (int rowCount = 0; rowCount < 10; rowCount++)
     {
-        // Добавить строку в таблицу
         auto row = table->get_Rows()->Add();
-        // Добавить ячейки в таблицу
-        row->get_Cells()->Add(String::Format(u"Колонка ({0}, 1)", row_count));
-        row->get_Cells()->Add(String::Format(u"Колонка ({0}, 2)", row_count));
-        row->get_Cells()->Add(String::Format(u"Колонка ({0}, 3)", row_count));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-
-    // Добавить объект таблицы на первую страницу входного документа
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    
-    // Сохранить обновленный документ, содержащий объект таблицы
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-### ColSpan и RowSpan в таблицах
+### Добавление изображения в ячейку таблицы
 
-Aspose.PDF для C++ предоставляет свойство [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) для объединения столбцов в таблице и свойство [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) для объединения строк.
+Двухколонная таблица отображает путь к исходному файлу рядом с предварительным просмотром изображения размером 50 на 50 пунктов.
 
-Мы используем свойство [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) или [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) для объекта [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell), который создает ячейку таблицы. После применения необходимых свойств созданная ячейка может быть добавлена в таблицу.
+1. Создайте двухколонную [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) и добавьте строку.
+2. Вставьте путь к входному изображению в первую ячейку как [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+3. Загрузите файл в [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/), установите его ширину и высоту в 50 пунктов и добавьте его в абзацы второй ячейки.
+4. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
 
 ```cpp
-void AddTable_RowColSpan()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
 
-    // Загрузите источник PDF документа
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add();
-
-    // Инициализируйте новый экземпляр таблицы
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // Установите цвет границы таблицы как LightGray
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Color::get_Black()));
-        // Установите границу для ячеек таблицы
-    table->set_DefaultCellBorder(
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, .5f, 
-            Color::get_Black()));
-    
+    table->set_ColumnWidths(u"200 100");
 
-    // Добавьте 1-ю строку в таблицу
+    auto row = table->get_Rows()->Add();
+    row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(inputFile));
+    auto image = MakeObject<Image>();
+    image->set_File(inputFile);
+    image->set_FixWidth(50);
+    image->set_FixHeight(50);
+    row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+
+}
+```
+
+### Добавление SVG-изображений в таблицу
+
+Создайте каталог SVG в PDF, назначив каждому файлу свою строку с путем и предварительным просмотром.
+
+1. Передайте каталог, содержащий три указанных SVG-файла, как путь к входным данным.
+2. Создайте двухколоночную [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) и добавьте строку для каждого файла.
+3. Добавьте путь к файлу в первую ячейку и [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) с типом файла `Svg` и фиксированными размерами во вторую ячейку.
+4. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <system/io/path.h>
+#include <vector>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddSvgImage(String inputFile, String outputFile)
+{
+    std::vector<String> imageFiles;
+    for (const auto &name : {u"genetic-algorithm-svgrepo-com.svg", u"genetic-research-svgrepo-com.svg",
+                             u"gene-structure-svgrepo-com.svg"})
+        imageFiles.push_back(System::IO::Path::Combine(inputFile, name));
+
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(u"200 100");
+    for (const auto &imageFile : imageFiles)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(imageFile));
+        auto image = MakeObject<Image>();
+        image->set_FileType(ImageFileType::Svg);
+        image->set_File(imageFile);
+        image->set_FixWidth(50);
+        image->set_FixHeight(50);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### Разделять строки и столбцы
+
+Одна ячейка занимает два столбца, а другая — две строки, демонстрируя оба способа объединения ячеек.
+
+1. Создайте [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с пятью строками и четырехколоночной сеткой.
+2. Используйте [`Cell::set_ColSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_colspan/) для объединения двух столбцов во второй строке.
+3. Используйте [`Cell::set_RowSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_rowspan/) для объединения четвертой и пятой строк и пропускать занятый столбец при заполнении пятой строки.
+4. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRowspanOrColspan(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+
     auto row1 = table->get_Rows()->Add();
     for (int cellCount = 1; cellCount < 5; cellCount++)
     {
-        // Добавьте ячейки в таблицу
-        row1->get_Cells()->Add(String::Format(u"Тест 1 {0}", cellCount));
+        row1->get_Cells()->Add(String(u"Test 1") + String::Format(u"{0}", cellCount));
     }
 
-    // Добавьте 2-ю строку в таблицу
     auto row2 = table->get_Rows()->Add();
-    row2->get_Cells()->Add(u"Тест 2 1");
-    auto cell = row2->get_Cells()->Add(u"Тест 2 2");
+    row2->get_Cells()->Add(u"Test 2 1");
+    auto cell = row2->get_Cells()->Add(u"Test 2 2");
     cell->set_ColSpan(2);
-    row2->get_Cells()->Add(u"Тест 2 4");
+    row2->get_Cells()->Add(u"Test 2 4");
 
-    // Добавьте 3-ю строку в таблицу
     auto row3 = table->get_Rows()->Add();
-    row3->get_Cells()->Add(u"Тест 3 1");
-    row3->get_Cells()->Add(u"Тест 3 2");
-    row3->get_Cells()->Add(u"Тест 3 3");
-    row3->get_Cells()->Add(u"Тест 3 4");
+    row3->get_Cells()->Add(u"Test 3 1");
+    row3->get_Cells()->Add(u"Test 3 2");
+    row3->get_Cells()->Add(u"Test 3 3");
+    row3->get_Cells()->Add(u"Test 3 4");
 
-    // Добавьте 4-ю строку в таблицу
     auto row4 = table->get_Rows()->Add();
-    row4->get_Cells()->Add(u"Тест 4 1");
-    cell = row4->get_Cells()->Add(u"Тест 4 2");
-    cell->set_RowSpan (2);
-    row4->get_Cells()->Add(u"Тест 4 3");
-    row4->get_Cells()->Add(u"Тест 4 4");
+    row4->get_Cells()->Add(u"Test 4 1");
+    cell = row4->get_Cells()->Add(u"Test 4 2");
+    cell->set_RowSpan(2);
+    row4->get_Cells()->Add(u"Test 4 3");
+    row4->get_Cells()->Add(u"Test 4 4");
 
-
-    // Добавьте 5-ю строку в таблицу
     auto row5 = table->get_Rows()->Add();
-    row5->get_Cells()->Add(u"Тест 5 1");
-    row5->get_Cells()->Add(u"Тест 5 3");
-    row5->get_Cells()->Add(u"Тест 5 4");
+    row5->get_Cells()->Add(u"Test 5 1");
+    row5->get_Cells()->Add(u"Test 5 3");
+    row5->get_Cells()->Add(u"Test 5 4");
 
-    // Добавьте объект таблицы на первую страницу входного документа
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-
-    // Сохраните обновленный документ, содержащий объект таблицы
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-Результатом выполнения кода ниже является таблица, изображенная на следующем изображении:
+### Применение границ к таблицам и ячейкам
 
-![Демонстрация ColSpan и RowSpan](colspan_rowspan.png)
+Толстая внешняя граница обрамляет сетку ячеек, и одна ячейка отображает свой текст с отключенным переносом.
 
-## Работа с границами, полями и отступами
-
-Обратите внимание, что он также поддерживает функцию установки границ, полей и отступов ячеек для таблиц, давайте сначала поймем концепцию границ, полей и отступов, которые представлены на диаграмме ниже:
-
-![Границы, поля и отступы](set-border-style-margins-and-padding-of-table_1.png)
-
-Проверьте рисунок подробно. Он показывает, что границы таблицы, строк и ячеек перекрываются. Используя Aspose.PDF для C++, таблица может иметь поля, а ячейки могут быть с отступами. Чтобы установить поля ячеек, мы должны установить отступы ячеек.
-
-## Границы
-
-Чтобы установить границы объектов Table, [Row](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.row) и [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell), используйте свойства Table.Border, Row.Border и Cell.Border. Границы ячеек также могут быть установлены с использованием свойства DefaultCellBorder класса [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) или Row. Все свойства, связанные с границей, обсужденные выше, назначаются экземпляру класса Row, который создается вызовом его конструктора. Класс Row имеет множество перегрузок, которые принимают почти все параметры, необходимые для настройки границы.
-
-## Поля или отступы
-
-Отступы ячеек можно управлять с помощью свойства класса Table [DefaultCellPadding](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#ac64196de6dfed7550c3278892ed9dbe0). Все свойства, связанные с отступами, назначаются экземпляру класса [MarginInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.margin_info/), который принимает информацию о параметрах `Left`, `Right`, `Top` и `Bottom` для создания пользовательских полей.
-
-![Поля и границы в таблице PDF](margin-border.png)
+1. Создайте трехколоночную [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) и добавьте ее на страницу.
+2. Используйте [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) для установки внешней рамки в 1 пункт и рамки ячеек по умолчанию в 0,1 пункта.
+3. Установите отступы ячеек по умолчанию с помощью [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), заполните две строки и отключите перенос слов в третьей ячейке первой строки [`Cell`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/).
+4. Сохраните [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) в выходной PDF.
 
 ```cpp
-void AddTable_MergingPadding() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Создание объекта Document вызовом его пустого конструктора
+void AddBorders(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // Создание объекта таблицы
-    auto tab1 = MakeObject<Table>();
-    // Добавление таблицы в коллекцию параграфов нужного раздела
-    page->get_Paragraphs()->Add(tab1);
-    // Установка ширины столбцов таблицы
-    tab1->set_ColumnWidths (u"50 50 50");
-    // Установка границы ячеек по умолчанию с использованием объекта BorderInfo
-    tab1->set_DefaultCellBorder (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 0.1F));
-    // Установка границы таблицы с использованием другого настраиваемого объекта BorderInfo
-    tab1->set_Border (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // Создание объекта MarginInfo и установка его полей left, bottom, right и top
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top (5.0f);
-    margin->set_Left (5.0f);
-    margin->set_Right (5.0f);
-    margin->set_Bottom (5.0f);
-
-    // Установка отступа ячеек по умолчанию для объекта MarginInfo
-    tab1->set_DefaultCellPadding (margin);
-    // Создание строк в таблице, а затем ячеек в строках
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add();
-
-    auto mytext = MakeObject<Aspose::Pdf::Text::TextFragment>(u"col3 with large text string");
-        
-    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(mytext);
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
     row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
-    
 
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // Сохранение PDF
-    document->Save(_dataDir + u"MarginsOrPadding_out.pdf");
+    document->Save(outputFile);
 }
 ```
-Чтобы создать таблицу с закругленными углами, используйте класс [BorderInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info) со значением [RoundedBorderRadius](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info#a6a2bed69dd034fba9ce439dcbe1fd3de) и установите стиль углов таблицы на круглый.
+
+## Размещение и размеры таблицы
+
+### Настройка отступов таблицы и отступов ячеек
+
+Отступы таблицы управляют пространством вокруг таблицы, в то время как отступы ячеек задают расстояние между границами ячеек и их содержимым.
+
+1. Создайте трехколоночную [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с внешними и внутренними границами ячеек.
+2. Используйте [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/) для установки внешнего отступа таблицы и стандартного отступа ячеек независимо.
+3. Заполните две строки, отключите перенос в третьей ячейке первой строки, и сохраните PDF.
 
 ```cpp
-void AddTable_RoundedBorderRadius()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddMarginsOrPadding(String inputFile, String outputFile)
 {
-    // Путь к каталогу документов.
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 10, 5, 15));
+    table->set_Margin(MakeObject<MarginInfo>(3, 3, 3, 3));
 
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
+    auto row1 = table->get_Rows()->Add();
+    row1->get_Cells()->Add(u"col1");
+    row1->get_Cells()->Add(u"col2");
+    row1->get_Cells()->Add();
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
+    row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
 
-    auto graph = MakeObject<GraphInfo>();
-    graph->set_Color(Color::get_Red());
-    // Создать пустой объект BorderInfo
-    auto bInfo = MakeObject<BorderInfo>(BorderSide::All, graph);
-
-    // Установите округлую границу с радиусом 15
-    bInfo->set_RoundedBorderRadius(15);
-    // Установите стиль углов таблицы как круглый.
-    tab1->set_CornerStyle (Aspose::Pdf::BorderCornerStyle::Round);
-    // Установите информацию о границе таблицы
-    tab1->set_Border(bInfo);
+    auto row2 = table->get_Rows()->Add();
+    row2->get_Cells()->Add(u"item1");
+    row2->get_Cells()->Add(u"item2");
+    row2->get_Cells()->Add(u"item3");
+    document->Save(outputFile);
 }
 ```
 
-### Свойство AutoFitToWindow в перечислении ColumnAdjustmentType
+### Подгоните столбцы под доступную ширину
+
+Автоматическое изменение размера столбцов подгоняет трехколоночную таблицу под доступную ширину страницы.
+
+1. Добавьте трехколоночную [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) на страницу и укажите начальные ширины столбцов.
+2. Установите режим [`ColumnAdjustment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/columnadjustment/) на `AutoFitToWindow`.
+3. Установите границы и отступы, заполните две строки и сохраните PDF.
 
 ```cpp
-void AddTable_AutoFitToWindow() {
-    
-    // Путь к директории с документами.
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // Создание объекта Pdf, вызвав его пустой конструктор
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AutoFit(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToWindow);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // Создание секции в объекте Pdf
-    auto sec1 = document->get_Pages()->Add();
-
-    // Создание объекта таблицы
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
-    // Добавление таблицы в коллекцию абзацев нужной секции
-    sec1->get_Paragraphs()->Add(tab1);
-
-    // Установка ширины столбцов таблицы
-    tab1->set_ColumnWidths (u"50 50 50");
-    tab1->set_ColumnAdjustment (ColumnAdjustment::AutoFitToWindow);
-
-    // Установка границ ячеек по умолчанию с использованием объекта BorderInfo
-    tab1->set_DefaultCellBorder(MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 0.1F));
-
-    // Установка границы таблицы с использованием другого объекта BorderInfo
-    tab1->set_Border (MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // Создание объекта MarginInfo и установка его отступов слева, снизу, справа и сверху
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top(5.0f);
-    margin->set_Left(5.0f);
-    margin->set_Right(5.0f);
-    margin->set_Bottom(5.0f);
-
-    // Установка отступов ячеек по умолчанию на объект MarginInfo
-    tab1->set_DefaultCellPadding(margin);
-
-    // Создание строк в таблице, а затем ячеек в строках
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add(u"col3");
-
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // Сохранение обновленного документа, содержащего объект таблицы
-    document->Save(_dataDir + u"AutoFitToWindow_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### Получение Ширины Таблицы
+### Объедините объединенные заголовки с повторяющимися столбцами
 
-Существуют задачи, в которых необходимо динамически получить ширину таблицы.
-Класс [Aspose.PDF.Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) имеет метод [GetWidth] (https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#a3361cc8d4af87eec2e3da616c474ac1c) для этой цели. Например, вы не установили явно ширину столбцов таблицы и не установили [ColumnAdjustment] (https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#afc01382935026dd569c96d77d09dc3a4) в AutoFitToContent. В этом случае вы можете получить следующую ширину таблицы.
+Цветные ячейки заголовка занимают несколько столбцов в широкой таблице, первые два столбца которой повторяются при разбиении.
 
-```cpp
-void GetTableWidth() {
-    // Создать новый документ
-    auto document = MakeObject<Document>();
-    
-    // Добавить страницу в документ
-    auto page = document->get_Pages()->Add();
-
-    // Инициализировать новую таблицу
-    auto table = MakeObject<Table>();
-    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
-    
-    // Добавить строку в таблицу
-    auto row = table->get_Rows()->Add();
-
-    // Добавить ячейку в таблицу
-    auto cell = row->get_Cells()->Add(u"Cell 1 text");
-    cell = row->get_Cells()->Add(u"Cell 2 text");
-    // Получить ширину таблицы
-    Console::WriteLine(table->GetWidth());
-}
-```
-
-## Добавление SVG изображения в ячейку таблицы
-
-Aspose.PDF для C++ позволяет добавлять ячейки таблицы в PDF файл. Когда вы создаете таблицу, вы можете добавлять текст или изображения в ячейки. Кроме того, API также предлагает функцию для преобразования файлов SVG в PDF. Используя комбинацию этих функций, можно загрузить SVG изображение и добавить его в ячейку таблицы.
-
-Следующий фрагмент кода показывает шаги для создания таблицы и добавления SVG изображения в ячейку таблицы.
+1. Добавьте [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) на страницу, настройте вертикальное разделение и установите первые два столбца для повторения.
+2. Установите стандартный [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) для ячеек и создайте заголовок с цветными ячейками, охватывающими два или три столбца.
+3. Добавьте три строки по 17 ячеек каждая и сохраните PDF.
 
 ```cpp
-void InsertSVGObject() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddTableHideBorders(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Создание объекта документа
     auto document = MakeObject<Document>();
-    // Создание экземпляра изображения
-    auto img = MakeObject<Aspose::Pdf::Image>();
-
-    // Установить тип изображения как SVG
-    img->set_FileType(Aspose::Pdf::ImageFileType::Svg);
-    // Путь к исходному файлу
-    img->set_File (_dataDir + u"SVGToPDF.svg");
-    // Установить ширину для экземпляра изображения
-    img->set_FixWidth (50);
-    // Установить высоту для экземпляра изображения
-    img->set_FixHeight(50);
-    // Создание экземпляра таблицы
-    auto table = MakeObject<Aspose::Pdf::Table>();
-    // Установить ширину для ячеек таблицы
-    table->set_ColumnWidths (u"100 100");
-    // Создание объекта строки и добавление его в экземпляр таблицы
-    auto row = table->get_Rows()->Add();
-    // Создание объекта ячейки и добавление его в экземпляр строки
-    auto cell = row->get_Cells()->Add();
-    // Добавить текстовый фрагмент в коллекцию абзацев объекта ячейки
-    cell->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Первая ячейка"));
-    // Добавить еще одну ячейку в объект строки
-    cell = row->get_Cells()->Add();
-    // Добавить SVG изображение в коллекцию абзацев недавно добавленного экземпляра ячейки
-    cell->get_Paragraphs()->Add(img);
-    // Создание объекта страницы и добавление его в коллекцию страниц экземпляра документа
     auto page = document->get_Pages()->Add();
-    // Добавить таблицу в коллекцию абзацев объекта страницы
-    page->get_Paragraphs()->Add(table);    
-    // Сохранить PDF файл
-    document->Save(_dataDir + u"AddSVGObject_out.pdf");
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All));
+    table->set_RepeatingColumnsCount(2);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    auto cell = row->get_Cells()->Add(u"header 1");
+    cell->set_ColSpan(2);
+    cell->set_BackgroundColor(Color::get_LightGray());
+    row->get_Cells()->Add(u"header 3");
+    auto cell2 = row->get_Cells()->Add(u"header 4");
+    cell2->set_ColSpan(2);
+    cell2->set_BackgroundColor(Color::get_LightBlue());
+    row->get_Cells()->Add(u"header 6");
+    auto cell3 = row->get_Cells()->Add(u"header 7");
+    cell3->set_ColSpan(2);
+    cell3->set_BackgroundColor(Color::get_LightGreen());
+    auto cell4 = row->get_Cells()->Add(u"header 9");
+    cell4->set_ColSpan(3);
+    cell4->set_BackgroundColor(Color::get_LightCoral());
+    for (int i = 12; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 0; rowCounter < 3; rowCounter++)
+    {
+        auto row1 = table->get_Rows()->Add();
+        for (int i = 1; i < 18; i++)
+        {
+            row1->get_Cells()->Add(String(u"col ") + String::Format(u"{0}", rowCounter) + String(u", ") +
+                                   String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
 }
 ```
 
-## Использование HTML тегов внутри таблицы
+### Закруглите углы таблицы
 
-Для некоторых задач вам потребуется импортировать содержимое базы данных с некоторыми HTML тегами, а затем импортировать содержимое в объект таблицы. При импорте содержимого HTML теги должны отображаться внутри PDF документа.
+Закругление внешних углов таблицы PDF радиусом 15 пунктов.
 
-В следующем фрагменте кода вы можете установить цвет границы таблицы, установить границы для ячеек таблицы. Затем создайте цикл для добавления 10 строк. Добавьте объект таблицы на первую страницу входного документа и сохраните обновленный документ.
+1. Создайте [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) и настройте [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) с радиусом углов 15 пунктов.
+2. Установите стиль углов таблицы на `Round` и назначьте границу.
+3. Добавьте 10 строк с тремя ячейками в каждой, прикрепите таблицу к странице и сохраните PDF.
 
 ```cpp
-void AddHTMLFragmentToTableCell() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");    
-    // Инициализирует новый экземпляр таблицы
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CreateTableWithRoundCorner(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // Установите цвет границы таблицы как LightGray
-    table->set_Border(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // Установите границу для ячеек таблицы
-    table->set_DefaultCellBorder(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // Создайте цикл для добавления 10 строк       
-    for (int row_count = 1; row_count < 10; row_count++) {
-        SmartPtr<Cell> cell;
-        // Добавьте строку в таблицу
+    auto borderInfo = MakeObject<BorderInfo>(BorderSide::All);
+    borderInfo->set_RoundedBorderRadius(15);
+    table->set_CornerStyle(BorderCornerStyle::Round);
+    table->set_Border(borderInfo);
+    for (int rowCount = 0; rowCount < 10; rowCount++)
+    {
         auto row = table->get_Rows()->Add();
-        // Добавьте ячейки в таблицу
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Столбец <strong>({0}, 1)</strong>", row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Столбец <span style='color:red'>({0}, 2)</span>",row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Столбец <span style='text-decoration: underline'>([0}, 3)</span>", row_count)));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-    // Добавьте объект таблицы на первую страницу входного документа
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    // Сохраните обновленный документ, содержащий объект таблицы
-    document->Save(_dataDir + u"AddHTMLObject_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-## Вставка разрыва страницы между строками таблицы
+## Добавление отформатированного контента в ячейки
 
-Как правило, при создании таблицы в формате PDF таблица переходит на последующие страницы, когда достигает нижнего поля таблицы. Но у нас может быть требование вставить разрыв страницы, когда к таблице добавляется определенное количество строк. Следующий фрагмент кода показывает шаги для вставки разрыва страницы при добавлении 10 строк в таблицу.
+### Добавление фрагментов LaTeX в ячейки
 
-Следующий фрагмент кода показывает шаги для вставки разрыва страницы, когда добавлено 10 строк в таблицу.
+Фрагменты LaTeX отображаются внутри ячеек сгенерированной PDF таблицы.
+
+1. Создайте [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с светло-серыми внешними и внутренними границами ячеек.
+2. Добавьте девять строк и вставьте [`TeXFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) в каждую из трех ячеек для отображения форматированного текста.
+3. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
 
 ```cpp
-void InsertPageBreak() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // Создать экземпляр документа
-    auto document = MakeObject<Document>();
-    
-    // Добавить страницу в коллекцию страниц PDF файла
-    auto page = document->get_Pages()->Add();
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Создать экземпляр таблицы
-    auto tab = MakeObject<Table>();
-
-    // Установить стиль границы для таблицы
-    tab->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // Установить стиль границы по умолчанию для таблицы с цветом границы Красный
-    tab->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // Указать ширину столбцов таблицы
-    tab->set_ColumnWidths(u"100 100");
-
-    // Создать цикл для добавления 200 строк в таблицу
-    for (int counter = 0; counter <= 200; counter++) {
-        auto row = MakeObject<Row>();
-        tab->get_Rows()->Add(row);
-        auto cell1 = MakeObject<Cell>();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 0", counter)));
-        row->get_Cells()->Add(cell1);
-
-        auto cell2 = new Cell();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 1", counter)));
-        row->get_Cells()->Add(cell2);
-        // Когда добавлено 10 строк, отрисовать новую строку на новой странице
-        if (counter % 10 == 0 && counter != 0)
-            row->set_IsInNewPage(true);
-    }
-    // Добавить таблицу в коллекцию параграфов PDF файла
-    page->get_Paragraphs()->Add(tab);
-
-    // Сохранить PDF документ
-    document->Save(_dataDir + u"InsertPageBreak_out.pdf");
+void AddLatexFragments(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto table = MakeObject<Table>();
+	table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	for (int rowCount = 1; rowCount < 10; rowCount++)
+	{
+		auto row = table->get_Rows()->Add();
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\mathbf{(") + String::Format(u"{0}", rowCount) + String(u", 1)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(
+			MakeObject<TeXFragment>(String(u"Column \\tiny{(") +String::Format(u"{0}", rowCount) + String(u", 2)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\underline{(") + String::Format(u"{0}", rowCount) + String(u", 3)}$")));
+	}
+	page->get_Paragraphs()->Add(table);
+	document->Save(outputFile);
 }
 ```
 
-## Отображение таблицы на новой странице
+## Управление пагинацией таблицы
 
-По умолчанию абзацы добавляются в коллекцию абзацев объекта Page. Однако возможно отобразить таблицу на новой странице, а не непосредственно после ранее добавленного объекта уровня абзаца на странице.
+### Начинать выбранные строки таблицы на новой странице
 
-### Пример: Как отобразить таблицу на новой странице с использованием C++
+Выбранные строки в двухстолбцовной таблице начинаются на новой странице.
 
-Чтобы отобразить таблицу на новой странице, используйте свойство [IsInNewPage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph#a614946048d22afb9dce4cd42346c7561) в классе [BaseParagraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph). Следующий фрагмент кода показывает, как это сделать.
+1. Создайте двухстолбцовую [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с красными границами.
+2. Заполните 201 строку и вызовите [`Row::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/set_isinnewpage/) на индексах строк 10, 20 и так далее до 200.
+3. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
 
 ```cpp
-void RenderTableOnNewPage()
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void InsertPageBreak(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>();
-    auto pageInfo = document->get_PageInfo();
-    auto marginInfo = pageInfo->get_Margin();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_ColumnWidths(u"100 100");
+    for (int counter = 0; counter < 201; counter++)
+    {
+        auto row = MakeObject<Row>();
+        table->get_Rows()->Add(row);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 0")));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 1")));
+        if (counter % 10 == 0 && counter != 0)
+        {
+            row->set_IsInNewPage(true);
+        }
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
 
-    marginInfo->set_Left (37);
-    marginInfo->set_Right (37);
-    marginInfo->set_Top (37);
-    marginInfo->set_Bottom (37);
+### Начните вторую таблицу на новой странице
 
-    pageInfo->set_IsLandscape(true);
+В ландшафтном PDF вторая таблица начинается на новой странице.
 
-    auto table = MakeObject<Aspose::Pdf::Table>();
+1. Установите [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) по умолчанию в ландшафтном формате с полями 37 пунктов и добавьте страницу.
+2. Добавьте двухколоночную [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с 120 строками фиксированной высоты, затем создайте вторую таблицу с 10 строками.
+3. Вызовите [`BaseParagraph::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/set_isinnewpage/) для второй таблицы, добавьте ее в тот же набор абзацев и сохраните PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddTableOnNewPage(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    document->get_PageInfo()->get_Margin()->set_Left(37);
+    document->get_PageInfo()->get_Margin()->set_Right(37);
+    document->get_PageInfo()->get_Margin()->set_Top(37);
+    document->get_PageInfo()->get_Margin()->set_Bottom(37);
+    document->get_PageInfo()->set_IsLandscape(true);
+
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
     table->set_ColumnWidths(u"50 100");
-    // Добавлена страница.
-    auto curPage = document->get_Pages()->Add();
-    for (int i = 1; i <= 120; i++)
+    for (int i = 1; i < 121; i++)
     {
         auto row = table->get_Rows()->Add();
         row->set_FixedRowHeight(15);
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Содержимое 1"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"HHHHH"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 1"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 2"));
     }
-    auto paragraphs = curPage->get_Paragraphs();
-    paragraphs->Add(table);
+    page->get_Paragraphs()->Add(table);
 
-    //-------------------------------------
-
-    auto document = MakeObject<Document>();
-    auto table1 = MakeObject<Aspose::Pdf::Table>();
+    auto table1 = MakeObject<Table>();
     table1->set_ColumnWidths(u"100 100");
-
-    String _dataDir("C:\\Samples\\");
-
-    for (int i = 1; i <= 10; i++)
+    for (int i = 1; i < 11; i++)
     {
         auto row = table1->get_Rows()->Add();
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAAAAAA"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAGGGGGG"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 3"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 4"));
     }
-    
-    table1->set_IsInNewPage (true);
-    // Я хочу оставить таблицу 1 на следующей странице, пожалуйста...
-    paragraphs->Add(table1);
-    
-    document->Save(_dataDir + u"IsNewPageProperty_Test_out.pdf");
+    table1->set_IsInNewPage(true);
+    page->get_Paragraphs()->Add(table1);
+    document->Save(outputFile);
 }
 ```
+
+### Повторять заголовочные строки по страницам
+
+Первые две строки служат заголовками и повторяются на каждой следующей странице.
+
+1. Установите режим [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) в `Vertical` и настройте первые две строки для повторения.
+2. Используйте [`TextState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) для оформления повторяющихся строк шрифтом Times New Roman размером 12 пунктов. Убедитесь, что шрифт доступен в среде выполнения.
+3. Добавьте две строки заголовков с разными цветами фона, затем добавьте 100 строк данных.
+4. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddRepeatingRows(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_RepeatingRowsCount(2);
+    auto textState = MakeObject<TextState>();
+    textState->set_FontSize(12);
+    textState->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    textState->set_ForegroundColor(Color::get_Red());
+    table->set_RepeatingRowsStyle(textState);
+    table->set_ColumnWidths(u"100 100 100");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1, Color::get_Black()));
+
+    auto headerRow1 = table->get_Rows()->Add();
+    headerRow1->get_Cells()->Add(u"Header 1-1");
+    headerRow1->get_Cells()->Add(u"Header 1-2");
+    headerRow1->get_Cells()->Add(u"Header 1-3");
+    for (auto cell : headerRow1->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    auto headerRow2 = table->get_Rows()->Add();
+    headerRow2->get_Cells()->Add(u"Header 2-1");
+    headerRow2->get_Cells()->Add(u"Header 2-2");
+    headerRow2->get_Cells()->Add(u"Header 2-3");
+    for (auto cell : headerRow2->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightBlue());
+    }
+    for (int i = 1; i < 101; i++)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-1"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-2"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-3"));
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### При горизонтальном разбиении таблицы повторяйте столбцы
+
+Когда широкая таблица разбивается на разделы на ландшафтной странице формата А5, настроенные столбцы повторяются.
+
+1. Добавьте ландшафтную страницу формата А5 и создайте [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с режимом `VerticalInSamePage`.
+2. Используйте `AutoFitToContent` и установите первые пять столбцов для повторения.
+3. Заполните 17 столбцов в строке заголовка и пять строк данных, заштрихуйте повторяющиеся столбцы и сохраните PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/PageSize.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRepeatingColumns(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    page->SetPageSize(PageSize::get_A5()->get_Height(), PageSize::get_A5()->get_Width());
+    auto border = MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray());
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::VerticalInSamePage);
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
+    table->set_RepeatingColumnsCount(5);
+    table->set_Border(border);
+    table->set_DefaultCellBorder(border);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    for (int i = 1; i < 6; i++)
+    {
+        auto cell = row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    for (int i = 6; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 1; rowCounter < 6; rowCounter++)
+    {
+        row = table->get_Rows()->Add();
+        for (int i = 1; i < 6; i++)
+        {
+            auto cell = row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) +
+                                              String(u",") + String::Format(u"{0}", i));
+            cell->set_BackgroundColor(Color::get_LightGray());
+        }
+        for (int i = 6; i < 18; i++)
+        {
+            row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) + String(u",") +
+                                  String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
+}
+```
+
+### Вращение текста внутри ячеек таблицы
+
+Четыре смежные ячейки отображают центрированный текст под углами 0, 90, 180 и 270 градусов.
+
+1. Создайте таблицу с границами [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) и добавьте одну [`Row`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/) с минимальной высотой 200 пунктов.
+2. Добавьте четыре ячейки и центрируйте [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) в каждой из них.
+3. Установите поворот [`TextFragmentState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/) на 0, 90, 180 и 270 градусов соответственно.
+4. Добавьте таблицу в коллекцию [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы и сохраните PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RotatedTextTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    auto row = table->get_Rows()->Add();
+    row->set_MinRowHeight(200);
+    for (int cellCount = 0; cellCount < 4; cellCount++)
+    {
+        auto cell = row->get_Cells()->Add();
+        auto textFragment =
+            MakeObject<TextFragment>(String(u"Cell 1 ") + String::Format(u"{0}", (cellCount - 1)));
+        textFragment->get_TextState()->set_Rotation(90 * cellCount);
+        textFragment->set_HorizontalAlignment(HorizontalAlignment::Center);
+        cell->get_Paragraphs()->Add(textFragment);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+## Связанные темы таблиц
+
+- [Работа с таблицами](/pdf/ru/cpp/working-with-tables/)
+- [Извлечение таблиц](/pdf/ru/cpp/extract-table-from-existing-pdf-document/)
+- [Интеграция таблиц с источниками данных](/pdf/ru/cpp/integrate-table/)
+- [Обработка таблиц](/pdf/ru/cpp/manipulate-tables-in-existing-pdf/)
+- [Удаление таблиц](/pdf/ru/cpp/remove-tables-from-existing-pdf/)

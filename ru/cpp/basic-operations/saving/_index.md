@@ -1,88 +1,111 @@
 ---
-title: Сохранение PDF документа с использованием C++
-linktitle: Сохранить
+title: "Сохранение PDF-документа программно"
+linktitle: "Сохранение PDF"
 type: docs
 weight: 30
 url: /ru/cpp/save-pdf-document/
-description: Узнайте, как сохранить PDF файл с библиотекой Aspose.PDF для C++.
-lastmod: "2021-11-01"
+description: "Сохранить PDF-документы на C++ в файлы или потоки и преобразовать документы в PDF/A-3u с помощью Aspose.PDF."
+lastmod: "2026-12-10"
 sitemap:
     changefreq: "monthly"
-    priority: 0.5
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Сохранять PDF-файлы в файлы или потоки и преобразовывать в PDF/A на C++"
+Abstract: "Изучите, как сохранять изменения PDF-документа в файл или поток с помощью Aspose.PDF for C++. Отдельный пример преобразует и сохраняет документ в формат PDF/A-3u."
 ---
 
-## Сохранение PDF документа в файловую систему
+Используйте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) для сохранения изменений в PDF.
 
-Вы можете сохранить созданный или измененный PDF документ в файловую систему, используя метод Save класса [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
+## Сохранение PDF в файл
+
+1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Добавьте пустую страницу с [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Сохраните измененный документ по пути вывода с [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SaveDocument()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+
+
+//Save PDF document
+void SaveDocument(String path_infile, String path_outfile)
 {
-    // Строка для имени пути
-    String _dataDir("C:\\Samples\\");
-
-    String originalFileName("SimpleResume.pdf");
-    String modifiedFileName("SimpleResumeModified.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + originalFileName);
-    // выполните некоторые манипуляции, например, добавьте новую пустую страницу
+    // String for path name
+    auto document = MakeObject<Document>(path_infile);
+    // make some manipation, i.g add new empty page
     document->get_Pages()->Add();
-    document->Save(_dataDir + modifiedFileName);
+    document->Save(path_outfile);
 }
 ```
 
-## Сохранение PDF документа в поток
+## Сохранение PDF в поток
 
-Вы также можете сохранить созданный или измененный PDF документ в поток, используя перегрузки методов Save.
+1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Добавьте пустую страницу с [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Откройте поток записи файла с [System::IO::File::OpenWrite()](https://reference.aspose.com/pdf/cpp/system.io/file/).
+1. Передайте поток в [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SaveDocumentStream()
+#include <system/io/file.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+
+//Save PDF document to stream
+
+void SaveDocumentStream(String path_infile, String path_outfile)
 {
-    // Строка для имени пути
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>(path_infile);
 
-    String originalFileName("SimpleResume.pdf");
-    String modifiedFileName("SimpleResumeModified.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + originalFileName);
-
-    // выполните некоторые манипуляции, например, добавьте новую пустую страницу
+    // make some manipation, i.g add new empty page
     document->get_Pages()->Add();
 
-    auto fileStream = System::IO::File::OpenWrite(_dataDir + modifiedFileName);
+    auto fileStream = System::IO::File::OpenWrite(path_outfile);
     document->Save(fileStream);
 }
 ```
 
-## Сохранение в формате PDF/A или PDF/X
+## Преобразование и сохранение в формате PDF/A-3u
 
-PDF/A — это версия формата Portable Document Format (PDF), стандартизированная ISO, для использования в архивировании и долгосрочном хранении электронных документов. PDF/A отличается от PDF тем, что запрещает функции, не подходящие для долгосрочного архивирования, такие как связывание шрифтов (в отличие от встраивания шрифтов) и шифрование. Требования ISO для просмотрщиков PDF/A включают рекомендации по управлению цветом, поддержку встроенных шрифтов и пользовательский интерфейс для чтения встроенных аннотаций.
-
-PDF/X — это подмножество стандарта PDF ISO. Цель PDF/X — облегчить обмен графикой, и поэтому он имеет ряд требований, связанных с печатью, которые не применяются к стандартным PDF файлам.
-
-В обоих случаях используется метод Save для сохранения документов, при этом документы должны быть подготовлены с использованием [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.pdf_format_conversion_options).
+1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Создайте [PdfFormatConversionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformatconversionoptions/) с [PdfFormat::PDF_A_3U](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfformat/).
+1. Преобразуйте документ с помощью [Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/).
+1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SaveDocumentAsPDFx()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
+#include <Aspose.PDF.Cpp/PdfFormatConversionOptions.h>
+
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+
+// Save PDF/A or PDF/X format
+
+void SaveDocumentAsPDFx(String path_infile, String path_outfile)
 {
-    // Строка для имени пути
-    String _dataDir("C:\\Samples\\");
-
-    // Строка для имени файла
-    String infilename("SimpleResume.pdf");
-    String outfilename("SimpleResume_A3U.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    auto options = new PdfFormatConversionOptions(Aspose::Pdf::PdfFormat::PDF_A_3U);
-    try
-    {
-        document->Convert(options);
-    }
-    catch (const std::exception& e)
-    {
-        std::cerr << e.what();
-    }
-
-    document->Save(_dataDir + outfilename);
+    auto document = MakeObject<Document>(path_infile);
+    auto options = MakeObject<PdfFormatConversionOptions>(Aspose::Pdf::PdfFormat::PDF_A_3U);
+    document->Convert(options);
+    document->Save(path_outfile);
 }
 ```

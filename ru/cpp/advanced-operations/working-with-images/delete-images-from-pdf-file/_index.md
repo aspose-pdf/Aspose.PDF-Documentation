@@ -1,35 +1,51 @@
 ---
-title: Удаление Изображений из PDF Файла с использованием C++
-linktitle: Удаление Изображений
+title: "Удаление изображений из PDF на C++"
+linktitle: "Удаление изображений"
 type: docs
 weight: 20
 url: /ru/cpp/delete-images-from-pdf-file/
-description: Этот раздел объясняет, как удалить изображения из PDF файла с использованием Aspose.PDF для C++.
-lastmod: "2021-12-18"
+description: "Удалите первый ресурс изображения с первой PDF-страницы с помощью Aspose.PDF for C++."
+lastmod: "2026-12-10"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "Удалите встроенный ресурс изображения из PDF на C++"
+Abstract: "Изучите, как удалить ресурс изображения с PDF-страницы с помощью Aspose.PDF for C++. Пример удаляет первое изображение с первой страницы и сохраняет измененный документ."
 ---
 
-Чтобы удалить изображение из PDF файла:
+Удалите первый ресурс изображения с первой PDF-страницы с помощью Aspose.PDF for C++.
 
-1. Создайте объект [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) и откройте входной PDF файл.
-1. Получите страницу, содержащую изображение, из [коллекции страниц](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) объекта Document.
-1. Изображения находятся в коллекции Images, которая расположена в коллекции ресурсов страницы.
-1. Удалите изображение с помощью метода Delete коллекции Images.
-1. Сохраните результат с помощью метода Save объекта Document.
+## Удаление первого ресурса изображения
 
-Следующий код демонстрирует, как удалить изображение из PDF файла.
+PDF должен содержать страницу 1 и, по крайней мере, один ресурс изображения на этой странице. В этом примере не производится итерация по каждой странице или каждому изображению.
+
+1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Выберите страницу 1 и получите ее [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/).
+1. Вызовите [Удалить(1)](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) на коллекции изображений.
+1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void WorkingWithImages::DeleteImagesFromPDFFile()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+#include <system/io/file.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void DeleteImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Открыть документ
-    auto document = MakeObject<Document>(_dataDir + u"DeleteImages.pdf");
-
-    // Удалить конкретное изображение
+    auto document = MakeObject<Document>(inputFile);
     document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->Delete(1);
-
-    // Сохранить обновленный PDF файл
-    document->Save(_dataDir + u"DeleteImages_out.pdf");
+    document->Save(outputFile);
 }
 ```
