@@ -1,210 +1,195 @@
 ---
-title: ブックマークの取得、更新、展開
-linktitle: ブックマークの取得、更新、展開
+title: C++ における PDF のブックマークの取得、更新および展開
+linktitle: ブックマークの取得、更新および展開
 type: docs
 weight: 20
 url: /ja/cpp/get-update-and-expand-bookmark/
-description: Aspose.PDF for C++ ライブラリを使用して PDF ファイル内のブックマークを取得、更新できます。
-lastmod: "2022-01-31"
+description: Aspose.PDF for C++ を使用して、ブックマークのタイトル、スタイル、ページ番号を読み取り、子ブックマークを更新し、最上位レベルのアウトラインを展開します。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ における PDF のアウトラインターゲットの検査およびブックマーク表示の更新
+Abstract: Aspose.PDF for C++ を使用してブックマークのプロパティおよび宛先ページ番号を読み取ります。また、これらの例では、最初の子ブックマークを更新し、ドキュメントを最上位レベルのアウトラインが展開された状態で表示するように設定します。
 ---
 
-## ブックマークの取得
+これらの例を使用して、アウトラインのプロパティを検査または既存のブックマークを変更します。更新の例では、少なくとも1つの子を備えた最上位レベルの最初のエントリが必要です。
 
-[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) オブジェクトの [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) コレクションには、PDF ファイルのすべてのブックマークが含まれています。この記事では、PDF ファイルからブックマークを取得する方法と、特定のブックマークがどのページにあるかを取得する方法について説明します。
+C++ SDK の Aspose.PDF を設定し、ファイルを保存するサンプルを実行する前に出力ディレクトリを作成してください。スニペットには、プロジェクト・ランナーのヘッダーを除き、ソースのインクルード、関数のパラメータ、座標、およびアクション設定がそのまま保持されます。
 
-ブックマークを取得するには、[OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) コレクションをループして、OutlineItemCollection 内の各ブックマークを取得します。 The OutlineItemCollectionは、すべてのブックマークの属性へのアクセスを提供します。次のコードスニペットは、PDFファイルからブックマークを取得する方法を示しています。
+## トップレベルのブックマークを読み取ります
+
+各トップレベルブックマークのタイトル、斜体フラグ、太字フラグ、および色を表示します。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). で開いてください。
+1. 1始まりの [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/) インデックスを順に処理します。
+1. [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) のタイトルとスタイルプロパティを読み取り、表示してください。
 
 ```cpp
-void GettingBookmarks() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// ドキュメントを開く
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// すべてのブックマークをループする
-
-for (auto outlineItem : pdfDocument->get_Outlines()) {
-
-Console::WriteLine(u"タイトル :- " + outlineItem->get_Title());
-
-Console::WriteLine(u"イタリックですか :- " + outlineItem->get_Italic());
-
-Console::WriteLine(u"太字ですか :- " + outlineItem->get_Bold());
-
-Console::WriteLine(u"色 :- {0}", outlineItem->get_Color());
-
-}
+void GetBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+    }
 }
 ```
 
-## ブックマークのページ番号を取得する
+## 子ブックマークを読む
 
-ブックマークを追加したら、Bookmarkオブジェクトに関連付けられたdestination PageNumberを取得することで、それがどのページにあるかを確認できます。
+最上位ブックマークのプロパティと、その直下の子ブックマークの同じプロパティを出力します。例では、より深いレベルには再帰しません。
 
-```cpp
-void GettingBookmarksPageNumber() {
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// PdfBookmarkEditorを作成する
-
-auto bookmarkEditor = MakeObject<Aspose::Pdf::Facades::PdfBookmarkEditor>();
-
-// PDFファイルを開く
-
-bookmarkEditor->BindPdf(_dataDir + u"UpdateBookmarks.pdf");
-
-// ブックマークを抽出する
-
-auto bookmarks = bookmarkEditor->ExtractBookmarks();
-
-for (auto bookmark : bookmarks) {
-
-String strLevelSeprator("");
-
-for (int i = 1; i < bookmark->get_Level(); i++) {
-
-strLevelSeprator += u"---- ";
-
-}
-
-Console::WriteLine(u"タイトル :- " + strLevelSeprator + bookmark->get_Title());
-
-Console::WriteLine(u"ページ番号 :- " + strLevelSeprator + bookmark->get_PageNumber());
-
-Console::WriteLine(u"ページアクション :- " + strLevelSeprator + bookmark->get_Action());
-
-}
-}
-```
-## PDFドキュメントのブックマークを更新する
-
-PDFファイル内のブックマークを更新するには、まず、ブックマークのインデックスを指定して、DocumentオブジェクトのOutlineColletionコレクションから特定のブックマークを取得します。ブックマークを[OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection)オブジェクトに取得したら、そのプロパティを更新し、Saveメソッドを使用して更新されたPDFファイルを保存することができます。次のコードスニペットは、PDFドキュメント内のブックマークを更新する方法を示しています。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). で開いてください。
+1. ドキュメント [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/). を反復処理する
+1. 各 [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) を読み取り、そのタイトルとスタイルを出力してください。
+1. 項目の直下の子要素を列挙し、それらのプロパティを出力してください。
 
 ```cpp
-void UpdateBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// ドキュメントを開く
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// ブックマークオブジェクトを取得
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-
-// ブックマークオブジェクトを更新
-
-pdfOutline->set_Title(u"Updated Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-// ターゲットページを2に設定
-
-pdfOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// 出力を保存
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+void GetChildBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+        int count = outlineItem->get_Count();
+        if (count > 0) {
+            std::cout << "Child Bookmarks" << std::endl;
+            for (int j = 1; j <= outlineItem->get_Count(); j++) {
+                auto childOutlineItem = outlineItem->idx_get(j);
+                std::cout << childOutlineItem->get_Title() << std::endl;
+                std::cout << childOutlineItem->get_Italic() << std::endl;
+                std::cout << childOutlineItem->get_Bold() << std::endl;
+                std::cout << childOutlineItem->get_Color().ToString() << std::endl;
+            }
+        }
+    }
 }
 ```
 
-## PDFドキュメントで子ブックマークを更新する
+## ブックマークのページ番号を読み取る
 
-子ブックマークを更新するには：
+PdfBookmarkEditor を使用してブックマークを抽出し、タイトル、対象ページ、アクションを出力します。インデントは各ブックマークのレベルから構築されます。
 
-1. 親ブックマークを取得してから適切なインデックス値を使用して子ブックマークを取得することにより、PDFファイルから更新したい子ブックマークを取得します。
-1. Saveメソッドを使用して更新されたPDFファイルを保存します。
-
-{{% alert color="primary" %}}
-
-DocumentオブジェクトのOutlineCollectionコレクションからブックマークのインデックスを指定してブックマークを取得し、親ブックマークのインデックスを指定して子ブックマークを取得します。
-
-{{% /alert %}}
-
-次のコードスニペットは、PDFドキュメントで子ブックマークを更新する方法を示しています。
+1. [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) を作成し、入力 PDF をバインドします。
+1. [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/). を呼び出してください。
+1. 各 [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/) のレベル、タイトル、ページ番号、アクションを読み取り、出力してください。
+1. [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/). を閉じてください。
 
 ```cpp
-void UpdateChildBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Facades/Bookmark.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfBookmarkEditor.h>
+#include <Aspose.PDF.Cpp/Page.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void GetBookmarkPageNumber(System::String inputFile)
+{
+    auto bookmarkEditor = MakeObject<PdfBookmarkEditor>();
 
-// ドキュメントを開く
+    bookmarkEditor->BindPdf(inputFile);
+    for (const auto& bookmark : bookmarkEditor->ExtractBookmarks()) {
+        String levelSeparator = u"";
+        for (int i = 0; i < bookmark->get_Level(); i++) {
+            levelSeparator += u"----";
+        }
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+        std::cout << levelSeparator << " Title: " << bookmark->get_Title() << std::endl;
+        std::cout << levelSeparator << " Page Number: " << bookmark->get_PageNumber() << std::endl;
+        std::cout << levelSeparator << " Page Action: " << bookmark->get_Action() << std::endl;
+    }
 
-// ブックマークオブジェクトを取得
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// 子ブックマークオブジェクトを取得
-
-auto childOutline = pdfOutline->idx_get(1);
-
-
-// ブックマークオブジェクトを更新
-
-childOutline->set_Title(u"Updated Outline");
-
-childOutline->set_Italic(true);
-
-childOutline->set_Bold(true);
-
-// ターゲットページを2に設定
-
-childOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// 出力を保存
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+    bookmarkEditor->Close();
 }
 ```
 
-## ドキュメント閲覧時にブックマークを展開する
+## 子のブックマークを更新する
 
-ブックマークは、[OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) コレクションに保持され、そのコレクション自体は [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) コレクションに含まれています。ただし、PDF ファイルを閲覧する際にすべてのブックマークが展開されている必要がある場合があります。
+最初の最上位ブックマークの最初の子を選択し、名前を「Updated Outline」に変更して、太字および斜体のテキストを有効にします。入力にはその階層構造が含まれている必要があります。
 
-この要件を満たすためには、各アウトライン/ブックマーク項目のオープン状態を「開いている」と設定することができます。以下のコードスニペットは、PDF ドキュメント内の各ブックマークのオープン状態を展開として設定する方法を示しています。
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). を使用して入力 PDF を開いてください。
+1. ドキュメントの概要ツリーから最初の [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) を取得してください。
+1. [idx_get()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/idx_get/). を使用してその最初の子を選択してください。
+1. 子のタイトル、斜体フラグ、および太字フラグを設定してください。
+1. 結果を[Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).で保存してください。
 
 ```cpp
-void ExpandedBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-auto doc = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+void UpdateBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto outline = document->get_Outlines()->idx_get(1);
+    auto childOutline = outline->idx_get(1);
+    childOutline->set_Title(u"Updated Outline");
+    childOutline->set_Italic(true);
+    childOutline->set_Bold(true);
 
-// ページ表示モードを設定、例えばサムネイル表示、全画面表示、添付ファイルパネル表示
-
-doc->set_PageMode(PageMode::UseOutlines);
-
-// PDF ファイル内のブックマークの総数を出力
-
-Console::WriteLine(doc->get_Outlines()->get_Count());
-
-// PDF ファイルのアウトラインコレクション内の各アウトラインアイテムを巡回
-
-for (int counter = 1; counter <= doc->get_Outlines()->get_Count(); counter++) {
-
-// アウトラインアイテムのオープン状態を設定
-
-doc->get_Outlines()->idx_get(counter)->set_Open(true);
-
+    document->Save(outputFile);
 }
+```
 
-// PDF ファイルを保存
+## トップレベルのブックマークを展開する
 
-doc->Save(_dataDir + u"Bookmarks_Expanded.pdf");
+文書のページモードを UseOutlines に設定し、各トップレベルのブックマークを開いた状態にマークします。例では、すべての子孫に対して再帰的に Open を設定しません。
+
+1. PDF を[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).で開いてください。
+1. [Document::set_PageMode()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_pagemode/) を UseOutlines に設定してください。
+1. トップレベルの [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/). を反復処理する
+1. 各項目に対して [OutlineItemCollection::set_Open()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/set_open/) を true に設定してください。
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で結果を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExpandedBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->set_PageMode(PageMode::UseOutlines);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto item = document->get_Outlines()->idx_get(i);
+        item->set_Open(true);
+    }
+    document->Save(outputFile);
 }
 ```

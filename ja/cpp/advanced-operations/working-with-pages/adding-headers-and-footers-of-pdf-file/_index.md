@@ -1,223 +1,318 @@
 ---
-title: PDFにヘッダーとフッターを追加
-linktitle: PDFにヘッダーとフッターを追加
+title: C++でPDFのヘッダーとフッターを追加する
+linktitle: ヘッダーとフッターを追加する
 type: docs
-weight: 70
+weight: 20
 url: /ja/cpp/add-headers-and-footers-of-pdf-file/
-description: Aspose.PDF for C++を使用して、PDFファイルにヘッダーとフッターをTextStampクラスで追加できます。
-lastmod: "2021-12-08"
+description: Aspose.PDF for C++を使用して、テキスト、画像、HTML、LaTeX、表、およびページ番号プレースホルダーをPDFのヘッダーとフッターに追加する。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++で混合コンテンツを持つPDFのヘッダーとフッターを作成する
+Abstract: Aspose.PDF for C++を使用して、テキスト、画像、HTML、LaTeX、および表のコンテンツをPDFのヘッダーとフッターに追加する方法を学びます。また、これらの例ではページ番号プレースホルダーの使用方法も示しています。
 ---
 
-**Aspose.PDF for C++**を使用すると、既存のPDFファイルにヘッダーとフッターを追加できます。PDFドキュメントに画像やテキストを追加することができます。また、C++で1つのPDFファイルに異なるヘッダーを追加してみてください。
+PDF のヘッダーとフッターに、テキスト、画像、HTML、LaTeX、表、およびページ番号のプレースホルダーを Aspose.PDF for C++ を使用して追加します。
 
-## PDFファイルのヘッダーにテキストを追加
+## テキストのヘッダーとフッターを追加
 
-[TextStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text_stamp)クラスを使用して、PDFファイルのヘッダーにテキストを追加できます。 TextStamp クラスは、フォントサイズ、フォントスタイル、フォントカラーなどのテキストベースのスタンプを作成するために必要なプロパティを提供します。ヘッダーにテキストを追加するには、必要なプロパティを使用して Document オブジェクトと TextStamp オブジェクトを作成する必要があります。その後、Page の AddStamp メソッドを呼び出して、PDF のヘッダーにテキストを追加できます。
-
-PDF のヘッダー領域にテキストが調整されるように TopMargin プロパティを設定する必要があります。また、HorizontalAlignment を Center に、VerticalAlignment を Top に設定する必要があります。
-
-次のコードスニペットは、C++ で PDF ファイルのヘッダーにテキストを追加する方法を示しています。
-
-```cpp
-void AddingTextInHeaderOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinHeader.pdf");
-    String outputFileName("TextinHeader_out.pdf");
-
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // ヘッダーを作成
-    auto textStamp = MakeObject<TextStamp>(u"Header Text");
-
-    // スタンプのプロパティを設定
-    textStamp->set_TopMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // すべてのページにヘッダーを追加
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + outputFileName);
-}
-```
-## PDFファイルのフッターにテキストを追加する
-
-TextStampクラスを使用して、PDFファイルのフッターにテキストを追加することができます。TextStampクラスは、フォントサイズ、フォントスタイル、フォントカラーなど、テキストベースのスタンプを作成するために必要なプロパティを提供します。フッターにテキストを追加するには、Documentオブジェクトと必要なプロパティを使用してTextStampオブジェクトを作成する必要があります。その後、ページのAddStampメソッドを呼び出して、PDFのフッターにテキストを追加できます。
-
-{{% alert color="primary" %}}
-
-PDFのフッターエリアにテキストを調整するように、Bottom Marginプロパティを設定する必要があります。また、HorizontalAlignmentをCenterに設定し、VerticalAlignmentをBottomに設定する必要があります
-
-{{% /alert %}}
-
-次のコードスニペットは、C++でPDFファイルのフッターにテキストを追加する方法を示しています。
+1. ヘッダーとフッター用にそれぞれ[HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/)オブジェクトを作成してください。
+1. 各オブジェクトに[TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)を追加してください。
+1. [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/).で余白を設定してください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). のすべてにヘッダーとフッターを割り当てます
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で結果を保存してください。
 
 ```cpp
-void AddingTextInFooterOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinFooter.pdf");
-    String outputFileName("TextinFooter_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
 
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // フッターを作成
-    auto textStamp = MakeObject<TextStamp>(u"Footer Text");
-
-    // スタンプのプロパティを設定
-    textStamp->set_BottomMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Bottom);
-
-    // すべてのページにフッターを追加
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## PDFファイルのヘッダーに画像を追加する
-
-[ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp)クラスを使用して、PDFファイルのヘッダーに画像を追加できます。Image Stampクラスは、フォントサイズ、フォントスタイル、フォントカラーなど、画像ベースのスタンプを作成するために必要なプロパティを提供します。ヘッダーに画像を追加するには、必要なプロパティを使用してDocumentオブジェクトとImage Stampオブジェクトを作成する必要があります。その後、PageのAddStampメソッドを呼び出して、PDFのヘッダーに画像を追加できます。
-
-次のコードスニペットは、C++を使用してPDFファイルのヘッダーに画像を追加する方法を示しています。
-
-```cpp
-void AddingImageInHeaderOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinHeader.pdf");
-    String outputFileName("ImageinHeader_out.pdf");
-
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // ヘッダーを作成
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // スタンプのプロパティを設定
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment (VerticalAlignment::Top);
-
-    // 全ページにヘッダーを追加
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## PDFファイルのフッターに画像を追加する
-
-Image Stampクラスを使用して、PDFファイルのフッターに画像を追加することができます。Image Stampクラスは、フォントサイズ、フォントスタイル、フォントカラーなど、画像ベースのスタンプを作成するために必要なプロパティを提供します。フッターに画像を追加するためには、Documentオブジェクトと必要なプロパティを使用してImage Stampオブジェクトを作成する必要があります。その後、PageのAddStampメソッドを呼び出して、PDFのフッターに画像を追加することができます。
-
-[BottomMargin](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.stamp#aeab91949cf3eb473018b31a74fed7173)プロパティを設定して、PDFのフッター領域に画像を調整するようにしてください。また、[HorizontalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#aefec9c0bf30ee5e6fb2640e69aed6cd9)を`Center`、[VerticalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#ad4956d03096fc515eaa34319a6bf636a)を`Bottom`に設定する必要があります。
-
-以下のコードスニペットは、C++でPDFファイルのフッターに画像を追加する方法を示しています。
-
-```cpp
-void AddingImageInFooterOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinFooter.pdf");
-    String outputFileName("ImageinFooter_out.pdf");
-
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // ヘッダーを作成
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // スタンプのプロパティを設定
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // すべてのページにヘッダーを追加
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## 1つのPDFファイルに異なるヘッダーを追加する
-
-TopMarginまたはBottom Marginプロパティを使用してドキュメントのヘッダー/フッターセクションにTextStampを追加できることはわかっていますが、時には1つのPDFドキュメントに複数のヘッダー/フッターを追加する必要がある場合もあります。 **Aspose.PDF for C++** は、これを行う方法を説明します。
-
-この要件を達成するために、個々の TextStamp オブジェクトを作成し（オブジェクトの数は必要なヘッダー/フッターの数に依存します）、それらを PDF ドキュメントに追加します。また、個々のスタンプオブジェクトに対して異なるフォーマット情報を指定することもできます。次の例では、Document オブジェクトと 3 つの TextStamp オブジェクトを作成し、[AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) メソッドを使用して PDF のヘッダーセクションにテキストを追加しています。次のコードスニペットは、Aspose.PDF for C++ を使用して PDF ファイルのフッターに画像を追加する方法を示しています。
-
-```cpp
-void AddingDifferentHeadersInOnePDFFile()
+void AddHeaderAndFooterAsText(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("multiheader.pdf");
-    String outputFileName("multiheader_out.pdf");
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo header"));
 
-    // ソースドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo footer"));
 
-    // 3 つのスタンプを作成
-    auto stamp1 = MakeObject<TextStamp>("Header 1");
-    auto stamp2 = MakeObject<TextStamp>("Header 2");
-    auto stamp3 = MakeObject<TextStamp>("Header 3");
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
 
-    // スタンプの配置を設定（ページの上部、水平中央に配置）
-    stamp1->set_VerticalAlignment(VerticalAlignment::Top);
-    stamp1->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // フォントスタイルをボールドに指定
-    stamp1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    // テキスト前景色情報を赤に設定
-    stamp1->get_TextState()->set_ForegroundColor(Color::get_Red());
-    // フォントサイズを 14 に指定
-    stamp1->get_TextState()->set_FontSize(14);
+    auto document = MakeObject<Document>(inputFile);
 
-    // 次に、2 番目のスタンプオブジェクトの垂直配置を上に設定する必要があります
-    stamp2->set_VerticalAlignment(VerticalAlignment::Top);
-    // スタンプの水平配置情報を中央揃えに設定
-    stamp2->set_HorizontalAlignment (HorizontalAlignment::Center);
-    // スタンプオブジェクトのズームファクターを設定
-    stamp2->set_Zoom(10);
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
 
-    // 3 番目のスタンプオブジェクトのフォーマットを設定
-    // スタンプオブジェクトの垂直配置情報を上に指定
-    stamp3->set_VerticalAlignment(VerticalAlignment::Top);
-    // スタンプオブジェクトの水平配置情報を中央揃えに設定
-    stamp3->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // スタンプオブジェクトの回転角度を設定
-    stamp3->set_RotateAngle(35);
-    // スタンプの背景色にピンクを設定
-    stamp3->get_TextState()->set_BackgroundColor(Color::get_Pink());
-    // スタンプのフォントを Verdana に変更
-    stamp3->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+## 画像のヘッダーとフッターを追加
 
-    // 最初のスタンプは最初のページに追加されます;
-    document->get_Pages()->idx_get(1)->AddStamp(stamp1);
-    // 2 番目のスタンプは 2 番目のページに追加されます;
-    document->get_Pages()->idx_get(2)->AddStamp(stamp2);
-    // 3 番目のスタンプは 3 番目のページに追加されます。
-    document->get_Pages()->idx_get(3)->AddStamp(stamp3);
+1. imageFile を使用して、個別の [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) オブジェクトを作成してください。
+1. 各画像を [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/). に追加してください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. マージンを設定し、[Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).にヘッダーとフッターを割り当てます
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で結果を保存してください。
 
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + outputFileName);
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsImage(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto headerImage = MakeObject<Image>();
+    headerImage->set_File(imageFile);
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(headerImage);
+
+    auto footerImage = MakeObject<Image>();
+    footerImage->set_File(imageFile);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(footerImage);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        auto margin = MakeObject<MarginInfo>();
+        margin->set_Left(50);
+        header->set_Margin(margin);
+        footer->set_Margin(margin);
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## HTMLのヘッダーとフッターを追加
+
+提供されたREADMEによると、この例はSDK 26.7.0でコンパイルは成功しましたが、保存中にHtmlFragment::ConvertToPagesから例外がスローされました。APIの使用方法は保持されているため、使用しているSDKのバージョンで確認してください。
+
+1. 2つの[HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/)オブジェクトを作成してください。
+1. [HtmlFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlfragment/) の内容を各項目に追加し、余白を設定してください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).のすべてにヘッダーとフッターを割り当てます
+1. 結果を [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で保存してください。
+
+```cpp
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+// Port of AddHeaderFooterExamples.addHeaderAndFooterAsHtml.
+// SDK 26.7.0 throws from HtmlFragment::ConvertToPages when saving this example.
+void AddHeaderAndFooterAsHtml(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"This is an HTML <strong>Header</strong>"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"Powered by <i>Aspose.PDF</i>"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## LaTeXのヘッダーとフッターを追加
+
+フッターには、提供されたリテラル年「2025」が含まれ、ページ総数を補間します。このサンプルコンテンツを、あなたのドキュメント用に保持または適宜修正してください。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. ページ数を読み取ってください。
+1. 各ページに対して、[TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) コンテンツを含む [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) オブジェクトを作成してください。
+1. [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). にヘッダーとフッターを割り当てる
+1. 結果を [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsLatex(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    int pageCount = document->get_Pages()->get_Count();
+    for (int i = 1; i <= pageCount; i++) {
+        auto header = MakeObject<HeaderFooter>();
+        header->get_Paragraphs()->Add(MakeObject<TeXFragment>(u"This is a LaTeX Header. \\today\\", true));
+
+        auto footer = MakeObject<HeaderFooter>();
+        footer->get_Paragraphs()->Add(MakeObject<TeXFragment>(String::Format(u"\\copyright\\ 2025 My Company -- Page \\thepage\\ is {0}", pageCount), true));
+
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## テーブルのヘッダーとフッターを追加
+
+列の幅は、サンプルの固定値 594 とヘッダーまたはフッターの余白を使用します。異なるページサイズに合わせて調整してください。
+
+1. ヘッダーおよびフッター [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) オブジェクトを Arial フォント（[FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/). から）で設定してください。
+1. [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) オブジェクトを作成し、それぞれに [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) を追加してください。
+1. ヘッダーとフッターのテキストを表に設定し、余白を設定します。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). のすべてにヘッダーとフッターを割り当てます
+1. 結果を [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddHeaderAndFooterAsTable(System::String inputFile, System::String outputFile)
+{
+    auto textStateHeader = MakeObject<TextState>();
+    textStateHeader->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateHeader->set_FontSize(12);
+    textStateHeader->set_HorizontalAlignment(HorizontalAlignment::Center);
+
+    auto textStateFooter = MakeObject<TextState>();
+    textStateFooter->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateFooter->set_FontSize(12);
+    textStateFooter->set_HorizontalAlignment(HorizontalAlignment::Left);
+
+    auto header = MakeObject<HeaderFooter>();
+    auto footer = MakeObject<HeaderFooter>();
+
+    auto tableHeader = MakeObject<Table>();
+    tableHeader->set_ColumnWidths(String::Format(u"{0}", 594 - header->get_Margin()->get_Left() - header->get_Margin()->get_Right()));
+    tableHeader->get_Rows()->Add()->get_Cells()->Add(u"This is a Table Header", textStateHeader);
+
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(String::Format(u"{0}", 594 - footer->get_Margin()->get_Left() - footer->get_Margin()->get_Right()));
+    table->get_Rows()->Add()->get_Cells()->Add(u"Powered by Aspose.PDF", textStateFooter);
+
+    header->get_Paragraphs()->Add(tableHeader);
+    footer->get_Paragraphs()->Add(table);
+    footer->get_Margin()->set_Left(150);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## ページ番号のプレースホルダーの使用
+
+1. [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) オブジェクトを作成してください。
+1. ページ番号に $p、総ページ数に $P を使用して [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) の内容を追加してください。
+1. マージンを設定してください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).のすべてにヘッダーとフッターを割り当てます
+1. 結果を [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void UsingHeaderAndFooterForPageNumbering(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p from $P"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p / $P"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
 }
 ```

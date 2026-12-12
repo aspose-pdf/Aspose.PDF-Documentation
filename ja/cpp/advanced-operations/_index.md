@@ -1,30 +1,26 @@
 ---
-title: C++の高度な操作
+title: 高度な操作
 linktitle: 高度な操作
 type: docs
-weight: 70
+weight: 90
 url: /ja/cpp/advanced-operations/
-description: Aspose.PDF for C++は、単純で簡単なタスクを実行するだけでなく、より複雑な機能にも対処できます。高度なユーザーや開発者向けに、高度なセクションではこれらの機能を詳述します。
-lastmod: "2022-01-25"
+description: C++ で文書管理、PDF の比較、アクセシビリティ、タグ付き PDF、そして請求書 XML 添付を探索します。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF ドキュメント、ページ、アクセシビリティ、請求書を管理する
+Abstract: 高度な PDF の処理を Aspose.PDF for C++ を使用して調べます。文書とページの管理、比較、タグ付きコンテンツを含みます。ガイドではアクセシビリティ検証と請求書 XML の埋め込みも取り上げています。
 ---
 
-**高度な操作**では、既存のPDFファイルをプログラムで処理する方法について説明します。Aspose.PDFで作成された文書であれ、[基本操作](/pdf/ja/cpp/basic-operations)で説明されているようなPDF、Adobe Acrobat、Google Docs、Microsoft Office、Open Office、またはその他のPDFプロデューサーで作成されたPDFであれ。
+このセクションでは、基本的な文書作成、オープン、保存を超える PDF 処理機能を取り上げます。以下のガイドを使用して文書を管理し、PDF ファイルを比較し、アクセシビリティと論理構造を操作し、C++ で請求書 XML を添付します。
 
-以下の方法を学びます:
-
-- [文書の操作](/pdf/ja/cpp/working-with-documents/) - 文書を圧縮、分割、結合し、文書全体で他の操作を行う
-- [ページの操作](/pdf/ja/cpp/working-with-pages/) - ページを追加、移動、削除、トリミングし、透かし、スタンプを追加する
-
-- [テキストの操作](/pdf/ja/cpp/working-with-text/) - PDF内のテキストを追加、フォーマット、検索、置換する
-- [Working with Images](/pdf/ja/cpp/working-with-images/) - ドキュメントに画像を挿入、削除、抽出
-- [Working with Tables](/pdf/ja/cpp/working-with-tables/) - PDFにテーブルを挿入、装飾し、表データを抽出
-- [Working with Forms](/pdf/ja/cpp/working-with-forms/) - インタラクティブPDFドキュメントを扱い、フォームフィールドを追加し、データを抽出
-- [Working with Graphs](/pdf/ja/cpp/graphs/) - ページ上の図形を操作
-- [Annotations](/pdf/ja/cpp/annotations/) - 注釈は、ユーザーがPDFページにカスタムコンテンツを追加できるようにします。PDFドキュメントから注釈を追加、削除、変更できます。
-- [Artifacts](/pdf/ja/cpp/artifacts/) - PDFの透かしやその他の特殊オブジェクトを扱う
-- [Metadata in PDFs](/pdf/ja/cpp/pdf-file-metadata/) - ドキュメントのメタデータを取得または設定し、XMPデータを扱う
-- [Securing and Signing](/pdf/ja/cpp/securing-and-signing/) - プログラムでPDFドキュメントを保護および署名
-- [Operators](/pdf/ja/cpp/operators/) - PDFで低レベルの操作を実行
+- [文書の操作](/pdf/ja/cpp/working-with-documents/) — 作成、フォーマット、検証、結合、最適化、分割を行い、PDF レイヤーを管理する。
+- [ページの操作](/pdf/ja/cpp/working-with-pages/) — ページを追加、削除、抽出、移動、サイズ変更、トリミング、回転、スタンプし、ヘッダーとフッターを追加します。
+- [テーブルの操作](/pdf/ja/cpp/working-with-tables/) — PDF テーブルを作成、抽出、更新、削除し、CSV データをインポートします。
+- [フォームの操作](/pdf/ja/cpp/working-with-forms/) — フィールドを作成および入力し、フォーム データを交換し、送信アクションを設定し、XFA フォームを変換します。
+- [アクセシビリティとタグ付けされた PDF](/pdf/ja/cpp/accessibility-tagged-pdf/) — 構造要素を作成および検査し、タグ付きテーブルを構成し、PDF/UA-1 ドキュメントを検証します。
+- [比較 PDF ドキュメント](/pdf/ja/cpp/compare-pdf-documents/) — ページまたは全体のファイルを比較し、マーク付き PDF レポートまたは PNG 差分画像をエクスポートします。
+- [ZUGFeRD を使用](/pdf/ja/cpp/working-with-zugferd/) — 請求書 XML を PDF に埋め込み、ドキュメントを PDF/A-3A に変換します。
+- [ローコード PDF 処理](/pdf/ja/cpp/lowcode-pdf-processing/) - PDFの変換、結合、リニアライズ、暗号化、署名、テキスト抽出、フォームの平坦化、および表の追加。

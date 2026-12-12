@@ -1,113 +1,154 @@
 ---
-title: ページプロパティの取得と設定
+title: C++ で PDF のページプロパティを検査する
+linktitle: ページプロパティの取得と設定
 type: docs
-weight: 20
+weight: 70
 url: /ja/cpp/get-and-set-page-properties/
-description: C++ライブラリを使用してPDFファイルからページプロパティを取得および設定できます。
-lastmod: "2021-12-09"
+description: ページ数、ページボックス、回転、カラータイプを検査し、Aspose.PDF for C++ を使用して保存前に生成されたドキュメントのページ数を計算する。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF ページボックス、回転、カウント、カラーを読み取る
+Abstract: Aspose.PDF for C++ を使用してページボックス、回転、ページ数、カラータイプを検査する方法を学びます。サンプルでは、保存前に生成されたドキュメントのページ数も計算します。
 ---
 
-**Aspose.PDF for C++** を使用すると、C++アプリケーションでPDFファイル内のページのプロパティを読み取り、設定することができます。このセクションでは、PDFファイルのページ数を取得し、色などのPDFページプロパティに関する情報を取得し、ページプロパティを設定し、PDFファイルの特定のページを取得する方法などを示します。
+C++ 用の Aspose.PDF を使用して、ページ数、ページボックス、回転、カラータイプを検査し、保存前に生成されたドキュメントのページ数を計算する。
 
-## PDFファイルのページ数を取得する
+## ページボックスと回転を検査する
 
-ドキュメントを扱うとき、多くの場合、それらが何ページ含まれているかを知りたいと思うでしょう。Aspose.PDFを使用すると、これは2行のコードで済みます。
+この例では C++17 の構造化束縛を使用しています。ページプロパティの変更については、このセクションのページサイズ、トリミング、および回転ガイドを参照してください。
 
-PDFファイルのページ数を取得するには：
-
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) クラスを使用してPDFファイルを開きます。
-1. ドキュメントオブジェクトから[PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection)コレクションのCountプロパティを使用して、ドキュメント内のページの総数を取得します。
-
-次のコードスニペットは、PDFファイルのページ数を取得する方法を示しています。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 最初の [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). を選択してください。
+1. ArtBox、BleedBox、CropBox、MediaBox、TrimBox、Rect を読み取ってください。
+1. 各 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) のサイズと座標を出力してください。
+1. ページ番号と回転を印刷してください。
 
 ```cpp
-void GetNumberOfPages() {
-    // ドキュメントを開く
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("GetNumberofPages.pdf");
+#include <iostream>
+#include <utility>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // ページ数を取得
-    std::cout << "Page Count : " << srcDocument->get_Pages()->get_Count() << std::endl;
+void GetPageProperties(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    const std::pair<const char*, SharedPtr<Rectangle>> boxes[] = {
+        {"ArtBox", page->get_ArtBox()},
+        {"BleedBox", page->get_BleedBox()},
+        {"CropBox", page->get_CropBox()},
+        {"MediaBox", page->get_MediaBox()},
+        {"TrimBox", page->get_TrimBox()},
+        {"Rect", page->get_Rect()},
+    };
+    for (const auto& [name, box] : boxes) {
+        std::cout << name << " : Height=" << box->get_Height()
+        << ",Width=" << box->get_Width()
+        << ",LLX=" << box->get_LLX() << ",LLY=" << box->get_LLY()
+        << ",URX=" << box->get_URX() << ",URY=" << box->get_URY() << std::endl;
+    }
+    std::cout << "Page Number : " << page->get_Number() << std::endl;
+    std::cout << "Rotate : " << static_cast<int>(page->get_Rotate()) << std::endl;
 }
 ```
 
-### ドキュメントを保存せずにページ数を取得する
+## ページ数を読み取ります
 
-時々、PDFファイルをフライで生成し、PDFファイルの作成中に、システムやストリーム上でファイルを保存せずにPDFファイルのページ数を取得する必要がある場合があります（目次の作成など）。 この要件に対応するために、Documentクラスに[ProcessParagraphs](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a1773e7b6a887eaddd602073e29939a6f)メソッドが導入されました。ドキュメントを保存せずにページ数を取得する手順を示す以下のコードスニペットをご覧ください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/). からカウントを読み取ってください。
+1. ページ数を印刷してください。
 
 ```cpp
-void GetPageCountWithoutSavingTheDocument() {
-    // Documentインスタンスをインスタンス化
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void GetPageCount(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    std::cout << "Page Count: " << document->get_Pages()->get_Count() << std::endl;
+}
+```
+
+## 保存前にページ数を計算します
+
+これはメモリ上に文書を作成し、入力 PDF が不要で、出力ファイルを保存しません。
+
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) を作成し、ページを追加してください。
+1. 300 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) 段落を追加してください。
+1. 生成されたコンテンツをレイアウトするために [ProcessParagraphs()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/processparagraphs/) を呼び出してください。
+1. [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) のカウントを読み取り、出力してください。
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void GetPageCountWithoutSaving()
+{
     auto document = MakeObject<Document>();
 
-    // PDFファイルのページコレクションにページを追加
     auto page = document->get_Pages()->Add();
-    // ループインスタンスを作成
-    for (int i = 0; i < 300; i++)
-        // ページオブジェクトの段落コレクションにTextFragmentを追加
-        page->get_Paragraphs()->Add(MakeObject<TextFragment>(u"ページ数テスト"));
-    // 正確なページ数を取得するためにPDFファイルの段落を処理
+    for (int i = 0; i < 300; i++) {
+        page->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Pages count test"));
+    }
     document->ProcessParagraphs();
-    // ドキュメントのページ数を出力
-    std::cout << "ドキュメントのページ数 = " << document->get_Pages()->get_Count();
+    std::cout << "Number of pages in document = " << document->get_Pages()->get_Count() << std::endl;
 }
 ```
 
-## ページプロパティを取得する
-### ページプロパティへのアクセス
+## ページのカラータイプを検査します
 
-[Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) クラスは、特定のPDFページに関連するすべてのプロパティを提供します。PDFファイルのすべてのページは、[Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) オブジェクトの [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) コレクションに含まれています。
-
-そこから、インデックスを使用して個々のPageオブジェクトにアクセスするか、foreachループを使用してコレクションをループしてすべてのページを取得することができます。個々のページにアクセスしたら、そのプロパティを取得できます。次のコードスニペットは、ページプロパティを取得する方法を示しています。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. すべての [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). を反復処理する
+1. ColorType を読み取り、[ColorType](https://reference.aspose.com/pdf/cpp/aspose.pdf/colortype/) 列挙型と比較してください。
+1. 各ページの分類を出力してください。
 
 ```cpp
-void AccessingPageProperties() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/ColorType.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    String _dataDir("C:\\Samples\\");
-    String pdfDocument("GetProperties.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + pdfDocument);
-
-    // 特定のページを取得
-    auto pdfPage = document->get_Pages()->idx_get(1);
-    // ページプロパティを取得
-    Console::WriteLine(u"ArtBox : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_ArtBox()->get_Height(), pdfPage->get_ArtBox()->get_Width(),
-        pdfPage->get_ArtBox()->get_LLX(), pdfPage->get_ArtBox()->get_LLY(),
-        pdfPage->get_ArtBox()->get_URX(), pdfPage->get_ArtBox()->get_URY());
-
-    Console::WriteLine(u"->get_BleedBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_BleedBox()->get_Height(), pdfPage->get_BleedBox()->get_Width(),
-        pdfPage->get_BleedBox()->get_LLX(), pdfPage->get_BleedBox()->get_LLY(),
-        pdfPage->get_BleedBox()->get_URX(), pdfPage->get_BleedBox()->get_URY());
-
-    Console::WriteLine(u"get_CropBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_CropBox()->get_Height(), pdfPage->get_CropBox()->get_Width(),
-        pdfPage->get_CropBox()->get_LLX(), pdfPage->get_CropBox()->get_LLY(),
-        pdfPage->get_CropBox()->get_URX(), pdfPage->get_CropBox()->get_URY());
-
-    Console::WriteLine(u"get_MediaBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_MediaBox()->get_Height(), pdfPage->get_MediaBox()->get_Width(),
-        pdfPage->get_MediaBox()->get_LLX(), pdfPage->get_MediaBox()->get_LLY(),
-        pdfPage->get_MediaBox()->get_URX(), pdfPage->get_MediaBox()->get_URY());
-
-    Console::WriteLine(u"get_TrimBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_TrimBox()->get_Height(), pdfPage->get_TrimBox()->get_Width(),
-        pdfPage->get_TrimBox()->get_LLX(), pdfPage->get_TrimBox()->get_LLY(),
-        pdfPage->get_TrimBox()->get_URX(), pdfPage->get_TrimBox()->get_URY());
-
-    Console::WriteLine(u"Rect : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_Rect()->get_Height(), pdfPage->get_Rect()->get_Width(),
-        pdfPage->get_Rect()->get_LLX(), pdfPage->get_Rect()->get_LLY(),
-        pdfPage->get_Rect()->get_URX(), pdfPage->get_Rect()->get_URY());
-
-    Console::WriteLine(u"Page Number : {0}", pdfPage->get_Number());
-    Console::WriteLine(u"Rotate : {0}", pdfPage->get_Rotate());
+void GetPageColorType(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int pageNumber = 1; pageNumber <= document->get_Pages()->get_Count(); ++pageNumber) {
+        auto colorType = document->get_Pages()->idx_get(pageNumber)->get_ColorType();
+        const char* description = "undefined";
+        switch (colorType) {
+            case ColorType::BlackAndWhite: description = "Black and white"; break;
+            case ColorType::Grayscale: description = "Gray Scale"; break;
+            case ColorType::Rgb: description = "RGB"; break;
+            case ColorType::Undefined: break;
+        }
+        std::cout << "Page # " << pageNumber << " is " << description << "." << std::endl;
+    }
 }
 ```

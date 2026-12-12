@@ -1,216 +1,267 @@
 ---
-title: PDF内のテキストを回転させる方法 (C++使用)
-linktitle: PDF内のテキストを回転させる
+title: "C++ における PDF テキストの回転"
+linktitle: "テキストの回転"
 type: docs
 weight: 50
 url: /ja/cpp/rotate-text-inside-pdf/
-description: PDFにテキストを回転させるさまざまな方法を学びます。Aspose.PDFを使用すると、任意の角度にテキストを回転させたり、テキストフラグメントや段落全体を回転させたりできます。
-lastmod: "2021-12-13"
+description: "C++ における TextBuilder を使用した PDF テキストの個別フラグメントおよび段落全体の回転、およびページ段落を用いた回転処理。"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++ における PDF テキストフラグメントおよび段落の回転制御"
+Abstract: "TextFragmentState および TextParagraph を使用した回転済み PDF テキストの作成。配置済みフラグメント、個別に回転された段落行、ページ段落フロー、および完全な多行段落の回転を比較します。"
 ---
 
-## Rotationプロパティを使用してPDF内のテキストを回転させる
+テキスト状態を介してフラグメントに回転を適用する、または完全なTextParagraphを回転します。これらの例では、回転されたテキストを含む新しいドキュメントを生成します。入力されたPDF内の既存のテキストを回転させるものではありません。
 
-[TextFragment](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.text_fragment/)クラスのRotationプロパティを使用すると、さまざまな角度でテキストを回転させることができます。テキストの回転は、ドキュメント生成のさまざまなシナリオで使用できます。必要に応じてテキストを回転させるために、回転角度を度で指定できます。以下の異なるシナリオを確認し、テキストの回転を実装できます。
+## 開始する前に
 
-## TextFragmentとTextBuilderを使用した回転の実装
+Aspose.PDF for C++ を使用して C++ プロジェクトを設定し、利用可能な場合はライセンスを適用してください。以下のスニペットは、提供されたサンプルから独立した関数として再構成されたもので、サンプルプロジェクトのヘッダーおよび名前空間修飾子は削除されていますが、PDF 操作は保持されています。各関数で示されているヘッダーをインクルードし、アプリケーションからその関数を呼び出してください。必要に応じて、ヘルパー関数は同じブロック内に含まれています。
+
+保存先の PDF パスを `outputFile` として渡します。大部分の関数は独自にテキストを作成するため `inputFile` を使用しません。ただし、テキスト、画像、フォントを読み込む例外的な関数については以下に説明します。各例で指定されたフォントがシステム上で利用可能であることを確認してください。
+
+ここで主に使用されるAPIは[TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)、[TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/)、[TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/)、[TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/)です。
+
+## テキストフラグメントの回転
+
+### TextBuilder を使用して配置された断片を回転させる
+
+水平方向に異なる位置に3つの断片を作成する。最初の断片は回転させず、次の2つをそれぞれ45度および90度回転させた後、各断片を TextBuilder で追加する。
+
+1. ページを作成し、3つのテキスト断片の位置とフォントを設定してください。
+1. 最初の断片を回転させず、他の断片の回転角度を45度および90度に設定してください。
+1. 各断片を [TextBuilder::AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/) で追加する。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void ImplementRotationUsingTextFragmentAndTextBuilder() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // ドキュメントオブジェクトを初期化
+void RotateTextInsidePdf1(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // 特定のページを取得
     auto page = document->get_Pages()->Add();
-    // テキストフラグメントを作成
-    auto textFragment1 = MakeObject<TextFragment>("main text");
+
+    auto textFragment1 = MakeObject<TextFragment>(String(u"main text"));
     textFragment1->set_Position(MakeObject<Position>(100, 600));
-
-    // テキストのプロパティを設定
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // 回転したテキストフラグメントを作成
-    auto textFragment2 = MakeObject<TextFragment>("rotated text");
+    auto textFragment2 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment2->set_Position(MakeObject<Position>(200, 600));
-    // テキストのプロパティを設定
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment2->get_TextState()->set_Rotation(45);
 
-    // 回転したテキストフラグメントを作成
-    auto textFragment3 = MakeObject<TextFragment>("rotated text");
+    auto textFragment3 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment3->set_Position(MakeObject<Position>(300, 600));
-
-    // テキストのプロパティを設定
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(90);
 
-    // TextBuilderオブジェクトを作成
-    auto textBuilder = MakeObject<TextBuilder>(page);
-    // テキストフラグメントをPDFページに追加
-    textBuilder->AppendText(textFragment1);
-    textBuilder->AppendText(textFragment2);
-    textBuilder->AppendText(textFragment3);
+    auto builder = MakeObject<TextBuilder>(page);
+    builder->AppendText(textFragment1);
+    builder->AppendText(textFragment2);
+    builder->AppendText(textFragment3);
 
-    // ドキュメントを保存
-    document->Save(_dataDir + u"TextFragmentTests_Rotated1_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## TextParagraphとTextBuilderを使用した回転の実装（回転されたフラグメント）
+### 個々の段落行を回転する
+
+3つのフラグメントを座標(200, 600)にある段落に追加します。最初のフラグメントを45度、3番目のフラグメントを-45度回転させ、中央のフラグメントは回転させません。
+
+1. ページを作成し、[TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/)を座標(200, 600)に配置します。
+1. 最初のフラグメントを45度、3番目のフラグメントを-45度回転させ、中央のフラグメントは回転させません。
+1. 3つのフラグメントを行として追加し、[TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/)を使用して段落を追加します。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void ImplementRotationUsingTextParagraphAndTextBuilder_RotatedFragments() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // ドキュメントオブジェクトを初期化
+void RotateTextInsidePdf2(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // 特定のページを取得
     auto page = document->get_Pages()->Add();
     auto paragraph = MakeObject<TextParagraph>();
     paragraph->set_Position(MakeObject<Position>(200, 600));
 
-    // テキストフラグメントを作成
-    auto textFragment1 = MakeObject<TextFragment>("rotated text");
-    // テキストプロパティを設定
+    auto textFragment1 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-    // 回転を設定
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment1->get_TextState()->set_Rotation(45);
 
-    // テキストフラグメントを作成
-    auto textFragment2 = MakeObject<TextFragment>("main text");
-    // テキストプロパティを設定
+    auto textFragment2 = MakeObject<TextFragment>(String(u"main text"));
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // テキストフラグメントを作成
-    auto textFragment3 = MakeObject<TextFragment>("another rotated text");
-    // テキストプロパティを設定
+    auto textFragment3 = MakeObject<TextFragment>(String(u"another rotated text"));
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-    // 回転を設定
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(-45);
 
-    // テキストフラグメントを段落に追加
     paragraph->AppendLine(textFragment1);
     paragraph->AppendLine(textFragment2);
     paragraph->AppendLine(textFragment3);
-    // TextBuilderオブジェクトを作成
-    auto textBuilder = MakeObject<TextBuilder>(page);
-    // PDFページにテキスト段落を追加
-    textBuilder->AppendParagraph(paragraph);
-    // ドキュメントを保存
-    document->Save(_dataDir + u"TextFragmentTests_Rotated2_out.pdf");
 
+    auto textBuilder = MakeObject<TextBuilder>(page);
+    textBuilder->AppendParagraph(paragraph);
+
+    document->Save(outputFile);
 }
 ```
 
-## TextFragmentとPage.Paragraphsを使用した回転の実装
+### ページの段落フロー内でフラグメントを回転させる
+
+3つのフラグメントをページの段落に直接追加します。最初のフラグメントは回転させず、残り2つにはそれぞれ315度および270度の回転を設定します。
+
+1. [page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)を作成し、3つのテキストフラグメントにスタイルを適用してください。
+1. 最初のフラグメントは回転させず、残りの回転を315度および270度に設定してください。
+1. フラグメントをページの段落に直接追加してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void ImplementRotationUsingTextFragmentAndPageParagraphs() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // ドキュメントオブジェクトを初期化
+void RotateTextInsidePdf3(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // 特定のページを取得
     auto page = document->get_Pages()->Add();
-    // テキストフラグメントを作成
-    auto textFragment1 = MakeObject<TextFragment>("main text");
-    // テキストプロパティを設定
+
+    auto textFragment1 = MakeObject<TextFragment>(String(u"main text"));
     textFragment1->get_TextState()->set_FontSize(12);
-    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
+    textFragment1->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
 
-    // テキストフラグメントを作成
-    auto textFragment2 = MakeObject<TextFragment>("rotated text");
-
-    // テキストプロパティを設定
+    auto textFragment2 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment2->get_TextState()->set_FontSize(12);
-    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-
-    // 回転を設定
+    textFragment2->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment2->get_TextState()->set_Rotation(315);
 
-    // テキストフラグメントを作成
-    auto textFragment3 = MakeObject<TextFragment>("rotated text");
-    // テキストプロパティを設定
+    auto textFragment3 = MakeObject<TextFragment>(String(u"rotated text"));
     textFragment3->get_TextState()->set_FontSize(12);
-    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-
-    // 回転を設定
+    textFragment3->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     textFragment3->get_TextState()->set_Rotation(270);
+
     page->get_Paragraphs()->Add(textFragment1);
     page->get_Paragraphs()->Add(textFragment2);
     page->get_Paragraphs()->Add(textFragment3);
 
-    // ドキュメントを保存
-    document->Save(_dataDir + u"TextFragmentTests_Rotated3_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## Implement Rotation using TextParagraph and TextBuilder (Whole Paragraph Rotated)
+## 全ての段落を回転させる
+
+### 複数行の段落を回転させる
+
+添付のrotatedLineヘルパーを使用して、各段落に3本のスタイル付きの行を作成します。角度45度、135度、225度、315度で回転させた状態で、(200, 600)に4つの段落を描画します。
+
+1. ページを作成し、`rotatedLine()` を使用してスタイル付きのテキストフラグメントを構築します。
+1. (200, 600) に角度45度、135度、225度、315度で回転させた状態で4つの段落を作成してください。
+1. 各段落に 3 行を追加し、[TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/) を使用して段落を追加してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void ImplementRotationUsingTextParagraphAndTextBuilder() {
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextParagraph.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // ドキュメントオブジェクトを初期化する
+static SharedPtr<TextFragment> rotatedLine(String text, bool underline)
+{
+    auto fragment = MakeObject<TextFragment>(text);
+    fragment->get_TextState()->set_FontSize(12);
+    fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
+    fragment->get_TextState()->set_BackgroundColor(Color::get_LightGray());
+    fragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
+    fragment->get_TextState()->set_Underline(underline);
+    return fragment;
+}
+
+void RotateTextInsidePdf4(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
-    // 特定のページを取得する
     auto page = document->get_Pages()->Add();
-    for (int i = 0; i < 4; i++) {
+
+    for (int i = 0; i < 4; i++)
+    {
         auto paragraph = MakeObject<TextParagraph>();
         paragraph->set_Position(MakeObject<Position>(200, 600));
-        // 回転を指定する
         paragraph->set_Rotation(i * 90 + 45);
-        // テキストフラグメントを作成する
-        auto textFragment1 = MakeObject<TextFragment>("Paragraph Text");
-        // テキストフラグメントを作成する
-        textFragment1->get_TextState()->set_FontSize(12);
-        textFragment1->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment1->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment1->get_TextState()->set_ForegroundColor(Color::get_Blue());
 
-        // テキストフラグメントを作成する
-        auto textFragment2 = MakeObject<TextFragment>("Second line of text");
-        // テキストプロパティを設定する
-        textFragment2->get_TextState()->set_FontSize(12);
-        textFragment2->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment2->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment2->get_TextState()->set_ForegroundColor(Color::get_Blue());
-
-        // テキストフラグメントを作成する
-        auto textFragment3 = MakeObject<TextFragment>("And some more text...");
-        // テキストプロパティを設定する
-        textFragment3->get_TextState()->set_FontSize(12);
-        textFragment3->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-        textFragment3->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-        textFragment3->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment3->get_TextState()->set_Underline(true);
+        auto textFragment1 = rotatedLine(String(u"Paragraph Text"), false);
+        auto textFragment2 = rotatedLine(String(u"Second line of text"), false);
+        auto textFragment3 = rotatedLine(String(u"And some more text..."), true);
 
         paragraph->AppendLine(textFragment1);
         paragraph->AppendLine(textFragment2);
         paragraph->AppendLine(textFragment3);
-        // TextBuilderオブジェクトを作成する
-        auto textBuilder = MakeObject<TextBuilder>(page);
-        // テキストフラグメントをPDFページに追加する
-        textBuilder->AppendParagraph(paragraph);
+
+        auto builder = MakeObject<TextBuilder>(page);
+        builder->AppendParagraph(paragraph);
     }
-    // ドキュメントを保存する
-    document->Save(_dataDir + u"TextFragmentTests_Rotated4_out.pdf");
+
+    document->Save(outputFile);
 }
 ```
+
+## 関連するテキストトピック
+
+- [テキストの操作](/pdf/ja/cpp/working-with-text/)
+- [C++ で PDF にテキストを追加する](/pdf/ja/cpp/add-text-to-pdf-file/)
+- [C++ で PDF のテキストにツールチップを追加する](/pdf/ja/cpp/pdf-tooltip/)
+- [C++ で FloatingBox を使用して PDF をレイアウトする](/pdf/ja/cpp/floating-box/)
+- [PDF のテキストを C++ に置き換える](/pdf/ja/cpp/replace-text-in-pdf/)
+- [C++ の PDF テキストを検索して抽出](/pdf/ja/cpp/search-and-get-text-from-pdf/)
+- [C++ の PDF テキストをフォーマットする](/pdf/ja/cpp/text-formatting-inside-pdf/)
+
+追加の型およびメンバーについては、[Aspose.PDF C++ APIリファレンス](https://reference.aspose.com/pdf/cpp/) を参照してください。

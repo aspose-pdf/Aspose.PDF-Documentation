@@ -1,47 +1,33 @@
 ---
-title: C++ の開始
-linktitle: 開始
+title: C++ での PDF の作成を始める
+linktitle: 始める
 type: docs
 weight: 30
 url: /ja/cpp/get-started/
-description: このセクションでは、DOM API の基本的な動作原理と使用法を説明します。また、C++ を使用して PDF ドキュメントを作成するための簡単な例と複雑な例を示します。
-is_node: true
-lastmod: "2021-11-01"
+description: C++ で PDF ドキュメントの作成を開始しましょう。スタイル付きテキスト、画像配置、段落、およびテーブルの作成方法を Aspose.PDF を使用した例でご紹介します。
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で最初の PDF ドキュメントを作成する
+Abstract: Aspose.PDF for C++ における基本的なドキュメント作成ワークフローを学びます。最初にスタイリングされた「Hello, world!」のテキスト断片から始め、その後、画像、説明文、書式設定された表を含むドキュメントを作成します。
 ---
 
-この開始セクションでは、Aspose.PDF for C++ ライブラリの最も基本的な機能と要件を調査します。
+[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), を構築してページとコンテンツを追加し、結果を保存することで PDF を作成します。このセクションの例では、2 つのテキスト追加方法を紹介します。1 つ目は TextBuilder を使用して断片を配置する方法、2 つ目はページの Paragraphs コレクションにコンテンツを追加する方法です。
 
-Aspose.PDF の詳細を知るには、適切なセクションを選択してください：
+## 始める前に
 
-[なぜ Aspose.PDF](/pdf/ja/cpp/why-aspose-pdf/) – Microsoft Office Automation や Open XML SDK などの他の製品ではなく、Aspose 製品を使用する方が良い理由を説明します
+C++ SDK のヘッダーとライブラリ用に Aspose.PDF を使用して C++ プロジェクトを構成します。サンプルでは SDK が提供する System 型を使用します。
 
-[インストール](/pdf/ja/cpp/installation/) – Aspose.PDF のインストール方法に関する情報を提供します
+書き込み可能な出力 PDF パスを選択してください。Hello World の例では Times New Roman を使用し、複雑な例では Arial、Times New Roman、Helvetica を使用します。これらのフォントを実行環境で利用できるようにしてください。複雑な例では、さらに読み取り可能な画像ファイルも提供してください。
 
-[システム要件](/pdf/ja/cpp/system-requirements/) – システムおよび開発環境の要件に関する情報を提供します
+## これらのチュートリアルから始めましょう
 
-[Hello World](/pdf/ja/cpp/hello-world-example/) – C++ と Aspose.PDF を使用して簡単な PDF ドキュメントを作成する方法に関する情報を提供します
+- [Hello World Example](/pdf/ja/cpp/hello-world-example/) - 位置指定およびスタイル付きテキストを含む PDF を作成します。
+- [Creating a complex PDF](/pdf/ja/cpp/complex-pdf-example/) - 画像、見出し、段落、フォーマットされたテーブルを組み合わせます。
 
-[例を実行する方法](/pdf/ja/cpp/how-to-run-other-examples/) – 例をダウンロードして実行する方法と必要なソフトウェア要件について説明します
+## PDF の処理を続行する
 
-[複雑なPDF](/pdf/ja/cpp/complex-pdf-example/) – C++ライブラリを使用してより複雑なドキュメントを作成する方法を説明します
-
-[サポートされているドキュメント形式](/pdf/ja/cpp/supported-file-formats/) – サポートされている形式に関する情報を提供します
-
-[サポートされている機能](/pdf/ja/cpp/key-features/) – ドキュメントをさまざまな形式で読み込んだり保存したりする際にサポートされている機能についての情報を提供します
-
-[ライセンスとサブスクリプション](/pdf/ja/cpp/licensing/) – ライセンスの適用および複数のAspose製品の使用に関する情報を提供します
-
-[技術サポート](/pdf/ja/cpp/technical-support/) – このページは、迅速かつ質の高いタスクの解決のための推奨事項を提供します
-
-[QtでPDFドキュメントを操作する](/pdf/ja/cpp/work-with-pdf-documents-in-qt/) – クロスプラットフォームなアプリケーション開発フレームワークQtに関する情報を提供します
-
-[Aspose.PDF DOM APIの基本](/pdf/ja/cpp/basics-of-dom-api/) – このセクションでは、DOMを使用して構造化ドキュメントをオブジェクト指向モデルとして提示する機能を示します
-### Learn more about
-
-- [DOM APIの基本](/pdf/ja/cpp/basics-of-dom-api/)
-- ["Hello, World" C++の例](/pdf/ja/cpp/hello-world-example/)
-- [複雑なPDF](/pdf/ja/cpp/complex-pdf-example/)
-- [他の例を実行する方法](/pdf/ja/cpp/how-to-run-other-examples/)
+- [文書の操作](/pdf/ja/cpp/working-with-documents/) - PDF を作成、フォーマット、検証、結合、最適化、分割する。
+- [ドキュメントと画像を PDF](/pdf/ja/cpp/converting/) - 他のファイル形式を読み込み、PDF の出力として保存する。

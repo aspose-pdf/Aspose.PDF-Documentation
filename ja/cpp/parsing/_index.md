@@ -1,27 +1,24 @@
 ---
-title: PDFドキュメントを解析する C/C++
-linktitle: PDFドキュメントを解析する
+title: "PDF ドキュメントの解析"
+linktitle: "PDF ドキュメントの解析"
 type: docs
-weight: 50
+weight: 80
 url: /ja/cpp/parsing/
-description: PDFドキュメントからデータを抽出したいですか？Aspose.PDF for C++を使用して、さまざまなPDFデータ抽出方法を発見してください。
-lastmod: "2021-12-13"
+description: "C++ でPDF ドキュメントからテキスト、画像、フォント情報、テーブル、AcroForm 値、およびベクターグラフィックを抽出します。"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++ でのPDF コンテンツの抽出と検査"
+Abstract: "Aspose.PDF for C++ を使用したPDF 解析の例を探索し、テキスト、画像リソース、テーブルデータ、およびAcroForm 値を抽出します。また、このセクションではドキュメントのフォントを検査し、ベクターグラフィックをSVG にエクスポートする方法も説明します。"
 ---
 
-## PDFファイルからテキストを抽出するためのC++ライブラリはありますか？
+PDF ドキュメントを Aspose.PDF for C++ で解析し、テキスト、画像リソース、フォント情報、表データ、フォーム値、およびベクターグラフィックを読み取ります。このセクションの例は、これらの種類のコンテンツに対する抽出および検査タスクを示しています。
 
-C++ユーザーや開発者の間で非常に一般的な質問です。
-
-**Aspose.PDF for C++ライブラリ** - C++でコンテンツ、リソース、データを解析および抽出します。
-C++を使用したAsposeによるPDFドキュメントの解析は、高効率で多用途なPDFコンテンツおよびメタデータのパーサーおよび抽出ツールです。必要に応じて、フォームからのデータ抽出、画像の抽出、PDFからのテキストの抽出、スタンプを使用した抽出の可能性を得ることができます。
-
-PDFドキュメントの解析は、PDFファイルからさまざまな種類の情報を抽出することに関連する用語です。このセクションでは、次の方法をカバーします:
-
-- [PDFからテキストを抽出する](/pdf/ja/cpp/extract-text-from-pdf/)。 テキストの解析または抽出は、既製のPDFで最も一般的な操作です。ドキュメント全体、特定のページ、またはページ内の特定の領域からのテキスト解析について学びます。
-- [PDFから画像を抽出](/pdf/ja/cpp/extract-images-from-the-pdf-file/)。画像抽出は、上記のテキスト操作と同様に画像に対して行います。
-- [フォームからデータを抽出](/pdf/ja/cpp/extract-data-from-acroform/)。フォームを含む多数のPDFドキュメントがある場合、おそらくこれらのフォームからデータを取得する必要があります。この記事では、Aspose.PDF for C++を使用してAcroFormsデータを抽出する方法を理解するのに役立ちます。
-- [テーブルからデータを抽出](/pdf/ja/cpp/extract-data-from-table-in-pdf/)。PDFからプログラム的にテーブルを抽出します。
-- [C++を使用してスタンプからテキストを抽出](/pdf/ja/cpp/extract-text-from-stamps/)。PDF内のスタンプにテキストがある場合、そこから簡単に抽出できます。
+- [PDF からテキストを抽出する](/pdf/ja/cpp/extract-text-from-pdf/) — ドキュメント、ページ、領域、アノテーションからテキストを抽出します。
+- [PDF から画像を抽出する](/pdf/ja/cpp/extract-images-from-the-pdf-file/) — PDF ページから埋め込み画像リソースを JPEG として Aspose.PDF for C++ を使用して保存します。
+- [PDF からフォントを抽出する](/pdf/ja/cpp/extract-fonts-from-pdf/) — Aspose.PDF for C++ を使って PDF ドキュメントで使用されているフォント名をリストします。
+- [テーブルからデータを抽出](/pdf/ja/cpp/extract-data-from-table-in-pdf/) — 検出された PDF テーブルを読み取り、マークされた領域でフィルタリングするか、Aspose.PDF for C++ を使用してドキュメントを Excel に変換します。
+- [AcroForm からデータを抽出](/pdf/ja/cpp/extract-data-from-acroform/) — PDF フィールドを読み取り、値を XML、FDF、XFDF、または Aspose.PDF for C++ を使用した JSON 形式のファイルにエクスポートします。
+- [PDF からベクターデータを抽出](/pdf/ja/cpp/extract-vector-data-from-pdf/) — Aspose.PDF for C++ を使用して、ベクターグラフィックのプロパティを検証し、ページまたは要素のグラフィックを SVG にエクスポートします。

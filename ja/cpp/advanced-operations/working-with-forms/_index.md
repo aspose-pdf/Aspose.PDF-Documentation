@@ -1,25 +1,18 @@
 ---
-title: C++を使用したフォームの操作
+title: C++ で PDF フォームを操作する
 linktitle: フォームの操作
 type: docs
-weight: 50
+weight: 60
 url: /ja/cpp/working-with-forms/
-description: このセクションでは、Aspose.PDF for C++を使用してPDFドキュメント内のAcroFormsおよびXFA Formsの操作方法を説明します。
-lastmod: "2021-11-30"
+description: PDF フォームデータの作成、入力、抽出、修正、および交換、送信制御の設定、および XFA フォームの Aspose.PDF for C++ を用いた変換を行います。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF フォームデータを構築・入力・交換する
+Abstract: AcroForms の操作方法および XFA フォームの Aspose.PDF for C++ を用いた変換方法を学びます。例では、フィールドの作成、値の設定、表示、データ交換、送信アクション、およびページ Form XObject の操作をカバーしています。
 ---
 
-AcroFormsは、フォームフィールドを含むPDFファイルです。これらのフィールドにデータを入力することができ、エンドユーザーまたはフォームの作成者が入力できます。内部的には、AcroFormsはPDFドキュメントに適用される注釈またはフィールドです。
-
-Aspose.PDF for C++を使用すると、PDFドキュメント内のフォームを効率的に操作できます。
-
-**空白のPDFフォームをゼロから作成できますか？**
-はい、空白のPDFを作成し、必要なラベルやフィールドを追加して保存するだけです。
-既存のドキュメントから記入可能なPDFフォームを作成できますか？ フォームフィールドとは何ですか？ PDFファイルからフォームを抽出する方法は？
-
-これらの質問やその他多くの質問への答えを、このドキュメントの次のセクションを学ぶことで見つけることができます。
-
-- [AcroForms](/pdf/ja/cpp/acroforms/) - フォームを作成する、フォームフィールドを記入する、フォームからデータを抽出する、C++ライブラリを使用してPDF内のフィールドを修正する。
-- [XFA Forms](/pdf/ja/cpp/xfa-forms/) - XFA フィールドを記入し、XFA を変換し、XFA フィールドのプロパティを取得します。
+- [AcroForms](/pdf/ja/cpp/acroforms/) — 対話型フィールドの作成と管理、値の交換、送信制御の設定を行います。
+- [XFA フォーム](/pdf/ja/cpp/xfa-forms/) — XFA フォームを標準AcroFormsに変換し、オプションでレンダリングフラグのチェックを行います。
