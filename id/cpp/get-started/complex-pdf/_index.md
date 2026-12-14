@@ -11,18 +11,18 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Menggabungkan Gambar, Teks Bergaya, dan Tabel dalam PDF C++
-Abstract: Membuat PDF dengan gambar, heading yang berada di tengah, teks deskriptif, dan jadwal keberangkatan yang terformat menggunakan Aspose.PDF for C++. Contoh ini mengonfigurasi batas tabel, padding sel, warna header, serta sepuluh baris waktu keberangkatan sampel.
+Abstract: Membuat PDF dengan gambar, heading terpusat, teks deskriptif, dan jadwal keberangkatan terformat menggunakan Aspose.PDF for C++. Contoh ini mengonfigurasi batas tabel, padding sel, warna header, serta sepuluh baris waktu keberangkatan sampel.
 ---
 
 Fungsi ComplexExample menggabungkan gambar, heading, teks deskriptif, dan tabel dua kolom ke dalam PDF baru. Headings feri dan waktu keberangkatan yang disajikan merupakan konten sampel.
 
-Konfigurasi SDK Aspose.PDF for C++ dan jadikan Arial, Times New Roman, dan Helvetica tersedia. Sediakan jalur gambar sebagai imageFile dan jalur PDF yang dapat ditulis sebagai outputFile.
+Konfigurasi SDK Aspose.PDF for C++ dan pastikan Arial, Times New Roman, dan Helvetica tersedia. Sediakan jalur gambar sebagai imageFile dan jalur PDF yang dapat ditulis sebagai outputFile.
 
 ## Bangun konten dokumen
 
 1. Buat [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan tambahkan halaman dengan [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
 1. Tambahkan imageFile dengan [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/) menggunakan [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) (20, 730, 120, 830).
-1. Buat heading [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) dengan Arial berukuran 24 poin, perataan tengah, dan posisi sumber (130, 720).
+1. Buat heading [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) dengan font Arial ukuran 24 poin, rata tengah, dan posisi sumber (130, 720).
 1. Tambahkan heading ke koleksi halaman [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/).
 1. Buat deskripsi [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) menggunakan Times New Roman dengan ukuran 14 poin dan perataan kiri, lalu tambahkan ke halaman.
 1. Buat [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) dengan dua kolom, masing-masing selebar 200 unit.
