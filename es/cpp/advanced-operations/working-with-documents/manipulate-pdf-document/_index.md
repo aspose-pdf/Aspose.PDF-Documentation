@@ -1,391 +1,390 @@
 ---
-title: Manipular Documento PDF
-linktitle: Manipular Documento PDF
+title: Manipular documentos PDF en C++
+linktitle: Manipular documentos PDF
 type: docs
 weight: 30
 url: /es/cpp/manipulate-pdf-document/
-lastmod: "2021-11-11"
-description: Esta sección explica sobre la validación del Documento PDF para el Estándar PDF A, cómo trabajar con TOC, cómo establecer la fecha de caducidad del PDF y cómo determinar el Progreso de la generación del archivo PDF.
+description: Validar PDF/A documentos, crear y formatear una tabla de contenido, agregar una alerta de vencimiento y aplanar un PDF con Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Validar PDF/A, crear contenidos y aplanar PDFs en C++
+Abstract: Aprende a validar PDF/A documentos y crear o formatear una tabla de contenido con Aspose.PDF for C++. Ejemplos adicionales añaden una alerta de fecha de vencimiento y aplanan el contenido PDF.
 ---
 
-## Validar Documento PDF para el Estándar PDF A (A 1A y A 1B)
+Validar documentos PDF/A, crear y formatear una tabla de contenidos, agregar una alerta de expiración y aplanar un PDF con Aspose.PDF for C++.
 
-Para validar un documento PDF para la compatibilidad con PDF/A-1a o PDF/A-1b, use el método [Validate](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#aa1ac4565b320807c718c44eeee7cda8c) de la clase [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document). Este método le permite especificar el nombre del archivo en el que se guardará el resultado y el tipo de validación requerido [PdfFormat](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#ac83739fd7c818167c2fdc4dd554de763) enumeración: PDF_A_1A o PDF_A_1B.
+## Validar PDF/A-1a
 
+La ruta de salida es un informe de validación, no un PDF convertido. La validación no convierte el documento.
 
-{{% alert color="primary" %}}
-
-El formato XML de salida es un formato personalizado de Aspose. El XML contiene una colección de etiquetas con el nombre Problem; cada etiqueta contiene los detalles de un problema particular. El atributo ObjectID de la etiqueta Problem representa el ID del objeto particular al que este problema está relacionado. El atributo Clause representa una regla correspondiente en la especificación PDF.
-
-{{% /alert %}}
-
-El siguiente fragmento de código te muestra cómo validar un documento PDF para PDF/A-1A.
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Llame a [Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) con la ruta de salida del informe y PdfFormat::PDF_A_1A.
+1. Utilice el resultado booleano para imprimir el estado de validación.
 
 ```cpp
-void ExampleValidate01() {
-    // String para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
+#include <system/string.h>
+#include <system/console.h>
 
-    // String para el nombre del archivo.
-    String inputFileName("ValidatePDFAStandard.pdf");
-    String outputFileName("Validation-result-A1A.xml");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
 
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-    // Validar PDF para PDF/A-1a
-    document->Validate(_dataDir + outputFileName, PdfFormat::PDF_A_1A);
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ValidatePdfaStandardA1a(String inputFile, String outputFile) {
+    auto document = System::MakeObject<Document>(inputFile);
+    if (document->Validate(outputFile, PdfFormat::PDF_A_1A)) {
+        Console::WriteLine(u"Document is valid according to PDF/A-1a standard.");
+    }
+    else {
+        Console::WriteLine(u"Document is not valid according to PDF/A-1a standard.");
+    }
 }
 ```
 
-El siguiente fragmento de código te muestra cómo validar un documento PDF para PDF/A-1B.
+## Validar PDF/A-1b
+
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Llame a [Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) con la ruta de salida del informe y PdfFormat::PDF_A_1B.
+1. Utilice el resultado booleano para imprimir el estado de validación.
 
 ```cpp
-void ExampleValidate02() {
-    // String para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
+#include <system/string.h>
+#include <system/console.h>
 
-    // String para el nombre del archivo.
-    String inputFileName("ValidatePDFAStandard.pdf");
-    String outputFileName("Validation-result-A1B.xml");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/IO/ConvertStrategies/PdfFormat.h>
 
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-    // Validar PDF para PDF/A-1a
-    document->Validate(_dataDir + outputFileName, PdfFormat::PDF_A_1B);
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ValidatePdfaStandardA1b(String inputFile, String outputFile) {
+    auto document = System::MakeObject<Document>(inputFile);
+    if (document->Validate(outputFile, PdfFormat::PDF_A_1B)) {
+        Console::WriteLine(u"Document is valid according to PDF/A-1b standard.");
+    }
+    else {
+        Console::WriteLine(u"Document is not valid according to PDF/A-1b standard.");
+    }
 }
 ```
 
-## Trabajando con TOC
+## Agregar una tabla de contenidos
 
-### Agregar TOC a un PDF Existente
+El ejemplo usa dos títulos provistos en lugar de detectar encabezados de la entrada PDF.
 
-La API de Aspose.PDF te permite agregar una tabla de contenido ya sea al crear un PDF, o a un archivo existente.
-
-Para agregar un TOC a un archivo PDF existente, usa la clase [Heading](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.heading) en el espacio de nombres Aspose.Pdf. El espacio de nombres Aspose.Pdf te permite crear nuevos archivos PDF y manipular los existentes. Para agregar un TOC a un PDF existente, utiliza el espacio de nombres Aspose.Pdf.
-
-El siguiente fragmento de código muestra cómo crear una tabla de contenidos dentro de un archivo PDF existente.
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Inserte una nueva página en la posición 1.
+1. Cree [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/) y establecer su título usando un [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Cree [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) entradas para hasta dos páginas originales.
+1. Establezca cada página de destino y la coordenada superior, y agrega cada entrada a la página del índice.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExampleToc01() {
-    // Cadena para nombres de ruta.
-    String _dataDir("C:\\Samples\\");
+#include <system/string.h>
+#include <system/console.h>
 
-    // Cadena para nombres de archivo
-    String inputFileName("AddTOC.pdf");
-    String outputFileName("TOC_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Generator/TocInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Heading.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/FontStyles.h>
 
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Obtener acceso a la primera página del archivo PDF
+
+void AddTableOfContents(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
     auto tocPage = document->get_Pages()->Insert(1);
-
-    // Crear objeto para representar la información del TOC
     auto tocInfo = MakeObject<TocInfo>();
-    auto title = MakeObject<TextFragment>("Tabla de Contenidos");
+    auto title = MakeObject<TextFragment>(u"Table Of Contents");
     title->get_TextState()->set_FontSize(20);
     title->get_TextState()->set_FontStyle(FontStyles::Bold);
-
-    // Establecer el título para el TOC
     tocInfo->set_Title(title);
     tocPage->set_TocInfo(tocInfo);
 
-    // Crear objetos de cadena que se usarán como elementos del TOC
-    auto titles = MakeArray<String>(4);
-    titles->SetValue(u"Primera página", 0);
-    titles->SetValue(u"Segunda página", 1);
-    titles->SetValue(u"Tercera página", 2);
-    titles->SetValue(u"Cuarta página", 3);
-
-    for (int i = 0; i < 2; i++)
+    const int length = 2;
+    String titles[length] = { u"First page", u"Second page" };
+    for (int index = 0; index < length && index + 2 <= document->get_Pages()->get_Count(); index++)
     {
-        // Crear objeto Heading
-        auto heading2 = MakeObject<Heading>(1);
-        auto segment2 = MakeObject<TextSegment>();
-        heading2->set_TocPage(tocPage);
-        heading2->get_Segments()->Add(segment2);
-
-        // Especificar la página de destino para el objeto heading
-
-        heading2->set_DestinationPage(document->get_Pages()->idx_get(i + 2));
-
-        // Página de destino
-        heading2->set_Top(document->get_Pages()->idx_get(i + 2)->get_Rect()->get_Height());
-
-        // Coordenada de destino
-        segment2->set_Text(titles[i]);
-
-        // Agregar heading a la página que contiene el TOC
-        tocPage->get_Paragraphs()->Add(heading2);
+        auto heading = MakeObject<Heading>(1);
+        auto segment = MakeObject<TextSegment>(titles[index]);
+        heading->set_TocPage(tocPage);
+        heading->get_Segments()->Add(segment);
+        auto destinationPage = document->get_Pages()->idx_get(index + 2);
+        heading->set_DestinationPage(destinationPage);
+        heading->set_Top(destinationPage->get_Rect()->get_Height());
+        tocPage->get_Paragraphs()->Add(heading);
     }
-
-    // Guardar el documento actualizado
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```
 
-### Establecer diferentes TabLeaderType para diferentes niveles de TOC
+## Formato de niveles de la tabla de contenidos
 
-Aspose.PDF para C++ también permite establecer diferentes TabLeaderType para diferentes niveles de TOC. Necesitas establecer la propiedad LineDash de FormatArray con el valor apropiado de TabLeaderType. Luego, puedes añadir la sección de la lista a la colección de la sección del documento PDF. Después, crea una sección en el documento PDF y guarda el archivo PDF.
-
-```cpp
-void ExampleToc02() {
-    // Cadena para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
-
-    // Cadena para el nombre del archivo.
-    String inputFileName("AddTOC.pdf");
-
-    String outputFileName("TOC_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    auto tocPage = document->get_Pages()->Add();
-    auto tocInfo = MakeObject<TocInfo>();
-
-    //establecer LeaderType
-    tocInfo->set_LineDash(TabLeaderType::Solid);
-
-    // Crear objeto para representar la información de TOC
-    auto tocInfo = MakeObject<TocInfo>();
-    auto title = MakeObject<TextFragment>("Tabla de Contenidos");
-    title->get_TextState()->set_FontSize(20);
-    title->get_TextState()->set_FontStyle(FontStyles::Bold);
-
-    // Establecer el título para TOC
-    tocInfo->set_Title(title);
-
-    //Añadir la sección de la lista a la colección de secciones del documento PDF
-    tocPage->set_TocInfo(tocInfo);
-
-    //Definir el formato de los cuatro niveles de lista estableciendo los márgenes izquierdos
-    //y
-    //configuraciones de formato de texto de cada nivel
-
-    tocInfo->set_FormatArrayLength(4);
-    tocInfo->get_FormatArray()->idx_get(0)->get_Margin()->set_Left(0);
-    tocInfo->get_FormatArray()->idx_get(0)->get_Margin()->set_Right(30);
-    tocInfo->get_FormatArray()->idx_get(0)->set_LineDash(TabLeaderType::Dot);
-    tocInfo->get_FormatArray()->idx_get(0)->get_TextState()->set_FontStyle(FontStyles::Bold | FontStyles::Italic);
-    tocInfo->get_FormatArray()->idx_get(1)->get_Margin()->set_Left(10);
-    tocInfo->get_FormatArray()->idx_get(1)->get_Margin()->set_Right(30);
-    tocInfo->get_FormatArray()->idx_get(1)->set_LineDash(TabLeaderType::None);
-    tocInfo->get_FormatArray()->idx_get(1)->get_TextState()->set_FontSize(10);
-    tocInfo->get_FormatArray()->idx_get(2)->get_Margin()->set_Left(20);
-    tocInfo->get_FormatArray()->idx_get(2)->get_Margin()->set_Right(30);
-    tocInfo->get_FormatArray()->idx_get(2)->get_TextState()->set_FontStyle(FontStyles::Bold);
-    tocInfo->get_FormatArray()->idx_get(3)->set_LineDash(TabLeaderType::Solid);
-    tocInfo->get_FormatArray()->idx_get(3)->get_Margin()->set_Left(30);
-    tocInfo->get_FormatArray()->idx_get(3)->get_Margin()->set_Right(30);
-    tocInfo->get_FormatArray()->idx_get(3)->get_TextState()->set_FontStyle(FontStyles::Bold);
-
-    //Crear una sección en el documento PDF
-    auto page = document->get_Pages()->Add();
-
-    //Añadir cuatro encabezados en la sección
-    for (int Level = 1; Level <= 4; Level++)
-    {
-    auto heading2 = MakeObject<Heading>(Level);
-    auto segment2 = MakeObject<TextSegment>();
-
-    heading2->get_Segments()->Add(segment2);
-    heading2->set_IsAutoSequence(true);
-    heading2->set_TocPage(tocPage);
-    segment2->set_Text(u"Encabezado de Muestra" + Level);
-    heading2->get_TextState()->set_Font(FontRepository::FindFont(u"Arial Unicode MS"));
-
-    //Añadir el encabezado en la Tabla de Contenidos.
-    heading2->set_IsInList(true);
-    page->get_Paragraphs()->Add(heading2);
-    }
-
-    // guardar el Pdf
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-### Ocultar Números de Página en la Tabla de Contenidos
-
-Si deseas ocultar los números de página junto con los títulos en una tabla de contenidos, puedes usar la propiedad [IsShowPageNumbers](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.toc_info#ada10e841699bba062dcd0b440c26b832) de la Clase [TOCInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.toc_info) como falso.
-
-Por favor, revisa el siguiente fragmento de código para ocultar los números de página en la tabla de contenidos:
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Añadir una página de índice y asignar [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Configure cuatro formatos de nivel con márgenes, guías y estilos de texto.
+1. Añade una página de contenido con objetos [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) para los niveles del 1 al 4.
+1. Habilitar la secuencia automática y la inclusión en la tabla de contenidos.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExampleToc03() {
-    // Cadena para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
+#include <system/console.h>
+#include <system/string.h>
 
-    // Cadena para el nombre del archivo.
-    String inputFileName("AddTOC.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Heading.h>
+#include <Aspose.PDF.Cpp/Generator/LevelFormat.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TocInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/FontStyles.h>
+#include <Aspose.PDF.Cpp/Text/TabStop.h>
+#include <Aspose.PDF.Cpp/Text/TabStops.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
 
-    String outputFileName("TOC_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-    auto tocPage = document->get_Pages()->Add();
-
-    // Crear objeto para representar la información de la tabla de contenidos
-    auto tocInfo = MakeObject<TocInfo>();
-    auto title = MakeObject<TextFragment>("Tabla de Contenidos");
-    title->get_TextState()->set_FontSize(20);
-    title->get_TextState()->set_FontStyle(FontStyles::Bold);
-
-    // Establecer el título para la tabla de contenidos
-    tocInfo->set_Title(title);
-
-    //Agregar la sección de la lista a la colección de secciones del documento Pdf
-    tocPage->set_TocInfo(tocInfo);
-
-    tocInfo->set_IsShowPageNumbers(false);
-
-    //Definir el formato de la lista de cuatro niveles estableciendo los márgenes izquierdos y
-    //configuraciones de formato de texto de cada nivel
-
-    tocInfo->set_FormatArrayLength(4);
-    tocInfo->get_FormatArray()->idx_get(0)->get_Margin()->set_Right(0);
-    tocInfo->get_FormatArray()->idx_get(0)->get_TextState()->set_FontStyle(FontStyles::Bold | FontStyles::Italic);
-    tocInfo->get_FormatArray()->idx_get(1)->get_Margin()->set_Left(30);
-    tocInfo->get_FormatArray()->idx_get(1)->get_TextState()->set_Underline(true);
-    tocInfo->get_FormatArray()->idx_get(1)->get_TextState()->set_FontSize(10);
-    tocInfo->get_FormatArray()->idx_get(2)->get_TextState()->set_FontStyle(FontStyles::Bold);
-    tocInfo->get_FormatArray()->idx_get(3)->get_TextState()->set_FontStyle(FontStyles::Bold);
-
-    auto page = document->get_Pages()->Add();
-    //Agregar cuatro encabezados en la sección
-    for (int Level = 1; Level != 5; Level++)
-    {
-        auto heading2 = MakeObject<Heading>(Level);
-        auto segment2 = MakeObject<TextSegment>();
-        heading2->set_TocPage(tocPage);
-        heading2->get_Segments()->Add(segment2);
-        heading2->set_IsAutoSequence(true);
-        segment2->set_Text(u"este es el encabezado del nivel " + Level);
-        heading2->set_IsInList(true);
-        page->get_Paragraphs()->Add(heading2);
-    }
-    // guardar el Pdf
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Cómo establecer la fecha de caducidad de un PDF
-
-Aplicamos privilegios de acceso en archivos PDF para que un cierto grupo de usuarios pueda acceder a características/objetos particulares de documentos PDF. Con el fin de restringir el acceso al archivo PDF, generalmente aplicamos cifrado y podemos tener un requisito para establecer la caducidad del archivo PDF, de modo que el usuario que acceda/vea el documento reciba un aviso válido sobre la caducidad del archivo PDF.
-
-Para cumplir con el requisito mencionado anteriormente, podemos usar el objeto [JavascriptAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.javascript_action/). Por favor, consulte el siguiente fragmento de código.
-
-```cpp
-void SetPDFexpiryDate() {
-
-    // Cadena para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
-
-    // Cadena para el nombre del archivo.
-    String outputFileName("SetExpiryDate_out.pdf");
-
-    // Instanciar objeto Document
-    auto document = MakeObject<Document>();
-
-    // Agregar página a la colección de páginas del archivo PDF
-    document->get_Pages()->Add();
-
-    // Agregar fragmento de texto a la colección de párrafos del objeto página
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(new TextFragment(u"Hola Mundo..."));
-
-    String javascriptCode(u"var year=2017;");
-    javascriptCode += u"var month=5;";
-    javascriptCode += u"today = new Date(); today = new Date(today.getFullYear(), today.getMonth());";
-    javascriptCode += u"expiry = new Date(year, month);";
-    javascriptCode += u"if (today.getTime() > expiry.getTime())";
-    javascriptCode += u"app.alert('El archivo ha expirado. Necesitas uno nuevo.');";
-
-    // Crear objeto JavaScript para establecer la fecha de caducidad del PDF
-    auto javaScript = MakeObject<Aspose::Pdf::Annotations::JavascriptAction>(javascriptCode);
-
-    // Establecer JavaScript como acción de apertura del PDF
-    document->set_OpenAction(javaScript);
-
-    // Guardar documento PDF
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Determinar el Progreso de la Generación de Archivos PDF
-
-Un cliente nos pidió agregar una función que permita a los desarrolladores determinar el progreso de la generación de archivos PDF. Aquí está la respuesta a esa solicitud.
-
-El campo [CustomerProgressHandler](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.doc_save_options#a712bcc865fa8f75bbdc2a3b55e4581fb) de la clase [DocSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.doc_save_options) te permite determinar cómo va la generación del PDF.
-
-Los fragmentos de código a continuación muestran cómo usar [CustomerProgressHandler](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.doc_save_options#a712bcc865fa8f75bbdc2a3b55e4581fb).
-
-```cpp
-using ProgressHandler = System::MulticastDelegate<void(SharedPtr<UnifiedSaveOptions::ProgressEventHandlerInfo>)>;
-void ConversionProgressCallback(SharedPtr<UnifiedSaveOptions::ProgressEventHandlerInfo> eventInfo)
+void SetTocLevels(String inputFile, String outputFile)
 {
-    String eventType;
-    switch (eventInfo->EventType)
-    {
-    case ProgressEventType::ResultPageCreated:
-        eventType = u"ResultPageCreated";
-        break;
-    case ProgressEventType::ResultPageSaved:
-        eventType = u"ResultPageSaved";
-        break;
-    case ProgressEventType::SourcePageAnalysed:
-        eventType = u"SourcePageAnalysed";
-        break;
-    case ProgressEventType::TotalProgress:
-        eventType = u"TotalProgress";
-        break;
+    auto document = MakeObject<Document>(inputFile);
+    auto tocPage = document->get_Pages()->Add();
+    auto tocInfo = MakeObject<TocInfo>();
+    tocInfo->set_LineDash(TabLeaderType::Solid);
+    auto title = MakeObject<TextFragment>(u"Table Of Contents");
+    title->get_TextState()->set_FontSize(30);
+    tocInfo->set_Title(title);
+    tocPage->set_TocInfo(tocInfo);
+
+    tocInfo->set_FormatArrayLength(4);
+    tocInfo->get_FormatArray()[0]->get_Margin()->set_Left(0);
+    tocInfo->get_FormatArray()[0]->get_Margin()->set_Right(30);
+    tocInfo->get_FormatArray()[0]->set_LineDash(TabLeaderType::Dot);
+    tocInfo->get_FormatArray()[0]->get_TextState()->set_FontStyle(FontStyles::Bold | FontStyles::Italic);
+    tocInfo->get_FormatArray()[1]->get_Margin()->set_Left(10);
+    tocInfo->get_FormatArray()[1]->get_Margin()->set_Right(30);
+    tocInfo->get_FormatArray()[1]->set_LineDash(TabLeaderType::None);
+    tocInfo->get_FormatArray()[1]->get_TextState()->set_FontSize(10);
+    tocInfo->get_FormatArray()[2]->get_Margin()->set_Left(20);
+    tocInfo->get_FormatArray()[2]->get_Margin()->set_Right(30);
+    tocInfo->get_FormatArray()[2]->get_TextState()->set_FontStyle(FontStyles::Bold);
+    tocInfo->get_FormatArray()[3]->set_LineDash(TabLeaderType::Solid);
+    tocInfo->get_FormatArray()[3]->get_Margin()->set_Left(30);
+    tocInfo->get_FormatArray()[3]->get_Margin()->set_Right(30);
+    tocInfo->get_FormatArray()[3]->get_TextState()->set_FontStyle(FontStyles::Bold);
+
+    auto page = document->get_Pages()->Add();
+    for (int level = 1; level < 5; level++) {
+        auto heading = MakeObject<Heading>(level);
+        heading->set_IsAutoSequence(true);
+        heading->set_TocPage(tocPage);
+        heading->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
+        heading->get_Segments()->Add(MakeObject<TextSegment>(String::Format(u"Sample Heading {0}", level)));
+        heading->set_IsInList(true);
+        page->get_Paragraphs()->Add(heading);
     }
-    Console::WriteLine(String::Format(u"Event type: {0}, Value: {1}, MaxValue: {2}",
-        eventType, eventInfo->Value, eventInfo->MaxValue));
+
+    document->Save(outputFile);
 }
 ```
 
+## Ocultar los números de página en la tabla de contenidos
+
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Agregar una página de tabla de contenidos y configurar [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Establezca IsShowPageNumbers a false.
+1. Configure los formatos de nivel y añada una muestra [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) a una nueva página de contenido.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
 ```cpp
-void DetermineProgressOfPDFfileGeneration() {
-    // Cadena para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
+#include <system/console.h>
+#include <system/string.h>
 
-    // Cadena para el nombre del archivo.
-    String inputFileName("AddTOC.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Heading.h>
+#include <Aspose.PDF.Cpp/Generator/LevelFormat.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TocInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/FontStyles.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
 
-    String outputFileName("TOC_out.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-    // Abrir documento
-    auto saveOptions = MakeObject<DocSaveOptions>();
+void HidePageNumbersInToc(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto tocPage = document->get_Pages()->Add();
+    auto tocInfo = MakeObject<TocInfo>();
+    auto title = MakeObject<TextFragment>(u"Table Of Contents");
+    title->get_TextState()->set_FontSize(20);
+    title->get_TextState()->set_FontStyle(FontStyles::Bold);
+    tocInfo->set_Title(title);
+    tocInfo->set_IsShowPageNumbers(false);
+    tocPage->set_TocInfo(tocInfo);
 
-    saveOptions->CustomProgressHandler = ProgressHandler(ConversionProgressCallback);
+    tocInfo->set_FormatArrayLength(4);
+    tocInfo->get_FormatArray()[0]->get_Margin()->set_Right(0);
+    tocInfo->get_FormatArray()[0]->get_TextState()->set_FontStyle(FontStyles::Bold | FontStyles::Italic);
+    tocInfo->get_FormatArray()[1]->get_Margin()->set_Left(30);
+    tocInfo->get_FormatArray()[1]->get_TextState()->set_Underline(true);
+    tocInfo->get_FormatArray()[1]->get_TextState()->set_FontSize(10);
+    tocInfo->get_FormatArray()[2]->get_TextState()->set_FontStyle(FontStyles::Bold);
+    tocInfo->get_FormatArray()[3]->get_TextState()->set_FontStyle(FontStyles::Bold);
 
-    document->Save(_dataDir + outputFileName, saveOptions);
+    auto page = document->get_Pages()->Add();
+    auto heading = MakeObject<Heading>(1);
+    heading->set_TocPage(tocPage);
+
+    heading->set_IsAutoSequence(true);
+    heading->set_IsInList(true);
+    heading->get_Segments()->Add(MakeObject<TextSegment>(u"this is heading of level 1"));
+    page->get_Paragraphs()->Add(heading);
+
+    document->Save(outputFile);
 }
 ```
 
-## Aplanar PDF Rellenable en C++
+## Añadir un prefijo a los números de página del índice
 
-Los documentos PDF a menudo incluyen formularios con widgets interactivos rellenables como botones de opción, casillas de verificación, cuadros de texto, listas, etc. Para hacerlo no editable para diversos propósitos de aplicación, necesitamos aplanar el archivo PDF. Aspose.PDF para C++ proporciona la función para aplanar tu PDF en C++ con solo unas pocas líneas de código:
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Inserte una página de tabla de contenidos en la posición 1 y asigne [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Establezca PageNumbersPrefix a P.
+1. Cree entradas [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) para todas las páginas restantes y asigne sus destinos.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void FlattenFillablePDF() {
-    // Cadena para el nombre de la ruta.
-    String _dataDir("C:\\Samples\\");
-    // Cadena para el nombre del archivo.
-    String inputFileName("sample-form.pdf");
-    String outputFileName("FlattenForms_out.pdf");
+#include <system/console.h>
+#include <system/string.h>
 
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Heading.h>
+#include <Aspose.PDF.Cpp/Generator/LevelFormat.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TocInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/FontStyles.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextSegment.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
 
-    // Aplanar PDF Rellenable
-    if (document->get_Form()->get_Fields()->get_Count() > 0)
-    {
-        for (auto item : document->get_Form()->get_Fields())
-        item->Flatten();
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void CustomizePageNumbersInToc(String inputFile, String outputFile) {
+    auto document = MakeObject<Document>(inputFile);
+    auto tocPage = document->get_Pages()->Insert(1);
+    auto tocInfo = MakeObject<TocInfo>();
+    auto title = MakeObject<TextFragment>(u"Table Of Contents");
+    title->get_TextState()->set_FontSize(20);
+    title->get_TextState()->set_FontStyle(FontStyles::Bold);
+    tocInfo->set_Title(title);
+    tocInfo->set_PageNumbersPrefix(u"P");
+    tocPage->set_TocInfo(tocInfo);
+
+    for (int index = 2; index <= document->get_Pages()->get_Count(); index++) {
+        auto page = document->get_Pages()->idx_get(index);
+        auto heading = MakeObject<Heading>(1);
+        heading->set_TocPage(tocPage);
+        heading->set_DestinationPage(page);
+        heading->set_Top(page->get_Rect()->get_Height());
+        heading->get_Segments()->Add(MakeObject<TextSegment>(String::Format(u"Page {0}", index - 1)));
+        tocPage->get_Paragraphs()->Add(heading);
     }
 
-    // Guardar el documento actualizado
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
+}
+```
+
+## Agregar una alerta de fecha de vencimiento
+
+Esto muestra una alerta en los visores que admiten y habilitan PDF JavaScript. No impide el acceso al archivo y reemplaza cualquier acción de apertura existente.
+
+1. Valide la fecha del calendario suministrada.
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Construye JavaScript usando la fecha de vencimiento con un mes basado en cero.
+1. Asigne un [JavascriptAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/javascriptaction/) a OpenAction.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/date_time.h>
+#include <system/string.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/JavascriptAction.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void SetPdfExpiryDate(String inputFile, String outputFile, int year, int month, int day)
+{
+    // DateTime validates the calendar date; JavaScript months are zero-based.
+    const DateTime expiry(year, month, day);
+    auto document = MakeObject<Document>(inputFile);
+    auto code = String::Format(
+        u"var expiry = new Date({0}, {1}, {2});\n"
+        u"if (new Date().getTime() >= expiry.getTime())\n"
+        u"    app.alert('The file is expired. You need a new one.');",
+        expiry.get_Year(), expiry.get_Month() - 1, expiry.get_Day());
+    // This is a viewer alert, not access control or encryption.
+    document->set_OpenAction(MakeObject<Annotations::JavascriptAction>(code));
+    document->Save(outputFile);
+}
+```
+
+## Aplanar un PDF
+
+El aplanado convierte el contenido interactivo en contenido de página. Mantenga el PDF original si necesita conservar campos editables o anotaciones.
+
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Llame [Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/flatten/) al documento.
+1. Guarde el resultado con [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/console.h>
+#include <system/string.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void FlattenFillablePdf(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->Flatten();
+    document->Save(outputFile);
 }
 ```

@@ -1,53 +1,183 @@
 ---
-title: Buscar y Obtener Imágenes de un Documento PDF usando C++
-linktitle: Buscar y Obtener Imágenes
+title: Inspeccionar imágenes en PDF en C++
+linktitle: Obtener y buscar imágenes
 type: docs
-weight: 60
+weight: 50
 url: /es/cpp/search-and-get-images-from-pdf-document/
-description: Esta sección explica cómo buscar y obtener imágenes de un documento PDF con la biblioteca Aspose.PDF.
-lastmod: "2021-12-18"
+description: Inspeccionar dimensiones de colocación de la imagen, coordenadas, resolución, tipos de color y transformaciones de dibujo en la primera página PDF con Aspose.PDF for C++.
+lastmod: "2026-12-07"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Leer la geometría de imagen, resolución y tipos de color de PDF en C++
+Abstract: Aprenda cómo inspeccionar las coordenadas, dimensiones, resolución y tipos de color de la ubicación de la imagen con Aspose.PDF for C++. Los ejemplos también siguen las matrices de dibujo para calcular los tamaños de imagen mostrados y la resolución efectiva en la primera página.
 ---
 
-El ImagePlacementAbsorber te permite buscar entre las imágenes en todas las páginas de un documento PDF.
+Inspeccione las dimensiones, coordenadas, resolución, tipos de color y transformaciones de dibujo de la ubicación de la imagen en la primera página PDF con Aspose.PDF for C++.
 
-Para buscar imágenes en todo el documento:
+## Leer los parámetros de ubicación de la imagen
 
-1. Llama al método [Accept](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#ae71a2782e747936e3c14b7ded5c6dc3f) de la colección [Pages](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection). El método Accept toma un objeto [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_placement_absorber/) como parámetro. Esto devuelve una colección de objetos ImagePlacement.
-1. Recorre los objetos ImagePlacements y obtén sus propiedades (Imagen, dimensiones, resolución, etc.).
+Las dimensiones y coordenadas de la ubicación están en puntos PDF en lugar de píxeles de la imagen de origen. El parámetro outputFile no se usa; los resultados se escriben en la consola.
 
-El siguiente fragmento de código muestra cómo buscar un documento para todas sus imágenes.
+1. Abra la entrada PDF como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Visite la página 1 con [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Itere a través de cada [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/).
+1. Lea el placement [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/): ancho, alto y coordenadas inferior izquierda.
+1. Lea la resolución horizontal y vertical e imprima los resultados.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Devices/Resolution.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DOM/Matrix.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Text;
 
-void SearchAndGetImagesFromPDFDocument() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + u"SearchAndGetImages.pdf");
-
-    // Crear objeto ImagePlacementAbsorber para realizar la búsqueda de colocación de imágenes
-    auto abs = MakeObject<ImagePlacementAbsorber>();
-
-    // Aceptar el absorbedor para todas las páginas
-    document->get_Pages()->Accept(abs);
-
-    // Recorre todos los ImagePlacements, obtiene la imagen y las Propiedades de ImagePlacement
-    for(auto imagePlacement : abs->get_ImagePlacements())
+void ExtractParams(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<ImagePlacementAbsorber>();
+    page->Accept(absorber);
+    for (auto& placement : absorber->get_ImagePlacements())
     {
-        // Obtener la imagen usando el objeto ImagePlacement
-        auto image = imagePlacement->get_Image();
+        auto rect = placement->get_Rectangle();
+        std::cout << "image width: " << rect->get_Width() << "\nimage height: " << rect->get_Height()
+                  << "\nimage LLX: " << rect->get_LLX() << "\nimage LLY: " << rect->get_LLY()
+                  << "\nimage horizontal resolution: " << placement->get_Resolution()->get_X()
+                  << "\nimage vertical resolution: " << placement->get_Resolution()->get_Y() << std::endl;
+    }
+}
+```
 
-        // Mostrar propiedades de colocación de imagen para todas las colocaciones
-        Console::WriteLine(u"ancho de la imagen: {0}", imagePlacement->get_Rectangle()->get_Width());
-        Console::WriteLine(u"altura de la imagen:{0}", imagePlacement->get_Rectangle()->get_Height());
-        Console::WriteLine(u"LLX de la imagen:{0}", imagePlacement->get_Rectangle()->get_LLX());
-        Console::WriteLine(u"LLY de la imagen:{0}", imagePlacement->get_Rectangle()->get_LLY());
-        Console::WriteLine(u"resolución horizontal de la imagen:{0}", imagePlacement->get_Resolution()->get_X());
-        Console::WriteLine(u"resolución vertical de la imagen:{0}", imagePlacement->get_Resolution()->get_Y());
+## Cuente los tipos de color de la ubicación de la imagen
+
+Esto cuenta las ubicaciones detectadas, por lo que un recurso de imagen puede contabilizarse más de una vez. Los resultados BlackAndWhite y Undefined se incluyen en el total pero no en ninguno de los contadores de categoría. El parámetro outputFile no se utiliza.
+
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Visite la página 1 con [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Lea [GetColorType()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) de cada colocación [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/).
+1. Cuente los valores [ColorType](https://reference.aspose.com/pdf/cpp/aspose.pdf/colortype/) en escala de grises y RGB.
+1. Imprima el recuento total de colocaciones y los dos recuentos de categoría.
+
+```cpp
+#include <Aspose.PDF.Cpp/ColorType.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+
+#include <system/io/file.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExtractTypes(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<ImagePlacementAbsorber>();
+    page->Accept(absorber);
+    int gray = 0, rgb = 0;
+    for (auto& placement : absorber->get_ImagePlacements())
+    {
+        auto type = placement->get_Image()->GetColorType();
+        if (type == ColorType::Grayscale)
+            ++gray;
+        if (type == ColorType::Rgb)
+            ++rgb;
+    }
+    std::cout << "Total Images = " << absorber->get_ImagePlacements()->get_Count()
+              << "\nGrayscale Images = " << gray << "\nRGB Images = " << rgb << std::endl;
+}
+```
+
+## Inspeccionar matrices de dibujo y resolución efectiva
+
+Este ejemplo inspecciona llamadas directas a imágenes en el flujo de contenido de la primera página. No recorre recursivamente Form XObjects ni informa de imágenes incrustadas. El parámetro outputFile no se utiliza.
+
+1. Abra el PDF de entrada como un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Seleccione la página 1 y recupera su [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/).
+1. Inicialice una pila con una identidad [Matrix](https://reference.aspose.com/pdf/cpp/aspose.pdf/matrix/).
+1. Rastrea los operadores [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) y [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) y aplica las transformaciones [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/).
+1. Para cada operador [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) que nombra un recurso de imagen, calcula el ancho y la altura mostrados a partir de la matriz.
+1. Omite los resultados de tamaño cero y calcula la resolución como el tamaño del píxel multiplicado por 72 y dividido por el tamaño mostrado.
+1. Imprima el nombre del recurso, el tamaño mostrado y la resolución efectiva.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/DOM/Matrix.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+
+
+#include <system/io/file.h>
+#include <vector>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void ExtractInformation(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto images = page->get_Resources()->get_Images();
+    std::vector<SharedPtr<Matrix>> states{MakeObject<Matrix>(1, 0, 0, 1, 0, 0)};
+    for (auto& op : page->get_Contents())
+    {
+        if (System::ExplicitCast<GSave>(op))
+            states.push_back(MakeObject<Matrix>(states.back()));
+        else if (System::ExplicitCast<GRestore>(op))
+        {
+            if (states.size() > 1)
+                states.pop_back();
+        }
+        else if (auto concatenate = System::ExplicitCast<ConcatenateMatrix>(op))
+        {
+            states.back() = states.back()->Multiply(concatenate->get_Matrix());
+        }
+        else if (auto draw = System::ExplicitCast<Do>(op))
+        {
+            const auto name = draw->get_Name();
+            if (images->get_Names()->Contains(name))
+            {
+                auto image = images->idx_get(name);
+                auto& matrix = states.back();
+                double width = std::hypot(matrix->get_A(), matrix->get_B());
+                double height = std::hypot(matrix->get_C(), matrix->get_D());
+                if (width == 0 || height == 0)
+                    continue;
+                std::cout << name << " image (" << width << ":" << height << "): res "
+                          << image->get_Width() * 72 / width << " x " << image->get_Height() * 72 / height
+                          << std::endl;
+            }
+        }
     }
 }
 ```

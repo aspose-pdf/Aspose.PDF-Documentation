@@ -1,225 +1,225 @@
 ---
-title: Convertir PDF a Excel en C++
-linktitle: Convertir PDF a Excel
+title: Convertir PDF a hojas de cálculo en C++
+linktitle: Convertir PDF a hojas de cálculo
 type: docs
 weight: 20
 url: /es/cpp/convert-pdf-to-excel/
-lastmod: "2021-11-19"
-description: Aspose.PDF para C++ te permite convertir PDF a formato Excel usando C++. Durante este proceso, las páginas individuales del archivo PDF se convierten en hojas de cálculo de Excel.
+description: Exportar PDFs a XLSX, XLSM, CSV, ODS o SpreadsheetML y configurar las opciones de hoja de cálculo y de columnas.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Exportar PDF a hojas de cálculo usando C++
+Abstract: Seleccione los formatos de salida de hoja de cálculo con ExcelSaveOptions. Las variantes XLSX solicitan una columna inicial en blanco o menos hojas de cálculo, mientras que otros ejemplos exportan XLSM, CSV, ODS y SpreadsheetML 2003.
 ---
 
-## Visión general
+Exportar PDFs a XLSX, XLSM, CSV, ODS o SpreadsheetML y configurar las opciones de hoja de cálculo y de columnas.
 
-Este artículo explica cómo **convertir PDF a formatos Excel usando C++**. Cubre los siguientes temas.
+Configure el SDK de Aspose.PDF for C++ antes de ejecutar estas funciones. Pase un archivo de entrada existente y una ruta de destino con permisos de escritura; cree primero los directorios de salida necesarios. Cada función es un ejemplo independiente, y sus opciones no se trasladan a otros ejemplos.
 
-_Formato_: **XLS**
-- [C++ PDF a XLS](#cpp-pdf-to-xls)
-- [C++ Convertir PDF a XLS](#cpp-pdf-to-xls)
-- [C++ Cómo convertir archivo PDF a XLS](#cpp-pdf-to-xls)
+## Convertir PDF a XLSX
 
-_Formato_: **XLSX**
-- [C++ PDF a XLSX](#cpp-pdf-to-xlsx)
-- [C++ Convertir PDF a XLSX](#cpp-pdf-to-xlsx)
-- [C++ Cómo convertir archivo PDF a XLSX](#cpp-pdf-to-xlsx)
+Seleccione ExcelSaveOptions::ExcelFormat::XLSX.
 
-_Formato_: **Formato Microsoft Excel XLS**
-- [C++ PDF a Excel](#cpp-pdf-to-excel-xls)
-- [C++ Convertir PDF a Excel](#cpp-pdf-to-excel-xls)
-- [C++ Cómo convertir archivo PDF a Excel](#cpp-pdf-to-excel-xls)
-
-_Formato_: **Formato Microsoft Excel XLSX**
-- [C++ PDF a Excel](#cpp-pdf-to-excel-xlsx)
-- [C++ Convertir PDF a Excel](#cpp-pdf-to-excel-xlsx)
-- [C++ Cómo convertir archivo PDF a Excel](#cpp-pdf-to-excel-xlsx)
-
-Otros temas cubiertos por este artículo
-- [Ver También](#see-also)
-
-## Conversiones de C++ PDF a Excel
-
-**Aspose.PDF para C++** soporta la función de convertir archivos PDF a formatos de Excel.
-
-Aspose.PDF para C++ es un componente de manipulación de PDF, hemos introducido una función que renderiza el archivo PDF a un libro de Excel (archivos XLS). Durante esta conversión, las páginas individuales del archivo PDF se convierten en hojas de cálculo de Excel.
-
-Para convertir archivos PDF al formato <abbr title="Microsoft Excel Spreadsheet">XLS</abbr>, Aspose.PDF tiene una clase llamada ExcelSaveOptions. Un objeto de la clase ExcelSaveOptions se pasa como segundo argumento al constructor Document.Save(..).
-
-El siguiente fragmento de código muestra el proceso para convertir un archivo PDF en formato XLS con Aspose.PDF para C++.
-
-<a name="cpp-pdf-to-xls" id="cpp-pdf-to-xls"><strong>Pasos: Convertir PDF a XLS en C++</strong></a> | <a name="cpp-pdf-to-excel-xls" id="cpp-pdf-to-excel-xls"><strong>Pasos: Convertir PDF a formato Excel XLS en C++</strong></a>
-
-1. Cree una instancia del objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) con el documento PDF de origen.
-2. Guárdelo en formato _XLS_ llamando al método **Document->Save()**.
+1. Abra la entrada PDF como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `Format` a `ExcelSaveOptions::ExcelFormat::XLSX` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), pasando la ruta de salida y las opciones.
 
 ```cpp
-void ConvertPDFtoExcel()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // Cadena para el nombre de la ruta
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Cadena para el nombre del archivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    try {
-    // Guardar la salida en formato XLS
-    document->Save(_dataDir + outfilename, SaveFormat::Excel);
-    }
-    catch (Exception ex) {
-    std::cerr << ex->get_Message();
-    }
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsx(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-## Convertir PDF a XLS con Control de Columna
+## Insertar una primera columna en blanco
 
-Al convertir un PDF a formato XLS, se agrega una columna en blanco al archivo de salida como primera columna. La opción InsertBlankColumnAtFirst de la clase in ExcelSaveOptions se utiliza para controlar esta columna. Su valor predeterminado es true.
+Establezca InsertBlankColumnAtFirst a true para la salida XLSX.
+
+1. Abra la entrada PDF como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `Format` a `ExcelSaveOptions::ExcelFormat::XLSX` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `InsertBlankColumnAtFirst` a `true` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), pasando la ruta de salida y las opciones.
+
 
 ```cpp
-void ConvertPDFtoExcel_Advanced_InsertBlankColumnAtFirst()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para el nombre de la ruta
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // String para el nombre del archivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto ExcelSave Option
-    auto excelSave = MakeObject<ExcelSaveOptions>();
-
-    // La opción InsertBlankColumnAtFirst de la clase in ExcelSaveOptions se utiliza para controlar esta columna. Su valor predeterminado es true.
-    excelSave->set_InsertBlankColumnAtFirst(false);
-
-    // Guardar la salida en formato XLS
-    document->Save(outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsxWithBlankColumn(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+	options->set_InsertBlankColumnAtFirst(true);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-## Convertir PDF a una sola hoja de cálculo de Excel
+## Minimizar el número de hojas de cálculo
 
-Al exportar un archivo PDF con muchas páginas a XLS, cada página se exporta a una hoja diferente en el archivo de Excel. Esto se debe a que la propiedad MinimizeTheNumberOfWorksheets está configurada como false por defecto. Para asegurar que todas las páginas se exporten a una sola hoja en el archivo Excel de salida, configure la propiedad MinimizeTheNumberOfWorksheets como true.
+Establezca MinimizeTheNumberOfWorksheets a true para la salida XLSX. El ejemplo solicita menos hojas de cálculo sin combinar manualmente el contenido de las hojas.
+
+1. Abra la entrada PDF como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `Format` a `ExcelSaveOptions::ExcelFormat::XLSX` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `MinimizeTheNumberOfWorksheets` a `true` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), pasando la ruta de salida y las opciones.
 
 ```cpp
-void ConvertPDFtoExcel_Advanced_MinimizeTheNumberOfWorksheets()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // Cadena para el nombre de la ruta
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Cadena para el nombre del archivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de opción de guardado en Excel
-    auto excelSave = MakeObject<ExcelSaveOptions>();
-
-    excelSave->set_MinimizeTheNumberOfWorksheets(true);
-
-    // Guardar la salida en formato XLS
-    document->Save(outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsxSingleWorksheet(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
+	options->set_MinimizeTheNumberOfWorksheets(true);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-## Convertir a formato XLSX
+## Convertir PDF a XLSM
 
-Por defecto, Aspose.PDF utiliza XML Spreadsheet 2003 para almacenar datos. Para convertir archivos PDF al formato XLSX, Aspose.PDF tiene una clase llamada [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.excel_save_options) con 'Format'. Un objeto de la clase [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.excel_save_options) se pasa como segundo argumento al método [Save](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa).
+Seleccione ExcelFormat::XLSM. Este ejemplo no agrega macros VBA.
 
-El siguiente fragmento de código muestra el proceso para convertir un archivo PDF en formato XLSX.
-
-<a name="cpp-pdf-to-xlsx" id="cpp-pdf-to-xlsx"><strong>Pasos: Convertir PDF a XLSX en C++</strong></a> | <a name="cpp-pdf-to-excel-xlsx" id="cpp-pdf-to-excel-xlsx"><strong>Pasos: Convertir PDF a formato Excel XLSX en C++</strong></a>
-
-1. Cree una instancia del objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) con el documento PDF de origen.
-2. Crea una instancia de [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.excel_save_options).
-3. Establece el formato como _ExcelSaveOptions::ExcelFormat::XLSX_.
-4. Guárdalo en formato _XLSX_ llamando al método **Document->Save()** y pasándole la instancia de _ExcelSaveOptions_.
+1. Abra la entrada PDF como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `Format` a `ExcelSaveOptions::ExcelFormat::XLSM` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), pasando la ruta de salida y las opciones.
 
 ```cpp
-void ConvertPDFtoExcel_Advanced_SaveXLSX()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para el nombre de la ruta
-    String _dataDir("C:\\Samples\\Conversion\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // String para el nombre del archivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToExcel.xls");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de opción de guardado de Excel
-    auto excelSave = MakeObject<ExcelSaveOptions>();
-
-    excelSave->set_Format(ExcelSaveOptions::ExcelFormat::XLSX);
-
-    // Guardar la salida en formato XLS
-    document->Save(outfilename, excelSave);
-    std::clog << __func__ << ": Finish" << std::endl;
+void ConvertPdfToXlsm(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>(inputFile);
+	auto options = MakeObject<ExcelSaveOptions>();
+	options->set_Format(ExcelSaveOptions::ExcelFormat::XLSM);
+	document->Save(outputFile, options);
+}
 }
 ```
 
-{{% alert color="success" %}}
+## Convertir PDF a CSV
 
-**Intenta convertir PDF a Excel en línea**
-Aspose.PDF para C++ te presenta una aplicación gratuita en línea ["PDF a XLSX"](https://products.aspose.app/pdf/conversion/pdf-to-xlsx), donde puedes intentar investigar la funcionalidad y la calidad con la que trabaja.
+Seleccione ExcelFormat::CSV para guardar la salida tabular.
 
-[![Aspose.PDF Conversión PDF a Excel con Aplicación Gratuita](pdf_to_xlsx.png)](https://products.aspose.app/pdf/conversion/pdf-to-xlsx)
-{{% /alert %}}
+1. Abra la entrada PDF como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Create [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `Format` a `ExcelSaveOptions::ExcelFormat::CSV` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), pasando la ruta de salida y las opciones.
 
-## Ver También
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
 
-Este artículo también cubre estos temas. Los códigos son los mismos que arriba.
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-_Formato_: **Formato Microsoft Excel XLS**
-- [C++ PDF a Excel XLS Código](#cpp-pdf-to-excel-xls)
-- [C++ PDF a Excel XLS Programáticamente](#cpp-pdf-to-excel-xls)
-- [C++ PDF a Excel XLS Biblioteca](#cpp-pdf-to-excel-xls)
-- [C++ Guardar PDF como Excel XLS](#cpp-pdf-to-excel-xls)
-- [C++ Generar Excel XLS desde PDF](#cpp-pdf-to-excel-xls)
-- [C++ Crear Excel XLS desde PDF](#cpp-pdf-to-excel-xls)
-- [C++ Convertidor de PDF a Excel XLS](#cpp-pdf-to-excel-xls)
+	void ConvertPdfToCsv(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<ExcelSaveOptions>();
+		options->set_Format(ExcelSaveOptions::ExcelFormat::CSV);
+		document->Save(outputFile, options);
+	}
+}
+```
 
-_Formato_: **Formato Microsoft Excel XLSX**
-- [C++ PDF a Excel XLSX Código](#cpp-pdf-to-excel-xlsx)
+## Convertir PDF a ODS
 
-- [C++ PDF a Excel XLSX Programáticamente](#cpp-pdf-to-excel-xlsx)
-- [C++ Biblioteca de PDF a Excel XLSX](#cpp-pdf-to-excel-xlsx) 
-- [C++ Guardar PDF como Excel XLSX](#cpp-pdf-to-excel-xlsx)
-- [C++ Generar Excel XLSX desde PDF](#cpp-pdf-to-excel-xlsx)
-- [C++ Crear Excel XLSX desde PDF](#cpp-pdf-to-excel-xlsx)
-- [C++ Convertidor de PDF a Excel XLSX](#cpp-pdf-to-excel-xlsx)
+Seleccione ExcelFormat::ODS para la salida de hoja de cálculo OpenDocument.
 
-_Formato_: **XLS**
-- [C++ Código de PDF a XLS](#cpp-pdf-to-xls)
-- [C++ PDF a XLS Programáticamente](#cpp-pdf-to-xls)
-- [C++ Biblioteca de PDF a XLS](#cpp-pdf-to-xls)
-- [C++ Guardar PDF como XLS](#cpp-pdf-to-xls)
-- [C++ Generar XLS desde PDF](#cpp-pdf-to-xls)
-- [C++ Crear XLS desde PDF](#cpp-pdf-to-xls)
-- [C++ Convertidor de PDF a XLS](#cpp-pdf-to-xls)
+1. Abra la entrada PDF como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `Format` a `ExcelSaveOptions::ExcelFormat::ODS` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), pasando la ruta de salida y las opciones.
 
-_Formato_: **XLSX**
-- [C++ Código de PDF a XLSX](#cpp-pdf-to-xlsx)
-- [C++ PDF a XLSX Programáticamente](#cpp-pdf-to-xlsx)
-- [C++ Biblioteca de PDF a XLSX](#cpp-pdf-to-xlsx)
-- [C++ Guardar PDF como XLSX](#cpp-pdf-to-xlsx)
-- [C++ Generar XLSX desde PDF](#cpp-pdf-to-xlsx)
-- [C++ Crear XLSX desde PDF](#cpp-pdf-to-xlsx)
-- [C++ Convertidor de PDF a XLSX](#cpp-pdf-to-xlsx)
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToOds(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<ExcelSaveOptions>();
+		options->set_Format(ExcelSaveOptions::ExcelFormat::ODS);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## Convertir PDF a SpreadsheetML
+
+Seleccione ExcelFormat::XMLSpreadSheet2003 para el formato de hoja de cálculo XML.
+
+1. Abra el PDF de entrada como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cree [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Establezca `Format` a `ExcelSaveOptions::ExcelFormat::XMLSpreadSheet2003` en [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/).
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), pasando la ruta de salida y las opciones.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ExcelSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToSpreadsheetMl(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<ExcelSaveOptions>();
+		options->set_Format(ExcelSaveOptions::ExcelFormat::XMLSpreadSheet2003);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## Guías de conversión relacionadas
+
+- [PDF Conversión](/pdf/es/cpp/converting/)
+

@@ -1,36 +1,28 @@
 ---
-title: Trabajando con Páginas PDF en C++
+title: Trabaje con páginas PDF en C++
 linktitle: Trabajando con Páginas
 type: docs
 weight: 20
 url: /es/cpp/working-with-pages/
-description: Cómo añadir páginas, añadir encabezados y pies de página, añadir marcas de agua lo puedes saber en esta sección. Aspose.PDF para C++ te explica todos los detalles sobre este tema.
-lastmod: "2021-12-03"
+description: Agregar, eliminar, extraer, mover, redimensionar, recortar, rotar y estampar PDF páginas y configurar encabezados y pies de página usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Organizar, redimensionar, rotar y estampar páginas PDF en C++
+Abstract: Explore operaciones a nivel de página PDF con Aspose.PDF for C++, incluyendo agregar, eliminar, extraer y mover páginas. Las guías también cubren propiedades de página, tamaño, recorte, rotación, sellos, encabezados y pies de página.
 ---
 
-**Aspose.PDF para C++** te permite realizar varias manipulaciones con Páginas en tu documento PDF.
-Podrás insertar una página en un documento PDF en cualquier lugar del archivo, así como añadir páginas al final del archivo PDF.
+Agregar, eliminar, extraer, mover, redimensionar, recortar, rotar y estampar páginas PDF y configurar encabezados y pies de página usando Aspose.PDF for C++.
 
-Esta sección te muestra cómo añadir páginas al PDF sin usar Acrobat Reader.
-Además, con la biblioteca Aspose.PDF para C++, podrás rotar páginas, eliminarlas, cambiar el tamaño de la página y mucho más.
-
-Puedes añadir texto o imágenes a los encabezados y pies de página de tu PDF, y puedes seleccionar diferentes encabezados en tu documento con C++.
-
-Añade marcas de agua, numera tus páginas, añade fondos a las páginas en tu PDF. The Aspose.PDF for C++ te permitirá resolver todas estas tareas.
-
-Puedes hacer lo siguiente:
-
-- [Add Pages](/pdf/es/cpp/add-pages/) - agregar páginas en la ubicación deseada o al final de un archivo PDF y eliminar una página de tu documento.
-- [Move Pages](/pdf/es/cpp/move-pages/) - mover páginas de un documento a otro.
-- [Delete Pages](/pdf/es/cpp/delete-pages/) - eliminar página de tu archivo PDF usando la colección PageCollection.
-- [Change Page size](/pdf/es/cpp/change-page-size) - puedes cambiar el tamaño de la página PDF con un fragmento de código usando la biblioteca Aspose.PDF.
-- [Rotate Pages](/pdf/es/cpp/rotate-pages/) - puedes cambiar la orientación de las páginas en un archivo PDF existente.
-- [Add Headers and/or Footers](/pdf/es/cpp/add-headers-and-footers-of-pdf-file/) - agregar texto o imágenes en los encabezados y pies de página de tu archivo PDF.
-- [Crop Pages](/pdf/es/cpp/crop-pages/) - puedes recortar páginas en un documento PDF programáticamente con diferentes Propiedades de Página.
-
-- [Add Watermarks](/pdf/es/cpp/add-watermarks/) - agregar marcas de agua en tu archivo PDF con la Clase Artifact.- [Add Page Numbering in PDF File](/pdf/es/cpp/add-page-number/) - La clase PageNumberStamp te ayudará a agregar un número de página en tu archivo PDF.
-- [Add Backgrounds](/pdf/es/cpp/add-backgrounds/) - Se pueden usar imágenes de fondo para agregar una marca de agua.
-- [Stamping](/pdf/es/cpp/stamping/) - Puedes usar la clase ImageStamp para agregar un sello de imagen a un archivo PDF y la clase TextStamp para agregar un texto.
+- [Agregar páginas](/pdf/es/cpp/add-pages/) — Add blank pages, insert a page at a specific position, or copy a page from another PDF using Aspose.PDF for C++.
+- [Agregar encabezados y pies de página](/pdf/es/cpp/add-headers-and-footers-of-pdf-file/) — Add text, images, HTML, LaTeX, tables, and page-number placeholders to PDF headers and footers using Aspose.PDF for C++.
+- [Cambiar tamaño de página](/pdf/es/cpp/change-page-size/) — Read PDF page dimensions, compare rectangles with and without rotation, and set a page size using Aspose.PDF for C++.
+- [Recortar páginas](/pdf/es/cpp/crop-pages/) — Change PDF page boxes or crop the first page to its first detected image placement using Aspose.PDF for C++.
+- [Eliminar páginas](/pdf/es/cpp/delete-pages/) — Remove one page or a selected set of pages from a PDF document using Aspose.PDF for C++.
+- [Extraer páginas](/pdf/es/cpp/extract-pages/) — Copy selected PDF pages into a new document while retaining the input file using Aspose.PDF for C++.
+- [Obtener y establecer propiedades de página](/pdf/es/cpp/get-and-set-page-properties/) — Inspeccione los recuentos de página, los cuadros de página, la rotación y los tipos de color, y calcule el recuento de páginas de un documento generado antes de guardarlo con Aspose.PDF for C++.
+- [Mover páginas](/pdf/es/cpp/move-pages/) — Mueva páginas a un nuevo PDF o mueva una página al final de su documento original usando Aspose.PDF for C++.
+- [Rotar páginas](/pdf/es/cpp/rotate-pages/) — Establezca la rotación de cada página de PDF a 90 grados usando Aspose.PDF for C++.
+- [Estampado](/pdf/es/cpp/stamping/) — Añada imagen, texto, número de página y sellos de página PDF.
