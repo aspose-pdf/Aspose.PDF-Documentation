@@ -52,15 +52,15 @@ void ExtractHighlightedText(String inputFile) {
 
 ## Mengekstrak teks tampilan stempel
 
-Baca teks dari tampilan normal anotasi stempel pada halaman 1.
+Baca teks dari tampilan normal anotasi stempel di halaman 1.
 
-Ini memerlukan tampilan normal yang sesuai yang berisi teks yang dapat diekstrak; tidak melakukan OCR pada stempel yang hanya berupa gambar.
+Ini memerlukan tampilan normal yang sesuai yang berisi teks yang dapat diekstrak; jangan melakukan OCR pada stempel yang hanya berupa gambar.
 
 1. Buka PDF input sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Iterasi anotasi pada halaman pertama dan pilih stempel.
+1. Iterasi anotasi pada halaman pertama, lalu pilih stempel.
 1. Buat [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
 1. Dapatkan entri tampilan normal N, lalu ubah tipenya menjadi XForm.
-1. Buka tampilan dengan absorber dan cetak teksnya.
+1. Buka tampilan dengan absorber, lalu cetak teksnya.
 
 ```cpp
 #include <system/console.h>
@@ -97,7 +97,7 @@ void ExtractStampText(String inputFile) {
 
 Ekstrak fragmen teks dari halaman terpilih dan simpan teks gabungannya.
 
-Meskipun nama fungsinya ExtractSuperSubText, contoh ini mengekstrak semua teks halaman, bukan menyaring untuk teks superskrip atau subskrip.
+Meskipun nama fungsinya ExtractSuperSubText, contoh ini mengekstrak semua teks halaman, bukan hanya teks superskrip atau subskrip.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Buat [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
