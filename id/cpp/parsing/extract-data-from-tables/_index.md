@@ -4,7 +4,7 @@ linktitle: Ekstrak Data dari Tabel
 type: docs
 weight: 40
 url: /id/cpp/extract-data-from-table-in-pdf/
-description: Baca tabel PDF yang terdeteksi,Filter them dengan wilayah yang ditandai, atau ubah dokumen ke Excel menggunakan Aspose.PDF for C++.
+description: Baca tabel PDF yang terdeteksi, temukan wilayah yang ditandai, atau ubah dokumen ke Excel menggunakan Aspose.PDF for C++.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Baca Tabel PDF dan Ekspor ke Excel di C++
 Abstract: Pelajari cara menjelajahi tabel, baris, dan sel yang terdeteksi oleh TableAbsorber di Aspose.PDF for C++. Contoh-contoh tersebut juga memfilter tabel berdasarkan wilayah anotasi persegi dan mengekspor dokumen PDF ke Excel.
 ---
 
-Baca tabel PDF yang terdeteksi, Filter them dengan wilayah yang ditandai, atau ubah dokumen ke Excel menggunakan Aspose.PDF for C++.
+Baca tabel PDF yang terdeteksi, filter berdasarkan wilayah yang ditandai, atau konversi dokumen ke Excel menggunakan Aspose.PDF for C++.
 
 ## Membaca tabel yang terdeteksi
 
@@ -24,7 +24,7 @@ Cetak teks dari tabel yang terdeteksi di setiap halaman.
 1. Iterasi melalui halaman-halaman.
 1. Buat [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) dan kunjungi setiap halaman.
 1. Telusuri tabel, baris, sel, fragmen, dan segmen yang terdeteksi.
-1. Gabungkan teks sel dan fragmen menggunakan pemisah dan cetak setiap baris.
+1. Gabungkan teks sel dan fragmen menggunakan pemisah, lalu cetak setiap baris.
 
 ```cpp
 #include <system/console.h>
@@ -82,14 +82,14 @@ void ExtractTablesFromPdf(System::String inputFile) {
 
 ## Membaca tabel di dalam annotasi persegi
 
-Gunakan annotasi persegi pertama di halaman 1 sebagai filter wilayah.
+Gunakan anotasi persegi pertama di halaman 1 sebagai filter wilayah.
 
-Pengecekan batas menggunakan ketidaksamaan ketat; tabel yang menyentuh batas annotasi persegi dikecualikan.
+Pengecekan batas menggunakan ketidaksamaan ketat; tabel yang menyentuh batas anotasi persegi dikecualikan.
 
-1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Cari annotasi Square pertama di halaman 1.
+1. Buka PDF masukan di [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Cari anotasi persegi pertama di halaman 1.
 1. Kembalikan jika tidak ada anotasi persegi yang ditemukan.
-1. Kunjungi halaman dengan [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
+1. Kunjungi halaman [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
 1. Bandingkan setiap persegi panjang tabel yang terdeteksi dengan persegi panjang anotasi.
 1. Cetak baris hanya untuk tabel yang benar-benar berada di dalam anotasi.
 
@@ -178,11 +178,11 @@ void ExtractTableFromSpecificArea(System::String inputFile) {
 
 Simpan konten dokumen sebagai XLSX menggunakan opsi konversi Excel.
 
-Ini mengonversi dokumen ke Excel; bukan mengekspor hasil TableAbsorber yang dipilih.
+Ini mengonversi dokumen ke Excel, bukan mengekspor hasil TableAbsorber yang dipilih.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Buat [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) dan atur Format ke XLSX.
-1. Tentukan jalur keluaran dan opsi penyimpanan ke [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Tentukan jalur keluaran dan opsi penyimpanan dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <system/console.h>
