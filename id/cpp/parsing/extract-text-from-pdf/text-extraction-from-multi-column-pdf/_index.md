@@ -11,21 +11,21 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Sesuaikan Ekstraksi Teks untuk Tata Letak Multi-Kolom PDF dalam C++
-Abstract: Jelajahi pengurangan ukuran font dan pemformatan Pure dengan faktor skala untuk ekstraksi teks PDF dalam Aspose.PDF for C++. Contoh-contoh menunjukkan kedua pendekatan, tetapi urutan ekstraksi harus ditinjau untuk setiap dokumen input.
+Abstract: Jelajahi pengurangan ukuran font dan pemformatan Pure dengan faktor skala untuk ekstraksi teks PDF di Aspose.PDF for C++. Contoh-contoh menunjukkan kedua pendekatan, tetapi urutan ekstraksi harus disesuaikan untuk setiap dokumen input.
 ---
 
 ## Mengekstrak teks setelah mengurangi ukuran font
 
-Sesuaikan ukuran fragmen teks dalam memori sebelum mengekstrak teks dari dokumen yang dimuat ulang.
+Sesuaikan ukuran fragmen teks di memori sebelum mengekstrak teks dari dokumen yang dimuat ulang.
 
-Teknik ini mengubah dokumen antara. Tinjau urutan ekstraksi untuk masukan Anda; contoh ini tidak menjamin pengurutan kolom yang benar.
+Teknik ini mengubah dokumen antara. Tinjau urutan ekstraksi untuk masukan Anda; contoh ini tidak menjamin urutan kolom yang benar.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Buat [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) dan proses semua halaman.
 1. Kalikan ukuran font setiap fragmen dengan reduceRatio.
-1. Simpan dokumen yang telah dimodifikasi ke aliran memori menggunakan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Simpan dokumen yang dimodifikasi ke aliran memori menggunakan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 1. Muat ulang dokumen dari stream dan proses dengan [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
-1. Tulis teks yang diekstraksi ke file keluaran.
+1. Tulis teks yang diekstraksi ke file output.
 
 ```cpp
 #include <system/io/file.h>
@@ -65,11 +65,11 @@ void ExtractTextReduceFont(String inputFile, String outputFile, float reduceRati
 
 ## Mengekstrak teks dengan faktor skala
 
-Konfigurasikan pemformatan teks murni dan faktor skala tanpa mengedit secara eksplisit fragmen teks.
+Konfigurasikan pemformatan teks murni dan faktor skala tanpa mengedit fragmen teks secara eksplisit.
 
 1. Buka PDF input sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Buat [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) dan [TextExtractionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textextractionoptions/) dengan pemformatan murni.
-1. Set ScaleFactor ke reduceRatio dan tetapkan opsi ekstraksi.
+1. Set ScaleFactor ke reduceRatio dan atur opsi ekstraksi.
 1. Proses semua halaman.
 1. Tulis teks yang diekstraksi ke file keluaran.
 
