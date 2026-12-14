@@ -4,14 +4,14 @@ linktitle: Instalasi
 type: docs
 weight: 40
 url: /id/cpp/installation/
-description: Instal atau perbarui paket Aspose.PDF.Cpp NuGet dan siapkan proyek C++ untuk pemrosesan PDF.
+description: Instal atau perbarui paket Aspose.PDF.Cpp NuGet dan siapkan proyek C++ untuk memproses PDF.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Instal dan Rujuk SDK PDF Native C++
-Abstract: Tambahkan Aspose.PDF for C++ ke dalam proyek Visual Studio melalui NuGet atau gunakan distribusi SDK yang diunduh. Pulihkan paket, konfigurasikan proyek, dan verifikasi pengaturan dengan contoh PDF kecil.
+Abstract: Tambahkan Aspose.PDF for C++ ke proyek Visual Studio melalui NuGet atau gunakan distribusi SDK yang diunduh. Pulihkan paket, konfigurasikan proyek, dan verifikasi pengaturan dengan contoh PDF kecil.
 ---
 
 # Menginstal Aspose.PDF for C++ di Windows
@@ -29,7 +29,7 @@ Install-Package Aspose.PDF.Cpp
 ```
 
 1. Pulihkan paket dan bangun proyek.
-1. Jalankan contoh pembuatan dokumen kecil untuk memverifikasi konfigurasi.
+1. Jalankan contoh pembuatan dokumen sederhana untuk memverifikasi konfigurasi.
 
 Untuk memilih rilis tertentu, tambahkan opsi -Version dengan versi paket yang tersedia.
 
@@ -41,17 +41,17 @@ Jalankan perintah berikut di Konsol Manajer Paket:
 Update-Package Aspose.PDF.Cpp
 ```
 
-Bangun ulang dan verifikasi alur kerja PDF aplikasi setelah pembaruan.
+Bangun ulang dan verifikasi alur kerja aplikasi PDF setelah pembaruan.
 
 ## Pasang dari distribusi
 
-Unduh SDK yang sesuai dari [Rilis Aspose](https://releases.aspose.com/pdf/cpp/).. Konfigurasikan jalur include, jalur library, dan deployment runtime menggunakan petunjuk yang disertakan dalam distribusi tersebut.
+Unduh SDK yang sesuai dari [Rilis Aspose](https://releases.aspose.com/pdf/cpp/). Konfigurasikan jalur include, jalur library, dan deployment runtime menggunakan petunjuk yang disertakan dalam distribusi tersebut.
 
 Tinjau [Persyaratan Sistem](/pdf/id/cpp/system-requirements/) dan [Lisensi](/pdf/id/cpp/licensing/) sebelum proses deployment.
 
 # Menginstal Aspose.PDF for C++ pada Linux
 
-Instal SDK Aspose.PDF for C++ di samping proyek Anda, hubungkan pustaka bersamanya dengan CMake, dan hasilkan PDF untuk memverifikasi pengaturan. Contoh di bawah ini ditujukan untuk Linux x86-64.
+Instal SDK Aspose.PDF for C++ di samping proyek Anda, hubungkan pustaka tersebut dengan CMake, lalu hasilkan PDF untuk memverifikasi pengaturan. Contoh di bawah ini ditujukan untuk Linux x86-64.
 
 ## 1. Instal alat build dan sebuah font
 
@@ -65,9 +65,9 @@ clang++ --version
 cmake --version
 ```
 
-Untuk contoh x86-64 ini, `uname -m` harus melaporkan `x86_64`. Periksa persyaratan sistem dan catatan rilis untuk versi SDK yang akan Anda gunakan, terutama ketika membangun pada arsitektur lain. [Persyaratan sistem Aspose.PDF for C++](https://docs.aspose.com/pdf/id/cpp/system-requirements/)
+Untuk contoh x86-64 ini, `uname -m` harus menampilkan `x86_64`. Periksa persyaratan sistem dan catatan rilis untuk versi SDK yang akan Anda gunakan, terutama saat membangun untuk arsitektur lain. [Persyaratan sistem Aspose.PDF for C++](https://docs.aspose.com/pdf/id/cpp/system-requirements/)
 
-Pasang paket font inti Microsoft pada mesin yang menjalankan contoh ini. Pada Ubuntu dan Debian, paket tersebut bernama `ttf-mscorefonts-installer`. Paket ini menyediakan Times New Roman, yang pertama kali dicoba oleh contoh ini, dan Arial, yang digunakan pada contoh rilis pabrikan.
+Instal paket font inti Microsoft pada mesin yang menjalankan contoh ini. Pada Ubuntu dan Debian, paket tersebut bernama `ttf-mscorefonts-installer`. Paket ini menyediakan Times New Roman, yang pertama kali dicoba oleh contoh ini, dan Arial, yang digunakan pada contoh rilis pabrikan.
 
 ```sh
 sudo apt install ttf-mscorefonts-installer
@@ -78,9 +78,9 @@ Contoh ini beralih ke DejaVu Serif ketika Times New Roman tidak tersedia.
 
 ## 2. Tambahkan Linux SDK ke proyek Anda
 
-Unduh arsip ZIP Aspose.PDF for C++ Linux sesuai dengan rilis yang Anda pilih. [Aspose.PDF untuk unduhan C++](https://releases.aspose.com/pdf/cpp/)
+Unduh arsip ZIP Aspose.PDF for C++ Linux sesuai rilis yang Anda pilih. [Aspose.PDF untuk unduhan C++](https://releases.aspose.com/pdf/cpp/)
 
-Buat direktori proyek dan ekstrak folder `include/` dan `lib/` dari arsip ZIP ke dalamnya. Pastikan struktur direktori di dalam kedua folder tetap utuh.
+Buat direktori proyek, lalu ekstrak folder `include/` dan `lib/` dari arsip ZIP ke dalamnya. Pastikan struktur direktori di dalam kedua folder tetap utuh.
 
 ## 3. Buat proyek CMake dan contoh
 
@@ -162,11 +162,11 @@ cmake --build build/release --config Release
 test -s hello-world.pdf
 ```
 
-CMake menempatkan executable Release di `dist/`. Program menulis `hello-world.pdf` ke direktori kerja saat ini, yang merupakan direktori proyek pada contoh ini. Buka PDF dan pastikan berisi satu halaman dengan teks “Hello, world!” berwarna kuning di atas latar belakang biru. Watermark evaluasi diharapkan muncul ketika aplikasi dijalankan tanpa lisensi. [Aspose.PDF untuk unduhan C++](https://releases.aspose.com/pdf/cpp/)
+CMake menempatkan executable Release di `dist/`. Program menulis `hello-world.pdf` ke direktori kerja saat ini, yaitu direktori proyek dalam contoh ini. Buka PDF dan pastikan berisi satu halaman dengan teks “Hello, world!” berwarna kuning di atas latar belakang biru. Watermark evaluasi diharapkan muncul saat aplikasi dijalankan tanpa lisensi. [Aspose.PDF untuk unduhan C++](https://releases.aspose.com/pdf/cpp/)
 
 ## Pemecahan masalah
 
-- **File header atau pustaka tidak ditemukan saat build.** Periksa struktur direktori hasil ekstraksi, lalu bandingkan nama file dengan entri `target_include_directories` dan `target_link_libraries` pada file CMake proyek.
+- **File header atau pustaka tidak ditemukan saat build.** Periksa struktur direktori hasil ekstraksi, lalu bandingkan nama file dengan entri `target_include_directories` dan `target_link_libraries` di file CMake proyek.
 - **Pustaka bersama tidak ditemukan saat aplikasi dijalankan.** Jalankan `ldd ./dist/aspose-pdf-example` dan periksa entri yang tidak ditemukan. Untuk build lokal, simpan pustaka hasil ekstraksi di `lib/`. Jika file yang dapat dijalankan diterapkan ke lokasi lain, sertakan pustaka bersama yang diperlukan dan konfigurasikan pemuat agar dapat menemukannya di sistem target.
 - **Contoh melaporkan bahwa font tidak ditemukan.** Jalankan `fc-list : family | sort -u` dan pastikan akun yang menjalankan contoh dapat menggunakan Times New Roman atau DejaVu Serif.
 
@@ -185,9 +185,9 @@ cmake --version
 uname -m
 ```
 
-Gunakan `arm64` untuk build native Apple Silicon atau `x86_64` untuk build Intel. Di Apple Silicon, jalankan perintah dalam sesi Terminal native untuk membangun aplikasi bagi `arm64`. Periksa persyaratan versi SDK. [Persyaratan sistem Aspose.PDF for C++](https://docs.aspose.com/pdf/id/cpp/system-requirements/) · [Dukungan Apple Silicon dari Aspose](https://releases.aspose.com/pdf/cpp/release-notes/2023/aspose-pdf-for-cpp-23-8-release-notes/)
+Gunakan `arm64` untuk build native Apple Silicon atau `x86_64` untuk build Intel. Di Apple Silicon, jalankan perintah di sesi Terminal native untuk membangun aplikasi `arm64`. Periksa persyaratan versi SDK. [Persyaratan sistem Aspose.PDF for C++](https://docs.aspose.com/pdf/id/cpp/system-requirements/) · [Dukungan Apple Silicon dari Aspose](https://releases.aspose.com/pdf/cpp/release-notes/2023/aspose-pdf-for-cpp-23-8-release-notes/)
 
-Contoh menggunakan Times New Roman dan beralih ke Arial jika diperlukan. Gunakan Font Book agar akun yang menjalankan contoh dapat menggunakan setidaknya salah satu font tersebut.
+Contoh menggunakan Times New Roman; beralih ke Arial jika diperlukan. Gunakan Font Book agar akun yang menjalankan contoh dapat menggunakan setidaknya salah satu font tersebut.
 
 ## 2. Mengunduh dan mengekstrak SDK macOS
 
@@ -284,7 +284,7 @@ int main()
 
 ## 4. Membangun proyek dan memverifikasi instalasi
 
-Dari direktori proyek, ganti kedua jalur placeholder dengan jalur file yang ditemukan di `lib/`. Atur `CMAKE_OSX_ARCHITECTURES` ke `x86_64` untuk build Intel.
+Dari direktori proyek, ganti kedua placeholder jalur dengan jalur file di `lib/`. Set `CMAKE_OSX_ARCHITECTURES` ke `x86_64` untuk build Intel.
 
 ```sh
 cmake -S . -B build/release \
@@ -299,10 +299,10 @@ test -s hello-world.pdf
 open -a Preview hello-world.pdf
 ```
 
-File yang dapat dijalankan ada di `dist/` dan menulis `hello-world.pdf` ke direktori kerja saat ini. Pastikan PDF memuat satu halaman dengan teks kuning “Hello, world!” di atas latar biru. SDK berjalan dalam mode evaluasi sampai lisensi diterapkan. [Unduhan Aspose.PDF for C++](https://releases.aspose.com/pdf/cpp/)
+File yang dapat dijalankan ada di `dist/`, dan ia menulis `hello-world.pdf` ke direktori kerja saat ini. Pastikan PDF berisi satu halaman dengan teks kuning “Hello, world!” di atas latar biru. SDK berjalan dalam mode evaluasi sampai Anda menerapkan lisensi. [Unduhan Aspose.PDF for C++](https://releases.aspose.com/pdf/cpp/)
 
 ## Pemecahan masalah
 
 - **Linker melaporkan arsitektur yang tidak kompatibel.** Jalankan `lipo -archs` pada setiap dylib dan pastikan keduanya memuat arsitektur yang diteruskan ke CMake. Gunakan direktori build baru saat beralih arsitektur.
-- **macOS menampilkan “Library not loaded.”** Jalankan `otool -L ./dist/aspose-pdf-example` untuk memeriksa jalur dependensi yang tercatat. Simpan pustaka SDK di lokasi yang telah dikonfigurasi. Jika pustaka yang hilang merupakan dependensi tidak langsung, periksa jalur dependensinya dengan `otool -L`.
-- **Contoh melaporkan bahwa font tidak ditemukan.** Buka Font Book dan pastikan Times New Roman atau Arial telah terinstal dan diaktifkan.
+- **macOS menampilkan “Library not loaded.”** Jalankan `otool -L ./dist/aspose-pdf-example` untuk memeriksa jalur dependensi yang tercatat. Pastikan pustaka SDK tersimpan di lokasi yang dikonfigurasi. Jika pustaka yang hilang merupakan dependensi tidak langsung, periksa jalur dependensinya dengan `otool -L`.
+- **Contoh: melaporkan bahwa font tidak ditemukan.** Buka Font Book dan pastikan Times New Roman atau Arial terinstal dan aktif.
