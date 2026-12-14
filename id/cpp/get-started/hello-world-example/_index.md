@@ -4,7 +4,7 @@ linktitle: Contoh Hello World
 type: docs
 weight: 20
 url: /id/cpp/hello-world-example/
-description: Pelajari cara membuat PDF dalam C++ dengan Aspose.PDF, tambahkan teks "Hello, world!" bergaya pada koordinat eksak, lalu simpan dokumen.
+description: Pelajari cara membuat PDF di C++ dengan Aspose.PDF, tambahkan teks "Hello, world!" dengan gaya pada koordinat yang tepat, lalu simpan dokumen.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
@@ -14,15 +14,15 @@ AlternativeHeadline: Contoh Teks PDF C++ Langkah demi Langkah
 Abstract: Buat halaman PDF dan tambahkan TextFragment bergaya pada koordinat eksplisit menggunakan Aspose.PDF for C++. Contoh ini menerapkan Times New Roman, ukuran font 12 poin, teks berwarna kuning, dan latar belakang biru sebelum menyimpan dokumen.
 ---
 
-Tutorial ini menunjukkan cara membuat dokumen PDF dalam C++ dengan Aspose.PDF for C++. Contoh lengkap ini membuat halaman, menambahkan teks "Hello, world!" pada koordinat (100, 600), menerapkan Times New Roman dengan ukuran font 12 poin, serta menyimpan hasilnya sebagai file PDF.
+Tutorial ini menunjukkan cara membuat dokumen PDF di C++ dengan Aspose.PDF for C++. Contoh lengkap ini membuat halaman, menambahkan teks "Hello, world!" pada koordinat (100, 600), menerapkan Times New Roman dengan ukuran font 12 poin, lalu menyimpan hasilnya sebagai file PDF.
 
-Gunakan contoh ini sebagai titik awal untuk menghasilkan PDF dalam aplikasi desktop, konsol, dan server. Contoh ini juga menunjukkan alur kerja dasar untuk memposisikan teks serta mengubah properti font dan latar belakang.
+Gunakan contoh ini sebagai titik awal untuk menghasilkan PDF di aplikasi desktop, konsol, dan server. Contoh ini juga menunjukkan alur kerja dasar untuk memposisikan teks serta mengubah properti font dan latar belakang.
 
 ## Prasyarat
 
 - Konfigurasikan file header dan pustaka SDK Aspose.PDF for C++ di proyek C++ Anda.
-- Jadikan Times New Roman tersedia di lingkungan di mana aplikasi dijalankan.
-- Siapkan jalur yang dapat ditulisi untuk file PDF hasil.
+- Pastikan Times New Roman tersedia di lingkungan tempat aplikasi berjalan.
+- Siapkan jalur yang dapat ditulis untuk file PDF hasil.
 
 Untuk instruksi pengaturan proyek, lihat [Menginstal Aspose.PDF for C++](/pdf/id/cpp/installation/).
 
@@ -33,10 +33,10 @@ Fungsi `SimpleExample` melakukan langkah-langkah berikut:
 1. Buat [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Tambahkan halaman baru dengan [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
 1. Buat [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) dengan teks "Hello, world!".
-1. Tetapkan lokasi fragmen ke (100, 600) dengan [Position](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/position/).
+1. Tetapkan lokasi fragmen ke (100, 600) menggunakan [Position](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/position/).
 1. Atur ukuran font menjadi 12 dan temukan Times New Roman dengan [FontRepository::FindFont()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/findfont/) di [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/).
-1. Atur latar belakang biru dan latar depan kuning dari [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf/color/).
-1. Buat [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/) untuk halaman dan tambahkan teks dengan [AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
+1. Atur latar belakang menjadi biru dan latar depan menjadi kuning menggunakan [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf/color/).
+1. Buat [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/) untuk halaman, lalu tambahkan teks dengan [AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
 1. Simpan dokumen ke `outputFile` dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ## Contoh kode C++
@@ -73,9 +73,9 @@ void SimpleExample(String outputFile)
 
 ## Menjalankan dan verifikasi
 
-Teruskan jalur keluaran yang dapat ditulis ke `SimpleExample(outputFile)`, jalankan aplikasi, dan buka PDF yang dihasilkan. Pastikan teks "Hello, world!" muncul di lokasi yang diminta dan bahwa warna teks serta latar belakang sesuai dengan nilai yang telah dikonfigurasi.
+Teruskan jalur keluaran yang dapat ditulis ke `SimpleExample(outputFile)`, jalankan aplikasi, lalu buka PDF yang dihasilkan. Pastikan teks "Hello, world!" muncul di lokasi yang diminta dan bahwa warna teks serta latar belakang sesuai dengan nilai yang telah dikonfigurasi.
 
 ## Langkah selanjutnya
 
 - [Buat PDF berisi gambar, teks, dan tabel](/pdf/id/cpp/complex-pdf-example/) dengan menggabungkan beberapa jenis konten dalam satu dokumen.
-- [Buat dokumen PDF dalam C++](/pdf/id/cpp/working-with-documents/) untuk menjelajahi opsi pembuatan dokumen tambahan.
+- [Buat dokumen PDF di C++](/pdf/id/cpp/working-with-documents/) untuk menjelajahi opsi pembuatan dokumen tambahan.
