@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Periksa Elemen Vektor PDF dan Ekspor SVG dalam C++
-Abstract: Pelajari cara memeriksa batas elemen grafik, posisi, dan jumlah operator menggunakan GraphicsAbsorber dalam Aspose.PDF for C++. Contoh-contoh ini mengekspor grafik halaman atau elemen terpilih ke SVG serta menunjukkan penggabungan konten elemen yang diserialisasi.
+Abstract: Pelajari cara memeriksa batas elemen grafik, posisi, dan jumlah operator menggunakan GraphicsAbsorber di Aspose.PDF for C++. Contoh-contoh ini mengekspor grafik halaman atau elemen terpilih ke SVG serta menunjukkan penggabungan konten elemen yang diserialisasi.
 ---
 
 Periksa properti grafik vektor dan ekspor grafik halaman atau elemen ke SVG dengan Aspose.PDF for C++.
@@ -22,7 +22,7 @@ Tulis batas, posisi, dan jumlah operator untuk grafis yang terdeteksi pada halam
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Buat [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/) dan kunjungi halaman 1.
-1. Lakukan iterasi melalui kumpulan [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)-nya.
+1. Iterasi melalui kumpulan [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement)-nya.
 1. Baca Persegi Panjang, Posisi, dan jumlah operator.
 1. Tulis laporan ke file output.
 
@@ -73,7 +73,7 @@ Coba ekspor grafik vektor dari halaman 1.
 Contoh ini tidak memeriksa nilai kembalian metode. Periksa apakah ekspor berhasil sebelum menggunakan outputnya.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Pilih [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). pertama.
+1. Pilih [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) pertama.
 1. Panggil [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) dengan jalur keluaran.
 
 ```cpp
@@ -135,16 +135,16 @@ void ExtractSubpathsToSvgs(System::String inputFile, System::String outputDir)
 
 ## Gabungkan elemen grafis menjadi satu SVG
 
-Buat dokumen SVG dari konten yang diserialisasi dari elemen-elemen yang telah diserap.
+Buat dokumen SVG dari konten yang diserialisasi dari elemen yang telah diserap.
 
-Pembantu ini memeriksa tag SVG yang hilang, namun merupakan pembantu ekstraksi berbasis string. Ia tidak menggabungkan atribut pembungkus atau menyelesaikan konflik namespace dan ID.
+Pembantu ini memeriksa tag SVG yang hilang, tetapi merupakan pembantu ekstraksi berbasis string. Ia tidak menggabungkan atribut pembungkus atau menyelesaikan konflik namespace dan ID.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Kunjungi halaman 1 dengan [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
-1. Buat elemen akar SVG dalam sebuah StringBuilder.
+1. Buat elemen akar SVG dalam StringBuilder.
 1. Seri setiap [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) dengan [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
 1. Gunakan extractSvgContent() untuk menghapus pembungkus SVG luar.
-1. Lampirkan konten di dalamnya, tutup elemen akar SVG, dan tulis file output.
+1. Lampirkan konten di dalamnya, tutup elemen akar SVG, lalu tulis file output.
 
 ```cpp
 #include <system/io/file.h>
@@ -211,16 +211,16 @@ String extractSvgContent(String svgData) {
 
 ## Menyimpan elemen vektor yang dipilih
 
-Ekspor elemen yang dipilih berdasarkan indeks koleksi, secara opsional dari penempatan XForm.
+Ekspor elemen yang dipilih berdasarkan indeks koleksi, opsional dari penempatan XForm.
 
-Fungsi ini mungkin menghasilkan keluaran tidak ada ketika elemen yang diminta tidak tersedia. Indeks koleksi ini bersifat mandiri terhadap indeks halaman berbasis satu.
+Fungsi ini mungkin menghasilkan keluaran kosong jika elemen yang diminta tidak tersedia. Indeks koleksi ini tidak bergantung pada indeks halaman berbasis satu.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Buka halaman 1 dengan [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
 1. Periksa apakah koleksi grafik memiliki lebih dari satu elemen.
 1. Pilih elemen pada indeks 1.
 1. Jika itu adalah [XFormPlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/xformplacement/),, ekspor elemen bersarangnya pada indeks 2 jika ada.
-1. Jika tidak, ekspor [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) yang dipilih dengan [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
+1. Jika tidak, ekspor [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) yang dipilih menggunakan [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
