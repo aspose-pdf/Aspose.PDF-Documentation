@@ -4,7 +4,7 @@ linktitle: Ekstrak Data dari AcroForm
 type: docs
 weight: 50
 url: /id/cpp/extract-data-from-acroform/
-description: Baca field formulir PDF dan ekspor nilai ke XML, FDF, XFDF, atau file bergaya JSON menggunakan Aspose.PDF for C++.
+description: Baca field formulir PDF dan ekspor nilainya ke XML, FDF, XFDF, atau file bergaya JSON menggunakan Aspose.PDF for C++.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,7 @@ AlternativeHeadline: Baca dan Ekspor Nilai Field Formulir PDF di C++
 Abstract: Pelajari cara membaca nama dan nilai field AcroForm dengan Aspose.PDF for C++. Contoh-contoh tersebut mengekspor data formulir ke XML, FDF, dan XFDF, serta menulis nilai field ke file bergaya JSON.
 ---
 
-Baca field formulir PDF dan ekspor nilai ke XML, FDF, XFDF, atau file bergaya JSON menggunakan Aspose.PDF for C++.
+Baca field formulir PDF dan ekspor nilainya ke XML, FDF, XFDF, atau file bergaya JSON menggunakan Aspose.PDF for C++.
 
 ## Membaca nama bidang dan nilainya
 
@@ -48,7 +48,7 @@ void ExtractFormFields(System::String inputFile)
 
 ## Mengekspor data formulir ke XML
 
-Tuliskan data formulir ke aliran keluaran XML.
+Tulis data formulir ke aliran keluaran XML.
 
 1. Buat fachada [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) dari berkas masukan.
 1. Buka aliran keluaran yang dapat ditulis.
@@ -134,11 +134,11 @@ void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
 
 Buat pemetaan objek yang memetakan nama field ke nilai dan tulis di sebelah PDF input.
 
-Helper hanya meng-escape backslash dan tanda kutip. Nilai-nilai yang mengandung karakter kontrol seperti baris baru memerlukan escaping JSON tambahan. Contoh ini menimpa jalur output JSON yang diturunkan.
+Helper hanya meng-escape backslash dan tanda kutip. Nilai yang mengandung karakter kontrol seperti baris baru memerlukan escaping JSON tambahan. Contoh ini menimpa jalur output JSON yang diturunkan.
 
 1. Buat [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) facade dari file input.
-1. Baca FieldNames dan ambil setiap nilai dengan [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
-1. Lakukan escaping pada backslash dan tanda petik menggunakan helper yang diberikan.
+1. Baca FieldNames, lalu ambil setiap nilai dengan [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Escape backslash dan tanda petik menggunakan helper yang disediakan.
 1. Bangun teks objek menggunakan StringBuilder.
 1. Simpan teks ke inputFile .json.
 
