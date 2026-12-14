@@ -4,14 +4,14 @@ linktitle: Format file yang didukung
 type: docs
 weight: 10
 url: /id/cpp/supported-file-formats/
-description: Tinjau format input dan output PDF dan pilih alur konversi yang sesuai untuk Aspose.PDF for C++.
+description: Tinjau format input dan output PDF, lalu pilih alur konversi yang sesuai untuk Aspose.PDF for C++.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Memilih format konversi PDF di C++
-Abstract: Pelajari format file untuk konversi dengan Aspose.PDF for C++. Tabel membedakan format input dari format tujuan ekspor PDF dan menautkan ke panduan terkait.
+Abstract: Pelajari format file untuk konversi dengan Aspose.PDF for C++. Tabel membedakan format input dan format tujuan ekspor PDF, serta menautkan ke panduan terkait.
 ---
 
 Aspose.PDF for C++ dapat memuat file PDF, mengonversi format lain ke PDF, dan mengekspor konten PDF. Tentukan arah konversi sebelum memilih opsi pemuatan atau penyimpanan.
@@ -31,6 +31,6 @@ Contoh konversi C++ mencakup format input berikut:
 
 [Panduan fitur produk](https://products.aspose.com/pdf/cpp/) mencantumkan cara mengekspor PDF ke Word, Excel, PowerPoint, HTML, dan berbagai format gambar.
 
-Dukungan format input dan output ditetapkan secara terpisah. Sebagai contoh, kemampuan mengekspor PDF ke DOCX tidak berarti bahwa file DOCX dapat dimuat dengan Document.
+Dukungan format input dan output ditetapkan secara terpisah. Sebagai contoh, kemampuan mengekspor PDF ke DOCX tidak berarti Anda dapat memuat file DOCX ke dalam Document.
 
 Lihat [panduan konversi](/pdf/id/cpp/converting/) dan [referensi API](https://reference.aspose.com/pdf/cpp/) untuk mengetahui opsi pada setiap jenis konversi.
