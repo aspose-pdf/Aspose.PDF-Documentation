@@ -1,228 +1,195 @@
 ---
-title: Obtenir, Mettre à Jour et Développer un Signet
-linktitle: Obtenir, Mettre à Jour et Développer un Signet
+title: Obtenez, mettez à jour et développez les signets PDF en C++
+linktitle: Obtenez, Mettez à jour et Développez un signet
 type: docs
 weight: 20
 url: /fr/cpp/get-update-and-expand-bookmark/
-description: La bibliothèque Aspose.PDF pour C++ vous permet d'obtenir ? mettre à jour dans un fichier PDF avec notre.
-lastmod: "2022-01-31"
+description: Lisez les titres, les styles et les numéros de page des signets, mettez à jour un signet enfant et développez les contours de niveau supérieur en utilisant Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Inspecter les cibles d'Outline PDF et mettre à jour l'affichage des signets en C++
+Abstract: Lire les propriétés des signets et les numéros de pages de destination avec Aspose.PDF for C++. Les exemples mettent également à jour le premier signet enfant et configurent le document pour afficher les rubriques de niveau supérieur développées.
 ---
 
-## Obtenir des Signets
+Utilisez ces exemples pour inspecter les propriétés des rubriques ou modifier les signets existants. L'exemple de mise à jour nécessite une première entrée de niveau supérieur contenant au moins un enfant.
 
-La collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) de l'objet [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) contient tous les signets d'un fichier PDF. Cet article explique comment obtenir des signets à partir d'un fichier PDF, et comment déterminer sur quelle page se trouve un signet particulier.
+Configurez le Aspose.PDF for C++ et créez le répertoire de sortie avant d'exécuter les exemples qui enregistrent un fichier. Les extraits conservent les inclusions source, les paramètres de fonction, les coordonnées et les paramètres d'action, l'en-tête du lanceur de projet étant omis.
 
-Pour obtenir les signets, parcourez la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) et obtenez chaque signet dans l'OutlineItemCollection. L'OutlineItemCollection fournit un accès à tous les attributs du signet. Le fragment de code suivant vous montre comment obtenir des signets à partir du fichier PDF.
+## Lire les signets de niveau supérieur
+
+Imprimez le titre, l’indicateur italique, l’indicateur gras et la couleur de chaque signet de niveau supérieur.
+
+1. Ouvrez le fichier d'entrée PDF avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Parcourez les index [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/) à base 1.
+1. Lisez et affichez le titre et les propriétés de style du [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/).
 
 ```cpp
-void GettingBookmarks() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// Ouvrir le document
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Boucle à travers tous les signets
-
-for (auto outlineItem : pdfDocument->get_Outlines()) {
-
-
-Console::WriteLine(u"Titre :- " + outlineItem->get_Title());
-
-
-Console::WriteLine(u"Est Italique :- " + outlineItem->get_Italic());
-
-
-Console::WriteLine(u"Est Gras :- " + outlineItem->get_Bold());
-
-
-Console::WriteLine(u"Couleur :- {0}", outlineItem->get_Color());
-
-}
+void GetBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+    }
 }
 ```
 
-## Obtenir le numéro de page d'un signet
+## Lire les signets enfants
 
-Une fois que vous avez ajouté un signet, vous pouvez savoir sur quelle page il se trouve en obtenant le numéro de page de destination associé à l'objet signet.
+Afficher les propriétés des signets de niveau supérieur et les mêmes propriétés pour leurs enfants immédiats. L'exemple ne parcourt pas les niveaux plus profonds.
 
-```cpp
-void GettingBookmarksPageNumber() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// Créer PdfBookmarkEditor
-
-auto bookmarkEditor = MakeObject<Aspose::Pdf::Facades::PdfBookmarkEditor>();
-
-// Ouvrir le fichier PDF
-
-bookmarkEditor->BindPdf(_dataDir + u"UpdateBookmarks.pdf");
-
-// Extraire les signets
-
-auto bookmarks = bookmarkEditor->ExtractBookmarks();
-
-for (auto bookmark : bookmarks) {
-
-
-String strLevelSeprator("");
-
-
-for (int i = 1; i < bookmark->get_Level(); i++) {
-
-
-
-strLevelSeprator += u"---- ";
-
-
-}
-
-
-Console::WriteLine(u"Titre :- " + strLevelSeprator + bookmark->get_Title());
-
-
-Console::WriteLine(u"Numéro de page :- " + strLevelSeprator + bookmark->get_PageNumber());
-
-
-Console::WriteLine(u"Action de la page :- " + strLevelSeprator + bookmark->get_Action());
-
-}
-}
-```
-## Mettre à jour les signets dans un document PDF
-
-Pour mettre à jour un signet dans un fichier PDF, d'abord, obtenez le signet particulier de la collection OutlineColletion de l'objet Document en spécifiant l'indice du signet. Une fois que vous avez récupéré le signet dans l'objet [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection), vous pouvez mettre à jour ses propriétés, puis enregistrer le fichier PDF mis à jour en utilisant la méthode Save. Les extraits de code suivants montrent comment mettre à jour les signets dans un document PDF.
+1. Ouvrez le fichier d'entrée PDF avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Parcourez le document [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. Lisez chaque [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) et imprimer son titre et son style.
+1. Énumérer les enfants immédiats de l'élément et imprimer leurs propriétés.
 
 ```cpp
-void UpdateBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// Ouvrir le document
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Obtenir un objet signet
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-
-// Mettre à jour l'objet signet
-
-pdfOutline->set_Title(u"Updated Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-// Définir la page cible comme 2
-
-pdfOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Enregistrer la sortie
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+void GetChildBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+        int count = outlineItem->get_Count();
+        if (count > 0) {
+            std::cout << "Child Bookmarks" << std::endl;
+            for (int j = 1; j <= outlineItem->get_Count(); j++) {
+                auto childOutlineItem = outlineItem->idx_get(j);
+                std::cout << childOutlineItem->get_Title() << std::endl;
+                std::cout << childOutlineItem->get_Italic() << std::endl;
+                std::cout << childOutlineItem->get_Bold() << std::endl;
+                std::cout << childOutlineItem->get_Color().ToString() << std::endl;
+            }
+        }
+    }
 }
 ```
 
-## Mettre à Jour les Signets Enfants dans un Document PDF
+## Lire les numéros de page des signets
 
-Pour mettre à jour un signet enfant :
+Utiliser PdfBookmarkEditor pour extraire les signets et imprimer le titre, la page cible et l'action. L'indentation est construite à partir du Niveau de chaque signet.
 
-1. Récupérez le signet enfant que vous souhaitez mettre à jour à partir du fichier PDF en obtenant d'abord le signet parent, puis le signet enfant en utilisant les valeurs d'index appropriées.
-1. Enregistrez le fichier PDF mis à jour en utilisant la méthode Save.
-
-{{% alert color="primary" %}}
-
-Obtenez un signet de la collection OutlineCollection de l'objet Document en spécifiant l'index du signet, puis obtenez le signet enfant en spécifiant l'index de ce signet parent.
-
-{{% /alert %}}
-
-L'extrait de code suivant montre comment mettre à jour les signets enfants dans un document PDF.
+1. Créez un [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) et liez l'entrée PDF.
+1. Appelez [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/).
+1. Lisez chaque niveau [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/), le titre, le numéro de page et l'action, puis imprimez‑les.
+1. Fermez le [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/).
 
 ```cpp
-void UpdateChildBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Facades/Bookmark.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfBookmarkEditor.h>
+#include <Aspose.PDF.Cpp/Page.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void GetBookmarkPageNumber(System::String inputFile)
+{
+    auto bookmarkEditor = MakeObject<PdfBookmarkEditor>();
 
-// Ouvrir le document
+    bookmarkEditor->BindPdf(inputFile);
+    for (const auto& bookmark : bookmarkEditor->ExtractBookmarks()) {
+        String levelSeparator = u"";
+        for (int i = 0; i < bookmark->get_Level(); i++) {
+            levelSeparator += u"----";
+        }
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+        std::cout << levelSeparator << " Title: " << bookmark->get_Title() << std::endl;
+        std::cout << levelSeparator << " Page Number: " << bookmark->get_PageNumber() << std::endl;
+        std::cout << levelSeparator << " Page Action: " << bookmark->get_Action() << std::endl;
+    }
 
-// Obtenir un objet signet
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// Obtenir l'objet signet enfant
-
-auto childOutline = pdfOutline->idx_get(1);
-
-
-// Mettre à jour l'objet signet
-
-childOutline->set_Title(u"Updated Outline");
-
-childOutline->set_Italic(true);
-
-childOutline->set_Bold(true);
-
-// Définir la page cible comme 2
-
-childOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Enregistrer le résultat
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+    bookmarkEditor->Close();
 }
 ```
 
-## Signets développés lors de la visualisation du document
+## Mettre à jour un signet enfant
 
-Les signets sont contenus dans la collection [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) de l'objet Document, elle-même dans la collection [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection). Cependant, nous pouvons avoir besoin que tous les signets soient développés lors de la visualisation du fichier PDF.
+Sélectionnez le premier enfant du premier signet de niveau supérieur, renommez-le Updated Outline, et activez le texte en gras et en italique. L'entrée doit contenir cette hiérarchie.
 
-Afin de répondre à cette exigence, nous pouvons définir le statut d'ouverture pour chaque élément de plan/signet comme Ouvert. Le code suivant montre comment définir le statut d'ouverture pour chaque signet comme développé dans un document PDF.
+1. Ouvrez le PDF d'entrée avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenez le premier [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) de l'arbre de plan du document.
+1. Sélectionnez son premier enfant à l’aide de [idx_get()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/idx_get/).
+1. Définissez le titre de l’enfant, ainsi que les indicateurs d’italic et de gras.
+1. Enregistrez le résultat à l’aide de [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExpandedBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void UpdateBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto outline = document->get_Outlines()->idx_get(1);
+    auto childOutline = outline->idx_get(1);
+    childOutline->set_Title(u"Updated Outline");
+    childOutline->set_Italic(true);
+    childOutline->set_Bold(true);
 
-
-auto doc = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// définir le mode d'affichage de la page, c'est-à-dire afficher les vignettes, en plein écran, afficher le panneau des pièces jointes
-
-doc->set_PageMode(PageMode::UseOutlines);
-
-// imprimer le nombre total de signets dans le fichier PDF
-
-Console::WriteLine(doc->get_Outlines()->get_Count());
-
-// parcourir chaque élément de plan dans la collection de plans du fichier PDF
-
-for (int counter = 1; counter <= doc->get_Outlines()->get_Count(); counter++) {
-
-
-// définir le statut d'ouverture pour l'élément de plan
-
-
-doc->get_Outlines()->idx_get(counter)->set_Open(true);
-
+    document->Save(outputFile);
 }
+```
 
-// enregistrer le fichier PDF
+## Développer les signets de niveau supérieur
 
-doc->Save(_dataDir + u"Bookmarks_Expanded.pdf");
+Définissez le mode de page du document sur UseOutlines et marquez chaque signet de niveau supérieur comme ouvert. L'exemple ne définit pas récursivement Open sur chaque descendant.
+
+1. Ouvrez l'entrée PDF avec [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Définissez [Document::set_PageMode()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_pagemode/) sur UseOutlines.
+1. Itérez sur le [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/). de niveau supérieur.
+1. Définissez [OutlineItemCollection::set_Open()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/set_open/) sur true pour chaque élément.
+1. Enregistrez le résultat avec [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExpandedBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->set_PageMode(PageMode::UseOutlines);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto item = document->get_Outlines()->idx_get(i);
+        item->set_Open(true);
+    }
+    document->Save(outputFile);
 }
 ```
