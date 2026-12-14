@@ -24,7 +24,7 @@ Cetak teks dari tabel yang terdeteksi di setiap halaman.
 1. Iterasi melalui halaman-halaman.
 1. Buat [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) dan kunjungi setiap halaman.
 1. Telusuri tabel, baris, sel, fragmen, dan segmen yang terdeteksi.
-1. Gabungkan teks sel dan fragmen menggunakan pemisah, lalu cetak setiap baris.
+1. Gabungkan teks sel dan fragmen dengan pemisah, lalu cetak setiap baris.
 
 ```cpp
 #include <system/console.h>
@@ -82,13 +82,13 @@ void ExtractTablesFromPdf(System::String inputFile) {
 
 ## Membaca tabel di dalam annotasi persegi
 
-Gunakan anotasi persegi pertama di halaman 1 sebagai filter wilayah.
+Gunakan anotasi persegi pertama di halaman 1 untuk memfilter wilayah.
 
-Pengecekan batas menggunakan ketidaksamaan ketat; tabel yang menyentuh batas anotasi persegi dikecualikan.
+Periksa batas menggunakan ketidaksamaan ketat; tabel yang menyentuh batas anotasi persegi dikecualikan.
 
 1. Buka PDF masukan di [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Cari anotasi persegi pertama di halaman 1.
-1. Kembalikan jika tidak ada anotasi persegi yang ditemukan.
+1. Kembali jika tidak menemukan anotasi persegi.
 1. Kunjungi halaman [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/).
 1. Bandingkan setiap persegi panjang tabel yang terdeteksi dengan persegi panjang anotasi.
 1. Cetak baris hanya untuk tabel yang benar-benar berada di dalam anotasi.
