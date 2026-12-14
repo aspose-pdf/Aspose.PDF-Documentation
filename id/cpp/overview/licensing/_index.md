@@ -14,9 +14,9 @@ AlternativeHeadline: Terapkan Lisensi ke Aspose.PDF for C++
 Abstract: Evaluasi pustaka dengan batasan uji coba yang didokumentasikan atau terapkan lisensi sebelum memproses dokumen. Contoh-contoh menunjukkan cara memuat lisensi dari path file eksplisit atau stream yang dapat dibaca.
 ---
 
-Aspose.PDF for C++ dapat dievaluasi sebelum pembelian. Dokumentasi evaluasi menjelaskan output yang diberi tanda air dan batasan empat item yang diproses per koleksi.
+Anda dapat mengevaluasi Aspose.PDF for C++ sebelum membeli. Dokumentasi evaluasi menjelaskan output yang diberi tanda air dan batasan empat item yang dapat diproses per koleksi.
 
-Minta [lisensi sementara](https://purchase.aspose.com/temporary-license/) jika Anda perlu mengevaluasi tanpa batasan-batasan ini. Lihat [pilihan harga dan pembelian](https://purchase.aspose.com/pricing/pdf/cpp/) untuk lisensi komersial.
+Minta [lisensi sementara](https://purchase.aspose.com/temporary-license/) jika Anda perlu mengevaluasi tanpa batasan ini. Lihat [pilihan harga dan pembelian](https://purchase.aspose.com/pricing/pdf/cpp/) untuk lisensi komersial.
 
 ## Menerapkan lisensi dari file
 
@@ -53,4 +53,4 @@ void ApplyLicenseFromStream(System::String licenseFile)
 }
 ```
 
-Gunakan path eksplisit untuk menghindari ketergantungan pada pencarian direktori kerja. Gunakan inisialisasi yang sama untuk lisensi yang dibeli atau sementara.
+Gunakan path eksplisit untuk menghindari ketergantungan pada direktori kerja. Gunakan inisialisasi yang sama untuk lisensi yang dibeli atau sementara.
