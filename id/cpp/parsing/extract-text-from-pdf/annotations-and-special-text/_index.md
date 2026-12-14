@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Baca Sorotan PDF, Teks Stempel, dan Flag Teks di C++
-Abstract: Pelajari cara membaca teks yang diberi sorot dan teks tampilan stempel menggunakan Aspose.PDF for C++. Contoh tambahan mengekstraksi teks halaman serta memeriksa fragmen teks untuk flag superskrip dan subskrip.
+Abstract: Pelajari cara membaca teks yang disorot dan teks tampilan stempel menggunakan Aspose.PDF for C++. Contoh tambahan untuk mengekstrak teks halaman serta memeriksa fragmen teks untuk flag superskrip dan subskrip.
 ---
 
-Baca teks yang diberi sorot, teks tampilan stempel, dan flag superskrip atau subskrip dari PDF menggunakan Aspose.PDF for C++.
+Baca teks yang disorot, teks pada stempel, dan flag superskrip atau subskrip dari PDF menggunakan Aspose.PDF for C++.
 
 ## Mengekstrak teks yang disorot
 
@@ -22,7 +22,7 @@ Baca teks yang ditandai oleh anotasi sorotan di halaman 1.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Iterasi melalui anotasi halaman pertama.
-1. Pilih anotasi Sorot dan lemparkan (cast) ke [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
+1. Pilih anotasi Sorot, lalu lemparkan (cast) ke [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
 1. Panggil [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) dan cetak hasilnya.
 
 ```cpp
@@ -52,15 +52,15 @@ void ExtractHighlightedText(String inputFile) {
 
 ## Mengekstrak teks tampilan stempel
 
-Baca teks dari tampilan normal annotasi stempel pada halaman 1.
+Baca teks dari tampilan normal anotasi stempel pada halaman 1.
 
-Hal ini memerlukan tampilan normal yang sesuai yang berisi teks yang dapat diekstrak; tidak melakukan OCR pada stempel yang hanya berupa gambar.
+Ini memerlukan tampilan normal yang sesuai yang berisi teks yang dapat diekstrak; tidak melakukan OCR pada stempel yang hanya berupa gambar.
 
 1. Buka PDF input sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Lakukan iterasi pada annotasi halaman pertama dan pilih stempel.
+1. Iterasi anotasi pada halaman pertama dan pilih stempel.
 1. Buat [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
-1. Dapatkan entri penampilan normal N dan ubah tipe-nya menjadi XForm.
-1. Kunjungi penampilan dengan absorber dan cetak teksnya.
+1. Dapatkan entri tampilan normal N, lalu ubah tipenya menjadi XForm.
+1. Buka tampilan dengan absorber dan cetak teksnya.
 
 ```cpp
 #include <system/console.h>
@@ -97,12 +97,12 @@ void ExtractStampText(String inputFile) {
 
 Ekstrak fragmen teks dari halaman terpilih dan simpan teks gabungannya.
 
-Meskipun nama fungsinya ExtractSuperSubText, contoh ini mengekstrak semua teks halaman; bukan menyaring untuk teks superskrip atau subskrip.
+Meskipun nama fungsinya ExtractSuperSubText, contoh ini mengekstrak semua teks halaman, bukan menyaring untuk teks superskrip atau subskrip.
 
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Buat [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
-1. Pilih pageNumber dan panggil Accept() dengan absorber.
-1. Tulis teks yang diekstrak ke berkas output.
+1. Pilih pageNumber, lalu panggil Accept() pada absorber.
+1. Tulis teks yang diekstrak ke file output.
 
 ```cpp
 #include <system/console.h>
@@ -134,7 +134,7 @@ Laporkan teks dan flag pemformatan untuk setiap fragmen di halaman yang dipilih.
 1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Proses pageNumber dengan [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
 1. Iterasi melalui fragmen yang diekstraksi.
-1. Baca teks setiap fragmen dan flag Superscript serta Subscript dari state teksnya.
+1. Baca teks setiap fragmen dan flag superscript serta subscript dari state teksnya.
 1. Tuliskan detailnya ke berkas keluaran.
 
 ```cpp
