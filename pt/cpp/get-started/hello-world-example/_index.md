@@ -1,54 +1,81 @@
 ---
-title: Aspose.PDF С++ Example
-linktitle: Hello World Example
+title: Crie um PDF Hello World em C++
+linktitle: Exemplo Hello World
 type: docs
-weight: 40
+weight: 20
 url: /pt/cpp/hello-world-example/
-description: Esta página mostra como usar programação simples para criar um documento PDF contendo texto - Hello World.
-lastmod: "2021-11-01"
+description: Aprenda a criar um PDF em C++ com Aspose.PDF, a adicionar o texto estilizado “Hello, world!” em coordenadas exatas e a salvar o documento.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Exemplo passo a passo de texto em PDF em C++
+Abstract: Crie uma página PDF e adicione um TextFragment estilizado em coordenadas explícitas com Aspose.PDF for C++. O exemplo aplica a fonte Times New Roman, tamanho de fonte de 12 pontos, texto amarelo e fundo azul antes de salvar o documento.
 ---
 
-Um exemplo "Hello World" é tradicionalmente usado para introduzir características de uma linguagem de programação ou software com um caso de uso simples.
+Este tutorial mostra como criar um documento PDF em C++ usando a biblioteca Aspose.PDF for C++. O exemplo completo cria uma página, adiciona o texto “Hello, world!” nas coordenadas (100, 600), aplica a fonte Times New Roman, tamanho 12, e salva o resultado em um arquivo PDF.
 
-Aspose.PDF para C++ é uma API de PDF rica em recursos que permite aos desenvolvedores incorporar capacidades de criação, manipulação e conversão de documentos PDF em seus aplicativos C++. Ele suporta o trabalho com muitos formatos de arquivo populares, incluindo PDF, XFA, TXT, HTML, PCL, XML, XPS, EPUB, TEX e formatos de arquivo de imagem. Neste artigo, estamos criando um documento PDF contendo o texto "Hello World!". Após instalar o Aspose.PDF para C++ em seu ambiente, você pode executar o exemplo de código abaixo para ver como a API Aspose.PDF funciona.
+Use este exemplo como ponto de partida para gerar PDFs em aplicativos de desktop, de console e de servidor. Ele também demonstra o fluxo de trabalho básico para posicionar texto e alterar as propriedades da fonte e do plano de fundo.
 
-O trecho de código abaixo segue estas etapas:
+## Pré-requisitos
 
-1.
-``` Crie uma [Classe String](https://reference.aspose.com/pdf/cpp/class/system.string) para o nome do caminho e o nome do arquivo.  
-1. Instancie um objeto [Documento](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document). Neste passo, criaremos um documento PDF vazio com alguns metadados, mas sem páginas.  
-1. Adicione uma [Página](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) ao objeto documento. Então, agora nosso documento terá uma página.  
-1. [Salve](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/#ac082fe8e67b25685fc51d33e804269fa) o documento PDF resultante  
+- Configure os cabeçalhos e as bibliotecas do SDK do Aspose.PDF for C++ no projeto C++.
+- Torne o Times New Roman disponível no ambiente em que o aplicativo é executado.
+- Prepare um caminho de arquivo gravável para o PDF de saída.
 
-O trecho de código a seguir é um programa Hello World para exibir o funcionamento do Aspose.PDF para a API C++.
+Para instruções de configuração do projeto, consulte [Instalar Aspose.PDF for C++](/pdf/pt/cpp/installation/).
+
+## Criar o PDF
+
+A função `SimpleExample` executa as seguintes etapas:
+
+1. Crie um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Adicione uma nova página com [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
+1. Crie um [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) com o texto "Hello, world!".
+1. Defina a localização do fragmento em (100, 600) usando [Position](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/position/).
+1. Defina o tamanho da fonte para 12 e encontre a fonte Times New Roman usando [FontRepository::FindFont()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/findfont/) em [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/).
+1. Use [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf/color/) para definir o fundo em azul e o texto em amarelo.
+1. Crie um [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/) para a página e anexe o texto com [AppendText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/appendtext/).
+1. Salve o documento em `outputFile` usando [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+## Exemplo de código C++
 
 ```cpp
-void ExampleSimple()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Text/Position.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextBuilder.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void SimpleExample(String outputFile)
 {
-    // Buffer para armazenar o caminho combinado.
-    String outputFileName;
-
-    // String para o nome do caminho.
-    String _dataDir("C:\\Samples\\");
-
-    // String para o nome do arquivo.
-    String filename("HelloWorld_out.pdf");
-
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
-
-    // Adicionar texto à nova página
-    auto text = MakeObject<TextFragment>(u"Hello world!");
-
-    auto paragraphs = page->get_Paragraphs();
-    paragraphs->Add(text);
-
-    // Salvar PDF atualizado
-    outputFileName = _dataDir + filename;
-
-    document->Save(outputFileName);
+    auto text = MakeObject<TextFragment>(u"Hello, world!");
+    text->set_Position(MakeObject<Position>(100, 600));
+    text->get_TextState()->set_FontSize(12);
+    text->get_TextState()->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    text->get_TextState()->set_BackgroundColor(Color::get_Blue());
+    text->get_TextState()->set_ForegroundColor(Color::get_Yellow());
+    MakeObject<TextBuilder>(page)->AppendText(text);
+    document->Save(outputFile);
 }
 ```
+
+## Executar e verificar
+
+Passe um caminho de saída gravável para `SimpleExample(outputFile)`, execute o aplicativo e abra o PDF gerado. Confirme que "Hello, world!" apareça no local solicitado e que as cores do texto e do fundo correspondam aos valores configurados.
+
+## Próximas etapas
+
+- [Crie um PDF com uma imagem, texto e tabela](/pdf/pt/cpp/complex-pdf-example/) que combine múltiplos tipos de conteúdo em um único documento.
+- [Crie documentos PDF em C++](/pdf/pt/cpp/working-with-documents/) para explorar opções adicionais para a criação de documentos.

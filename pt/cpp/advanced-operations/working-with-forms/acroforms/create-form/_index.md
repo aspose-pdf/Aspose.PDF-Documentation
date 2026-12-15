@@ -1,274 +1,374 @@
 ---
-title: Criar AcroForms usando C++
-linktitle: Criar AcroForms
+title: Criar campos de formulário PDF em C++
+linktitle: Criar AcroForm
 type: docs
 weight: 10
 url: /pt/cpp/create-form/
-description: Esta seção explica como criar AcroForms do zero em seus documentos PDF com Aspose.PDF para C++.
-lastmod: "2021-12-01"
+description: Criar campos de texto, caixa de seleção, escolha, código de barras e assinatura não assinada em documentos PDF usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Construir campos PDF preenchíveis e configurar sua aparência em C++
+Abstract: Aprenda como construir campos AcroForm com Aspose.PDF for C++. Os exemplos adicionam caixas de texto, caixas de seleção, listas, botões de opção, um código de barras e um campo de assinatura não assinada.
 ---
 
-## Adicionar Campo de Formulário em Documento PDF
+## Adicionar uma caixa de texto
 
-A classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) fornece uma coleção chamada Form que ajuda a gerenciar campos de formulário em um documento PDF.
+A fonte constrói o campo usando a página anexada, mas chama Form::Add(field, 1). Rever a associação de página pretendida ao adaptar este exemplo.
 
-Para adicionar um campo de formulário:
-
-1. Crie o campo de formulário que deseja adicionar.
-2. Chame o método add da coleção [Form](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf.forms).
-
-Este exemplo mostra como adicionar um [TextBoxField](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.text_box_field). Você pode adicionar qualquer campo de formulário usando a mesma abordagem:
-
-1. Primeiro, crie um objeto de campo e defina suas propriedades.
-2. Em seguida, adicione o campo à coleção Form.
-
-### Adicionando TextBoxField
-
-Um campo de texto é um elemento de formulário que permite que um destinatário insira texto em seu formulário. Este seria utilizado sempre que você quiser permitir ao usuário a liberdade de digitar o que quiser.
-
-Os seguintes trechos de código mostram como adicionar um TextBoxField a um documento PDF.
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Acrescente uma página e crie um [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/) usando um [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
+1. Defina PartialName, Value e [DefaultAppearance](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/defaultappearance/).
+1. Configure uma [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/) com traços, borda e cores de fundo.
+1. Adicione o campo através de [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) usando a página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).}.
 
 ```cpp
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TextBoxField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DefaultAppearance.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/BorderStyle.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Dash.h>
+#include <Aspose.PDF.Cpp/Color.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+
+void AddTextBoxField(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->Add();
+
+    auto rectangle = MakeObject<Aspose::Pdf::Rectangle>(10, 200, 110, 220, true);
+    auto textBoxField = MakeObject<TextBoxField>(page, rectangle);
+    textBoxField->set_PartialName(String(u"textbox1"));
+    textBoxField->set_Value(String(u"Text Box"));
+    textBoxField->set_DefaultAppearance(
+        MakeObject<DefaultAppearance>(String(u"Arial"), 10, Color::get_DarkBlue()->ToRgb()));
+
+    auto border = MakeObject<Border>(textBoxField);
+    border->set_Width(1);
+    border->set_Style(BorderStyle::Dashed);
+    border->set_Dash(MakeObject<Dash>(3, 3));
+    textBoxField->set_Border(border);
+
+    textBoxField->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+    textBoxField->get_Characteristics()->set_Background(Color::get_Yellow()->ToRgb());
+
+    document->get_Form()->Add(textBoxField, 1);
+    document->Save(outputFile);
+}
+```
+
+## Adicionar um campo de texto com vários widgets
+
+O parâmetro inputFile não está sendo utilizado. Tornar Arial, Helvetica e Calibri disponíveis para as configurações de aparência fornecidas.
+
+1. Crie um novo [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) e adicione uma página.
+1. Crie três retângulos e três objetos [DefaultAppearance](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/defaultappearance/).
+1. Construa um [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/) a partir dos retângulos e defina seu nome e valor.
+1. Atribua uma aparência padrão diferente para cada widget.
+1. Defina a borda e as cores compartilhadas, e então adicione o campo ao [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) na página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TextBoxField.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/DefaultAppearance.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Border.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/BorderStyle.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Dash.h>
+#include <Aspose.PDF.Cpp/Color.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Text;
+
+void AddTextBoxFieldNt(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->Add();
+
+    auto rects =
+        MakeArray<SharedPtr<Rectangle>>({ MakeObject<Aspose::Pdf::Rectangle>(10, 200, 110, 220, true),
+                                         MakeObject<Aspose::Pdf::Rectangle>(10, 230, 110, 250, true),
+                                         MakeObject<Aspose::Pdf::Rectangle>(10, 260, 110, 280, true) });
+
+    auto defaultAppearances = MakeArray<SharedPtr<DefaultAppearance>>(
+        { MakeObject<DefaultAppearance>(String(u"Arial"), 10, Color::get_DarkBlue()->ToRgb()),
+         MakeObject<DefaultAppearance>(String(u"Helvetica"), 12, Color::get_DarkGreen()->ToRgb()),
+         MakeObject<DefaultAppearance>(FontRepository::FindFont(String(u"Calibri")), 14,
+                                       Color::get_DarkMagenta()->ToRgb()) });
+
+    auto textBoxField = MakeObject<TextBoxField>(page, rects);
+    textBoxField->set_PartialName(String(u"textbox1"));
+    textBoxField->set_Value(String(u"Some text"));
+
+    int index = 0;
+    for (auto& widget : textBoxField)
+    {
+        widget->set_DefaultAppearance(defaultAppearances[index]);
+        index++;
+    }
+
+    auto border = MakeObject<Border>(textBoxField);
+    border->set_Width(1);
+    border->set_Style(BorderStyle::Dashed);
+    border->set_Dash(MakeObject<Dash>(3, 3));
+    textBoxField->set_Border(border);
+
+    textBoxField->get_Characteristics()->set_Border(Color::get_Red()->ToRgb());
+    textBoxField->get_Characteristics()->set_Background(Color::get_Yellow()->ToRgb());
+
+    document->get_Form()->Add(textBoxField, 1);
+    document->Save(outputFile);
+
+}
+```
+
+## Adicionar uma caixa de seleção
+
+Isso cria um novo PDF e não utiliza inputFile.
+
+1. Crie um novo [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) e adicione uma página.
+1. Construa uma [CheckboxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/checkboxfield/) usando o retângulo fornecido.
+1. Defina sua cor de fundo e estilo de caixa circular.
+1. Adicione o campo à [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) na página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Characteristics.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/BoxStyle.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/CheckboxField.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Forms;
-using namespace Aspose::Pdf::Annotations;
-void AddingTextBoxField()
+using namespace Aspose::Pdf::Text;
+
+void AddCheckboxFieldToPdf(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + u"TextField.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->Add();
 
-    // Criar um campo
-    auto textBoxField = MakeObject<TextBoxField>(document->get_Pages()->idx_get(1), MakeObject<Aspose::Pdf::Rectangle>(100, 200, 300, 300));
-    textBoxField->set_PartialName (u"textbox1");
-    textBoxField->set_Value (u"Caixa de Texto");
+    auto checkbox =
+        MakeObject<CheckboxField>(page, MakeObject<Aspose::Pdf::Rectangle>(50, 420, 100, 456, true));
+    checkbox->get_Characteristics()->set_Background(Color::get_Aqua()->ToRgb());
+    checkbox->set_Style(BoxStyle::Circle);
 
-    // TextBoxField.Border = new Border(
-    auto border = MakeObject<Aspose::Pdf::Annotations::Border>(textBoxField);
-    border->set_Width(5);
-    border->set_Dash (MakeObject<Aspose::Pdf::Annotations::Dash>(1, 1));
-    textBoxField->set_Border(border);
-
-    textBoxField->set_Color(Aspose::Pdf::Color::get_Green());
-
-    // Adicionar campo ao documento
-    document->get_Form()->Add(textBoxField, 1);
-
-    // Salvar PDF modificado
-    document->Save(_dataDir + u"TextBox_out.pdf");
-}
-```
-## Adicionando RadioButtonField
-
-Um RadioButton é mais comumente usado para perguntas de múltipla escolha, no cenário onde apenas uma resposta pode ser selecionada.
-
-Os seguintes trechos de código mostram como adicionar [RadioButtonField](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.radio_button_field) em um documento PDF.
-
-```cpp
-void AddingRadioButtonField()
-{
-    String _dataDir("C:\\Samples\\");
-    // Abrir documento
-    auto document = MakeObject<Document>();
-
-    // Adicionar uma página ao arquivo PDF
-    document->get_Pages()->Add();
-
-    // Instanciar objeto RadioButtonField com número da página como argumento
-
-    auto radio = MakeObject<RadioButtonField>(document->get_Pages()->idx_get(1));
-
-    // Adicionar primeira opção de botão de rádio e também especificar sua origem usando o objeto Rectangle
-    radio->AddOption(u"Option 1", MakeObject<Rectangle>(0, 0, 20, 20));
-    // Adicionar segunda opção de botão de rádio
-    radio->AddOption(u"Option 2", MakeObject<Rectangle>(20, 20, 40, 40));
-    // Adicionar botão de rádio ao objeto de formulário do objeto Document
-    document->get_Form()->Add(radio,1);
-
-    // Salvar o arquivo PDF
-    document->Save(_dataDir + u"RadioButton_out.pdf");
+    document->get_Form()->Add(checkbox, 1);
+    document->Save(outputFile);
 }
 ```
 
-O trecho de código a seguir mostra as etapas para adicionar [RadioButtonField](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.radio_button_field) com três opções e colocá-las dentro de células da Tabela.
+## Adicionar uma caixa de combinação
+
+O parâmetro inputFile não está sendo utilizado.
+
+1. Crie um novo [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) e adicione uma página.
+1. Crie um [ComboBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/comboboxfield/) no retângulo fornecido.
+1. Adicione opções Vermelho, Amarelo, Verde e Azul.
+1. Defina Selecionado como 3 e adicione o campo a [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) na página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddRadioButtonFieldInsideTableCells()
-{
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ComboBoxField.h>
+#include <Aspose.PDF.Cpp/Document.h>
 
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+
+void AddComboBox(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->Add();
+
+    auto combo =
+        MakeObject<ComboBoxField>(page, MakeObject<Aspose::Pdf::Rectangle>(100, 440, 150, 456, true));
+    combo->AddOption(String(u"Red"));
+    combo->AddOption(String(u"Yellow"));
+    combo->AddOption(String(u"Green"));
+    combo->AddOption(String(u"Blue"));
+    combo->set_Selected(3);
+
+    document->get_Form()->Add(combo, 1);
+    document->Save(outputFile);
+}
+```
+
+## Adicionar uma caixa de lista
+
+O parâmetro inputFile não está sendo utilizado.
+
+1. Crie um novo [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) e adicione uma página.
+1. Crie um [ListBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/listboxfield/) e nomeie-o como lista.
+1. Adicione opções Vermelha, Verde e Azul.
+1. Adicione o campo a [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) na página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ListBoxField.h>
+#include <Aspose.PDF.Cpp/Document.h>
+
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+
+void AddListBoxFieldToPdf(String inputFile, String outputFile)
+{
+        auto document = MakeObject<Document>(inputFile);
+        auto page = document->get_Pages()->Add();
+
+        auto listBox =
+            MakeObject<ListBoxField>(page, MakeObject<Aspose::Pdf::Rectangle>(50, 650, 100, 700, true));
+        listBox->set_PartialName(String(u"list"));
+        listBox->AddOption(String(u"Red"));
+        listBox->AddOption(String(u"Green"));
+        listBox->AddOption(String(u"Blue"));
+
+        document->get_Form()->Add(listBox, 1);
+        document->Save(outputFile);
+}
+```
+
+## Adicionar opções de botão de rádio
+
+O parâmetro inputFile não está sendo utilizado.
+
+1. Crie um novo [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) e adicione uma página.
+1. Crie uma [RadioButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/radiobuttonfield/) para a página.
+1. Adicione duas opções com retângulos separados.
+1. Adicione o campo ao [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) na página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/RadioButtonField.h>
+#include <Aspose.PDF.Cpp/Document.h>
+
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+
+
+void AddRadioButton(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
 
-    auto table = MakeObject<Aspose::Pdf::Table>();
+    auto radio = MakeObject<RadioButtonField>(page);
+    radio->AddOption(String(u"Option 1"), MakeObject<Aspose::Pdf::Rectangle>(100, 440, 120, 480, true));
+    radio->AddOption(String(u"Option 2"), MakeObject<Aspose::Pdf::Rectangle>(140, 440, 160, 480, true));
 
-    table->set_ColumnWidths(u"120 120 120");
-
-    page->get_Paragraphs()->Add(table);
-
-    auto r1 = table->get_Rows()->Add();
-    auto c1 = r1->get_Cells()->Add();
-    auto c2 = r1->get_Cells()->Add();
-    auto c3 = r1->get_Cells()->Add();
-
-    auto rf = MakeObject<RadioButtonField>(page);
-    rf->set_PartialName(u"radio");
-    document->get_Form()->Add(rf, 1);
-
-    auto opt1 = MakeObject<RadioButtonOptionField>();
-    auto opt2 = MakeObject<RadioButtonOptionField>();
-    auto opt3 = MakeObject<RadioButtonOptionField>();
-
-    opt1->set_OptionName(u"Item1");
-    opt2->set_OptionName(u"Item2");
-    opt3->set_OptionName(u"Item3");
-
-    opt1->set_Width (15);
-    opt1->set_Height(15);
-    opt2->set_Width (15);
-    opt2->set_Height(15);
-    opt3->set_Width (15);
-    opt3->set_Height(15);
-
-    rf->Add(opt1);
-    rf->Add(opt2);
-    rf->Add(opt3);
-
-    opt1->set_Border(MakeObject<Border>(opt1));
-    opt1->get_Border()->set_Width(1);
-    opt1->get_Border()->set_Style(BorderStyle::Solid);
-    opt1->get_Characteristics()->set_Border(System::Drawing::Color::get_Black());
-    opt1->get_DefaultAppearance()->set_TextColor(System::Drawing::Color::get_Red());
-    opt1->set_Caption(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Item1"));
-    opt2->set_Border(MakeObject<Border>(opt2));
-    opt2->get_Border()->set_Width(1);
-    opt2->get_Border()->set_Style(BorderStyle::Solid);
-    opt2->get_Characteristics()->set_Border(System::Drawing::Color::get_Black());
-    opt2->get_DefaultAppearance()->set_TextColor(System::Drawing::Color::get_Red());
-    opt2->set_Caption(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Item2"));
-    opt3->set_Border(MakeObject<Border>(opt3));
-    opt3->get_Border()->set_Width(1);
-    opt3->get_Border()->set_Style(BorderStyle::Solid);
-    opt3->get_Characteristics()->set_Border(System::Drawing::Color::get_Black());
-    opt3->get_DefaultAppearance()->set_TextColor(System::Drawing::Color::get_Red());
-    opt3->set_Caption(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Item3"));
-    c1->get_Paragraphs()->Add(opt1);
-    c2->get_Paragraphs()->Add(opt2);
-    c3->get_Paragraphs()->Add(opt3);
-
-    // Salvar o arquivo PDF
-    document->Save(_dataDir + u"RadioButtonWithOptions_out.pdf");
+    document->get_Form()->Add(radio, 1);
+    document->Save(outputFile);
 }
 ```
 
-## Adicionando Legenda ao RadioButtonField
+## Adicionar um campo de código de barras
 
-O snippet de código a seguir mostra como adicionar uma legenda que será associada ao [RadioButtonField](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.radio_button_field):
+O parâmetro inputFile não está sendo utilizado.
+
+1. Crie um novo [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) e adicione uma página.
+1. Crie um [BarcodeField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/barcodefield/) e nomeie-o Barcode1.
+1. Chame [AddBarcode()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/barcodefield/) com o valor de exemplo 1234567890.
+1. Adicione o campo ao [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) na página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddingCaptionToRadioButtonField()
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Form.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/BarcodeField.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+
+void AddBarcodeField(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    auto document = MakeObject<Document>();
-
-    // Carregar formulário PDF de origem
-    auto form1 =
-        MakeObject<Aspose::Pdf::Facades::Form>(_dataDir + u"RadioButtonField.pdf");
-
-    auto PDF_Template_PDF_HTML = MakeObject<Document>(_dataDir + u"RadioButtonField.pdf");
-
-    for(auto item : form1->get_FieldNames())
     {
-        System::Console::WriteLine(item);
-        auto radioOptions = form1->GetButtonOptionValues(item);
-        if (item.Contains(u"radio1"))
-        {
-            auto field0 = System::DynamicCast<RadioButtonField>(PDF_Template_PDF_HTML->get_Form()->idx_get(item));
-            auto fieldoption = MakeObject<RadioButtonOptionField>();
-            fieldoption->set_OptionName (u"Sim");
-            fieldoption->set_PartialName (u"Simname");
+        auto document = MakeObject<Document>(inputFile);
+        auto page = document->get_Pages()->Add();
 
-            auto updatedFragment = MakeObject<Aspose::Pdf::Text::TextFragment>(u"teste123");
-            updatedFragment->get_TextState()->set_Font (Aspose::Pdf::Text::FontRepository::FindFont(u"Arial"));
-            updatedFragment->get_TextState()->set_FontSize(10);
-            updatedFragment->get_TextState()->set_LineSpacing(6.32f);
-
-            // Criar objeto TextParagraph
-            auto par = MakeObject<Aspose::Pdf::Text::TextParagraph>();
-
-            // Definir posição do parágrafo
-            par->set_Position(MakeObject<Aspose::Pdf::Text::Position>(field0->get_Rect()->get_LLX(), field0->get_Rect()->get_LLY() + updatedFragment->get_TextState()->get_FontSize()));
-            // Especificar modo de quebra de linha
-        par->get_FormattingOptions()->set_WrapMode(Aspose::Pdf::Text::TextFormattingOptions::WordWrapMode::ByWords);
-
-            // Adicionar novo TextFragment ao parágrafo
-            par->AppendLine(updatedFragment);
-
-            // Adicionar o TextParagraph usando TextBuilder
-            auto textBuilder = MakeObject<Aspose::Pdf::Text::TextBuilder>(PDF_Template_PDF_HTML->get_Pages()->idx_get(1));
-            textBuilder->AppendParagraph(par);
-
-            field0->DeleteOption(u"item1");
-        }
+        auto barcode =
+            MakeObject<BarcodeField>(page, MakeObject<Aspose::Pdf::Rectangle>(100, 400, 200, 440, true));
+        barcode->set_PartialName(String(u"Barcode1"));
+        barcode->AddBarcode(String(u"1234567890"));
+        document->get_Form()->Add(barcode, 1);
+        document->Save(outputFile);
     }
-    PDF_Template_PDF_HTML->Save(_dataDir + u"RadioButtonField_out.pdf");
 }
 ```
 
-## Adicionando campo ComboBox
+## Adicionar um campo de assinatura não assinado
 
-Um Combo Box é um campo de formulário que adicionará um menu suspenso ao seu documento.
+Isso adiciona um campo não assinado; não aplica uma assinatura criptográfica. Assim como no exemplo da caixa de texto, o construtor usa a página anexada, enquanto Form::Add especifica a página 1.
 
-Os seguintes trechos de código mostram como adicionar um campo [ComboBox](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.combo_box_field) em um documento PDF.
-
-```cpp
-void AddingComboBoxField()
-{
-    String _dataDir("C:\\Samples\\");
-    // Criar objeto Documento
-    auto document = MakeObject<Document>();
-    // Adicionar página ao objeto documento
-    document->get_Pages()->Add();
-    // Instanciar objeto Campo ComboBox
-    auto combo = MakeObject<ComboBoxField>(document->get_Pages()->idx_get(1),
-        MakeObject<Rectangle>(100, 600, 150, 616));
-
-    // Adicionar opção ao ComboBox
-    combo->AddOption(u"Red");
-    combo->AddOption(u"Yellow");
-    combo->AddOption(u"Green");
-    combo->AddOption(u"Blue");
-
-    // Adicionar objeto combo box à coleção de campos de formulário do objeto documento
-    document->get_Form()->Add(combo);
-
-    // Salvar o documento PDF
-    document->Save(_dataDir + u"ComboBox_out.pdf");
-}
-```
-
-
-## Adicionar Tooltip ao Formulário
-
-The Document class fornece uma coleção chamada Form que gerencia campos de formulário em um documento PDF. Para adicionar uma dica de ferramenta a um campo de formulário, use a classe Field AlternateName. O Adobe Acrobat usa o 'nome alternativo' como dica de ferramenta de campo.
-
-Os trechos de código a seguir mostram como adicionar uma dica de ferramenta a um campo de formulário com C++.
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Acrescente uma página e crie um [SignatureField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/) usando seu retângulo.
+1. Defina PartialName como Signature1.
+1. Adicione o campo por meio de [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) usando a página 1.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddTooltipToFormField()
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/SignatureField.h>
+#include <Aspose.PDF.Cpp/Document.h>
+
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+
+void AddSignatureField(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // Carregar formulário PDF de origem
-    auto document = new Document(_dataDir + u"AddTooltipToField.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->Add();
 
-    // Definir a dica de ferramenta para o campo de texto
-    //(doc.Form["textbox1"] as Field).AlternateName = "Text box tool tip";
-
-    // Salvar o documento atualizado
-    document->Save(_dataDir + u"AddTooltipToField_out.pdf");
+    auto signatureField =
+        MakeObject<SignatureField>(page, MakeObject<Aspose::Pdf::Rectangle>(100, 200, 200, 250, true));
+    signatureField->set_PartialName(String(u"Signature1"));
+    document->get_Form()->Add(signatureField, 1);
+    document->Save(outputFile);
 }
 ```

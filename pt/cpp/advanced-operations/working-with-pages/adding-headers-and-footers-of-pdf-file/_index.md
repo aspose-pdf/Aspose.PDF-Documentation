@@ -1,223 +1,318 @@
 ---
-title: Adicionar Cabeçalho e Rodapé ao PDF
-linktitle: Adicionar Cabeçalho e Rodapé ao PDF
+title: Adicionar cabeçalhos e rodapés PDF em C++
+linktitle: Adicionar Cabeçalhos e Rodapés
 type: docs
-weight: 70
+weight: 20
 url: /pt/cpp/add-headers-and-footers-of-pdf-file/
-description: Aspose.PDF para C++ permite que você adicione cabeçalhos e rodapés ao seu arquivo PDF usando a classe TextStamp.
-lastmod: "2021-12-08"
+description: Adicionar texto, imagens, HTML, LaTeX, tabelas e espaços reservados para números de página aos cabeçalhos e rodapés PDF usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Criar Cabeçalhos e Rodapés PDF com Conteúdo Misto em C++
+Abstract: Aprenda como adicionar conteúdo de texto, imagem, HTML, LaTeX e tabelas aos cabeçalhos e rodapés PDF com Aspose.PDF for C++. Os exemplos também demonstram espaços reservados para números de página.
 ---
 
-**Aspose.PDF para C++** permite que você adicione cabeçalho e rodapé em seu arquivo PDF existente. Você pode adicionar imagens ou texto a um documento PDF. Além disso, tente adicionar diferentes cabeçalhos em um arquivo PDF com C++.
+Adicione texto, imagens, HTML, LaTeX, tabelas e espaços reservados para número de página em cabeçalhos e rodapés de PDF usando Aspose.PDF for C++.
 
-## Adicionando Texto no Cabeçalho do Arquivo PDF
+## Adicionar cabeçalhos e rodapés de texto
 
-Você pode usar a classe [TextStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text_stamp) para adicionar texto no cabeçalho de um arquivo PDF. TextStamp class fornece as propriedades necessárias para criar um carimbo baseado em texto, como tamanho da fonte, estilo da fonte e cor da fonte, etc. Para adicionar texto no cabeçalho, você precisa criar um objeto Document e um objeto TextStamp usando as propriedades necessárias. Depois disso, você pode chamar o método AddStamp da Page para adicionar o texto no cabeçalho do PDF.
-
-Você precisa definir a propriedade TopMargin de forma que ajuste o texto na área do cabeçalho do seu PDF. Você também precisa definir HorizontalAlignment para Center e VerticalAlignment para Top.
-
-O trecho de código a seguir mostra como adicionar texto no cabeçalho de um arquivo PDF com C++.
-
-```cpp
-void AddingTextInHeaderOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinHeader.pdf");
-    String outputFileName("TextinHeader_out.pdf");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Criar cabeçalho
-    auto textStamp = MakeObject<TextStamp>(u"Header Text");
-
-    // Definir propriedades do carimbo
-    textStamp->set_TopMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Adicionar cabeçalho em todas as páginas
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // Salvar documento atualizado
-    document->Save(_dataDir + outputFileName);
-}
-```
-## Adicionando Texto no Rodapé do Arquivo PDF
-
-Você pode usar a classe TextStamp para adicionar texto no rodapé de um arquivo PDF. A classe TextStamp fornece as propriedades necessárias para criar um carimbo baseado em texto, como tamanho da fonte, estilo da fonte e cor da fonte, etc. Para adicionar texto no rodapé, você precisa criar um objeto Document e um objeto TextStamp usando as propriedades necessárias. Após isso, você pode chamar o método AddStamp da Page para adicionar o texto no rodapé do PDF.
-
-{{% alert color="primary" %}}
-
-Você precisa definir a propriedade Bottom Margin de forma que ajuste o texto na área do rodapé do seu PDF. Você também precisa definir HorizontalAlignment para Center e VerticalAlignment para Bottom.
-
-{{% /alert %}}
-
-O snippet de código a seguir mostra como adicionar texto no rodapé de um arquivo PDF com C++.
+1. Crie objetos [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) separados para o cabeçalho e o rodapé.
+1. Adicione um [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) a cada objeto.
+1. Defina margens com [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/).
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Atribuir o cabeçalho e o rodapé a cada [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddingTextInFooterOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinFooter.pdf");
-    String outputFileName("TextinFooter_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
 
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Criar rodapé
-    auto textStamp = MakeObject<TextStamp>(u"Texto do Rodapé");
-
-    // Definir propriedades do carimbo
-    textStamp->set_BottomMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Bottom);
-
-    // Adicionar rodapé em todas as páginas
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // Salvar documento atualizado
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Adicionando Imagem no Cabeçalho do Arquivo PDF
-
-Você pode usar a classe [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) para adicionar imagem no cabeçalho de um arquivo PDF. A classe Image Stamp fornece as propriedades necessárias para criar um carimbo baseado em imagem, como tamanho da fonte, estilo da fonte e cor da fonte, etc. Para adicionar uma imagem no cabeçalho, você precisa criar um objeto Documento e um objeto Image Stamp usando as propriedades necessárias. Depois disso, você pode chamar o método AddStamp da Página para adicionar a imagem no cabeçalho do PDF.
-
-O seguinte trecho de código mostra como adicionar uma imagem no cabeçalho de um arquivo PDF com C++.
-
-```cpp
-void AddingImageInHeaderOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinHeader.pdf");
-    String outputFileName("ImageinHeader_out.pdf");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Criar cabeçalho
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // Definir propriedades do carimbo
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment (VerticalAlignment::Top);
-
-    // Adicionar cabeçalho em todas as páginas
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // Salvar documento atualizado
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Adicionando Imagem no Rodapé do Arquivo PDF
-
-Você pode usar a classe Image Stamp para adicionar imagem no rodapé de um arquivo PDF. A classe Image Stamp fornece propriedades necessárias para criar um carimbo baseado em imagem, como tamanho da fonte, estilo da fonte e cor da fonte, etc. Para adicionar imagem no rodapé, você precisa criar um objeto Document e um objeto Image Stamp usando as propriedades requeridas. Depois disso, você pode chamar o método AddStamp da Página para adicionar a imagem no rodapé do PDF.
-
-Você precisa definir a propriedade [BottomMargin](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.stamp#aeab91949cf3eb473018b31a74fed7173) de forma que ajuste a imagem na área do rodapé do seu PDF. Você também precisa definir [HorizontalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#aefec9c0bf30ee5e6fb2640e69aed6cd9) para `Center` e [VerticalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#ad4956d03096fc515eaa34319a6bf636a) para `Bottom`.
-
-O seguinte trecho de código mostra como adicionar imagem no rodapé de um arquivo PDF com C++.
-
-```cpp
-void AddingImageInFooterOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinFooter.pdf");
-    String outputFileName("ImageinFooter_out.pdf");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Criar cabeçalho
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // Definir propriedades do carimbo
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Adicionar cabeçalho em todas as páginas
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // Salvar documento atualizado
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Adicionando cabeçalhos diferentes em um arquivo PDF
-
-Sabemos que podemos adicionar TextStamp na seção Cabeçalho/Rodapé do documento usando as propriedades TopMargin ou Bottom Margin, mas às vezes podemos ter a necessidade de adicionar múltiplos cabeçalhos/rodapés em um único documento PDF. **Aspose.PDF for C++** explica como fazer isso.
-
-Para cumprir este requisito, criaremos objetos TextStamp individuais (o número de objetos depende do número de Cabeçalhos/Rodapés necessários) e os adicionaremos ao documento PDF. Podemos também especificar diferentes informações de formatação para cada objeto de carimbo. No exemplo a seguir, criamos um objeto Document e três objetos TextStamp e, em seguida, usamos o método [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) da Página para adicionar o texto na seção de cabeçalho do PDF. O trecho de código a seguir mostra como adicionar uma imagem no rodapé de um arquivo PDF com Aspose.PDF para C++.
-
-```cpp
-void AddingDifferentHeadersInOnePDFFile()
+void AddHeaderAndFooterAsText(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("multiheader.pdf");
-    String outputFileName("multiheader_out.pdf");
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo header"));
 
-    // Abra o documento fonte
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo footer"));
 
-    // Crie três carimbos
-    auto stamp1 = MakeObject<TextStamp>("Header 1");
-    auto stamp2 = MakeObject<TextStamp>("Header 2");
-    auto stamp3 = MakeObject<TextStamp>("Header 3");
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
 
-    // Defina o alinhamento do carimbo (colocar carimbo no topo da página, centralizado horizontalmente)
-    stamp1->set_VerticalAlignment(VerticalAlignment::Top);
-    stamp1->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Especificar o estilo da fonte como Negrito
-    stamp1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    // Definir a cor do texto em primeiro plano como vermelho
-    stamp1->get_TextState()->set_ForegroundColor(Color::get_Red());
-    // Especificar o tamanho da fonte como 14
-    stamp1->get_TextState()->set_FontSize(14);
+    auto document = MakeObject<Document>(inputFile);
 
-    // Agora precisamos definir o alinhamento vertical do segundo objeto carimbo como Top
-    stamp2->set_VerticalAlignment(VerticalAlignment::Top);
-    // Definir informações de alinhamento horizontal para o carimbo como Centralizado
-    stamp2->set_HorizontalAlignment (HorizontalAlignment::Center);
-    // Definir o fator de zoom para o objeto carimbo
-    stamp2->set_Zoom(10);
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
 
-    // Definir a formatação do terceiro objeto carimbo
-    // Especificar as informações de alinhamento vertical para o objeto carimbo como TOP
-    stamp3->set_VerticalAlignment(VerticalAlignment::Top);
-    // Definir informações de alinhamento horizontal para o objeto carimbo como Centralizado
-    stamp3->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Definir o ângulo de rotação para o objeto carimbo
-    stamp3->set_RotateAngle(35);
-    // Definir rosa como cor de fundo para o carimbo
-    stamp3->get_TextState()->set_BackgroundColor(Color::get_Pink());
-    // Alterar as informações da fonte para Verdana
-    stamp3->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+## Adicionar cabeçalhos e rodapés de imagem
 
-    // O primeiro carimbo é adicionado na primeira página;
-    document->get_Pages()->idx_get(1)->AddStamp(stamp1);
-    // O segundo carimbo é adicionado na segunda página;
-    document->get_Pages()->idx_get(2)->AddStamp(stamp2);
-    // O terceiro carimbo é adicionado na terceira página.
-    document->get_Pages()->idx_get(3)->AddStamp(stamp3);
+1. Crie objetos [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) separados usando imageFile.
+1. Adicione cada imagem a uma [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Defina as margens e atribua o cabeçalho e o rodapé a cada [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-    // Salvar documento atualizado
-    document->Save(_dataDir + outputFileName);
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsImage(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto headerImage = MakeObject<Image>();
+    headerImage->set_File(imageFile);
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(headerImage);
+
+    auto footerImage = MakeObject<Image>();
+    footerImage->set_File(imageFile);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(footerImage);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        auto margin = MakeObject<MarginInfo>();
+        margin->set_Left(50);
+        header->set_Margin(margin);
+        footer->set_Margin(margin);
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Adicionar cabeçalhos e rodapés em HTML
+
+O README fornecido relata que este exemplo foi compilado, mas lançou uma exceção durante a salvamento com a SDK 26.7.0 em HtmlFragment::ConvertToPages. O uso da API é preservado; verifique-o com a versão da SDK que você utiliza.
+
+1. Crie dois objetos [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. Adicione conteúdo [HtmlFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlfragment/) a cada um e defina as margens.
+1. Abra a entrada PDF como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Atribua o cabeçalho e o rodapé a cada [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+// Port of AddHeaderFooterExamples.addHeaderAndFooterAsHtml.
+// SDK 26.7.0 throws from HtmlFragment::ConvertToPages when saving this example.
+void AddHeaderAndFooterAsHtml(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"This is an HTML <strong>Header</strong>"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"Powered by <i>Aspose.PDF</i>"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Adicionar cabeçalhos e rodapés em LaTeX
+
+O rodapé inclui o ano literal fornecido 2025 e interpola a contagem total de páginas. Preservar ou adaptar este conteúdo de exemplo para o seu documento.
+
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Leia a contagem de páginas.
+1. Crie objetos [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) contendo conteúdo [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) para cada página.
+1. Atribua o cabeçalho e o rodapé ao [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsLatex(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    int pageCount = document->get_Pages()->get_Count();
+    for (int i = 1; i <= pageCount; i++) {
+        auto header = MakeObject<HeaderFooter>();
+        header->get_Paragraphs()->Add(MakeObject<TeXFragment>(u"This is a LaTeX Header. \\today\\", true));
+
+        auto footer = MakeObject<HeaderFooter>();
+        footer->get_Paragraphs()->Add(MakeObject<TeXFragment>(String::Format(u"\\copyright\\ 2025 My Company -- Page \\thepage\\ is {0}", pageCount), true));
+
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Adicionar cabeçalhos e rodapés de tabela
+
+As larguras das colunas utilizam o valor fixo 594 da amostra e as margens do cabeçalho ou rodapé. Ajuste-as para tamanhos de página diferentes.
+
+1. Configure header and footer [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) objetos usando Arial de [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
+1. Crie objetos [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) e adicione um [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) a cada um.
+1. Preencha as tabelas com o texto do cabeçalho e rodapé e defina as margens.
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Atribua o cabeçalho e o rodapé a cada [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddHeaderAndFooterAsTable(System::String inputFile, System::String outputFile)
+{
+    auto textStateHeader = MakeObject<TextState>();
+    textStateHeader->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateHeader->set_FontSize(12);
+    textStateHeader->set_HorizontalAlignment(HorizontalAlignment::Center);
+
+    auto textStateFooter = MakeObject<TextState>();
+    textStateFooter->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateFooter->set_FontSize(12);
+    textStateFooter->set_HorizontalAlignment(HorizontalAlignment::Left);
+
+    auto header = MakeObject<HeaderFooter>();
+    auto footer = MakeObject<HeaderFooter>();
+
+    auto tableHeader = MakeObject<Table>();
+    tableHeader->set_ColumnWidths(String::Format(u"{0}", 594 - header->get_Margin()->get_Left() - header->get_Margin()->get_Right()));
+    tableHeader->get_Rows()->Add()->get_Cells()->Add(u"This is a Table Header", textStateHeader);
+
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(String::Format(u"{0}", 594 - footer->get_Margin()->get_Left() - footer->get_Margin()->get_Right()));
+    table->get_Rows()->Add()->get_Cells()->Add(u"Powered by Aspose.PDF", textStateFooter);
+
+    header->get_Paragraphs()->Add(tableHeader);
+    footer->get_Paragraphs()->Add(table);
+    footer->get_Margin()->set_Left(150);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Usar marcadores de página
+
+1. Crie objetos [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. Adicione o conteúdo de [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) usando $p para o número da página e $P para a contagem total de páginas.
+1. Defina as margens.
+1. Abra a entrada PDF como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Atribuir o cabeçalho e o rodapé a cada [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void UsingHeaderAndFooterForPageNumbering(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p from $P"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p / $P"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
 }
 ```

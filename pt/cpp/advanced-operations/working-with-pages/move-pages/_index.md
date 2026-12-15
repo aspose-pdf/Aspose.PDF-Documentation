@@ -1,113 +1,107 @@
 ---
-title: Mover Páginas de PDF programaticamente C++
-linktitle: Mover Páginas de PDF
+title: Mover páginas PDF em C++
+linktitle: Mover Páginas
 type: docs
-weight: 20
+weight: 80
 url: /pt/cpp/move-pages/
-description: Tente mover páginas para a localização desejada ou para o final de um arquivo PDF usando Aspose.PDF para C++.
-lastmod: "2021-12-09"
+description: Mover páginas para um novo PDF ou mover uma página para o final de seu documento original usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Transferir Páginas PDF e Reordenar um Documento em C++
+Abstract: Aprenda como mover uma ou várias páginas para um novo PDF com Aspose.PDF for C++. Outro exemplo move a segunda página para o final de seu documento original.
 ---
 
-## Movendo uma Página de um Documento PDF para Outro
+Mover páginas para um novo PDF ou mover uma página para o final de seu documento original usando Aspose.PDF for C++.
 
-Mover páginas de PDF em um documento é uma tarefa muito interessante e popular.
-Este tópico explica como mover uma página de um documento PDF para o final de outro documento usando C++.
-Para mover uma página devemos:
+## Mover uma página para um novo documento
 
-1. Criar um objeto da classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) com o arquivo PDF de origem.
-1. Obter a Página da coleção do [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. [Adicionar](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) a página ao documento de destino.
-1. Salvar o PDF de saída usando o método Save.
-1. [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15) página no documento de origem.
-1. Salve o PDF de origem usando o método Save.
+Forneça caminhos distintos para sourceOutputFile e outputFile. A entrada deve conter a página 2.
 
-O trecho de código a seguir mostra como mover uma página.
+1. Abra o PDF de entrada e crie um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). de destino.
+1. Chame [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) para copiar a página 2 para o destino.
+1. Chame [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) para remover a página 2 da origem.
+1. Salve a origem modificada e o destino em caminhos separados com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void MovePage()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MovePageFromOneDocumentToAnother(System::String inputFile, System::String sourceOutputFile, System::String outputFile)
 {
-    // Abrir documento
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<enter file name>");
-    String dstFileName("<enter file name>");
+    auto document = MakeObject<Document>(inputFile);
+    auto anotherDocument = MakeObject<Document>();
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
-    auto dstDocument = MakeObject<Document>();
-
-    auto page = srcDocument->get_Pages()->idx_get(2);
-    dstDocument->get_Pages()->Add(page);
-    // Salvar arquivo de saída
-    dstDocument->Save(srcFileName);
-    srcDocument->get_Pages()->Delete(2);
-    srcDocument->Save(dstFileName);
+    anotherDocument->get_Pages()->CopyPage(document->get_Pages()->idx_get(2));
+    document->get_Pages()->Delete(2);
+    document->Save(sourceOutputFile);
+    anotherDocument->Save(outputFile);
 }
 ```
 
-## Movendo um conjunto de Páginas de um Documento PDF para Outro
+## Mover várias páginas para um novo documento
 
-1. Crie um objeto da classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) com o arquivo PDF de origem.
-1. Defina um array com números de páginas a serem movidas.
-1. Execute o loop através do array:
-1. Obtenha a Página da coleção do [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. [Adicione](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) a página ao documento de destino.
-1. Salve o PDF de saída usando o método Save.
-1. [Exclua](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15) a página no documento de origem.
-1. Salve o PDF de origem usando o método Save.
+Usar um PDF com pelo menos duas páginas e caminhos de saída distintos.
 
-O trecho de código a seguir mostra como inserir uma página vazia no final de um arquivo PDF.
+1. Abra o PDF de entrada e criar um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). de destino.
+1. Copie as páginas 1 e 2 para o destino usando [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Salve o destino com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Passe o array de páginas selecionadas para [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) na fonte.
+1. Salve a fonte modificada em sourceOutputFile com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void MoveBunchPages()
-{
-    // Abrir documento
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<enter file name>");
-    String dstFileName("<enter file name>");
+#include <system/array.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MoveBunchPagesFromOneDocumentToAnother(System::String inputFile, System::String sourceOutputFile, System::String outputFile)
+{
+    auto srcDocument = MakeObject<Document>(inputFile);
     auto dstDocument = MakeObject<Document>();
 
-
-    auto pages = MakeArray<int>({ 1,3 });
-
-    for (auto pageIndex : pages)
-    {
-        auto page = srcDocument->get_Pages()->idx_get(pageIndex);
-        dstDocument->get_Pages()->Add(page);
+    auto pages = MakeArray<int32_t>({1, 2});
+    for (int pageIndex : pages) {
+        dstDocument->get_Pages()->CopyPage(srcDocument->get_Pages()->idx_get(pageIndex));
     }
-    // Salvar arquivos de saída
-    dstDocument->Save(srcFileName);
-    srcDocument->get_Pages()->Delete();
-    srcDocument->Save(dstFileName);
+    dstDocument->Save(outputFile);
+    srcDocument->get_Pages()->Delete(pages);
+    srcDocument->Save(sourceOutputFile);
 }
 ```
-## Movendo uma Página para um novo local no documento PDF atual
 
-1. Crie um objeto da classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) com o arquivo PDF de origem.
-1. Obtenha a Página da coleção [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
-1. [Adicione](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) a página para o novo local (por exemplo, para o final).
-1. [Exclua](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#afaa57836d1b206e396f2cb7dd91b5d15) a página na localização anterior.
-1. Salve o PDF de saída usando o método Save.
+## Mover a página 2 para o final
+
+Este exemplo move a página 2 para o final; ele não aceita uma posição de destino arbitrária.
+
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Adicione uma cópia da página 2 usando [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Remova a página 2 original com [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/).
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void MovePagesInOnePDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void MovePageInNewLocationInSameDocument(System::String inputFile, System::String outputFile)
 {
-    // Abrir documento
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("<enter file name>");
-    String dstFileName("<enter file name>");
+    auto srcDocument = MakeObject<Document>(inputFile);
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
-    auto dstDocument = MakeObject<Document>();
-
-    auto page = srcDocument->get_Pages()->idx_get(2);
-    srcDocument->get_Pages()->Add(page);
+    srcDocument->get_Pages()->CopyPage(srcDocument->get_Pages()->idx_get(2));
     srcDocument->get_Pages()->Delete(2);
-
-    // Salvar arquivo de saída
-    srcDocument->Save(dstFileName);
+    srcDocument->Save(outputFile);
 }
 ```

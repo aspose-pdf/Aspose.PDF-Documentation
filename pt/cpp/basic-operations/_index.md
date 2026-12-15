@@ -2,17 +2,22 @@
 title: Operações básicas com documentos PDF
 linktitle: Operações básicas
 type: docs
-weight: 40
+weight: 60
 url: /pt/cpp/basic-operations/
-lastmod: "2021-11-01"
-description: A seção de operações básicas descreve as possibilidades de abrir e salvar documentos PDF usando a biblioteca Aspose.PDF para C++.
+description: Aprenda a criar, abrir, salvar, mesclar, dividir e proteger documentos PDF usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Criar, Abrir, Salvar e Proteger Documentos PDF em C++
+Abstract: Explore fluxos de trabalho básicos PDF com Aspose.PDF for C++, desde a criação de documentos até a abertura e salvamento de arquivos existentes. Os guias também demonstram mesclagem, divisão, criptografia e gerenciamento de senhas.
 ---
+Aspose.PDF for C++ fornece as operações básicas necessárias para criar arquivos PDF e processar documentos existentes.
 
-A seção **Operações básicas** descreve a primeira e mais simples operação com documentos PDF no Aspose.PDF para C++:
-
-* [Criar documento PDF](/pdf/pt/cpp/create-document/) - descreve como criar um arquivo PDF usando C++.
-* [Abrir documento PDF](/pdf/pt/cpp/open-pdf-document/) - descreve várias maneiras de abrir um documento PDF em uma aplicação de console C++.
-* [Salvar documento PDF](/pdf/pt/cpp/save-pdf-document/) - descreve várias maneiras de salvar um documento PDF em arquivo, fluxo ou salvar como documento PDF/A (ou PDF/X).
+- [Criar documento PDF](/pdf/pt/cpp/create-document/) — criar um documento, adicionar uma página e inserir texto.
+- [Abrir documento PDF](/pdf/pt/cpp/open-pdf-document/) — carregar PDFs a partir de arquivos, fluxos, memória ou com senha.
+- [Salvar documento PDF](/pdf/pt/cpp/save-pdf-document/) — salvar alterações em um arquivo ou fluxo e converter para PDF/A.
+- [Mesclar arquivos PDF](/pdf/pt/cpp/merge-pdf/) — anexar as páginas de um documento a outro.
+- [Dividir arquivos PDF](/pdf/pt/cpp/split-pdf/) — exportar cada página para um PDF separado.
+- [Criptografar e descriptografar arquivos PDF](/pdf/pt/cpp/protect-pdf-file/) — definir permissões e gerenciar senhas.
