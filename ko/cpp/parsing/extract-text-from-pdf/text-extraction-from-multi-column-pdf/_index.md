@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: "C++에서 다열 PDF 레이아웃의 텍스트 추출 조정하기"
-Abstract: "Aspose.PDF for C++에서 PDF 텍스트 추출 시 글꼴 크기 감소 및 순수(Pure) 포맷팅을 배율 계수와 함께 탐색합니다. 예제는 두 가지 접근 방식 모두를 보여주지만, 추출 순서는 입력 문서마다 검토해야 합니다."
+Abstract: "Aspose.PDF for C++에서 PDF 텍스트 추출 시 글꼴 크기 감소 및 순수(Pure) 포맷팅을 배율 계수와 함께 탐색합니다. 예제는 두 가지 접근 방식을 모두 보여주지만, 추출 순서는 입력 문서마다 확인해야 합니다."
 ---
 
 ## 字體 크기를 줄인 후 텍스트 추출하기
