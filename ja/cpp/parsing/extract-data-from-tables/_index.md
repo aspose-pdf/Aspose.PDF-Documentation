@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: C++ で PDF テーブルを読み取り、Excel にエクスポートする
-Abstract: Aspose.PDF for C++ の TableAbsorber によって検出されたテーブル、行、セルの走査方法を学びます。サンプルでは、正方形のアノテーション領域でテーブルをフィルタリングし、PDF ドキュメントを Excel にエクスポートします。
+Abstract: Aspose.PDF for C++ の TableAbsorber で検出されたテーブル、行、セルの走査方法を学びます。サンプルでは、正方形のアノテーション領域でテーブルをフィルタリングし、PDF ドキュメントを Excel にエクスポートします。
 ---
 
 検出された PDF テーブルを読み取り、マークされた領域でフィルタリングするか、C++ 用の Aspose.PDF を使用してドキュメントを Excel に変換します。
@@ -20,8 +20,8 @@ Abstract: Aspose.PDF for C++ の TableAbsorber によって検出されたテー
 
 各ページで検出されたテーブルからテキストを出力する。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
-1. ページを順に反復する。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開きます。 として開いてください。
+1. ページを順に処理する。
 1. [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) を作成し、各ページを訪問する。
 1. 検出されたテーブル、行、セル、フラグメント、セグメントを走査する。
 1. セルとフラグメントテキストを区切り文字で結合し、各行を出力します。
@@ -86,12 +86,12 @@ void ExtractTablesFromPdf(System::String inputFile) {
 
 境界チェックは厳密な不等式を使用します。アノテーションの境界に接するテーブルは除外されます。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) で開いてください。 として開いてください。
 1. ページ 1 の最初の Square アノテーションを見つけます。
 1. 四角形アノテーションが見つからない場合は返します。
 1. [TableAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/). のページにアクセスしてください。
 1. 検出された各テーブル矩形をアノテーション矩形と比較してください。
-1. アノテーション内に完全に含まれるテーブルに対してのみ行を出力してください。
+1. アノテーション内に完全に含まれるテーブルのみを出力してください。
 
 ```cpp
 #include <system/console.h>
@@ -178,9 +178,9 @@ void ExtractTableFromSpecificArea(System::String inputFile) {
 
 Excel 変換オプションを使用して、ドキュメント内容を XLSX として保存します。
 
-これはドキュメントを Excel に変換します; 選択された TableAbsorber の結果はエクスポートされません。
+これはドキュメントを Excel に変換します。選択した TableAbsorber の結果はエクスポートされません。
 
-1. 入力の PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) で開いてください。 として開いてください。
 1. [ExcelSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/excelsaveoptions/) を作成し、フォーマットを XLSX に設定してください。
 1. 出力パスと保存オプションを [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). に渡してください。
 
