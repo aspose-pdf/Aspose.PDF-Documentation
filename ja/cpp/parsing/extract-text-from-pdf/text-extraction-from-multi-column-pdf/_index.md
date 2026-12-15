@@ -4,28 +4,28 @@ linktitle: マルチカラム PDF からのテキスト抽出
 type: docs
 weight: 30
 url: /ja/cpp/text-extraction-from-multi-column-pdf/
-description: PDF のマルチカラムレイアウトにおけるテキストのフォントサイズ縮小および抽出スケール設定を、Aspose.PDF for C++ で確認します。
+description: PDF のマルチカラムレイアウトでテキストのフォントサイズを縮小し、抽出スケールを設定する方法を Aspose.PDF for C++ で確認します。
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: C++ でのマルチカラム PDF レイアウトのテキスト抽出調整
-Abstract: PDF のテキスト抽出において、Aspose.PDF for C++ でフォントサイズ縮小と純粋な書式設定、およびスケールファクターを探索します。各例では両アプローチを示していますが、抽出順序は入力ドキュメントごとに確認が必要です。
+Abstract: PDF のテキスト抽出において、Aspose.PDF for C++ でフォントサイズの縮小と純粋な書式設定、およびスケールファクターを探索します。各例では両アプローチを示していますが、抽出順序は入力ドキュメントごとに確認が必要です。
 ---
 
 ## フォントサイズを縮小した後のテキスト抽出
 
 リロードされたドキュメントからテキストを抽出する前に、メモリ上のテキスト断片のサイズを調整します。
 
-この手法は中間ドキュメントを変更します。入力に対して抽出順序を確認してください。この例では、正しい列の順序が保証されません。
+この手法は中間ドキュメントを変更します。入力の抽出順序を確認してください。この例では、正しい列の順序が保証されません。
 
 1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
 1. [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) を作成し、すべてのページを処理します。
-1. 各断片のフォントサイズを reduceRatio で乗算します。
+1. 各断片のフォントサイズに reduceRatio を乗算します。
 1. 変更されたドキュメントを [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). を使用してメモリストリームに保存してください。
 1. ストリームからドキュメントを再読み込みし、[TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).で処理する
-1. 抽出したテキストを出力ファイルに書き込んでください。
+1. 抽出したテキストを出力ファイルに書き込みます。
 
 ```cpp
 #include <system/io/file.h>
@@ -65,13 +65,13 @@ void ExtractTextReduceFont(String inputFile, String outputFile, float reduceRati
 
 ## スケールファクターを使用してテキストの抽出
 
-テキストフラグメントを明示的に編集せず、Pure テキストフォーマットとスケールファクターを構成します。
+テキストフラグメントを明示的に編集せず、Pure テキストフォーマットとスケールファクターを設定します。
 
 1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
-1. Pure フォーマットを使用して [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) と [TextExtractionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textextractionoptions/) を作成してください。
-1. スケールファクターを削減率（reduceRatio）に設定し、抽出オプションを割り当てます。
+1. Pure フォーマットで [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) と [TextExtractionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textextractionoptions/) を作成します。
+1. スケールファクターを削減率（reduceRatio）に設定し、抽出オプションを適用します。
 1. すべてのページを処理します。
-1. 抽出したテキストを出力ファイルに書き込んでください。
+1. 抽出したテキストをファイルに出力します。
 
 ```cpp
 #include <system/io/file.h>
