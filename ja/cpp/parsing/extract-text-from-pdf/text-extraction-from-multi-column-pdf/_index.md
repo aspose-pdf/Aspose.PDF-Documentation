@@ -23,7 +23,7 @@ Abstract: PDF のテキスト抽出において、Aspose.PDF for C++ でフォ�
 1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
 1. [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) を作成し、すべてのページを処理します。
 1. 各断片のフォントサイズに reduceRatio を乗算します。
-1. 変更されたドキュメントを [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). を使用してメモリストリームに保存してください。
+1. 変更したドキュメントを [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) を使用してメモリストリームに保存します。 を使用してメモリストリームに保存してください。
 1. ストリームからドキュメントを再読み込みし、[TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).で処理する
 1. 抽出したテキストを出力ファイルに書き込みます。
 
