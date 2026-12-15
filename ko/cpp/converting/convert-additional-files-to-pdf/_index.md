@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 OFD, EPS, PCL을 PDF로 변환"
-linktitle: "OFD, EPS, PCL을 PDF로 변환"
+title: C++를 사용하여 OFD, EPS, PCL을 PDF로 변환
+linktitle: OFD, EPS, PCL을 PDF로 변환
 type: docs
 weight: 85
 url: /ko/cpp/convert-additional-files-to-pdf/
-description: "포맷별 옵션을 사용하여 OFD, EPS, PCL 파일을 로드하고 PDF로 저장"
+description: 포맷별 옵션을 사용하여 OFD, EPS, PCL 파일을 로드하고 PDF로 저장
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 OFD, EPS, PCL을 PDF로 내보내기"
-Abstract: "OFD 및 PCL 입력에는 전용 로드 옵션을, EPS에는 PostScript 로드 옵션을 사용합니다. PCL 예제는 PDF를 저장하기 전에 오류 억제를 활성화합니다."
+AlternativeHeadline: C++를 사용하여 OFD, EPS, PCL을 PDF로 내보내기
+Abstract: OFD 및 PCL 입력에는 전용 로드 옵션을, EPS에는 PostScript 로드 옵션을 사용합니다. PCL 예제는 PDF를 저장하기 전에 오류 억제를 활성화합니다.
 ---
 
 포맷별 옵션을 사용하여 OFD, EPS, PCL 파일을 로드하고 PDF로 저장

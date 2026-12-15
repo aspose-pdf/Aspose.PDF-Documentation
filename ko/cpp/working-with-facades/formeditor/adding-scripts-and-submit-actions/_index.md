@@ -1,17 +1,17 @@
 ---
-title: "C++에서 스크립트 및 제출 액션 추가하기"
-linktitle: "스크립트 및 제출 액션 추가하기"
+title: C++에서 스크립트 및 제출 액션 추가하기
+linktitle: 스크립트 및 제출 액션 추가하기
 type: docs
 weight: 40
 url: /ko/cpp/adding-scripts-and-submit-actions/
-description: "필드 JavaScript 및 폼 제출 대상과 플래그 설정. Aspose.PDF for C++에서 FormEditor 사용."
+description: 필드 JavaScript 및 폼 제출 대상과 플래그 설정. Aspose.PDF for C++에서 FormEditor 사용.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페이사드를 이용한 스크립트 및 제출 액션 추가"
-Abstract: "필드 JavaScript 및 폼 제출 대상과 플래그 설정. 가이드는 FormEditor 페이사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: FormEditor 페이사드를 이용한 스크립트 및 제출 액션 추가
+Abstract: 필드 JavaScript 및 폼 제출 대상과 플래그 설정. 가이드는 FormEditor 페이사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 필드 JavaScript 및 폼 제출 대상과 플래그 설정.

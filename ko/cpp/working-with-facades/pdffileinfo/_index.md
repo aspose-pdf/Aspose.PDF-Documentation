@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 파일 정보 검사"
-linktitle: "PdfFileInfo 클래스"
+title: C++에서 PDF 파일 정보 검사
+linktitle: PdfFileInfo 클래스
 type: docs
 weight: 110
 url: /ko/cpp/pdffileinfo-class/
-description: "Aspose.PDF for C++를 사용하여 메타데이터 읽기 및 업데이트, 페이지 치수, 오프셋, 권한, 암호화 플래그, PDF 버전 검사"
+description: Aspose.PDF for C++를 사용하여 메타데이터 읽기 및 업데이트, 페이지 치수, 오프셋, 권한, 암호화 플래그, PDF 버전 검사
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 속성 읽기 및 메타데이터 업데이트"
-Abstract: "PdfFileInfo을 사용하여 문서 메타데이터, 페이지 기하정보, 권한 및 파일 플래그 검사. 예제에서는 사용자 정의 정보 작성, 메타데이터 지우기, 그리고 XMP를 사용하여 업데이트된 정보 저장도 수행."
+AlternativeHeadline: C++에서 PDF 속성 읽기 및 메타데이터 업데이트
+Abstract: PdfFileInfo을 사용하여 문서 메타데이터, 페이지 기하정보, 권한 및 파일 플래그 검사. 예제에서는 사용자 정의 정보 작성, 메타데이터 지우기, 그리고 XMP를 사용하여 업데이트된 정보 저장도 수행.
 ---
 
 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)를 사용하여 메타데이터 읽기 및 업데이트, 페이지 치수, 오프셋, 권한, 암호화 플래그, PDF 버전 검사.

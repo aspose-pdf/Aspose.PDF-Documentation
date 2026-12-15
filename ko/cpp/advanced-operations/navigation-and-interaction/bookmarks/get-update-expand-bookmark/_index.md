@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 북마크 가져오기, 업데이트 및 확장"
-linktitle: "북마크 가져오기, 업데이트 및 확장"
+title: C++에서 PDF 북마크 가져오기, 업데이트 및 확장
+linktitle: 북마크 가져오기, 업데이트 및 확장
 type: docs
 weight: 20
 url: /ko/cpp/get-update-and-expand-bookmark/
-description: "Aspose.PDF for C++를 사용하여 북마크 제목, 스타일 및 페이지 번호 읽기, 하위 북마크 업데이트 및 상위 수준 개요 확장하기."
+description: Aspose.PDF for C++를 사용하여 북마크 제목, 스타일 및 페이지 번호 읽기, 하위 북마크 업데이트 및 상위 수준 개요 확장하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 개요 대상 검사 및 북마크 표시 업데이트"
-Abstract: "Aspose.PDF for C++를 사용하여 북마크 속성 및 대상 페이지 번호 읽기. 예제에서는 첫 번째 하위 북마크를 업데이트하고 문서를 상위 수준 개요를 확장하여 표시하도록 구성합니다."
+AlternativeHeadline: C++에서 PDF 개요 대상 검사 및 북마크 표시 업데이트
+Abstract: Aspose.PDF for C++를 사용하여 북마크 속성 및 대상 페이지 번호 읽기. 예제에서는 첫 번째 하위 북마크를 업데이트하고 문서를 상위 수준 개요를 확장하여 표시하도록 구성합니다.
 ---
 
 이 예제를 사용하여 개요 속성 검사 또는 기존 북마크 변경. 업데이트 예제는 최소 하나 이상의 하위 항목을 가진 첫 번째 상위 항목이 필요합니다.

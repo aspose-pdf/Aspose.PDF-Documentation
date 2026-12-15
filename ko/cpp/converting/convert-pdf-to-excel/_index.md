@@ -1,17 +1,17 @@
 ---
-title: "PDF를 C++에서 스프레드시트로 변환"
-linktitle: "PDF를 스프레드시트로 변환"
+title: PDF를 C++에서 스프레드시트로 변환
+linktitle: PDF를 스프레드시트로 변환
 type: docs
 weight: 20
 url: /ko/cpp/convert-pdf-to-excel/
-description: "PDF를 XLSX, XLSM, CSV, ODS 또는 SpreadsheetML로 내보내고 워크시트 및 열 옵션을 설정합니다."
+description: PDF를 XLSX, XLSM, CSV, ODS 또는 SpreadsheetML로 내보내고 워크시트 및 열 옵션을 설정합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF를 스프레드시트로 내보내기"
-Abstract: "ExcelSaveOptions를 사용하여 스프레드시트 출력 형식을 선택합니다. XLSX变体(request a blank first column or fewer worksheets)는 첫 번째 열을 공란으로 설정하거나 워크시트 수를 줄이도록 요청하며, 기타 예제는 XLSM, CSV, ODS 및 SpreadsheetML 2003를 내보냅니다."
+AlternativeHeadline: C++를 사용하여 PDF를 스프레드시트로 내보내기
+Abstract: ExcelSaveOptions를 사용하여 스프레드시트 출력 형식을 선택합니다. XLSX变体(request a blank first column or fewer worksheets)는 첫 번째 열을 공란으로 설정하거나 워크시트 수를 줄이도록 요청하며, 기타 예제는 XLSM, CSV, ODS 및 SpreadsheetML 2003를 내보냅니다.
 ---
 
 PDF를 XLSX, XLSM, CSV, ODS 또는 SpreadsheetML로 내보내고 워크시트 및 열 옵션을 설정합니다.

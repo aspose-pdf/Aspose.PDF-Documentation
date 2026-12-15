@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 속성 편집"
-linktitle: "PdfPageEditor 클래스"
+title: C++에서 PDF 페이지 속성 편집
+linktitle: PdfPageEditor 클래스
 type: docs
 weight: 120
 url: /ko/cpp/pdfpageeditor-class/
-description: "Aspose.PDF for C++를 사용하여 페이지 크기, 회전, 정렬, 전환, 위치, 확대/축소를 변경하고 페이지 박스를 검사합니다."
+description: Aspose.PDF for C++를 사용하여 페이지 크기, 회전, 정렬, 전환, 위치, 확대/축소를 변경하고 페이지 박스를 검사합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지 기하학적 구조 및 표현 변경"
-Abstract: "PdfPageEditor를 사용하여 페이지 크기, 회전, 확대/축소, 표현 설정을 구성합니다. 예제에서는 페이지 박스를 읽고 페이지 속성 보고서를 생성합니다."
+AlternativeHeadline: C++에서 PDF 페이지 기하학적 구조 및 표현 변경
+Abstract: PdfPageEditor를 사용하여 페이지 크기, 회전, 확대/축소, 표현 설정을 구성합니다. 예제에서는 페이지 박스를 읽고 페이지 속성 보고서를 생성합니다.
 ---
 
 [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/)를 사용하여 페이지 크기, 회전, 정렬, 전환, 위치, 확대/축소를 변경하고 페이지 박스를 검사합니다.

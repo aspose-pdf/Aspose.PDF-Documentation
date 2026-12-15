@@ -1,17 +1,17 @@
 ---
-title: "C++에서 외부 필드 복사"
-linktitle: "외부 필드 복사"
+title: C++에서 외부 필드 복사
+linktitle: 외부 필드 복사
 type: docs
 weight: 30
 url: /ko/cpp/copy-outer-field/
-description: "Aspose.PDF 내의 FormEditor 페이스드를 사용한 C++에서 외부 필드 복사"
+description: Aspose.PDF 내의 FormEditor 페이스드를 사용한 C++에서 외부 필드 복사
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페이스드를 사용한 외부 필드 복사"
-Abstract: "새 단일 페이지 대상 PDF를 생성하고 출처 PDF에서 이름을 복사하여 배치합니다."
+AlternativeHeadline: FormEditor 페이스드를 사용한 외부 필드 복사
+Abstract: 새 단일 페이지 대상 PDF를 생성하고 출처 PDF에서 이름을 복사하여 배치합니다.
 ---
 
 이 작업에 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)를 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 유지합니다.

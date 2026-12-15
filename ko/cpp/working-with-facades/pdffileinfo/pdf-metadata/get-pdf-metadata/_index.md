@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 메타데이터 가져오기"
-linktitle: "PDF 메타데이터 가져오기"
+title: C++에서 PDF 메타데이터 가져오기
+linktitle: PDF 메타데이터 가져오기
 type: docs
 weight: 20
 url: /ko/cpp/get-pdf-metadata/
-description: "Aspose.PDF 내의 PdfFileInfo 파사드를 사용하여 C++에서 PDF 메타데이터 가져오기."
+description: Aspose.PDF 내의 PdfFileInfo 파사드를 사용하여 C++에서 PDF 메타데이터 가져오기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 파사드를 사용하여 PDF 메타데이터 가져오기"
-Abstract: "문서 정보, 파일 상태 플래그 및 사용자 정의 검토자 메타데이터 값을 사용 가능한 경우 출력합니다."
+AlternativeHeadline: PdfFileInfo 파사드를 사용하여 PDF 메타데이터 가져오기
+Abstract: 문서 정보, 파일 상태 플래그 및 사용자 정의 검토자 메타데이터 값을 사용 가능한 경우 출력합니다.
 ---
 
 이 작업에 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

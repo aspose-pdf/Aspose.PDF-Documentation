@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF XMP 메타데이터 관리"
-linktitle: "PdfXmpMetadata 클래스"
+title: C++에서 PDF XMP 메타데이터 관리
+linktitle: PdfXmpMetadata 클래스
 type: docs
 weight: 130
 url: /ko/cpp/pdfxmpmetadata-class/
-description: "Aspose.PDF for C++를 사용하여 XMP 속성 추가, 업데이트, 제거 및 읽기, 그리고 사용자 정의 메타데이터 네임스페이스 등록"
+description: Aspose.PDF for C++를 사용하여 XMP 속성 추가, 업데이트, 제거 및 읽기, 그리고 사용자 정의 메타데이터 네임스페이스 등록
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF XMP 속성 읽기 및 사용자 정의"
-Abstract: "PdfXmpMetadata를 사용하여 표준 및 사용자 정의 XMP 속성 작성 및 네임스페이스 등록. 이와 관련된 예제에서는 예상되는 속성을 읽고 텍스트 보고서를 작성합니다."
+AlternativeHeadline: C++에서 PDF XMP 속성 읽기 및 사용자 정의
+Abstract: PdfXmpMetadata를 사용하여 표준 및 사용자 정의 XMP 속성 작성 및 네임스페이스 등록. 이와 관련된 예제에서는 예상되는 속성을 읽고 텍스트 보고서를 작성합니다.
 ---
 
 [PdfXmpMetadata](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/)를 사용하여 XMP 속성 추가, 업데이트, 제거 및 읽기, 그리고 사용자 정의 메타데이터 네임스페이스 등록.

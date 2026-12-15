@@ -1,17 +1,17 @@
 ---
-title: "C++로 PDF 파일 암호화"
-linktitle: "PDF 파일 암호화"
+title: C++로 PDF 파일 암호화
+linktitle: PDF 파일 암호화
 type: docs
 weight: 30
 url: /ko/cpp/encrypt-pdf-file/
-description: "C++로 PDF 파일 암호화 (Aspose.PDF의 PdfFileSecurity facade 사용)."
+description: C++로 PDF 파일 암호화 (Aspose.PDF의 PdfFileSecurity facade 사용).
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSecurity facade로 PDF 파일 암호화"
-Abstract: "AES, x256 키 크기 및 인쇄 허용으로 암호화. x128 키 크기로 암호화하되, 초기 AllowAll 권한 집합에서 인쇄 및 복사 기능을 비활성화. 샘플 사용자 및 소유자 암호, x128 키 크기, 인쇄 허용으로 암호화."
+AlternativeHeadline: PdfFileSecurity facade로 PDF 파일 암호화
+Abstract: AES, x256 키 크기 및 인쇄 허용으로 암호화. x128 키 크기로 암호화하되, 초기 AllowAll 권한 집합에서 인쇄 및 복사 기능을 비활성화. 샘플 사용자 및 소유자 암호, x128 키 크기, 인쇄 허용으로 암호화.
 ---
 
 이 작업에는 [PdfFileSecurity](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

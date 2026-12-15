@@ -1,17 +1,17 @@
 ---
-title: "C++에서의 서명 관리"
-linktitle: "서명 관리"
+title: C++에서의 서명 관리
+linktitle: 서명 관리
 type: docs
 weight: 80
 url: /ko/cpp/signature-management/
-description: "Aspose.PDF 내의 PdfFileSignature 페이스드를 이용한 C++에서의 서명 관리."
+description: Aspose.PDF 내의 PdfFileSignature 페이스드를 이용한 C++에서의 서명 관리.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSignature 페이스드를 이용한 서명 관리"
-Abstract: "첫 번째 서명 제거 및 수정된 PDF 저장."
+AlternativeHeadline: PdfFileSignature 페이스드를 이용한 서명 관리
+Abstract: 첫 번째 서명 제거 및 수정된 PDF 저장.
 ---
 
 본 작업에 [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

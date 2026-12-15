@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 레이아웃에 FloatingBox 사용하기"
-linktitle: "FloatingBox 사용하기"
+title: C++에서 PDF 레이아웃에 FloatingBox 사용하기
+linktitle: FloatingBox 사용하기
 type: docs
 weight: 30
 url: /ko/cpp/floating-box/
-description: "C++을 사용해 PDF 문서에 테두리, 열, 배경색, 오프셋, 정렬이 설정된 FloatingBox 컨테이너 생성하기"
+description: C++을 사용해 PDF 문서에 테두리, 열, 배경색, 오프셋, 정렬이 설정된 FloatingBox 컨테이너 생성하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++으로 부유 텍스트 컨테이너 및 열 레이아웃 구축하기"
-Abstract: "Aspose.PDF for C++를 사용해 텍스트를 FloatingBox 컨테이너 내에 배치하고, 테두리, 열 너비 및 간격, 배경색, 절대 위치 지정, 수평 및 수직 정렬을 구성합니다."
+AlternativeHeadline: C++으로 부유 텍스트 컨테이너 및 열 레이아웃 구축하기
+Abstract: Aspose.PDF for C++를 사용해 텍스트를 FloatingBox 컨테이너 내에 배치하고, 테두리, 열 너비 및 간격, 배경색, 절대 위치 지정, 수평 및 수직 정렬을 구성합니다.
 ---
 
 FloatingBox는 구성 가능한 컨테이너 내에 단락들을 그룹화합니다. 테두리가 있는 텍스트 블록, 열 레이아웃, 배경 및 위치 지정된 페이지 콘텐츠에 사용하세요. 아래의 각 예제는 새로운 PDF 문서를 생성합니다.

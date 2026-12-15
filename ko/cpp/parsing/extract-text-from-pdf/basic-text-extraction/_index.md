@@ -1,17 +1,17 @@
 ---
-title: "C++에서 기본 텍스트 추출"
-linktitle: "기본 텍스트 추출"
+title: C++에서 기본 텍스트 추출
+linktitle: 기본 텍스트 추출
 type: docs
 weight: 10
 url: /ko/cpp/basic-text-extraction/
-description: "Aspose.PDF for C++를 사용하여 모든 페이지, 첫 번째 페이지 또는 감지된 문단에서 텍스트 추출하기"
+description: Aspose.PDF for C++를 사용하여 모든 페이지, 첫 번째 페이지 또는 감지된 문단에서 텍스트 추출하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 문서, 페이지 및 문단 텍스트 추출하기"
-Abstract: "Aspose.PDF for C++에서 TextAbsorber를 사용해 모든 PDF 페이지 또는 선택한 페이지에서 텍스트를 추출하는 방법을 배우기. ParagraphAbsorber를 사용해 감지된 문단을 검사하고 텍스트를 수집하기."
+AlternativeHeadline: C++에서 PDF 문서, 페이지 및 문단 텍스트 추출하기
+Abstract: Aspose.PDF for C++에서 TextAbsorber를 사용해 모든 PDF 페이지 또는 선택한 페이지에서 텍스트를 추출하는 방법을 배우기. ParagraphAbsorber를 사용해 감지된 문단을 검사하고 텍스트를 수집하기.
 ---
 
 Aspose.PDF for C++를 사용하여 모든 페이지, 첫 번째 페이지 또는 감지된 문단에서 텍스트 추출하기

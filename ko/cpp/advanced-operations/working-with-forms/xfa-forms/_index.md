@@ -1,17 +1,17 @@
 ---
-title: "C++에서 XFA 양식을 AcroForms로 변환"
-linktitle: "XFA 양식"
+title: C++에서 XFA 양식을 AcroForms로 변환
+linktitle: XFA 양식
 type: docs
 weight: 80
 url: /ko/cpp/xfa-forms/
-description: "XFA 양식을 표준 AcroForm로 변환하고, 선택적으로 Aspose.PDF for C++를 사용하여 NeedsRendering 플래그를 무시합니다."
+description: XFA 양식을 표준 AcroForm로 변환하고, 선택적으로 Aspose.PDF for C++를 사용하여 NeedsRendering 플래그를 무시합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 XFA 양식 유형을 표준 AcroForm로 변경"
-Abstract: "PDF 양식 유형을 표준 Aspose.PDF for C++로 설정하는 방법을 알아보세요. 두 번째 예제에서는 IgnoreNeedsRendering를 활성화하고 변환된 문서를 저장하기 전에 XFA 렌더링 플래그를 확인합니다."
+AlternativeHeadline: C++에서 XFA 양식 유형을 표준 AcroForm로 변경
+Abstract: PDF 양식 유형을 표준 Aspose.PDF for C++로 설정하는 방법을 알아보세요. 두 번째 예제에서는 IgnoreNeedsRendering를 활성화하고 변환된 문서를 저장하기 전에 XFA 렌더링 플래그를 확인합니다.
 ---
 
 ## 동적 XFA 양식 변환

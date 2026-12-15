@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 워터마크 세부 정보 추출"
-linktitle: "워터마크 세부 정보 추출"
+title: C++에서 PDF 워터마크 세부 정보 추출
+linktitle: 워터마크 세부 정보 추출
 type: docs
 weight: 50
 url: /ko/cpp/extract-watermarks/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 워터마크 페이지 매김 아티팩트의 텍스트 및 사각형 읽기."
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 워터마크 페이지 매김 아티팩트의 텍스트 및 사각형 읽기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 워터마크 텍스트 및 범위 검사"
-Abstract: "첫 번째 PDF 페이지에서 워터마크 아티팩트 속성 읽기. 이 예제는 워터마크 하위 유형을 가진 Pagination 아티팩트의 텍스트 및 경계 사각형을 출력합니다."
+AlternativeHeadline: C++에서 PDF 워터마크 텍스트 및 범위 검사
+Abstract: 첫 번째 PDF 페이지에서 워터마크 아티팩트 속성 읽기. 이 예제는 워터마크 하위 유형을 가진 Pagination 아티팩트의 텍스트 및 경계 사각형을 출력합니다.
 ---
 
 이 예제는 페이지 1만 검사합니다. 워터마크 이미지를 내보내거나 별도의 PDF를 생성하는 대신 일치하는 워터마크 아티팩트의 속성을 출력합니다.

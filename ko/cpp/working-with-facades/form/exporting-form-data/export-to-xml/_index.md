@@ -1,17 +1,17 @@
 ---
-title: "C++에서 XML(으)로 내보내기"
-linktitle: "XML(으)로 내보내기"
+title: C++에서 XML(으)로 내보내기
+linktitle: XML(으)로 내보내기
 type: docs
 weight: 40
 url: /ko/cpp/export-to-xml/
-description: "C++에서 Aspose.PDF의 Form 퍼사드를 사용하여 XML(으)로 내보내기."
+description: C++에서 Aspose.PDF의 Form 퍼사드를 사용하여 XML(으)로 내보내기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "Form 퍼사드를 사용하여 XML(으)로 내보내기"
-Abstract: "바인딩된 폼 데이터를 XML 출력 스트림으로 내보냅니다."
+AlternativeHeadline: Form 퍼사드를 사용하여 XML(으)로 내보내기
+Abstract: 바인딩된 폼 데이터를 XML 출력 스트림으로 내보냅니다.
 ---
 
 이 작업에 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)을(를) 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

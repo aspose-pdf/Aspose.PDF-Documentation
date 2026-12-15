@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서 비교"
-linktitle: "PDF 비교"
+title: C++에서 PDF 문서 비교
+linktitle: PDF 비교
 type: docs
 weight: 130
 url: /ko/cpp/compare-pdf-documents/
-description: "C++에서 PDF 페이지 및 전체 문서를 측면 나란히 배치된 PDF 출력, 그래픽 보고서 및 PNG 차이 이미지와 함께 비교"
+description: C++에서 PDF 페이지 및 전체 문서를 측면 나란히 배치된 PDF 출력, 그래픽 보고서 및 PNG 차이 이미지와 함께 비교
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지 및 문서 차이점 찾기"
-Abstract: "선택한 페이지 또는 전체 PDF 문서를 Aspose.PDF for C++와 함께 비교하는 방법을 배워보세요. 측면 나란히 배치된 비교, 그래픽 PDF 보고서, PNG 이미지를 사용하여 차이점을 검토하세요."
+AlternativeHeadline: C++에서 PDF 페이지 및 문서 차이점 찾기
+Abstract: 선택한 페이지 또는 전체 PDF 문서를 Aspose.PDF for C++와 함께 비교하는 방법을 배워보세요. 측면 나란히 배치된 비교, 그래픽 PDF 보고서, PNG 이미지를 사용하여 차이점을 검토하세요.
 ---
 
 Aspose.PDF for C++는 선택한 PDF 페이지 또는 전체 문서를 비교할 수 있는 API를 제공합니다. 마킹된 페이지 쌍에는 [SideBySidePdfComparer](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/sidebysidepdfcomparer/)를 사용하고, 이미지 기반 차이점 및 그래픽 PDF 보고서에는 [GraphicalPdfComparer](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/graphicalpdfcomparer/)를 사용하세요.

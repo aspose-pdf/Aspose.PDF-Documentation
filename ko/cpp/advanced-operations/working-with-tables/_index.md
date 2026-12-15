@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 PDF에서 테이블 작업하기"
-linktitle: "테이블 작업"
+title: C++를 사용하여 PDF에서 테이블 작업하기
+linktitle: 테이블 작업
 type: docs
 weight: 50
 url: /ko/cpp/working-with-tables/
-description: "C++에서 PDF 테이블 생성, 추출, 업데이트 및 제거 및 CSV 데이터 가져오기"
+description: C++에서 PDF 테이블 생성, 추출, 업데이트 및 제거 및 CSV 데이터 가져오기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 테이블 생성 및 관리"
-Abstract: "C++ 테이블 API를 사용하여 PDF 테이블을 생성하고 페이지 내 배치 방식을 제어합니다. 기존 PDF에서 테이블을 찾아 텍스트를 추출하거나 셀을 업데이트하거나 테이블을 제거합니다."
+AlternativeHeadline: C++에서 PDF 테이블 생성 및 관리
+Abstract: C++ 테이블 API를 사용하여 PDF 테이블을 생성하고 페이지 내 배치 방식을 제어합니다. 기존 PDF에서 테이블을 찾아 텍스트를 추출하거나 셀을 업데이트하거나 테이블을 제거합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 보고서에 테이블을 추가하거나, CSV 데이터를 PDF 테이블로 변환하거나, 기존 문서 내 테이블을 처리합니다.

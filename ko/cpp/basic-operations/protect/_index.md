@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 파일 암호화 및 복호화"
-linktitle: "PDF 파일 암호화 및 복호화"
+title: C++에서 PDF 파일 암호화 및 복호화
+linktitle: PDF 파일 암호화 및 복호화
 type: docs
 weight: 70
 url: /ko/cpp/protect-pdf-file/
-description: "C++에서 PDF 암호화 및 복호화, 권한 설정, 비밀번호 변경, 비밀번호 보호 여부 확인"
+description: C++에서 PDF 암호화 및 복호화, 권한 설정, 비밀번호 변경, 비밀번호 보호 여부 확인
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 암호화, 권한 및 비밀번호 관리"
-Abstract: "Aspose.PDF for C++를 사용해 PDF 파일을 암호화 및 복호화하는 방법, 그리고 문서 권한을 구성하는 방법 학습. 예제에서는 사용자 및 소유자 비밀번호를 변경하고, 암호화 상태를 검사하며, 후보 비밀번호를 테스트합니다."
+AlternativeHeadline: C++에서 PDF 암호화, 권한 및 비밀번호 관리
+Abstract: Aspose.PDF for C++를 사용해 PDF 파일을 암호화 및 복호화하는 방법, 그리고 문서 권한을 구성하는 방법 학습. 예제에서는 사용자 및 소유자 비밀번호를 변경하고, 암호화 상태를 검사하며, 후보 비밀번호를 테스트합니다.
 ---
 
 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) API를 통해 PDF 암호화 및 비밀번호를 관리합니다.

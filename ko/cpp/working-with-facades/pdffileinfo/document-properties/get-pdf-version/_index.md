@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 버전 가져오기"
-linktitle: "PDF 버전 가져오기"
+title: C++에서 PDF 버전 가져오기
+linktitle: PDF 버전 가져오기
 type: docs
 weight: 20
 url: /ko/cpp/get-pdf-version/
-description: "Aspose.PDF의 PdfFileInfo 파사드를 사용하여 C++에서 PDF 버전 가져오기."
+description: Aspose.PDF의 PdfFileInfo 파사드를 사용하여 C++에서 PDF 버전 가져오기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 파사드를 사용하여 PDF 버전 가져오기"
-Abstract: "PDF 버전 출력."
+AlternativeHeadline: PdfFileInfo 파사드를 사용하여 PDF 버전 가져오기
+Abstract: PDF 버전 출력.
 ---
 
 이 작업에 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)를 사용합니다. 아래 예제는 원본 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

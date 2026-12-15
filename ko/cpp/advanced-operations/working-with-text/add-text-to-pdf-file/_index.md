@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 PDF에 텍스트 추가"
-linktitle: "텍스트 추가"
+title: C++를 사용하여 PDF에 텍스트 추가
+linktitle: 텍스트 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-text-to-pdf-file/
-description: "C++를 사용하여 PDF 문서에 텍스트, 단락, 하이퍼링크, LaTeX 조각을 추가하고 사용자 정의 글꼴을 로드합니다."
+description: C++를 사용하여 PDF 문서에 텍스트, 단락, 하이퍼링크, LaTeX 조각을 추가하고 사용자 정의 글꼴을 로드합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++ 예제를 사용하여 PDF 텍스트 삽입 및 스타일 지정"
-Abstract: "TextFragment, TextParagraph 및 TextBuilder를 사용하여 PDF 텍스트 생성. 예제에는 글꼴 스타일링, 투명도, 그라데이션, LaTeX 콘텐츠, 하이퍼링크 및 사용자 정의 글꼴이 포함됩니다."
+AlternativeHeadline: C++ 예제를 사용하여 PDF 텍스트 삽입 및 스타일 지정
+Abstract: TextFragment, TextParagraph 및 TextBuilder를 사용하여 PDF 텍스트 생성. 예제에는 글꼴 스타일링, 투명도, 그라데이션, LaTeX 콘텐츠, 하이퍼링크 및 사용자 정의 글꼴이 포함됩니다.
 ---
 
 Aspose.PDF for C++를 사용하여 텍스트 조각을 생성하여 페이지 단락에 추가하거나 TextBuilder로 배치합니다. 본 페이지의 예제는 새 문서를 생성하며, 입력 PDF 파일에 텍스트를 추가하지는 않습니다.

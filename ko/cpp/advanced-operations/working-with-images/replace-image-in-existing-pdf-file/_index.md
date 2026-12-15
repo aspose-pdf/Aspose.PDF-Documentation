@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF의 이미지 교체"
-linktitle: "이미지 교체"
+title: C++에서 PDF의 이미지 교체
+linktitle: 이미지 교체
 type: docs
 weight: 40
 url: /ko/cpp/replace-image-in-existing-pdf-file/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 이미지 리소스 또는 감지된 첫 번째 이미지 배치를 교체합니다."
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 이미지 리소스 또는 감지된 첫 번째 이미지 배치를 교체합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 이미지 리소스 및 배치 업데이트"
-Abstract: "PDF 페이지의 첫 번째 이미지 리소스 또는 감지된 첫 번째 이미지 배치를 Aspose.PDF for C++로 교체하는 방법을 알아봅니다. 두 예제 모두 입력 PDF 디렉터리에서 대체 JPEG를 로드하고 업데이트된 문서를 저장합니다."
+AlternativeHeadline: C++에서 PDF 이미지 리소스 및 배치 업데이트
+Abstract: PDF 페이지의 첫 번째 이미지 리소스 또는 감지된 첫 번째 이미지 배치를 Aspose.PDF for C++로 교체하는 방법을 알아봅니다. 두 예제 모두 입력 PDF 디렉터리에서 대체 JPEG를 로드하고 업데이트된 문서를 저장합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 이미지 리소스 또는 감지된 첫 번째 이미지 배치를 교체합니다.

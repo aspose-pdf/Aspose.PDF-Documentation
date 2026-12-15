@@ -1,17 +1,17 @@
 ---
-title: "C++에서 텍스트 상자 필드 만들기"
-linktitle: "텍스트 상자 필드 만들기"
+title: C++에서 텍스트 상자 필드 만들기
+linktitle: 텍스트 상자 필드 만들기
 type: docs
 weight: 60
 url: /ko/cpp/create-textbox-field/
-description: "Aspose.PDF의 FormEditor 파사드를 사용하여 C++에서 텍스트 상자 필드 만들기."
+description: Aspose.PDF의 FormEditor 파사드를 사용하여 C++에서 텍스트 상자 필드 만들기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 파사드를 사용하여 텍스트 상자 필드 만들기"
-Abstract: "페이지 1에 first_name 및 last_name 텍스트 필드를 추가하고 초기 값으로 Alexander와 Smith를 지정합니다."
+AlternativeHeadline: FormEditor 파사드를 사용하여 텍스트 상자 필드 만들기
+Abstract: 페이지 1에 first_name 및 last_name 텍스트 필드를 추가하고 초기 값으로 Alexander와 Smith를 지정합니다.
 ---
 
 이 작업에 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)를 사용합니다. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

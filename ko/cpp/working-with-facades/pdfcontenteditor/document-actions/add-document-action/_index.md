@@ -1,17 +1,17 @@
 ---
-title: "C++에서 문서 작업 추가"
-linktitle: "문서 작업 추가"
+title: C++에서 문서 작업 추가
+linktitle: 문서 작업 추가
 type: docs
 weight: 20
 url: /ko/cpp/add-document-action/
-description: "Aspose.PDF의 PdfContentEditor 페이사드를 사용한 C++에서 문서 작업 추가."
+description: Aspose.PDF의 PdfContentEditor 페이사드를 사용한 C++에서 문서 작업 추가.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이사드를 사용한 문서 작업 추가"
-Abstract: "문서 열기 추가 작업에 경고 스크립트를 할당합니다."
+AlternativeHeadline: PdfContentEditor 페이사드를 사용한 문서 작업 추가
+Abstract: 문서 열기 추가 작업에 경고 스크립트를 할당합니다.
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용합니다. 아래 예시는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

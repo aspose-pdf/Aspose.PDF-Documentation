@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 타원 그리기"
-linktitle: "타원 추가"
+title: C++에서 PDF 타원 그리기
+linktitle: 타원 추가
 type: docs
 weight: 60
 url: /ko/cpp/add-ellipse/
-description: "Aspose.PDF for C++를 사용하여 텍스트 레이블이 있는 윤곽선 및 채워진 타원 생성하기."
+description: Aspose.PDF for C++를 사용하여 텍스트 레이블이 있는 윤곽선 및 채워진 타원 생성하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF에서 타원 모양 그리기, 채우기 및 레이블링하기"
-Abstract: "Aspose.PDF for C++에서 타원 모양 추가 방법 및 색상 설정 방법을 학습하세요. 이 페이지에는 텍스트 레이블이 붙은 윤곽선 예제, 겹치는 채워진 타원, 그리고 별도로 비활성화된 텍스트 서식 샘플이 포함되어 있습니다."
+AlternativeHeadline: C++를 사용하여 PDF에서 타원 모양 그리기, 채우기 및 레이블링하기
+Abstract: Aspose.PDF for C++에서 타원 모양 추가 방법 및 색상 설정 방법을 학습하세요. 이 페이지에는 텍스트 레이블이 붙은 윤곽선 예제, 겹치는 채워진 타원, 그리고 별도로 비활성화된 텍스트 서식 샘플이 포함되어 있습니다.
 ---
 
 ## 타원 그리기 및 하나의 모양에 레이블 붙이기

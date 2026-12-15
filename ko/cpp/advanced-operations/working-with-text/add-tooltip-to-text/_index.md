@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 텍스트에 툴팁 추가하기"
-linktitle: "PDF 툴팁"
+title: C++에서 PDF 텍스트에 툴팁 추가하기
+linktitle: PDF 툴팁
 type: docs
 weight: 20
 url: /ko/cpp/pdf-tooltip/
-description: "C++ 폼 필드 및 액션을 사용해 검색된 PDF 텍스트에 툴팁 추가 및:hover 시 숨겨진 텍스트 필드 표시하기"
+description: C++ 폼 필드 및 액션을 사용해 검색된 PDF 텍스트에 툴팁 추가 및:hover 시 숨겨진 텍스트 필드 표시하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 텍스트 툴팁 및 호버 필드 생성하기"
-Abstract: "텍스트 검색 결과를 사용해 PDF 텍스트 위에 대화형 폼 필드를 배치합니다. 예제에서는 버튼 툴팁을 설정하고, 읽기 전용 텍스트 필드에 보기 및 숨기기 액션을 연결합니다."
+AlternativeHeadline: C++에서 PDF 텍스트 툴팁 및 호버 필드 생성하기
+Abstract: 텍스트 검색 결과를 사용해 PDF 텍스트 위에 대화형 폼 필드를 배치합니다. 예제에서는 버튼 툴팁을 설정하고, 읽기 전용 텍스트 필드에 보기 및 숨기기 액션을 연결합니다.
 ---
 
 일치하는 텍스트 위에 폼 필드를 배치하여 PDF 텍스트 툴팁을 생성합니다. 이 예제들은 한 페이지짜리 PDF를 생성한 후 이를 저장하고 다시 열어 텍스트 범위를 가져온 뒤, 대화형 필드를 추가합니다. 툴팁 및 호버 동작은 폼 필드 및 액션을 지원하는 PDF 뷰어에 의존합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 배경 아티팩트 제거"
-linktitle: "배경 제거"
+title: C++에서 PDF 배경 아티팩트 제거
+linktitle: 배경 제거
 type: docs
 weight: 80
 url: /ko/cpp/remove-backgrounds/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지의 배경 페이징 아티팩트 제거."
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지의 배경 페이징 아티팩트 제거.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 배경 페이징 아티팩트 삭제"
-Abstract: "페이지 1에서 '페이징' 및 '배경'으로 분류된 아티팩트 제거. 이 예제는 문서를 저장하기 전에 아티팩트 컬렉션을 역순으로 반복합니다."
+AlternativeHeadline: C++에서 배경 페이징 아티팩트 삭제
+Abstract: 페이지 1에서 '페이징' 및 '배경'으로 분류된 아티팩트 제거. 이 예제는 문서를 저장하기 전에 아티팩트 컬렉션을 역순으로 반복합니다.
 ---
 
 이 예제는 첫 번째 페이지만 처리하며, 유형이 '페이징'이고 하위 유형이 '배경'인 아티팩트를 삭제합니다. 일반 텍스트, 이미지 또는 주석으로 저장된 배경처럼 보이는 콘텐츠는 이 필터 범위를 벗어납니다.

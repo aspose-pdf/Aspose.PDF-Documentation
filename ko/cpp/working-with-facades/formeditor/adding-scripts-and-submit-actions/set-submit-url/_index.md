@@ -1,17 +1,17 @@
 ---
-title: "C++에서 제출 URL 설정"
-linktitle: "제출 URL 설정"
+title: C++에서 제출 URL 설정
+linktitle: 제출 URL 설정
 type: docs
 weight: 40
 url: /ko/cpp/set-submit-url/
-description: "Aspose.PDF의 FormEditor 파사드를 사용하여 C++에서 제출 URL 설정."
+description: Aspose.PDF의 FormEditor 파사드를 사용하여 C++에서 제출 URL 설정.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 파사드를 사용하여 제출 URL 설정."
-Abstract: "Script_Demo_Button을 구성하여 XFDF를 샘플 HTTPS 엔드포인트로 제출."
+AlternativeHeadline: FormEditor 파사드를 사용하여 제출 URL 설정.
+Abstract: Script_Demo_Button을 구성하여 XFDF를 샘플 HTTPS 엔드포인트로 제출.
 ---
 
 이 작업에는 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)를 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

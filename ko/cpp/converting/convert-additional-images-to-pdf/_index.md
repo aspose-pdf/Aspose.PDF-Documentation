@@ -1,17 +1,17 @@
 ---
-title: "GIF, CDR 및 래스터화된 EMF를 C++를 사용해 PDF로 변환"
-linktitle: "추가 이미지를 PDF로 변환"
+title: GIF, CDR 및 래스터화된 EMF를 C++를 사용해 PDF로 변환
+linktitle: 추가 이미지를 PDF로 변환
 type: docs
 weight: 65
 url: /ko/cpp/convert-additional-images-to-pdf/
-description: "GIF 및 CDR 파일에서 PDF 생성 또는 EMF를 PNG로 래스터화한 후 PDF 페이지에 배치"
+description: GIF 및 CDR 파일에서 PDF 생성 또는 EMF를 PNG로 래스터화한 후 PDF 페이지에 배치
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용해 GIF, CDR 및 래스터화된 EMF를 PDF로 내보내기"
-Abstract: "GIF를 고정 크기 페이지 사각형 내에 배치하거나, 전용 옵션으로 CDR을 로드하거나, EMF를 PNG 스트림으로 래스터화한 후 PDF를 생성. 해당 예제는 기존 이미지 변환 가이드를 보완합니다."
+AlternativeHeadline: C++를 사용해 GIF, CDR 및 래스터화된 EMF를 PDF로 내보내기
+Abstract: GIF를 고정 크기 페이지 사각형 내에 배치하거나, 전용 옵션으로 CDR을 로드하거나, EMF를 PNG 스트림으로 래스터화한 후 PDF를 생성. 해당 예제는 기존 이미지 변환 가이드를 보완합니다.
 ---
 
 GIF 및 CDR 파일에서 PDF 생성 또는 EMF를 PNG로 래스터화한 후 PDF 페이지에 배치

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 필드 이동"
-linktitle: "필드 이동"
+title: C++에서 필드 이동
+linktitle: 필드 이동
 type: docs
 weight: 50
 url: /ko/cpp/move-field/
-description: "Aspose.PDF의 FormEditor 페이크드를 사용한 C++에서 필드 이동."
+description: Aspose.PDF의 FormEditor 페이크드를 사용한 C++에서 필드 이동.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페이크드를 사용한 필드 이동"
-Abstract: "필드를 사각형(200, 600, 280, 620)으로 이동합니다."
+AlternativeHeadline: FormEditor 페이크드를 사용한 필드 이동
+Abstract: 필드를 사각형(200, 600, 280, 620)으로 이동합니다.
 ---
 
 이 작업에 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)을(를) 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

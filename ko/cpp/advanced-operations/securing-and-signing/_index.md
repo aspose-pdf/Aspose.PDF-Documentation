@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 파일 보안 및 서명"
-linktitle: "보안 및 서명"
+title: C++에서 PDF 파일 보안 및 서명
+linktitle: 보안 및 서명
 type: docs
 weight: 210
 url: /ko/cpp/securing-and-signing/
-description: "Aspose.PDF for C++를 사용하여 PDF 암호화 및 복호화, 문서 권한 관리, 파일 서명, 서명 확인, 서명 리소스 추출 수행"
+description: Aspose.PDF for C++를 사용하여 PDF 암호화 및 복호화, 문서 권한 관리, 파일 서명, 서명 확인, 서명 리소스 추출 수행
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 파일 보호 및 디지털 서명 작업"
-Abstract: "PDF 암호 보호 적용 방법 및 Aspose.PDF for C++를 사용한 디지털 서명 작업 학습. 가이드는 서명, 확인, 인증서 검사, 서명 리소스 추출, 제공된 로컬 인증서 예제의 제한 사항을 다룹니다."
+AlternativeHeadline: C++에서 PDF 파일 보호 및 디지털 서명 작업
+Abstract: PDF 암호 보호 적용 방법 및 Aspose.PDF for C++를 사용한 디지털 서명 작업 학습. 가이드는 서명, 확인, 인증서 검사, 서명 리소스 추출, 제공된 로컬 인증서 예제의 제한 사항을 다룹니다.
 ---
 
 - [PDF 암호화 및 복호화](/pdf/ko/cpp/set-privileges-encrypt-and-decrypt-pdf-file/) — PDF 권한 설정, 문서 암호화/복호화, 암호 변경, Aspose.PDF for C++를 사용하여 제공된 암호 후보 테스트

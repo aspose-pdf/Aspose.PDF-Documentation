@@ -1,17 +1,17 @@
 ---
-title: "PDF에서 C++로 테이블 데이터 추출"
-linktitle: "테이블에서 데이터 추출"
+title: PDF에서 C++로 테이블 데이터 추출
+linktitle: 테이블에서 데이터 추출
 type: docs
 weight: 40
 url: /ko/cpp/extract-data-from-table-in-pdf/
-description: "감지된 PDF 테이블을 읽어 마크된 영역으로 필터링하거나 Aspose.PDF for C++를 사용하여 문서를 Excel로 변환합니다."
+description: 감지된 PDF 테이블을 읽어 마크된 영역으로 필터링하거나 Aspose.PDF for C++를 사용하여 문서를 Excel로 변환합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 PDF 테이블 읽기 및 Excel로 내보내기"
-Abstract: "Aspose.PDF for C++에서 TableAbsorber가 감지한 테이블, 행 및 셀을 순회하는 방법을 학습합니다. 예제는 또한 정사각형 주석 영역으로 테이블을 필터링하고 PDF 문서를 Excel로 내보냅니다."
+AlternativeHeadline: C++로 PDF 테이블 읽기 및 Excel로 내보내기
+Abstract: Aspose.PDF for C++에서 TableAbsorber가 감지한 테이블, 행 및 셀을 순회하는 방법을 학습합니다. 예제는 또한 정사각형 주석 영역으로 테이블을 필터링하고 PDF 문서를 Excel로 내보냅니다.
 ---
 
 감지된 PDF 테이블을 읽어 마크된 영역으로 필터링하거나 Aspose.PDF for C++를 사용하여 문서를 Excel로 변환합니다.

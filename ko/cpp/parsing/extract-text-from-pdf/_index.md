@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에서 텍스트 추출"
-linktitle: "PDF에서 텍스트 추출"
+title: C++에서 PDF에서 텍스트 추출
+linktitle: PDF에서 텍스트 추출
 type: docs
 weight: 10
 url: /ko/cpp/extract-text-from-pdf/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서의 페이지, 영역, 문단, 다단 레이아웃 및 주석에서 텍스트를 추출합니다."
+description: Aspose.PDF for C++를 사용하여 PDF 문서의 페이지, 영역, 문단, 다단 레이아웃 및 주석에서 텍스트를 추출합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 페이지, 영역 및 주석에서 PDF 텍스트 읽기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서의 텍스트 추출 예제를 탐색합니다. 전체 문서, 개별 페이지, 문단, 직사각형 영역, 다단 레이아웃 및 주석 텍스트를 위한 워크플로우를 선택하세요."
+AlternativeHeadline: C++에서 페이지, 영역 및 주석에서 PDF 텍스트 읽기
+Abstract: Aspose.PDF for C++를 사용하여 PDF 문서의 텍스트 추출 예제를 탐색합니다. 전체 문서, 개별 페이지, 문단, 직사각형 영역, 다단 레이아웃 및 주석 텍스트를 위한 워크플로우를 선택하세요.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 문서에서 텍스트를 추출합니다. 전체 문서 추출, 페이지 영역, 다단 레이아웃, 주석 및 특수 텍스트 검사를 선택하세요.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 주석 및 특수 텍스트 추출"
-linktitle: "주석 및 특수 텍스트"
+title: C++에서 주석 및 특수 텍스트 추출
+linktitle: 주석 및 특수 텍스트
 type: docs
 weight: 40
 url: /ko/cpp/annotation-and-special-text/
-description: "Aspose.PDF for C++를 사용해 PDF에서 강조된 텍스트, 도장 외관 텍스트, 위첨자 또는 아래첨자 플래그를 읽어옵니다."
+description: Aspose.PDF for C++를 사용해 PDF에서 강조된 텍스트, 도장 외관 텍스트, 위첨자 또는 아래첨자 플래그를 읽어옵니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF를 사용하여 강조된 텍스트, 도장 텍스트 및 텍스트 플래그 읽기"
-Abstract: "Aspose.PDF for C++를 사용해 강조된 텍스트와 도장 외관 텍스트를 읽는 방법을 알아봅니다. 추가 예제에서는 페이지 텍스트를 추출하고, 텍스트 조각을 검사해 위첨자 및 아래첨자 플래그를 확인합니다."
+AlternativeHeadline: C++에서 PDF를 사용하여 강조된 텍스트, 도장 텍스트 및 텍스트 플래그 읽기
+Abstract: Aspose.PDF for C++를 사용해 강조된 텍스트와 도장 외관 텍스트를 읽는 방법을 알아봅니다. 추가 예제에서는 페이지 텍스트를 추출하고, 텍스트 조각을 검사해 위첨자 및 아래첨자 플래그를 확인합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF에서 강조된 텍스트, 도장 외관 텍스트, 그리고 위첨자 또는 아래첨자 플래그를 읽어옵니다.

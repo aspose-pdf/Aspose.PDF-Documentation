@@ -1,17 +1,17 @@
 ---
-title: "C++에서 서명 검증"
-linktitle: "서명 검증"
+title: C++에서 서명 검증
+linktitle: 서명 검증
 type: docs
 weight: 90
 url: /ko/cpp/signature-verification/
-description: "Aspose.PDF 내 PdfFileSignature 파사드를 사용한 C++에서 서명 검증."
+description: Aspose.PDF 내 PdfFileSignature 파사드를 사용한 C++에서 서명 검증.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSignature 파사드를 사용한 서명 검증"
-Abstract: "첫 번째 서명의 검증 결과와 전체 문서를 포함하는지 여부를 출력합니다."
+AlternativeHeadline: PdfFileSignature 파사드를 사용한 서명 검증
+Abstract: 첫 번째 서명의 검증 결과와 전체 문서를 포함하는지 여부를 출력합니다.
 ---
 
 이 작업에 [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/)를 사용합니다. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

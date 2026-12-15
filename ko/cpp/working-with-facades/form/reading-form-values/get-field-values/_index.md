@@ -1,17 +1,17 @@
 ---
-title: "C++에서 필드 값 가져오기"
-linktitle: "필드 값 가져오기"
+title: C++에서 필드 값 가져오기
+linktitle: 필드 값 가져오기
 type: docs
 weight: 50
 url: /ko/cpp/get-field-values/
-description: "Aspose.PDF의 Form 페이사드를 사용하여 C++에서 필드 값 가져오기."
+description: Aspose.PDF의 Form 페이사드를 사용하여 C++에서 필드 값 가져오기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "Form 페이사드를 사용한 필드 값 가져오기"
-Abstract: "필드 이름 나열 및 각 필드의 현재 값 출력."
+AlternativeHeadline: Form 페이사드를 사용한 필드 값 가져오기
+Abstract: 필드 이름 나열 및 각 필드의 현재 값 출력.
 ---
 
 이 작업에는 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용하세요. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

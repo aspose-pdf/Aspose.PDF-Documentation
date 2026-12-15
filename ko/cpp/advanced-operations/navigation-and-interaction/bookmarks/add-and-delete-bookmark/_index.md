@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 책갈피 추가 및 삭제"
-linktitle: "책갈피 추가 및 삭제"
+title: C++에서 PDF 책갈피 추가 및 삭제
+linktitle: 책갈피 추가 및 삭제
 type: docs
 weight: 10
 url: /ko/cpp/add-and-delete-bookmark/
-description: "Aspose.PDF for C++를 사용하여 책갈피 및 부모-자식 개요 계층 구조 생성 후, 하나 또는 모든 책갈피 삭제"
+description: Aspose.PDF for C++를 사용하여 책갈피 및 부모-자식 개요 계층 구조 생성 후, 하나 또는 모든 책갈피 삭제
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 책갈피 계층 구조 구축 및 제거"
-Abstract: "OutlineItemCollection 및 OutlineCollection을 사용하여 PDF 책갈피 추가 및 삭제. 예제는 페이지 대상을 생성하고 부모-자식 계층 구조를 구성한 후 제목으로 책갈피 삭제 또는 전체 개요 트리 제거"
+AlternativeHeadline: C++에서 PDF 책갈피 계층 구조 구축 및 제거
+Abstract: OutlineItemCollection 및 OutlineCollection을 사용하여 PDF 책갈피 추가 및 삭제. 예제는 페이지 대상을 생성하고 부모-자식 계층 구조를 구성한 후 제목으로 책갈피 삭제 또는 전체 개요 트리 제거
 ---
 
 PDF 책갈피는 문서의 개요 트리에 있는 항목입니다. 이 예제들은 1페이지를 대상으로 하는 책갈피를 추가하고, 부모-자식 계층 구조를 구성한 후 개요 항목을 제거합니다.

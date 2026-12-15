@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 PDF를 이미지로 변환"
-linktitle: "PDF를 이미지로 변환"
+title: C++를 사용하여 PDF를 이미지로 변환
+linktitle: PDF를 이미지로 변환
 type: docs
 weight: 40
 url: /ko/cpp/convert-pdf-to-images/
-description: "PDF 페이지를 BMP, GIF, JPEG, PNG 또는 멀티페이지 TIFF로 렌더링하고 SVG 파일을 내보내기"
+description: PDF 페이지를 BMP, GIF, JPEG, PNG 또는 멀티페이지 TIFF로 렌더링하고 SVG 파일을 내보내기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF를 이미지로 내보내기"
-Abstract: "PDF의 각 페이지를 300 DPI로 번호가 매겨진 래스터 이미지 파일로 렌더링하거나 단일 멀티페이지 TIFF를 생성합니다. 추가 예제에서는 PNG 폰트 대체 설정과 ZIP 압축 없이 SVG 내보내기를 구성합니다."
+AlternativeHeadline: C++를 사용하여 PDF를 이미지로 내보내기
+Abstract: PDF의 각 페이지를 300 DPI로 번호가 매겨진 래스터 이미지 파일로 렌더링하거나 단일 멀티페이지 TIFF를 생성합니다. 추가 예제에서는 PNG 폰트 대체 설정과 ZIP 압축 없이 SVG 내보내기를 구성합니다.
 ---
 
 PDF 페이지를 BMP, GIF, JPEG, PNG 또는 멀티페이지 TIFF로 렌더링하고 SVG 파일을 내보내기

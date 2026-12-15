@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 PDF에서 이미지 다루기"
-linktitle: "이미지 다루기"
+title: C++를 사용하여 PDF에서 이미지 다루기
+linktitle: 이미지 다루기
 type: docs
 weight: 40
 url: /ko/cpp/working-with-images/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서에서 이미지를 추가, 삭제, 추출, 교체 및 검사하기."
+description: Aspose.PDF for C++를 사용하여 PDF 문서에서 이미지를 추가, 삭제, 추출, 교체 및 검사하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 PDF 이미지 추가, 추출, 교체 및 검사하기"
-Abstract: "Aspose.PDF for C++를 사용하여 이미지 리소스를 관리하고 이미지 배치를 검사하는 방법을 익히세요. 예제는 이미지 삽입, 삭제, 추출, 교체, 대체 텍스트, 해상도 및 색상 유형을 다룹니다."
+AlternativeHeadline: C++로 PDF 이미지 추가, 추출, 교체 및 검사하기
+Abstract: Aspose.PDF for C++를 사용하여 이미지 리소스를 관리하고 이미지 배치를 검사하는 방법을 익히세요. 예제는 이미지 삽입, 삭제, 추출, 교체, 대체 텍스트, 해상도 및 색상 유형을 다룹니다.
 ---
 
 - [이미지 추가하기](/pdf/ko/cpp/add-image-to-existing-pdf-file/) — Aspose.PDF for C++를 사용하여 페이지 사각형, 그림 연산자, Flate 압축 또는 대체 텍스트를 포함하는 이미지를 포함한 PDF 생성하기.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 파일의 암호 변경"
-linktitle: "PDF 파일의 암호 변경"
+title: C++에서 PDF 파일의 암호 변경
+linktitle: PDF 파일의 암호 변경
 type: docs
 weight: 10
 url: /ko/cpp/change-password/
-description: "Aspose.PDF의 PdfFileSecurity 파사드를 사용하여 C++에서 PDF 파일의 암호 변경"
+description: Aspose.PDF의 PdfFileSecurity 파사드를 사용하여 C++에서 PDF 파일의 암호 변경
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSecurity 파사드를 사용하여 PDF 파일의 암호 변경"
-Abstract: "기존 소유자 암호를 사용하여 두 암호 모두를 변경하고 x128 키 크기로 인쇄만 가능하도록 권한을 재설정합니다. 기존 소유자 암호를 사용하여 사용자 및 소유자 암호를 변경합니다. TryChangePassword를 확인하여 true를 반환할 경우에만 저장하고, 그렇지 않은 경우 진단 메시지를 출력합니다."
+AlternativeHeadline: PdfFileSecurity 파사드를 사용하여 PDF 파일의 암호 변경
+Abstract: 기존 소유자 암호를 사용하여 두 암호 모두를 변경하고 x128 키 크기로 인쇄만 가능하도록 권한을 재설정합니다. 기존 소유자 암호를 사용하여 사용자 및 소유자 암호를 변경합니다. TryChangePassword를 확인하여 true를 반환할 경우에만 저장하고, 그렇지 않은 경우 진단 메시지를 출력합니다.
 ---
 
 이 작업에 [PdfFileSecurity](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

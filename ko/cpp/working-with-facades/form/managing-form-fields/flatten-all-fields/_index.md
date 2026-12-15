@@ -1,17 +1,17 @@
 ---
-title: "C++에서 모든 필드를 평평하게 평면화하기"
-linktitle: "모든 필드를 평평하게 평면화하기"
+title: C++에서 모든 필드를 평평하게 평면화하기
+linktitle: 모든 필드를 평평하게 평면화하기
 type: docs
 weight: 10
 url: /ko/cpp/flatten-all-fields/
-description: "C++에서 Aspose.PDF의 폼 파사드를 사용하여 모든 필드를 평평하게 평면화하기."
+description: C++에서 Aspose.PDF의 폼 파사드를 사용하여 모든 필드를 평평하게 평면화하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "폼 파사드를 사용하여 모든 필드를 평평하게 평면화하기"
-Abstract: "PDF를 저장하기 전에 모든 폼 필드를 페이지 콘텐츠로 평면화하기."
+AlternativeHeadline: 폼 파사드를 사용하여 모든 필드를 평평하게 평면화하기
+Abstract: PDF를 저장하기 전에 모든 폼 필드를 페이지 콘텐츠로 평면화하기.
 ---
 
 이 작업에는 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

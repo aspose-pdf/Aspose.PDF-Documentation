@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 회전"
-linktitle: "페이지 회전"
+title: C++에서 PDF 페이지 회전
+linktitle: 페이지 회전
 type: docs
 weight: 90
 url: /ko/cpp/rotate-pages/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서의 모든 페이지 회전을 90도로 설정합니다."
+description: Aspose.PDF for C++를 사용하여 PDF 문서의 모든 페이지 회전을 90도로 설정합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 모든 PDF 페이지를 90도 회전으로 설정"
-Abstract: "PDF 문서를 반복하며 Aspose.PDF for C++로 각 페이지의 회전을 설정하는 방법을 알아봅니다. 이 예제는 모든 페이지에 90도 회전을 할당하고 결과를 저장합니다."
+AlternativeHeadline: C++에서 모든 PDF 페이지를 90도 회전으로 설정
+Abstract: PDF 문서를 반복하며 Aspose.PDF for C++로 각 페이지의 회전을 설정하는 방법을 알아봅니다. 이 예제는 모든 페이지에 90도 회전을 할당하고 결과를 저장합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 문서의 모든 페이지 회전을 90도로 설정합니다.

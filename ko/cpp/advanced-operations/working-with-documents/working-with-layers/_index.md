@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 레이어 사용하기"
-linktitle: "PDF 레이어 사용하기"
+title: C++에서 PDF 레이어 사용하기
+linktitle: PDF 레이어 사용하기
 type: docs
 weight: 70
 url: /ko/cpp/working-with-layers/
-description: "제공된 레이어 생성 예제를 검사하고, 첫 번째 PDF 페이지에서 Aspose.PDF for C++를 사용하여 레이어를 잠그고, 내보내고, 평면화하거나 병합합니다."
+description: 제공된 레이어 생성 예제를 검사하고, 첫 번째 PDF 페이지에서 Aspose.PDF for C++를 사용하여 레이어를 잠그고, 내보내고, 평면화하거나 병합합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 레이어 잠그기, 내보내기, 평면화 및 병합하기"
-Abstract: "첫 번째 PDF 페이지에서 Aspose.PDF for C++를 사용하여 레이어를 검사하고 관리하는 방법을 알아봅니다. 예제를 통해 레이어 잠금, 내보내기, 평면화 및 병합 방법과 레이어 생성 예제를 소개합니다."
+AlternativeHeadline: C++에서 PDF 레이어 잠그기, 내보내기, 평면화 및 병합하기
+Abstract: 첫 번째 PDF 페이지에서 Aspose.PDF for C++를 사용하여 레이어를 검사하고 관리하는 방법을 알아봅니다. 예제를 통해 레이어 잠금, 내보내기, 평면화 및 병합 방법과 레이어 생성 예제를 소개합니다.
 ---
 
 제공된 레이어 생성 예제를 검사하고, 첫 번째 PDF 페이지에서 Aspose.PDF for C++를 사용하여 레이어를 잠그고, 내보내고, 평면화하거나 병합합니다.

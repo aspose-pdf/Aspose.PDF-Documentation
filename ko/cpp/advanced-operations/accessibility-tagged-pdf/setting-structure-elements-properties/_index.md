@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 구조체 요소에 태그 설정 및 속성 지정"
-linktitle: "Structure Elements 속성 설정"
+title: C++에서 PDF 구조체 요소에 태그 설정 및 속성 지정
+linktitle: Structure Elements 속성 설정
 type: docs
 weight: 30
 url: /ko/cpp/setting-structure-elements-properties/
-description: "C++에서 PDF 구조체 속성 설정(텍스트, 언어, 대체 설명, 링크, 참고사항 및 사용자 정의 태그 이름 포함)"
+description: C++에서 PDF 구조체 속성 설정(텍스트, 언어, 대체 설명, 링크, 참고사항 및 사용자 정의 태그 이름 포함)
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 Tagged PDF 구조체 요소의 텍스트, 링크 및 접근성 속성 구성"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 구조체 요소에 텍스트, 언어 및 대체 설명을 설정하는 방법 알아보기. 본 예제에서는 스팬, 링크, 참고사항 및 사용자 정의 태그 이름도 다룹니다."
+AlternativeHeadline: C++에서 Tagged PDF 구조체 요소의 텍스트, 링크 및 접근성 속성 구성
+Abstract: Aspose.PDF for C++를 사용하여 PDF 구조체 요소에 텍스트, 언어 및 대체 설명을 설정하는 방법 알아보기. 본 예제에서는 스팬, 링크, 참고사항 및 사용자 정의 태그 이름도 다룹니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 구조체 요소의 콘텐츠 및 접근성 메타데이터 구성. 본 페이지에서는 제목, 단락, 인라인 스팬, 링크, 참고사항 및 사용자 정의 태그를 다룹니다.

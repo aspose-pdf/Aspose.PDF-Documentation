@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF의 페이지 번호 삽입 요소(artifacts) 수 계산"
-linktitle: "삽입 요소(artifacts) 수 계산"
+title: C++에서 PDF의 페이지 번호 삽입 요소(artifacts) 수 계산
+linktitle: 삽입 요소(artifacts) 수 계산
 type: docs
 weight: 40
 url: /ko/cpp/counting-artifacts/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 워터마크, 배경, 머리글, 바닥글 페이지 번호 삽입 요소(artifacts) 수 계산"
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 워터마크, 배경, 머리글, 바닥글 페이지 번호 삽입 요소(artifacts) 수 계산
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF의 페이지 번호 삽입 요소(artifacts)를 하위 유형별로 수 계산"
-Abstract: "첫 번째 페이지 삽입 요소(artifacts) 모음을 페이지 번호 삽입 요소(Pagination) 항목으로 필터링한 후 네 가지 표준 하위 유형의 수를 계산합니다. 해당 함수는 존재하지 않는 하위 유형에 대해 0을 출력하며, PDF를 수정하거나 저장하지 않습니다."
+AlternativeHeadline: C++에서 PDF의 페이지 번호 삽입 요소(artifacts)를 하위 유형별로 수 계산
+Abstract: 첫 번째 페이지 삽입 요소(artifacts) 모음을 페이지 번호 삽입 요소(Pagination) 항목으로 필터링한 후 네 가지 표준 하위 유형의 수를 계산합니다. 해당 함수는 존재하지 않는 하위 유형에 대해 0을 출력하며, PDF를 수정하거나 저장하지 않습니다.
 ---
 
 첫 번째 페이지 삽입 요소(artifacts) 모음을 검사하여 워터마크, 배경, 머리글, 바닥글 하위 유형의 수를 계산합니다. 기타 삽입 요소(artifacts) 유형 및 하위 유형은 건너뜁니다.

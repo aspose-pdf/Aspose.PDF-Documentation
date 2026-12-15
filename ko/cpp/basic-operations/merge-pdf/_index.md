@@ -1,17 +1,18 @@
 ---
-title: "C++에서 PDF 파일 병합"
-linktitle: "PDF 파일 병합"
+title: C++에서 PDF 파일 병합
+linktitle: PDF 파일 병합
 type: docs
 weight: 50
 url: /ko/cpp/merge-pdf/
-description: "C++에서 Aspose.PDF를 사용하여 두 PDF 파일을 페이지를 추가하여 하나의 문서로 결합"
+description: C++에서 Aspose.PDF를 사용하여 두 PDF 파일을 페이지를 추가하여 하나의 문서로 결합
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 페이지 추가를 통해 두 PDF 문서 결합"
-Abstract: "Aspose.PDF for C++를 사용하여 두 PDF 파일을 병합하는 방법 학습: 두 문서를 모두 열고 두 번째 문서의 페이지를 첫 번째 문서에 추가한 후 결합된 PDF를 저장"
+AlternativeHeadline: C++에서 페이지 추가를 통해 두 PDF 문서 결합
+Abstract: |-
+  Aspose.PDF for C++를 사용하여 두 PDF 파일을 병합하는 방법 학습: 두 문서를 모두 열고 두 번째 문서의 페이지를 첫 번째 문서에 추가한 후 결합된 PDF를 저장
 ---
 
 페이지 컬렉션을 추가하여 관련 PDF 파일을 하나의 문서로 결합

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 뷰어 설정 변경"
-linktitle: "PDF 뷰어 설정 변경"
+title: C++에서 PDF 뷰어 설정 변경
+linktitle: PDF 뷰어 설정 변경
 type: docs
 weight: 10
 url: /ko/cpp/change-viewer-preferences/
-description: "Aspose.PDF의 PdfContentEditor 파사드를 사용하여 C++에서 PDF 뷰어 설정 변경"
+description: Aspose.PDF의 PdfContentEditor 파사드를 사용하여 C++에서 PDF 뷰어 설정 변경
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 파사드를 사용하여 PDF 뷰어 설정 변경"
-Abstract: "기존 뷰어-설정 플래그를 읽고 1로 표현되는 추가 비트를 설정합니다."
+AlternativeHeadline: PdfContentEditor 파사드를 사용하여 PDF 뷰어 설정 변경
+Abstract: 기존 뷰어-설정 플래그를 읽고 1로 표현되는 추가 비트를 설정합니다.
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용합니다. 아래 예제는 원래 C++ 코드와 API Reference 단계를 그대로 유지합니다.

@@ -1,17 +1,17 @@
 ---
-title: "PDF 페이지를 C++로 추출"
-linktitle: "페이지 추출"
+title: PDF 페이지를 C++로 추출
+linktitle: 페이지 추출
 type: docs
 weight: 60
 url: /ko/cpp/extract-pages/
-description: "Aspose.PDF for C++를 사용하여 선택한 PDF 페이지를 입력 파일을 유지한 채 새 문서로 복사합니다."
+description: Aspose.PDF for C++를 사용하여 선택한 PDF 페이지를 입력 파일을 유지한 채 새 문서로 복사합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "선택한 PDF 페이지를 C++로 별도 문서로 추출"
-Abstract: "Aspose.PDF for C++를 사용하여 하나 또는 여러 개의 PDF 페이지를 새 문서로 추출하는 방법을 알아보세요. 예제에서는 선택한 페이지를 입력 파일을 유지한 채 복사합니다."
+AlternativeHeadline: 선택한 PDF 페이지를 C++로 별도 문서로 추출
+Abstract: Aspose.PDF for C++를 사용하여 하나 또는 여러 개의 PDF 페이지를 새 문서로 추출하는 방법을 알아보세요. 예제에서는 선택한 페이지를 입력 파일을 유지한 채 복사합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 선택한 PDF 페이지를 입력 파일을 유지한 채 새 문서로 복사합니다.

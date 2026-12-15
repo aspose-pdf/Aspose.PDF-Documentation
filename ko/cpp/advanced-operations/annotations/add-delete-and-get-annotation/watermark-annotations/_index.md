@@ -1,17 +1,17 @@
 ---
-title: "C++에서 워터마크 주석"
-linktitle: "워터마크 주석"
+title: C++에서 워터마크 주석
+linktitle: 워터마크 주석
 type: docs
 weight: 70
 url: /ko/cpp/watermark-annotations/
-description: "텍스트 워터마크 주석 추가 후 사각형을 검사하고, PDF 페이지에서 Aspose.PDF for C++를 사용하여 워터마크 주석을 삭제합니다."
+description: 텍스트 워터마크 주석 추가 후 사각형을 검사하고, PDF 페이지에서 Aspose.PDF for C++를 사용하여 워터마크 주석을 삭제합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 텍스트 워터마크 주석 생성 및 관리"
-Abstract: "Aspose.PDF for C++를 사용하여 다중 행 텍스트 워터마크 주석 추가하고, 글꼴, 크기, 색상 및 불투명도를 구성합니다. 예제는 워터마크 주석 사각형을 읽고 첫 번째 페이지에서 워터마크 주석을 삭제합니다."
+AlternativeHeadline: C++에서 텍스트 워터마크 주석 생성 및 관리
+Abstract: Aspose.PDF for C++를 사용하여 다중 행 텍스트 워터마크 주석 추가하고, 글꼴, 크기, 색상 및 불투명도를 구성합니다. 예제는 워터마크 주석 사각형을 읽고 첫 번째 페이지에서 워터마크 주석을 삭제합니다.
 ---
 
 세 줄의 텍스트를 포함하는 워터마크 주석 생성 후 워터마크 사각형을 검사하거나 첫 번째 페이지에서 워터마크 주석을 제거합니다. 생성 예제는 Arial 폰트, 25포인트 크기, 파란색 텍스트 및 0.5의 불투명도를 사용합니다.

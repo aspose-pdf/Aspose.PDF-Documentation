@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용한 PDF의 텍스트 작업"
-linktitle: "텍스트 작업"
+title: C++를 사용한 PDF의 텍스트 작업
+linktitle: 텍스트 작업
 type: docs
 weight: 30
 url: /ko/cpp/working-with-text/
-description: "C++ 예제를 사용하여 PDF 텍스트를 추가, 검색, 추출, 서식 지정, 바꾸기 및 회전하는 방법을 알아보세요. 여기에는 툴팁과 FloatingBox 레이아웃이 포함됩니다."
+description: C++ 예제를 사용하여 PDF 텍스트를 추가, 검색, 추출, 서식 지정, 바꾸기 및 회전하는 방법을 알아보세요. 여기에는 툴팁과 FloatingBox 레이아웃이 포함됩니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PDF 텍스트를 C++에서 추가, 포맷팅, 검색 및 수정"
-Abstract: "PDF 텍스트를 Aspose.PDF for C++를 사용하여 작업합니다. 가이드에 따라 텍스트 삽입 및 스타일링, 툴팁 및 플로팅 레이아웃 생성, 콘텐츠 검색 및 추출, 텍스트 바꾸기, 조각 또는 문단 회전을 수행하세요."
+AlternativeHeadline: PDF 텍스트를 C++에서 추가, 포맷팅, 검색 및 수정
+Abstract: PDF 텍스트를 Aspose.PDF for C++를 사용하여 작업합니다. 가이드에 따라 텍스트 삽입 및 스타일링, 툴팁 및 플로팅 레이아웃 생성, 콘텐츠 검색 및 추출, 텍스트 바꾸기, 조각 또는 문단 회전을 수행하세요.
 ---
 
 Aspose.PDF for C++을 사용하여 새 PDF 문서에 텍스트 콘텐츠를 생성하고 기존 파일의 텍스트를 검사하거나 수정합니다. 필요한 작업에 맞는 가이드를 아래에서 선택하세요. 각 가이드에서는 제공된 C++ 예제를 설명하고 해당 가이드에서 사용하는 API 유형으로 연결됩니다.

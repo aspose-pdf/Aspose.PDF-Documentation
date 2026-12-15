@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이스드를 사용하기"
-linktitle: "PDF 페이스드 사용"
+title: C++에서 PDF 페이스드를 사용하기
+linktitle: PDF 페이스드 사용
 type: docs
 weight: 100
 url: /ko/cpp/working-with-aspose-pdf-facades/
-description: "C++에서 Aspose.PDF 페이스드 API를 사용하여 파일 처리, 양식 및 주석 관리, 콘텐츠 렌더링 및 추출, 스탬프 적용, 메타데이터 검사, 보안 설정 및 PDF 서명 수행하기"
+description: C++에서 Aspose.PDF 페이스드 API를 사용하여 파일 처리, 양식 및 주석 관리, 콘텐츠 렌더링 및 추출, 스탬프 적용, 메타데이터 검사, 보안 설정 및 PDF 서명 수행하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 작업 중심 페이스드 API를 사용한 PDF 파일 처리"
-Abstract: "양식 처리, 콘텐츠 편집, 페이지 처리, 추출, 렌더링 및 스탬프 적용을 위한 예제를 통해 Aspose.PDF for C++ 페이스드 클래스 탐색하기. 이 가이드는 책갈피, 문서 정보, XMP 메타데이터, 암호화 및 디지털 서명도 다룹니다."
+AlternativeHeadline: C++에서 작업 중심 페이스드 API를 사용한 PDF 파일 처리
+Abstract: 양식 처리, 콘텐츠 편집, 페이지 처리, 추출, 렌더링 및 스탬프 적용을 위한 예제를 통해 Aspose.PDF for C++ 페이스드 클래스 탐색하기. 이 가이드는 책갈피, 문서 정보, XMP 메타데이터, 암호화 및 디지털 서명도 다룹니다.
 ---
 
 Aspose.PDF for C++는 양식 채우기, 파일 병합, 콘텐츠 교체, 리소스 추출 및 스탬프 적용과 같은 공통 PDF 작업을 위한 페이스드 클래스를 제공합니다. 이러한 클래스는 [Aspose::Pdf::Facades](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/) 네임스페이스에 위치합니다.

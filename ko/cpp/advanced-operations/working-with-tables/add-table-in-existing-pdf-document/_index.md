@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 테이블 추가하기"
-linktitle: "테이블 추가"
+title: C++에서 PDF에 테이블 추가하기
+linktitle: 테이블 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-table-in-existing-pdf-document/
-description: "C++으로PDF 테이블 셀 병합, 이미지, 테두리, 패딩 및 반복 헤더 생성하기"
+description: C++으로PDF 테이블 셀 병합, 이미지, 테두리, 패딩 및 반복 헤더 생성하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++으로 PDF 테이블 생성 및 서식 지정하기"
-Abstract: "서식화된 셀, 이미지 및 LaTeX 스니펫으로 테이블 빌드. 열 크기 조정, 페이지 나누기 및 반복 행 또는 열 제어."
+AlternativeHeadline: C++으로 PDF 테이블 생성 및 서식 지정하기
+Abstract: 서식화된 셀, 이미지 및 LaTeX 스니펫으로 테이블 빌드. 열 크기 조정, 페이지 나누기 및 반복 행 또는 열 제어.
 ---
 
 ## 기본 테이블 생성

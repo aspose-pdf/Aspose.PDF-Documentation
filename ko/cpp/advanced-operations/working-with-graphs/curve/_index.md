@@ -1,17 +1,17 @@
 ---
-title: "C++로 PDF 곡선 도형 그리기"
-linktitle: "곡선 추가"
+title: C++로 PDF 곡선 도형 그리기
+linktitle: 곡선 추가
 type: docs
 weight: 30
 url: /ko/cpp/add-curve/
-description: "Aspose.PDF for C++를 사용하여 점 배열로부터 스토크(stroked) 및 채워진(filled) 곡선 그리기"
+description: Aspose.PDF for C++를 사용하여 점 배열로부터 스토크(stroked) 및 채워진(filled) 곡선 그리기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 스토크 및 채워진 PDF 곡선 생성하기"
-Abstract: "Aspose.PDF for C++에서 제공된 좌표 배열로부터 곡선을 구성하는 방법 배우기.PDF를 저장하기 전에 개요(outline) 색상 또는 채우기(fill) 색상을 적용하는 별도의 예제."
+AlternativeHeadline: C++로 스토크 및 채워진 PDF 곡선 생성하기
+Abstract: Aspose.PDF for C++에서 제공된 좌표 배열로부터 곡선을 구성하는 방법 배우기.PDF를 저장하기 전에 개요(outline) 색상 또는 채우기(fill) 색상을 적용하는 별도의 예제.
 ---
 
 ## 스토크된 곡선 그리기

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 영역 기반 텍스트 추출"
-linktitle: "영역 기반 추출"
+title: C++에서 영역 기반 텍스트 추출
+linktitle: 영역 기반 추출
 type: docs
 weight: 20
 url: /ko/cpp/region-based-extraction/
-description: "Aspose.PDF for C++를 사용해 페이지 사각형에서 텍스트를 추출하고, 제공된 문단 기하학적 구조 예제를 검토합니다."
+description: Aspose.PDF for C++를 사용해 페이지 사각형에서 텍스트를 추출하고, 제공된 문단 기하학적 구조 예제를 검토합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 페이지 사각형 내의 PDF 텍스트 추출"
-Abstract: "Aspose.PDF for C++를 사용해 선택한 페이지에서 사각형 영역으로 PDF 텍스트 추출을 제한하는 방법을 배웁니다. TextSearchOptions와 LimitToPageBounds를 구성한 다음, TextAbsorber를 사용해 해당 영역의 텍스트를 파일에 기록합니다."
+AlternativeHeadline: C++에서 페이지 사각형 내의 PDF 텍스트 추출
+Abstract: Aspose.PDF for C++를 사용해 선택한 페이지에서 사각형 영역으로 PDF 텍스트 추출을 제한하는 방법을 배웁니다. TextSearchOptions와 LimitToPageBounds를 구성한 다음, TextAbsorber를 사용해 해당 영역의 텍스트를 파일에 기록합니다.
 ---
 
 ## 사각형에서 텍스트 추출

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 페이지 번호 추가"
-linktitle: "PDF에 페이지 번호 추가"
+title: C++에서 PDF에 페이지 번호 추가
+linktitle: PDF에 페이지 번호 추가
 type: docs
 weight: 30
 url: /ko/cpp/page-number/
-description: "C++에서 PdfFileStamp 페이스드를 사용하여 Aspose.PDF 내의 PDF에 페이지 번호 추가"
+description: C++에서 PdfFileStamp 페이스드를 사용하여 Aspose.PDF 내의 PDF에 페이지 번호 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileStamp 페이스드를 사용하여 PDF에 페이지 번호 추가"
-Abstract: "페이지 추가"
+AlternativeHeadline: PdfFileStamp 페이스드를 사용하여 PDF에 페이지 번호 추가
+Abstract: 페이지 추가
 ---
 
 이 작업에 [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/)를 사용합니다. 아래 예시는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

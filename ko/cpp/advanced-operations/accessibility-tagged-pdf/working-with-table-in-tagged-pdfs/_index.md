@@ -1,17 +1,17 @@
 ---
-title: "C++에서 태깅된 PDF의 테이블 작업하기"
-linktitle: "태깅된 PDF에서 테이블 작업하기"
+title: C++에서 태깅된 PDF의 테이블 작업하기
+linktitle: 태깅된 PDF에서 테이블 작업하기
 type: docs
 weight: 40
 url: /ko/cpp/working-with-table-in-tagged-pdfs/
-description: "C++에서 헤더, 본문 행, 바닥글, 병합 셀, 요약 및 위치 조정을 포함한 태깅된 PDF 테이블 생성 및 스타일링하기"
+description: C++에서 헤더, 본문 행, 바닥글, 병합 셀, 요약 및 위치 조정을 포함한 태깅된 PDF 테이블 생성 및 스타일링하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 접근 가능한 PDF 테이블 구조 생성 및 스타일링하기"
-Abstract: "Aspose.PDF for C++를 사용하여 헤더, 본문 및 바닥글 요소를 가진 태깅된 PDF 테이블을 생성하는 방법을 익히세요. 요약, 병합 셀, 테이블 및 셀 스타일, 위치 조정을 구성하세요."
+AlternativeHeadline: C++에서 접근 가능한 PDF 테이블 구조 생성 및 스타일링하기
+Abstract: Aspose.PDF for C++를 사용하여 헤더, 본문 및 바닥글 요소를 가진 태깅된 PDF 테이블을 생성하는 방법을 익히세요. 요약, 병합 셀, 테이블 및 셀 스타일, 위치 조정을 구성하세요.
 ---
 
 Aspose.PDF for C++를 사용하여 명시적인 헤더, 본문 및 바닥글 요소를 가진 태깅된 테이블을 생성하세요. 예제에서는 테이블 설명, 셀 병합, 테이블 및 행 스타일링, 위치 조정 방법을 보여줍니다.

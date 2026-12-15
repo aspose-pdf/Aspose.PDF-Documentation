@@ -1,17 +1,17 @@
 ---
-title: "C++에서의 마크업 주석"
-linktitle: "마크업 주석"
+title: C++에서의 마크업 주석
+linktitle: 마크업 주석
 type: docs
 weight: 30
 url: /ko/cpp/markup-annotations/
-description: "PDF 파일에서 스티커 메모, 캐럿 마커 및 그룹화된 대체 주석을 추가하고 검사 및 삭제하는 방법(Aspose.PDF for C++ 사용)."
+description: PDF 파일에서 스티커 메모, 캐럿 마커 및 그룹화된 대체 주석을 추가하고 검사 및 삭제하는 방법(Aspose.PDF for C++ 사용).
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF에 리뷰 메모 및 대체 마크업 추가하기"
-Abstract: "Aspose.PDF for C++를 사용하여 스티커 메모, 캐럿 마커 및 그룹화된 대체 마크업을 추가하고 검사 및 삭제합니다. 예제는 기본 페이지 텍스트를 변경하지 않고 취소선을 캐럿과 답변 속성을 통해 연관시키는 방법을 보여줍니다."
+AlternativeHeadline: C++에서 PDF에 리뷰 메모 및 대체 마크업 추가하기
+Abstract: Aspose.PDF for C++를 사용하여 스티커 메모, 캐럿 마커 및 그룹화된 대체 마크업을 추가하고 검사 및 삭제합니다. 예제는 기본 페이지 텍스트를 변경하지 않고 취소선을 캐럿과 답변 속성을 통해 연관시키는 방법을 보여줍니다.
 ---
 
 스티커 메모와 캐럿 마커를 사용하여 PDF를 검토합니다. 대체 주석은 캐럿과 그룹화된 취소선을 결합하며, 기본 페이지 텍스트를 대체하지 않고 리뷰 마크업을 기록합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서 최적화하기"
-linktitle: "PDF 문서 최적화하기"
+title: C++에서 PDF 문서 최적화하기
+linktitle: PDF 문서 최적화하기
 type: docs
 weight: 50
 url: /ko/cpp/optimize-pdf/
-description: "PDF 리소스 최적화, 이미지 압축, 사용하지 않는 데이터 제거, 대화형 콘텐츠 평면화 및 페이지를Aspose.PDF for C++를 사용해 흑백으로 변환하기."
+description: PDF 리소스 최적화, 이미지 압축, 사용하지 않는 데이터 제거, 대화형 콘텐츠 평면화 및 페이지를Aspose.PDF for C++를 사용해 흑백으로 변환하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 이미지 압축 및 사용하지 않는 리소스 제거하기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 리소스 최적화, 이미지 압축, 사용하지 않거나 중복되는 데이터 제거 방법 배우기. 추가 예제로 대화형 콘텐츠 평면화 및 페이지를 흑백으로 변환함. 파일 크기 결과는 입력된 PDF에 따라 달라집니다."
+AlternativeHeadline: C++에서 PDF 이미지 압축 및 사용하지 않는 리소스 제거하기
+Abstract: Aspose.PDF for C++를 사용하여 PDF 리소스 최적화, 이미지 압축, 사용하지 않거나 중복되는 데이터 제거 방법 배우기. 추가 예제로 대화형 콘텐츠 평면화 및 페이지를 흑백으로 변환함. 파일 크기 결과는 입력된 PDF에 따라 달라집니다.
 ---
 
 PDF 리소스 최적화, 이미지 압축, 사용하지 않는 데이터 제거, 대화형 콘텐츠 평면화 및Aspose.PDF for C++를 사용해 페이지를 흑백으로 변환하기.

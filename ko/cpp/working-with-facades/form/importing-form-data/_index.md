@@ -1,17 +1,17 @@
 ---
-title: "C++에서 폼 데이터 가져오기"
-linktitle: "폼 데이터 가져오기"
+title: C++에서 폼 데이터 가져오기
+linktitle: 폼 데이터 가져오기
 type: docs
 weight: 20
 url: /ko/cpp/importing-form-data/
-description: "기존 PDF 폼에 FDF, XFDF 또는 XML 값을 가져옵니다. Aspose.PDF for C++에서 폼을 사용합니다."
+description: 기존 PDF 폼에 FDF, XFDF 또는 XML 값을 가져옵니다. Aspose.PDF for C++에서 폼을 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "폼 파사드를 사용한 폼 데이터 가져오기"
-Abstract: "기존 PDF 폼에 FDF, XFDF 또는 XML 값을 가져옵니다. 가이드는 폼 파사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: 폼 파사드를 사용한 폼 데이터 가져오기
+Abstract: 기존 PDF 폼에 FDF, XFDF 또는 XML 값을 가져옵니다. 가이드는 폼 파사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 기존 PDF 폼에 FDF, XFDF 또는 XML 값을 가져옵니다.

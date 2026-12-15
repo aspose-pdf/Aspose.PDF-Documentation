@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 스탬프 추가"
-linktitle: "PDF에 스탬프 추가"
+title: C++에서 PDF에 스탬프 추가
+linktitle: PDF에 스탬프 추가
 type: docs
 weight: 40
 url: /ko/cpp/add-stamp/
-description: "C++에서 Aspose.PDF의 PdfFileStamp 파사드를 사용하여 PDF에 스탬프 추가."
+description: C++에서 Aspose.PDF의 PdfFileStamp 파사드를 사용하여 PDF에 스탬프 추가.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileStamp 파사드를 사용하여 PDF에 스탬프 추가"
-Abstract: "이미지를 스탬프에 바인딩하고 PdfFileStamp로 적용합니다."
+AlternativeHeadline: PdfFileStamp 파사드를 사용하여 PDF에 스탬프 추가
+Abstract: 이미지를 스탬프에 바인딩하고 PdfFileStamp로 적용합니다.
 ---
 
 이 작업에 [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/)를 사용합니다. 아래 예제는 원본 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

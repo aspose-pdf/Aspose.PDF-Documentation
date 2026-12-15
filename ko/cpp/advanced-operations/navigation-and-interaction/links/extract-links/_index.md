@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 링크 추출하기"
-linktitle: "링크 추출"
+title: C++에서 PDF 링크 추출하기
+linktitle: 링크 추출
 type: docs
 weight: 30
 url: /ko/cpp/extract-links/
-description: "첫 번째 PDF 페이지에서 링크 주석 위치를 읽고 Aspose.PDF for C++를 사용해 웹 대상 URI를 추출합니다."
+description: 첫 번째 PDF 페이지에서 링크 주석 위치를 읽고 Aspose.PDF for C++를 사용해 웹 대상 URI를 추출합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 링크 사각형 및 웹 대상 읽기"
-Abstract: "Aspose.PDF for C++를 사용하여 첫 페이지의 LinkAnnotation 개체를 확인합니다. 한 예제는 링크 위치를 출력하고, 다른 예제는 GoToURIAction 개체를 필터링하여 웹 링크의 대상을 출력합니다."
+AlternativeHeadline: C++에서 PDF 링크 사각형 및 웹 대상 읽기
+Abstract: Aspose.PDF for C++를 사용하여 첫 페이지의 LinkAnnotation 개체를 확인합니다. 한 예제는 링크 위치를 출력하고, 다른 예제는 GoToURIAction 개체를 필터링하여 웹 링크의 대상을 출력합니다.
 ---
 
 이 읽기 전용 예제는 첫 번째 페이지를 검사하고 결과를 출력합니다. 모든 페이지를 스캔하거나 수정된 PDF를 저장하지 않습니다.

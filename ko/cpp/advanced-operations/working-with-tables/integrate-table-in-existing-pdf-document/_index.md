@@ -1,17 +1,17 @@
 ---
-title: "C++에서 CSV에서 PDF 테이블 생성"
-linktitle: "데이터 소스와 테이블 통합"
+title: C++에서 CSV에서 PDF 테이블 생성
+linktitle: 데이터 소스와 테이블 통합
 type: docs
 weight: 30
 url: /ko/cpp/integrate-table/
-description: "C++에서 선택한 CSV 열을 읽어 PDF에 테이블 쓰기"
+description: C++에서 선택한 CSV 열을 읽어 PDF에 테이블 쓰기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 CSV 데이터를 PDF 테이블로 가져오기"
-Abstract: "쉼표로 구분된 레코드를 읽어 헤더를 선택한 테이블 열에 매핑합니다. 헤더와 최대 20개의 데이터 행을 새로운 PDF에 기록합니다."
+AlternativeHeadline: C++에서 CSV 데이터를 PDF 테이블로 가져오기
+Abstract: 쉼표로 구분된 레코드를 읽어 헤더를 선택한 테이블 열에 매핑합니다. 헤더와 최대 20개의 데이터 행을 새로운 PDF에 기록합니다.
 ---
 
 ## CSV 데이터에서 PDF 테이블 생성

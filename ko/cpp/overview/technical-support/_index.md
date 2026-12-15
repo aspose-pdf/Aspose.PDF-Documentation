@@ -1,17 +1,17 @@
 ---
-title: "기술 지원"
-linktitle: "기술 지원"
+title: 기술 지원
+linktitle: 기술 지원
 type: docs
 weight: 60
 url: /ko/cpp/technical-support/
-description: "Aspose.PDF 지원 리소스를 찾고, 코드, 문서, 환경 세부 정보를 포함한 재현 가능한 C++ 이슈 보고서를 작성하세요."
+description: Aspose.PDF 지원 리소스를 찾고, 코드, 문서, 환경 세부 정보를 포함한 재현 가능한 C++ 이슈 보고서를 작성하세요.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "Aspose.PDF for C++ 도움 받기"
-Abstract: "Aspose.PDF 지원 포럼 또는 유료 지원 채널을 사용하여 도움을 받으세요. 이슈를 보고할 때는 최소한의 예제, 입력 파일, 예상 결과 및 환경 세부 정보를 포함하세요."
+AlternativeHeadline: Aspose.PDF for C++ 도움 받기
+Abstract: Aspose.PDF 지원 포럼 또는 유료 지원 채널을 사용하여 도움을 받으세요. 이슈를 보고할 때는 최소한의 예제, 입력 파일, 예상 결과 및 환경 세부 정보를 포함하세요.
 ---
 
 제품 관련 문의, 문제 및 기능 요청은 [Aspose.PDF 지원 포럼](https://forum.aspose.com/c/pdf/10)를 사용하세요. [유료 지원 헬프데스크](https://helpdesk.aspose.com/)는 별도의 지원 채널을 제공합니다.

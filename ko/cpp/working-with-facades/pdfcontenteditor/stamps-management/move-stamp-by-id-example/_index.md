@@ -1,17 +1,17 @@
 ---
-title: "C++에서 ID를 사용하여 스탬프 이동"
-linktitle: "ID를 사용하여 스탬프 이동"
+title: C++에서 ID를 사용하여 스탬프 이동
+linktitle: ID를 사용하여 스탬프 이동
 type: docs
 weight: 80
 url: /ko/cpp/move-stamp-by-id-example/
-description: "C++에서 Aspose.PDF 내의 PdfContentEditor 페이사드를 사용하여 ID로 스탬프 이동."
+description: C++에서 Aspose.PDF 내의 PdfContentEditor 페이사드를 사용하여 ID로 스탬프 이동.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이사드를 사용하여 ID로 스탬프 이동"
-Abstract: "1페이지의 스탬프 ID 1을 (200, 200) 위치로 이동."
+AlternativeHeadline: PdfContentEditor 페이사드를 사용하여 ID로 스탬프 이동
+Abstract: 1페이지의 스탬프 ID 1을 (200, 200) 위치로 이동.
 ---
 
 이 작업에는 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)을(를) 사용하세요. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

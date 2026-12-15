@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서 분할"
-linktitle: "PDF 문서 분할"
+title: C++에서 PDF 문서 분할
+linktitle: PDF 문서 분할
 type: docs
 weight: 60
 url: /ko/cpp/split-pdf-document/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서를 개별 페이지, 균형 잡힌 파트, 페이지 범위, 사용자 정의 그룹 또는 홀수/짝수 페이지로 분할합니다."
+description: Aspose.PDF for C++를 사용하여 PDF 문서를 개별 페이지, 균형 잡힌 파트, 페이지 범위, 사용자 정의 그룹 또는 홀수/짝수 페이지로 분할합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지를 범위 및 사용자 정의 그룹으로 분리"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서를 개별 페이지, 균형 잡힌 파트 또는 선택된 범위로 분할하는 방법을 알아보세요. 또한 예제는 사용자 정의 페이지 그룹을 생성하고 홀수/짝수 페이지를 분리합니다."
+AlternativeHeadline: C++에서 PDF 페이지를 범위 및 사용자 정의 그룹으로 분리
+Abstract: Aspose.PDF for C++를 사용하여 PDF 문서를 개별 페이지, 균형 잡힌 파트 또는 선택된 범위로 분할하는 방법을 알아보세요. 또한 예제는 사용자 정의 페이지 그룹을 생성하고 홀수/짝수 페이지를 분리합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 문서를 개별 페이지, 균형 잡힌 파트, 페이지 범위, 사용자 정의 그룹 또는 홀수/짝수 페이지로 분할합니다.

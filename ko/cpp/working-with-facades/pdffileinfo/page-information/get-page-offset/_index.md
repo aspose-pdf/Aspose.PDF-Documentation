@@ -1,17 +1,17 @@
 ---
-title: "C++에서 페이지 오프셋 가져오기"
-linktitle: "페이지 오프셋 가져오기"
+title: C++에서 페이지 오프셋 가져오기
+linktitle: 페이지 오프셋 가져오기
 type: docs
 weight: 20
 url: /ko/cpp/get-page-offset/
-description: "Aspose.PDF의 PdfFileInfo 파사드를 사용하여 C++에서 페이지 오프셋 가져오기."
+description: Aspose.PDF의 PdfFileInfo 파사드를 사용하여 C++에서 페이지 오프셋 가져오기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 파사드를 사용한 페이지 오프셋 가져오기"
-Abstract: "페이지 1의 X 및 Y 오프셋을 인치 단위로 인쇄하기."
+AlternativeHeadline: PdfFileInfo 파사드를 사용한 페이지 오프셋 가져오기
+Abstract: 페이지 1의 X 및 Y 오프셋을 인치 단위로 인쇄하기.
 ---
 
 이 작업에는 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)를 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

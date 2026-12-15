@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 원 모양 그리기"
-linktitle: "원 추가"
+title: C++에서 PDF 원 모양 그리기
+linktitle: 원 추가
 type: docs
 weight: 20
 url: /ko/cpp/add-circle/
-description: "Aspose.PDF for C++를 사용하여 PDF 그래프에 테두리가 있는 원 또는 텍스트가 있는 채워진 원 추가하기."
+description: Aspose.PDF for C++를 사용하여 PDF 그래프에 테두리가 있는 원 또는 텍스트가 있는 채워진 원 추가하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 채워진 PDF 원 그리기 및 레이블링하기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 그래프에서 원 모양을 생성하는 방법 학습하기. 예제에서는 테두리 색상과 채움색을 설정하고, 채워진 원에 텍스트 레이블을 추가합니다."
+AlternativeHeadline: C++에서 채워진 PDF 원 그리기 및 레이블링하기
+Abstract: Aspose.PDF for C++를 사용하여 PDF 그래프에서 원 모양을 생성하는 방법 학습하기. 예제에서는 테두리 색상과 채움색을 설정하고, 채워진 원에 텍스트 레이블을 추가합니다.
 ---
 
 ## 테두리만 있는 원 그리기

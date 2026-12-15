@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 워터마크 아티팩트 추가"
-linktitle: "워터마크 추가"
+title: C++에서 PDF 워터마크 아티팩트 추가
+linktitle: 워터마크 추가
 type: docs
 weight: 30
 url: /ko/cpp/add-watermarks/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에 스타일이 적용된 텍스트 워터마크 아티팩트 추가"
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에 스타일이 적용된 텍스트 워터마크 아티팩트 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 스타일이 적용된 텍스트 워터마크 아티팩트 배치"
-Abstract: "볼드 스타일의 Arial 글꼴, 60도 회전 및 0.2 불투명도를 가진 중앙 정렬 워터마크 아티팩트를 생성합니다. C++ 예제는 이를 첫 번째 페이지 콘텐츠 뒤에 배치합니다."
+AlternativeHeadline: C++에서 스타일이 적용된 텍스트 워터마크 아티팩트 배치
+Abstract: 볼드 스타일의 Arial 글꼴, 60도 회전 및 0.2 불투명도를 가진 중앙 정렬 워터마크 아티팩트를 생성합니다. C++ 예제는 이를 첫 번째 페이지 콘텐츠 뒤에 배치합니다.
 ---
 
 `WatermarkArtifact`를 사용하여 1페이지에 텍스트 워터마크를 추가합니다. 예제에서는 Arial 글꼴을 사용하므로, 애플리케이션에서 해당 글꼴을 사용할 수 있도록 설정해야 합니다.

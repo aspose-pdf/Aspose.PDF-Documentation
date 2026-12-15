@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에서 벡터 그래픽 추출"
-linktitle: "PDF에서 벡터 데이터 추출"
+title: C++에서 PDF에서 벡터 그래픽 추출
+linktitle: PDF에서 벡터 데이터 추출
 type: docs
 weight: 80
 url: /ko/cpp/extract-vector-data-from-pdf/
-description: "Aspose.PDF for C++를 사용해 벡터 그래픽 속성을 검사하고 페이지 또는 그래픽 요소를 SVG로 내보냅니다."
+description: Aspose.PDF for C++를 사용해 벡터 그래픽 속성을 검사하고 페이지 또는 그래픽 요소를 SVG로 내보냅니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 벡터 요소 검사 및 SVG 내보내기"
-Abstract: "GraphicsAbsorber를 사용해 Aspose.PDF for C++에서 그래픽 요소의 경계, 위치, 연산자 수를 검사하는 방법을 알아보세요. 예제에서는 페이지 그래픽 또는 선택한 요소를 SVG로 내보내고, 직렬화된 요소 콘텐츠를 결합하는 방법을 설명합니다."
+AlternativeHeadline: C++에서 PDF 벡터 요소 검사 및 SVG 내보내기
+Abstract: GraphicsAbsorber를 사용해 Aspose.PDF for C++에서 그래픽 요소의 경계, 위치, 연산자 수를 검사하는 방법을 알아보세요. 예제에서는 페이지 그래픽 또는 선택한 요소를 SVG로 내보내고, 직렬화된 요소 콘텐츠를 결합하는 방법을 설명합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 벡터 그래픽 속성을 검사하고 페이지 또는 요소 그래픽을 SVG로 내보냅니다.

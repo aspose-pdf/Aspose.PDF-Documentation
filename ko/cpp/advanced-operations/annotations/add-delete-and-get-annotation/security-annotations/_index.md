@@ -1,17 +1,17 @@
 ---
-title: "C++에서의 보안 주석"
-linktitle: "보안 주석"
+title: C++에서의 보안 주석
+linktitle: 보안 주석
 type: docs
 weight: 75
 url: /ko/cpp/security-annotations/
-description: "PDF 파일에서 수정 대상 텍스트 및 이미지 영역을 표시하고, 기존 수정 주석을 적용합니다. (Aspose.PDF for C++ 사용)"
+description: PDF 파일에서 수정 대상 텍스트 및 이미지 영역을 표시하고, 기존 수정 주석을 적용합니다. (Aspose.PDF for C++ 사용)
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 콘텐츠를 표시하고 수정 적용하기"
-Abstract: "Aspose.PDF for C++를 사용하여 일치하는 텍스트와 선택한 이미지 영역을 수정 대상으로 표시하는 방법을 학습하세요. 별도의 예제에서는 수정 마커를 저장하는 경우와 첫 번째 페이지에 기존 수정을 적용하기 위해 Redact()를 호출하는 경우를 구분하여 설명합니다."
+AlternativeHeadline: C++에서 PDF 콘텐츠를 표시하고 수정 적용하기
+Abstract: Aspose.PDF for C++를 사용하여 일치하는 텍스트와 선택한 이미지 영역을 수정 대상으로 표시하는 방법을 학습하세요. 별도의 예제에서는 수정 마커를 저장하는 경우와 첫 번째 페이지에 기존 수정을 적용하기 위해 Redact()를 호출하는 경우를 구분하여 설명합니다.
 ---
 
 수정은 두 단계로 구성됩니다: 콘텐츠 표시 및 수정 적용. MarkTextRedaction 및 RedactArea는 Redact()를 호출하지 않고 수정 주석을 저장합니다. ApplyRedaction은 첫 번째 페이지에 기존 수정을 적용합니다.

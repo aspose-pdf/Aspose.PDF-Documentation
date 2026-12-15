@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 서식 필드 생성하기"
-linktitle: "AcroForm 생성하기"
+title: C++에서 PDF 서식 필드 생성하기
+linktitle: AcroForm 생성하기
 type: docs
 weight: 10
 url: /ko/cpp/create-form/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서에 텍스트, 체크박스, 선택, 바코드 및 서명되지 않은 서명 필드 생성하기"
+description: Aspose.PDF for C++를 사용하여 PDF 문서에 텍스트, 체크박스, 선택, 바코드 및 서명되지 않은 서명 필드 생성하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 입력 가능한 PDF 필드 빌드 및 외관 구성하기"
-Abstract: "Aspose.PDF for C++를 사용하여 AcroForm 필드를 구성하는 방법 알아보기. 이 예제에서는 텍스트 상자, 체크박스, 목록, 라디오 버튼, 바코드 및 서명되지 않은 서명 필드를 추가합니다."
+AlternativeHeadline: C++에서 입력 가능한 PDF 필드 빌드 및 외관 구성하기
+Abstract: Aspose.PDF for C++를 사용하여 AcroForm 필드를 구성하는 방법 알아보기. 이 예제에서는 텍스트 상자, 체크박스, 목록, 라디오 버튼, 바코드 및 서명되지 않은 서명 필드를 추가합니다.
 ---
 
 ## 텍스트 상자 추가하기

@@ -1,17 +1,17 @@
 ---
-title: "새 기능"
-linktitle: "새 기능"
+title: 새 기능
+linktitle: 새 기능
 type: docs
 weight: 10
 url: /ko/cpp/whatsnew/
-description: "Aspose.PDF for C++ 릴리스 하이라이트를 검토하세요. 이하 신규 변환 포맷, 이미지 처리, 양식, 런타임 개선 사항이 포함됩니다."
+description: Aspose.PDF for C++ 릴리스 하이라이트를 검토하세요. 이하 신규 변환 포맷, 이미지 처리, 양식, 런타임 개선 사항이 포함됩니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.8
 TechArticle: false
-AlternativeHeadline: "Aspose.PDF for C++ 릴리스 하이라이트"
-Abstract: "21.4부터 26.10까지의 C++ 릴리스 업데이트 중 일부를 탐색해 보세요. 여기에는 Markdown 및 RTF 변환, 접근성, 문서 보안, 주석, 그리고 PDF 비교 내용이 포함됩니다. 전체 변경 이력은 릴리스 노트에서 확인할 수 있습니다."
+AlternativeHeadline: Aspose.PDF for C++ 릴리스 하이라이트
+Abstract: 21.4부터 26.10까지의 C++ 릴리스 업데이트 중 일부를 탐색해 보세요. 여기에는 Markdown 및 RTF 변환, 접근성, 문서 보안, 주석, 그리고 PDF 비교 내용이 포함됩니다. 전체 변경 이력은 릴리스 노트에서 확인할 수 있습니다.
 ---
 
 이 페이지에서는 Aspose.PDF for C++에서 도입된 선택된 신규 기능을 강조합니다. 25.3부터 26.10까지의 릴리스는 신기능을 중심으로 검토되었으며, 버그 수정, 성능 개선 또는 코드베이스 업데이트만 포함된 릴리스는 본 하이라이트에서 제외되었습니다. 전체 변경 이력은 [Aspose.PDF C++ 릴리스 노트](https://releases.aspose.com/pdf/cpp/release-notes/)를 참조하십시오.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에서 페이지 추출"
-linktitle: "PDF에서 페이지 추출"
+title: C++에서 PDF에서 페이지 추출
+linktitle: PDF에서 페이지 추출
 type: docs
 weight: 30
 url: /ko/cpp/extract-pages-from-pdf/
-description: "Aspose.PDF의 PdfFileEditor facade를 사용한 C++에서 PDF에서 페이지 추출"
+description: Aspose.PDF의 PdfFileEditor facade를 사용한 C++에서 PDF에서 페이지 추출
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor Facade를 사용한 PDF에서 페이지 추출"
-Abstract: "1, 4, 3의 순서로 페이지 추출"
+AlternativeHeadline: PdfFileEditor Facade를 사용한 PDF에서 페이지 추출
+Abstract: 1, 4, 3의 순서로 페이지 추출
 ---
 
 이 작업에 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

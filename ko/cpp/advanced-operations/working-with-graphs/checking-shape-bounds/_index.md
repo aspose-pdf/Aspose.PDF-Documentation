@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 도형의 경계 검사 검토"
-linktitle: "도형 경계 확인"
+title: C++에서 PDF 도형의 경계 검사 검토
+linktitle: 도형 경계 확인
 type: docs
 weight: 70
 url: /ko/cpp/checking-shape-bounds/
-description: "PDF 그래프 내에서 도형이 들어갈 수 있는지 확인하기 위해 제공된 비활성화된 예제 검토 (Aspose.PDF for C++ 사용)."
+description: PDF 그래프 내에서 도형이 들어갈 수 있는지 확인하기 위해 제공된 비활성화된 예제 검토 (Aspose.PDF for C++ 사용).
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 그래프 도형 경계 유효성 검사 검토"
-Abstract: "제공된 소스가 Aspose.PDF for C++를 사용하여 사각형을 추가할 때 경계 검사를 활성화하고 예외를 포착하는 방식 검토. 경계 검사 워크플로는 주석 처리되어 있으며, 제공된 상태 그대로는 함수에서 실행되지 않습니다."
+AlternativeHeadline: C++에서 그래프 도형 경계 유효성 검사 검토
+Abstract: 제공된 소스가 Aspose.PDF for C++를 사용하여 사각형을 추가할 때 경계 검사를 활성화하고 예외를 포착하는 방식 검토. 경계 검사 워크플로는 주석 처리되어 있으며, 제공된 상태 그대로는 함수에서 실행되지 않습니다.
 ---
 
 ## 경계 검사: 비활성화된 소스 예제

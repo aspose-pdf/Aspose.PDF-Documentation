@@ -1,17 +1,17 @@
 ---
-title: "C++에서 미디어 주석"
-linktitle: "미디어 주석"
+title: C++에서 미디어 주석
+linktitle: 미디어 주석
 type: docs
 weight: 40
 url: /ko/cpp/media-annotations/
-description: "PDF 사운드, 스크린, 리치 미디어 및 3D 주석을 생성하고 검사하며 Aspose.PDF for C++를 사용하여 리치 미디어 주석을 삭제합니다."
+description: PDF 사운드, 스크린, 리치 미디어 및 3D 주석을 생성하고 검사하며 Aspose.PDF for C++를 사용하여 리치 미디어 주석을 삭제합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 사운드, 비디오, 3D PDF 주석 삽입"
-Abstract: "Aspose.PDF for C++를 사용하여 사운드, 스크린, 리치 미디어 및 3D 주석을 생성합니다. 예제는 멀티미디어 주석 유형 및 사각형을 검사하고, 리치 미디어 주석을 삭제하며, 외부 플레이어 에셋 및 뷰어 지원에 대한 세부 정보를 제공합니다."
+AlternativeHeadline: C++에서 사운드, 비디오, 3D PDF 주석 삽입
+Abstract: Aspose.PDF for C++를 사용하여 사운드, 스크린, 리치 미디어 및 3D 주석을 생성합니다. 예제는 멀티미디어 주석 유형 및 사각형을 검사하고, 리치 미디어 주석을 삭제하며, 외부 플레이어 에셋 및 뷰어 지원에 대한 세부 정보를 제공합니다.
 ---
 
 다음 예제를 사용하여 미디어 주석 객체를 생성하고 기존 멀티미디어 주석을 검사합니다. 재생 및 3D 상호 작용은 PDF 뷰어와 그에서 지원하는 기능에 따라 달라집니다.

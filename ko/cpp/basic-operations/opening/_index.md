@@ -1,17 +1,17 @@
 ---
-title: "PDF 문서를 프로그래밍 방식으로 열기"
-linktitle: "PDF 열기"
+title: PDF 문서를 프로그래밍 방식으로 열기
+linktitle: PDF 열기
 type: docs
 weight: 20
 url: /ko/cpp/open-pdf-document/
-description: "C++에서 경로, 스트림 또는 메모리에서 PDF 파일을 열고 비밀번호로 보호된 문서를 로드합니다."
+description: C++에서 경로, 스트림 또는 메모리에서 PDF 파일을 열고 비밀번호로 보호된 문서를 로드합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 경로, 스트림 및 메모리에서 PDF 파일 로드하기"
-Abstract: "Aspose.PDF for C++를 사용하여 파일 경로, 파일 스트림 또는 메모리에서 PDF 문서를 여는 방법을 알아보세요. 이 예제는 비밀번호로 보호된 파일도 로드하고 문서의 페이지 수를 읽습니다."
+AlternativeHeadline: C++에서 경로, 스트림 및 메모리에서 PDF 파일 로드하기
+Abstract: Aspose.PDF for C++를 사용하여 파일 경로, 파일 스트림 또는 메모리에서 PDF 문서를 여는 방법을 알아보세요. 이 예제는 비밀번호로 보호된 파일도 로드하고 문서의 페이지 수를 읽습니다.
 ---
 
 ## 파일에서 PDF 열기

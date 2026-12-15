@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서의 글꼴 검사하기"
-linktitle: "PDF에서 글꼴 추출하기"
+title: C++에서 PDF 문서의 글꼴 검사하기
+linktitle: PDF에서 글꼴 추출하기
 type: docs
 weight: 30
 url: /ko/cpp/extract-fonts-from-pdf/
-description: "Aspose.PDF for C++를 사용해 PDF 문서에 사용된 글꼴 이름 나열하기"
+description: Aspose.PDF for C++를 사용해 PDF 문서에 사용된 글꼴 이름 나열하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 문서에 사용된 글꼴 이름 나열하기"
-Abstract: "Aspose.PDF for C++를 사용해 PDF 문서의 글꼴 컬렉션을 가져오는 방법을 배우세요. GetAllFonts()와 FontName을 사용해 포함된 글꼴 파일을 내보내지 않고 글꼴 이름을 나열하세요."
+AlternativeHeadline: C++에서 PDF 문서에 사용된 글꼴 이름 나열하기
+Abstract: Aspose.PDF for C++를 사용해 PDF 문서의 글꼴 컬렉션을 가져오는 방법을 배우세요. GetAllFonts()와 FontName을 사용해 포함된 글꼴 파일을 내보내지 않고 글꼴 이름을 나열하세요.
 ---
 
 Aspose.PDF for C++를 사용해 PDF 문서에 사용된 글꼴 이름 나열하기

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 페이지 나누기 추가"
-linktitle: "PDF에 페이지 나누기 추가"
+title: C++에서 PDF에 페이지 나누기 추가
+linktitle: PDF에 페이지 나누기 추가
 type: docs
 weight: 20
 url: /ko/cpp/add-page-breaks-in-pdf/
-description: "C++에서 Aspose.PDF 내의 PdfFileEditor 페이스드를 사용하여 PDF에 페이지 나누기 추가."
+description: C++에서 Aspose.PDF 내의 PdfFileEditor 페이스드를 사용하여 PDF에 페이지 나누기 추가.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 페이스드를 사용하여 PDF에 페이지 나누기 추가"
-Abstract: "400에서 지정한 위치에 1쪽에 페이지 나누기를 삽입합니다."
+AlternativeHeadline: PdfFileEditor 페이스드를 사용하여 PDF에 페이지 나누기 추가
+Abstract: 400에서 지정한 위치에 1쪽에 페이지 나누기를 삽입합니다.
 ---
 
 이 작업에 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

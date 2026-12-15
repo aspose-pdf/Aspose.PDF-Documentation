@@ -1,17 +1,17 @@
 ---
-title: "C++에서 이미지 형식을 PDF로 변환"
-linktitle: "이미지를 PDF로 변환"
+title: C++에서 이미지 형식을 PDF로 변환
+linktitle: 이미지를 PDF로 변환
 type: docs
 weight: 60
 url: /ko/cpp/convert-images-format-to-pdf/
-description: "C++에서 Aspose.PDF를 사용해 BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM 및 SVG 이미지를 PDF로 변환"
+description: C++에서 Aspose.PDF를 사용해 BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM 및 SVG 이미지를 PDF로 변환
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 래스터 및 벡터 이미지를 PDF로 변환"
-Abstract: "Aspose.PDF for C++를 사용해 BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM 및 SVG 이미지를 PDF로 변환하는 방법을 알아보세요. 예제에서는 이미지 배치 또는 형식별 로드 옵션을 사용하며, JPEG의 페이지 크기 조정 및 SVG의 페이지 크기 조정을 통해 페이지 크기를 결정하는 방법을 설명합니다."
+AlternativeHeadline: C++에서 래스터 및 벡터 이미지를 PDF로 변환
+Abstract: Aspose.PDF for C++를 사용해 BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM 및 SVG 이미지를 PDF로 변환하는 방법을 알아보세요. 예제에서는 이미지 배치 또는 형식별 로드 옵션을 사용하며, JPEG의 페이지 크기 조정 및 SVG의 페이지 크기 조정을 통해 페이지 크기를 결정하는 방법을 설명합니다.
 ---
 
 Aspose.PDF for C++를 사용해 이미지 파일을 PDF 문서로 변환합니다. 이 예제에서는 PDF 페이지에 이미지를 배치하거나 벡터 형식을 전용 옵션으로 로드합니다. 또한 SVG의 페이지 크기 조정 및 JPEG 비트맵에서 도출된 페이지 치수를 다룹니다.

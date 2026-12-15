@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 콘텐츠 및 동작 편집"
-linktitle: "PdfContentEditor 클래스"
+title: C++에서 PDF 콘텐츠 및 동작 편집
+linktitle: PdfContentEditor 클래스
 type: docs
 weight: 30
 url: /ko/cpp/pdfcontenteditor-class/
-description: "Aspose.PDF for C++를 사용하여 텍스트 및 이미지 교체, 첨부 파일 및 스탬프 관리, 주석 생성, 문서 동작 및 뷰어 환경 설정 수행."
+description: Aspose.PDF for C++를 사용하여 텍스트 및 이미지 교체, 첨부 파일 및 스탬프 관리, 주석 생성, 문서 동작 및 뷰어 환경 설정 수행.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 콘텐츠, 스탬프 및 동작 수정"
-Abstract: "PdfContentEditor를 사용하여 텍스트 및 이미지 교체, 첨부 파일, 스탬프, 주석 및 문서 동작 관리. 예제는 또한 뷰어 환경 설정을 검사하고 검사 워크플로우용 샘플 스탬프를 생성."
+AlternativeHeadline: C++에서 PDF 콘텐츠, 스탬프 및 동작 수정
+Abstract: PdfContentEditor를 사용하여 텍스트 및 이미지 교체, 첨부 파일, 스탬프, 주석 및 문서 동작 관리. 예제는 또한 뷰어 환경 설정을 검사하고 검사 워크플로우용 샘플 스탬프를 생성.
 ---
 
 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용하여 텍스트 및 이미지 교체, 첨부 파일 및 스탬프 관리, 주석 생성, 문서 동작 및 뷰어 환경 설정 수행.

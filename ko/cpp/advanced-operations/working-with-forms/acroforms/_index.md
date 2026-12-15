@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF AcroForms 사용하기"
-linktitle: "AcroForms"
+title: C++에서 PDF AcroForms 사용하기
+linktitle: AcroForms
 type: docs
 weight: 10
 url: /ko/cpp/acroforms/
-description: "Aspose.PDF for C++을 사용하여 AcroForm 필드 데이터를 생성하고, 채우고, 읽고, 수정하며, 데이터를 주고받습니다."
+description: Aspose.PDF for C++을 사용하여 AcroForm 필드 데이터를 생성하고, 채우고, 읽고, 수정하며, 데이터를 주고받습니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 인터랙티브한 PDF 필드 생성 및 관리"
-Abstract: "Aspose.PDF for C++를 사용하여 AcroForms를 빌드하고 채우는 방법을 알아봅니다. 이 가이드는 값 추출, 필드 설정 변경, 데이터 가져오기 및 내보내기, 제출 컨트롤 추가 방법도 다룹니다."
+AlternativeHeadline: C++로 인터랙티브한 PDF 필드 생성 및 관리
+Abstract: Aspose.PDF for C++를 사용하여 AcroForms를 빌드하고 채우는 방법을 알아봅니다. 이 가이드는 값 추출, 필드 설정 변경, 데이터 가져오기 및 내보내기, 제출 컨트롤 추가 방법도 다룹니다.
 ---
 
 - [AcroForm 생성하기](/pdf/ko/cpp/create-form/) — Aspose.PDF for C++를 사용하여 PDF 문서에 텍스트, 체크박스, 선택, 바코드, 서명 미사용 필드를 생성합니다.

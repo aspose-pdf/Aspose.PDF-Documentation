@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 연산자 사용하기"
-linktitle: "연산자 작업하기"
+title: C++에서 PDF 연산자 사용하기
+linktitle: 연산자 작업하기
 type: docs
 weight: 80
 url: /ko/cpp/operators/
-description: "PDF 연산자를 사용하여 이미지 추가, 선택한 그래픽 명령 제거, 그리고 Aspose.PDF for C++를 사용하여 재사용 가능한 XForm 그리기"
+description: PDF 연산자를 사용하여 이미지 추가, 선택한 그래픽 명령 제거, 그리고 Aspose.PDF for C++를 사용하여 재사용 가능한 XForm 그리기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 콘텐츠 스트림 제어 및 XForm 재사용하기"
-Abstract: "Aspose.PDF for C++를 사용하여 페이지 콘텐츠 스트림을 조작하는 방법 알아보기. 예제에서는 그래픽 상태 및 변환 연산자를 사용하여 이미지를 배치하고, 선택한 경로 페인팅 연산자를 제거하며, 재사용 가능한 XForm을 통해 이미지를 두 번 그리는 과정을 설명합니다."
+AlternativeHeadline: C++에서 PDF 콘텐츠 스트림 제어 및 XForm 재사용하기
+Abstract: Aspose.PDF for C++를 사용하여 페이지 콘텐츠 스트림을 조작하는 방법 알아보기. 예제에서는 그래픽 상태 및 변환 연산자를 사용하여 이미지를 배치하고, 선택한 경로 페인팅 연산자를 제거하며, 재사용 가능한 XForm을 통해 이미지를 두 번 그리는 과정을 설명합니다.
 ---
 
 PDF 연산자는 텍스트, 이미지 및 벡터 그래픽이 어떻게 렌더링될지를 제어하는 콘텐츠 스트림 내의 명령어입니다. Aspose.PDF for C++는 page Contents 컬렉션과 Aspose::Pdf::Operators 네임스페이스의 클래스를 통해 이러한 명령어를 노출합니다.

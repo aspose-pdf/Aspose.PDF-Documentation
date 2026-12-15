@@ -1,17 +1,17 @@
 ---
-title: "C++ 라이브러리 설치"
-linktitle: "설치"
+title: C++ 라이브러리 설치
+linktitle: 설치
 type: docs
 weight: 40
 url: /ko/cpp/installation/
-description: "Aspose.PDF.Cpp NuGet 패키지를 설치하거나 업데이트하고, PDF 처리를 위한 C++ 프로젝트를 준비합니다."
+description: Aspose.PDF.Cpp NuGet 패키지를 설치하거나 업데이트하고, PDF 처리를 위한 C++ 프로젝트를 준비합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "네이티브 C++ PDF SDK 설치 및 참조"
-Abstract: "Visual Studio 프로젝트에 NuGet를 통해 Aspose.PDF for C++를 추가하거나 다운로드한 SDK 배포판을 사용합니다. 패키지를 복원하고 프로젝트를 구성한 후, 간단한 PDF 예제를 통해 설정을 확인합니다."
+AlternativeHeadline: 네이티브 C++ PDF SDK 설치 및 참조
+Abstract: Visual Studio 프로젝트에 NuGet를 통해 Aspose.PDF for C++를 추가하거나 다운로드한 SDK 배포판을 사용합니다. 패키지를 복원하고 프로젝트를 구성한 후, 간단한 PDF 예제를 통해 설정을 확인합니다.
 ---
 
 # Windows에 Aspose.PDF for C++ 설치

@@ -1,17 +1,17 @@
 ---
-title: "PDF를 끝까지 C++로 분할"
-linktitle: "PDF를 끝까지 분할"
+title: PDF를 끝까지 C++로 분할
+linktitle: PDF를 끝까지 분할
 type: docs
 weight: 40
 url: /ko/cpp/split-pdf-to-end/
-description: "PDF를 끝까지 C++로 분할하며, Aspose.PDF 내의 PdfFileEditor 파사드 사용"
+description: PDF를 끝까지 C++로 분할하며, Aspose.PDF 내의 PdfFileEditor 파사드 사용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 파사드와 함께 PDF를 끝까지 분할"
-Abstract: "2페이지부터 끝까지의 페이지를 새 PDF에 기록"
+AlternativeHeadline: PdfFileEditor 파사드와 함께 PDF를 끝까지 분할
+Abstract: 2페이지부터 끝까지의 페이지를 새 PDF에 기록
 ---
 
 이 작업에 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용합니다. 아래 예시는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

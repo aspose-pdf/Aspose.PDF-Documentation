@@ -1,17 +1,17 @@
 ---
-title: "C++에서 뷰어 환경 설정"
-linktitle: "뷰어 환경 설정"
+title: C++에서 뷰어 환경 설정
+linktitle: 뷰어 환경 설정
 type: docs
 weight: 110
 url: /ko/cpp/viewer-preferences/
-description: "PDF 뷰어 환경 설정 플래그를 읽고 업데이트합니다. Aspose.PDF for C++에서 PdfContentEditor를 사용합니다."
+description: PDF 뷰어 환경 설정 플래그를 읽고 업데이트합니다. Aspose.PDF for C++에서 PdfContentEditor를 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 파사드를 활용한 뷰어 환경 설정"
-Abstract: "PDF 뷰어 환경 설정 플래그를 읽고 업데이트합니다. 가이드는 PdfContentEditor 파사드를 사용하며 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: PdfContentEditor 파사드를 활용한 뷰어 환경 설정
+Abstract: PDF 뷰어 환경 설정 플래그를 읽고 업데이트합니다. 가이드는 PdfContentEditor 파사드를 사용하며 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 PDF 뷰어 환경 설정 플래그 읽기 및 업데이트

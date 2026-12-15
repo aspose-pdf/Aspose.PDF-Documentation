@@ -1,17 +1,17 @@
 ---
-title: "C++에서 서명 추출"
-linktitle: "서명 추출"
+title: C++에서 서명 추출
+linktitle: 서명 추출
 type: docs
 weight: 50
 url: /ko/cpp/signature-extraction/
-description: "Aspose.PDF 내의 PdfFileSignature 페이스드를 사용한 C++에서의 서명 추출"
+description: Aspose.PDF 내의 PdfFileSignature 페이스드를 사용한 C++에서의 서명 추출
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSignature 페이스드를 사용한 서명 추출"
-Abstract: "첫 번째 서명에 대한 인증서를 추출하여 outputFile로 복사합니다."
+AlternativeHeadline: PdfFileSignature 페이스드를 사용한 서명 추출
+Abstract: 첫 번째 서명에 대한 인증서를 추출하여 outputFile로 복사합니다.
 ---
 
 이 작업에는 [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/)을 사용하세요. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

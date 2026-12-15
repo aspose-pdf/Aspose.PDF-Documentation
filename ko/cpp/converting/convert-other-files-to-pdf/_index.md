@@ -1,17 +1,17 @@
 ---
-title: "C++에서 다른 파일 형식을 PDF로 변환"
-linktitle: "다른 파일 형식을 PDF로 변환"
+title: C++에서 다른 파일 형식을 PDF로 변환
+linktitle: 다른 파일 형식을 PDF로 변환
 type: docs
 weight: 80
 url: /ko/cpp/convert-other-files-to-pdf/
-description: "XSL-FO 스타일시트를 사용하여 텍스트, LaTeX, Markdown, PostScript, XPS, XML를 PDF로Aspose.PDF for C++를 사용해 변환합니다."
+description: XSL-FO 스타일시트를 사용하여 텍스트, LaTeX, Markdown, PostScript, XPS, XML를 PDF로Aspose.PDF for C++를 사용해 변환합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 텍스트, LaTeX, Markdown, XPS에서 PDF 생성"
-Abstract: "일반 또는 사전 서식이 적용된 텍스트, LaTeX, Markdown, PostScript, XPS, XML에서 Aspose.PDF for C++를 사용해 PDF를 생성하는 방법을 배웁니다. 이 예제에는 페이지 나누기, 사용자 정의 PostScript 글꼴 폴더, XSL-FO 스타일시트를 사용한 XML 변환 등이 포함됩니다."
+AlternativeHeadline: C++에서 텍스트, LaTeX, Markdown, XPS에서 PDF 생성
+Abstract: 일반 또는 사전 서식이 적용된 텍스트, LaTeX, Markdown, PostScript, XPS, XML에서 Aspose.PDF for C++를 사용해 PDF를 생성하는 방법을 배웁니다. 이 예제에는 페이지 나누기, 사용자 정의 PostScript 글꼴 폴더, XSL-FO 스타일시트를 사용한 XML 변환 등이 포함됩니다.
 ---
 
 Aspose.PDF for C++를 사용하여 텍스트, 마크업, 페이지 설명 형식에서 PDF 문서를 생성합니다. LaTeX, Markdown, PostScript, XPS, XML에 대한 형식별 로드 옵션을 XSL-FO 스타일시트와 함께 사용하거나, 텍스트 파일에서 PDF 단락을 빌드할 수 있습니다.

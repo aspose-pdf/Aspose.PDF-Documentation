@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 양식 데이터를 가져오고 내보내기"
-linktitle: "양식 데이터 가져오기 및 내보내기"
+title: C++에서 PDF 양식 데이터를 가져오고 내보내기
+linktitle: 양식 데이터 가져오기 및 내보내기
 type: docs
 weight: 40
 url: /ko/cpp/import-export-form-data/
-description: "Aspose.PDF for C++를 사용하여 FDF, XFDF 및 XML 형식으로 PDF 양식 데이터를 내보내고 가져오기"
+description: Aspose.PDF for C++를 사용하여 FDF, XFDF 및 XML 형식으로 PDF 양식 데이터를 내보내고 가져오기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 FDF, XFDF 및 XML를 통해 AcroForm 데이터 교환"
-Abstract: "Aspose.PDF for C++을 사용하여 PDF와 외부 데이터 파일 간에 필드 데이터를 이동하는 방법을 알아보세요. 이 예제는 세 가지 형식을 내보내고, 업데이트된 PDF를 저장하기 전에 해당 데이터 파일을 가져옵니다."
+AlternativeHeadline: C++에서 FDF, XFDF 및 XML를 통해 AcroForm 데이터 교환
+Abstract: Aspose.PDF for C++을 사용하여 PDF와 외부 데이터 파일 간에 필드 데이터를 이동하는 방법을 알아보세요. 이 예제는 세 가지 형식을 내보내고, 업데이트된 PDF를 저장하기 전에 해당 데이터 파일을 가져옵니다.
 ---
 
 ## 양식 데이터를 FDF로 내보내기

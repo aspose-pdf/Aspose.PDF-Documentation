@@ -1,17 +1,17 @@
 ---
-title: "PDF 문서 구문 분석"
-linktitle: "PDF 문서 구문 분석"
+title: PDF 문서 구문 분석
+linktitle: PDF 문서 구문 분석
 type: docs
 weight: 80
 url: /ko/cpp/parsing/
-description: "C++에서 AcroForm 문서에서 텍스트, 이미지, 글꼴 정보, 테이블, PDF 값, 벡터 그래픽을 추출합니다."
+description: C++에서 AcroForm 문서에서 텍스트, 이미지, 글꼴 정보, 테이블, PDF 값, 벡터 그래픽을 추출합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 콘텐츠 추출 및 검사"
-Abstract: "Aspose.PDF for C++을 사용해 PDF 구문 분석 예제를 살펴보고, 텍스트, 이미지 리소스, 테이블 데이터 및 AcroForm 값을 추출합니다. 이 섹션에서는 문서 글꼴 검사 및 벡터 그래픽을 SVG로 내보내기도 다룹니다."
+AlternativeHeadline: C++에서 PDF 콘텐츠 추출 및 검사
+Abstract: Aspose.PDF for C++을 사용해 PDF 구문 분석 예제를 살펴보고, 텍스트, 이미지 리소스, 테이블 데이터 및 AcroForm 값을 추출합니다. 이 섹션에서는 문서 글꼴 검사 및 벡터 그래픽을 SVG로 내보내기도 다룹니다.
 ---
 
 Aspose.PDF for C++을 사용하여 PDF 문서를 구문 분석하고, 텍스트, 이미지 리소스, 글꼴 정보, 테이블 데이터, 양식 값, 벡터 그래픽을 읽습니다. 이 섹션의 예제는 이러한 콘텐츠 유형에서 추출 및 검사 작업을 수행하는 방법을 보여줍니다.

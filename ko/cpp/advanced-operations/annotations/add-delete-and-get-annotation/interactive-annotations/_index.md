@@ -1,17 +1,17 @@
 ---
-title: "C++의 인터랙티브 주석"
-linktitle: "인터랙티브 주석"
+title: C++의 인터랙티브 주석
+linktitle: 인터랙티브 주석
 type: docs
 weight: 60
 url: /ko/cpp/interactive-annotations/
-description: "PDF 링크 추가, 검사 및 삭제 및 Aspose.PDF for C++를 사용하여 선 주석, 내비게이션 버튼, 인쇄 버튼 생성."
+description: PDF 링크 추가, 검사 및 삭제 및 Aspose.PDF for C++를 사용하여 선 주석, 내비게이션 버튼, 인쇄 버튼 생성.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 링크 및 내비게이션 버튼 생성"
-Abstract: "URI 링크 생성, 링크 사각형 검사, Aspose.PDF for C++를 사용한 링크 주석 제거 방법을 알아보세요. 예제에서는 팝업이 있는 선, 이전/다음 페이지 버튼, 인쇄 버튼을 추가하기 위해 명명된 액션을 사용합니다."
+AlternativeHeadline: C++에서 PDF 링크 및 내비게이션 버튼 생성
+Abstract: URI 링크 생성, 링크 사각형 검사, Aspose.PDF for C++를 사용한 링크 주석 제거 방법을 알아보세요. 예제에서는 팝업이 있는 선, 이전/다음 페이지 버튼, 인쇄 버튼을 추가하기 위해 명명된 액션을 사용합니다.
 ---
 
 해당 예제는 URI 링크, 팝업이 있는 선, 페이지 이동 버튼, 인쇄 버튼을 생성합니다. 링크 및 버튼 액션을 활성화하려면 해당 액션을 지원하는 PDF 뷰어가 필요합니다.

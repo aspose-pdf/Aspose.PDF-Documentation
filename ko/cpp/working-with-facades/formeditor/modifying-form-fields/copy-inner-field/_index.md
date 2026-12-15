@@ -1,17 +1,17 @@
 ---
-title: "C++에서 내부 필드 복사"
-linktitle: "내부 필드 복사"
+title: C++에서 내부 필드 복사
+linktitle: 내부 필드 복사
 type: docs
 weight: 20
 url: /ko/cpp/copy-inner-field/
-description: "Aspose.PDF 내의 FormEditor 페이스드를 사용한 C++ 내부 필드 복사."
+description: Aspose.PDF 내의 FormEditor 페이스드를 사용한 C++ 내부 필드 복사.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페이스드를 사용한 내부 필드 복사"
-Abstract: "2쪽 지정 좌표로 이름을 이름으로 복사."
+AlternativeHeadline: FormEditor 페이스드를 사용한 내부 필드 복사
+Abstract: 2쪽 지정 좌표로 이름을 이름으로 복사.
 ---
 
 이 작업에 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)을(를) 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

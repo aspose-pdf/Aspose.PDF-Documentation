@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 폼 필드 수정"
-linktitle: "AcroForm 수정"
+title: C++에서 PDF 폼 필드 수정
+linktitle: AcroForm 수정
 type: docs
 weight: 50
 url: /ko/cpp/modifying-form/
-description: "Aspose.PDF for C++를 사용하여 텍스트 필드 제한 읽기 및 설정, 필드 외형 변경, 이름이 지정된 필드 삭제, 선택한 Form XObject 내 텍스트 지우기"
+description: Aspose.PDF for C++를 사용하여 텍스트 필드 제한 읽기 및 설정, 필드 외형 변경, 이름이 지정된 필드 삭제, 선택한 Form XObject 내 텍스트 지우기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 필드 제한, 폰트 및 폼 내용 업데이트"
-Abstract: "Aspose.PDF for C++를 사용하여 텍스트 필드 설정 변경 및 이름이 지정된 AcroForm 필드 제거하는 방법 학습하기. 별도 예제는 첫 번째 페이지에서 일치하는 타이피터(Typewriter) Form XObject 내 텍스트를 지웁니다."
+AlternativeHeadline: C++에서 PDF 필드 제한, 폰트 및 폼 내용 업데이트
+Abstract: Aspose.PDF for C++를 사용하여 텍스트 필드 설정 변경 및 이름이 지정된 AcroForm 필드 제거하는 방법 학습하기. 별도 예제는 첫 번째 페이지에서 일치하는 타이피터(Typewriter) Form XObject 내 텍스트를 지웁니다.
 ---
 
 Aspose.PDF for C++를 사용하여 텍스트 필드 제한 읽기 및 설정, 필드 외형 변경, 이름이 지정된 필드 삭제, 선택한 Form XObject 내 텍스트 지우기

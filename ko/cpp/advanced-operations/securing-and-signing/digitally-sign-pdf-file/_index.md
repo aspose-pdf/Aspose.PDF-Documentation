@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 파일에 디지털 서명하기"
-linktitle: "PDF 디지털 서명"
+title: C++에서 PDF 파일에 디지털 서명하기
+linktitle: PDF 디지털 서명
 type: docs
 weight: 20
 url: /ko/cpp/digitally-sign-pdf-file/
-description: "PKCS#7 또는 분리형 서명을 사용하여 PDF 파일에 서명하고 Aspose.PDF for C++를 사용하여 타임스탬프 서버 구성하기"
+description: PKCS#7 또는 분리형 서명을 사용하여 PDF 파일에 서명하고 Aspose.PDF for C++를 사용하여 타임스탬프 서버 구성하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 디지털 서명 및 타임스탬프 적용하기"
-Abstract: "PFX 자격 증명과 Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에 서명하는 방법 배우기. 예제에는 PKCS#7, 분리형 SHA-256 서명, ECDSA 샘플, 및 타임스탬프 설정이 포함됩니다."
+AlternativeHeadline: C++에서 PDF 디지털 서명 및 타임스탬프 적용하기
+Abstract: PFX 자격 증명과 Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에 서명하는 방법 배우기. 예제에는 PKCS#7, 분리형 SHA-256 서명, ECDSA 샘플, 및 타임스탬프 설정이 포함됩니다.
 ---
 
 ## PKCS#7으로 서명하기

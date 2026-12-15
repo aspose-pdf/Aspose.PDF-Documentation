@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 주석 추가, 삭제 및 조회"
-linktitle: "주석 추가, 삭제 및 조회"
+title: C++에서 PDF 주석 추가, 삭제 및 조회
+linktitle: 주석 추가, 삭제 및 조회
 type: docs
 weight: 20
 url: /ko/cpp/add-delete-and-get-annotation/
-description: "Aspose.PDF for C++를 사용해 PDF에 텍스트, 마크업, 대화형 요소, 도형, 미디어, 보안 및 워터마크 주석을 추가하고 확인하고 삭제합니다."
+description: Aspose.PDF for C++를 사용해 PDF에 텍스트, 마크업, 대화형 요소, 도형, 미디어, 보안 및 워터마크 주석을 추가하고 확인하고 삭제합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 주석 만들기, 확인 및 삭제"
-Abstract: "Aspose.PDF for C++로 주석을 만들고 확인하고 삭제하는 방법을 설명합니다. 가이드에서는 텍스트 마크업, 검토 메모, 링크와 버튼, 도형, 멀티미디어, 민감한 내용 가리기, 워터마크를 예제로 다룹니다."
+AlternativeHeadline: C++에서 PDF 주석 만들기, 확인 및 삭제
+Abstract: Aspose.PDF for C++로 주석을 만들고 확인하고 삭제하는 방법을 설명합니다. 가이드에서는 텍스트 마크업, 검토 메모, 링크와 버튼, 도형, 멀티미디어, 민감한 내용 가리기, 워터마크를 예제로 다룹니다.
 ---
 
 다음 가이드에서 C++로 PDF 주석을 다루는 방법을 확인할 수 있습니다. 각 가이드는 C++ 예제를 설명하고 단계별로 관련 API 참조를 연결합니다.

@@ -1,17 +1,17 @@
 ---
-title: "PDF 스트림을 바인딩하고 C++에서 저장"
-linktitle: "PDF 스트림을 바인딩하고 저장"
+title: PDF 스트림을 바인딩하고 C++에서 저장
+linktitle: PDF 스트림을 바인딩하고 저장
 type: docs
 weight: 10
 url: /ko/cpp/bind-from-stream-and-save/
-description: "Aspose.PDF 내의 PdfContentEditor 페이스드를 사용하여 C++에서 PDF 스트림을 바인딩하고 저장"
+description: Aspose.PDF 내의 PdfContentEditor 페이스드를 사용하여 C++에서 PDF 스트림을 바인딩하고 저장
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이스드를 사용하여 PDF 스트림을 바인딩하고 저장"
-Abstract: "편집기를 PDF 입력 스트림에 바인딩하고 outputFile에 저장"
+AlternativeHeadline: PdfContentEditor 페이스드를 사용하여 PDF 스트림을 바인딩하고 저장
+Abstract: 편집기를 PDF 입력 스트림에 바인딩하고 outputFile에 저장
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

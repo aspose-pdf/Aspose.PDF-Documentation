@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 크기 읽기 및 변경"
-linktitle: "페이지 크기 변경"
+title: C++에서 PDF 페이지 크기 읽기 및 변경
+linktitle: 페이지 크기 변경
 type: docs
 weight: 30
 url: /ko/cpp/change-page-size/
-description: "PDF 페이지 치수를 읽고 회전 유무에 따른 사각형을 비교하며, Aspose.PDF for C++를 사용해 페이지 크기를 설정합니다."
+description: PDF 페이지 치수를 읽고 회전 유무에 따른 사각형을 비교하며, Aspose.PDF for C++를 사용해 페이지 크기를 설정합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 치수 검사 및 페이지 크기 설정"
-Abstract: "PDF 페이지 치수 읽기 및 Aspose.PDF for C++를 사용해 회전 유무에 따른 페이지 사각형 비교 방법 학습. 크기 조정 예제는 첫 번째 페이지의 치수를 설정합니다."
+AlternativeHeadline: C++에서 PDF 치수 검사 및 페이지 크기 설정
+Abstract: PDF 페이지 치수 읽기 및 Aspose.PDF for C++를 사용해 회전 유무에 따른 페이지 사각형 비교 방법 학습. 크기 조정 예제는 첫 번째 페이지의 치수를 설정합니다.
 ---
 
 PDF 페이지 치수를 읽고 회전 유무에 따른 사각형을 비교하며, Aspose.PDF for C++를 사용해 페이지 크기를 설정합니다.

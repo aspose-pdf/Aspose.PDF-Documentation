@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 이미지 스탬프 추가"
-linktitle: "이미지 스탬프"
+title: C++에서 PDF에 이미지 스탬프 추가
+linktitle: 이미지 스탬프
 type: docs
 weight: 100
 url: /ko/cpp/image-stamps-in-pdf-page/
-description: "위치, 크기, 회전, 불투명도 또는 품질 설정을 사용하여 이미지 스탬프를 추가하고, Aspose.PDF for C++를 사용하여 플로팅 박스 배경 이미지를 추가합니다."
+description: 위치, 크기, 회전, 불투명도 또는 품질 설정을 사용하여 이미지 스탬프를 추가하고, Aspose.PDF for C++를 사용하여 플로팅 박스 배경 이미지를 추가합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 이미지 스탬프의 위치 및 스타일 설정"
-Abstract: "Aspose.PDF for C++를 사용하여 이미지 스탬프의 위치, 치수, 회전, 불투명도 및 품질을 구성하는 방법을Learn 합니다. 예제에서는 플로팅 박스를 통해 배경 이미지를 추가하기도 합니다."
+AlternativeHeadline: C++에서 PDF 이미지 스탬프의 위치 및 스타일 설정
+Abstract: Aspose.PDF for C++를 사용하여 이미지 스탬프의 위치, 치수, 회전, 불투명도 및 품질을 구성하는 방법을Learn 합니다. 예제에서는 플로팅 박스를 통해 배경 이미지를 추가하기도 합니다.
 ---
 
 위치, 크기, 회전, 불투명도 또는 품질 설정을 사용하여 이미지 스탬프를 추가하고, Aspose.PDF for C++를 사용하여 플로팅 박스 배경 이미지를 추가합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++로 PDF 뷰어 환경 설정 가져오기"
-linktitle: "PDF 뷰어 환경 설정 가져오기"
+title: C++로 PDF 뷰어 환경 설정 가져오기
+linktitle: PDF 뷰어 환경 설정 가져오기
 type: docs
 weight: 20
 url: /ko/cpp/get-viewer-preferences/
-description: "Aspose.PDF의 PdfContentEditor 페이스드를 사용하여 C++로 PDF 뷰어 환경 설정 가져오기."
+description: Aspose.PDF의 PdfContentEditor 페이스드를 사용하여 C++로 PDF 뷰어 환경 설정 가져오기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이스드를 사용하여 PDF 뷰어 환경 설정 가져오기"
-Abstract: "현재 뷰어 환경 설정 플래그 출력하기."
+AlternativeHeadline: PdfContentEditor 페이스드를 사용하여 PDF 뷰어 환경 설정 가져오기
+Abstract: 현재 뷰어 환경 설정 플래그 출력하기.
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용합니다. 아래 예제는 원본 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

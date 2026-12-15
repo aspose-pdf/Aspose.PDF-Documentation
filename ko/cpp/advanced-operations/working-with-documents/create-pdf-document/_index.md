@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서 만들기"
-linktitle: "PDF 문서 만들기"
+title: C++에서 PDF 문서 만들기
+linktitle: PDF 문서 만들기
 type: docs
 weight: 10
 url: /ko/cpp/create-pdf-document/
-description: "Aspose.PDF for C++를 사용해 텍스트에서 PDF 문서를 만들고, Tesseract OCR로 스캔한 PDF를 검색 가능하게 만듭니다."
+description: Aspose.PDF for C++를 사용해 텍스트에서 PDF 문서를 만들고, Tesseract OCR로 스캔한 PDF를 검색 가능하게 만듭니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 텍스트 PDF 및 검색 가능한 스캔 문서 만들기"
-Abstract: "Aspose.PDF for C++를 사용해 텍스트가 포함된 PDF 페이지를 만드는 방법을 설명합니다. 외부 Tesseract hOCR 콜백으로 스캔한 PDF에 검색 가능한 텍스트를 추가하거나, 페이지를 이미지로 렌더링한 뒤 Tesseract의 PDF 출력을 결합할 수 있습니다."
+AlternativeHeadline: C++에서 텍스트 PDF 및 검색 가능한 스캔 문서 만들기
+Abstract: Aspose.PDF for C++를 사용해 텍스트가 포함된 PDF 페이지를 만드는 방법을 설명합니다. 외부 Tesseract hOCR 콜백으로 스캔한 PDF에 검색 가능한 텍스트를 추가하거나, 페이지를 이미지로 렌더링한 뒤 Tesseract의 PDF 출력을 결합할 수 있습니다.
 ---
 
 Aspose.PDF for C++를 사용해 텍스트에서 PDF 문서를 만들고, Tesseract OCR로 스캔한 PDF를 검색 가능하게 만듭니다.

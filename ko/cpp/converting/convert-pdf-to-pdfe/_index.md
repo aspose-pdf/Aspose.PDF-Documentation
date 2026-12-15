@@ -1,17 +1,17 @@
 ---
-title: "PDF/E를 C++에서 변환 및 검증"
-linktitle: "PDF를 PDF/E(으)로 변환"
+title: PDF/E를 C++에서 변환 및 검증
+linktitle: PDF를 PDF/E(으)로 변환
 type: docs
 weight: 110
 url: /ko/cpp/convert-pdf-to-pdfe/
-description: "PDF를 PDF/E-1(으)로 변환하고 PDF/E-1 표준에 따라 문서를 검증"
+description: PDF를 PDF/E-1(으)로 변환하고 PDF/E-1 표준에 따라 문서를 검증
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++을 사용해 PDF를 PDF/E(으)로 내보내기"
-Abstract: "문서를 PDF/E-1(으)로 변환하고 변환 보고서를 생성합니다. 기존 PDF를 PDF/E-1(으)로 검증하고 수정하지 않고 결과를 인쇄합니다."
+AlternativeHeadline: C++을 사용해 PDF를 PDF/E(으)로 내보내기
+Abstract: 문서를 PDF/E-1(으)로 변환하고 변환 보고서를 생성합니다. 기존 PDF를 PDF/E-1(으)로 검증하고 수정하지 않고 결과를 인쇄합니다.
 ---
 
 PDF를 PDF/E-1(으)로 변환하고 PDF/E-1 표준에 따라 문서를 검증

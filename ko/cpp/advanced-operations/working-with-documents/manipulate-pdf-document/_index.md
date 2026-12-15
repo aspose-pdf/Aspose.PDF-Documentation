@@ -1,17 +1,17 @@
 ---
-title: "C++로 PDF 문서 조작하기"
-linktitle: "PDF 문서 조작하기"
+title: C++로 PDF 문서 조작하기
+linktitle: PDF 문서 조작하기
 type: docs
 weight: 30
 url: /ko/cpp/manipulate-pdf-document/
-description: "PDF/A 문서 유효성 검사, 목차 생성 및 서식 설정, 만료 알림 추가, PDF를 Aspose.PDF for C++로 플래튼 처리하기."
+description: PDF/A 문서 유효성 검사, 목차 생성 및 서식 설정, 만료 알림 추가, PDF를 Aspose.PDF for C++로 플래튼 처리하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PDF/A 유효성 검사, 목차 빌드 및 C++로 PDF 플래튼 처리하기"
-Abstract: "PDF/A 문서 유효성 검사 및 Aspose.PDF for C++를 사용한 목차 생성/서식 설정 방법 학습. 추가 예제로 만료일 알림 추가 및 PDF 콘텐츠 플래튼 처리."
+AlternativeHeadline: PDF/A 유효성 검사, 목차 빌드 및 C++로 PDF 플래튼 처리하기
+Abstract: PDF/A 문서 유효성 검사 및 Aspose.PDF for C++를 사용한 목차 생성/서식 설정 방법 학습. 추가 예제로 만료일 알림 추가 및 PDF 콘텐츠 플래튼 처리.
 ---
 
 PDF/A 문서 유효성 검사, 목차 생성 및 서식 설정, 만료 알림 추가, PDF를 Aspose.PDF for C++로 플래튼 처리하기.

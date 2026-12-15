@@ -1,17 +1,17 @@
 ---
-title: "형식, PDF 문서를 C++로 변환"
-linktitle: "PDF 문서 변환"
+title: 형식, PDF 문서를 C++로 변환
+linktitle: PDF 문서 변환
 type: docs
 weight: 20
 url: /ko/cpp/formatting-pdf-document/
-description: "Aspose.PDF for C++를 사용하여 PDF 뷰어 환경 설정, 글꼴 포함, 글꼴 서브셋 및 열기 시 확대 설정을 검사하고 구성합니다."
+description: Aspose.PDF for C++를 사용하여 PDF 뷰어 환경 설정, 글꼴 포함, 글꼴 서브셋 및 열기 시 확대 설정을 검사하고 구성합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 뷰어 환경 설정, 글꼴, 열기 확대 설정 구성"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 뷰어 환경 설정을 읽고 구성하는 방법을 알아봅니다. 예제는 글꼴 포함, 글꼴 서브셋, 기본 글꼴 및 문서 열기 확대 설정도 다룹니다."
+AlternativeHeadline: C++에서 PDF 뷰어 환경 설정, 글꼴, 열기 확대 설정 구성
+Abstract: Aspose.PDF for C++를 사용하여 PDF 뷰어 환경 설정을 읽고 구성하는 방법을 알아봅니다. 예제는 글꼴 포함, 글꼴 서브셋, 기본 글꼴 및 문서 열기 확대 설정도 다룹니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 뷰어 환경 설정, 글꼴 포함, 글꼴 서브셋 및 열기 확대 설정을 검사하고 구성합니다.

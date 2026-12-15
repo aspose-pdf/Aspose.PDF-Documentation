@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF의 이미지 검사하기"
-linktitle: "이미지 가져오기 및 검색"
+title: C++에서 PDF의 이미지 검사하기
+linktitle: 이미지 가져오기 및 검색
 type: docs
 weight: 50
 url: /ko/cpp/search-and-get-images-from-pdf-document/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 이미지 배치 치수, 좌표, 해상도, 색상 유형 및 그리기 변환을 검사합니다."
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 이미지 배치 치수, 좌표, 해상도, 색상 유형 및 그리기 변환을 검사합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 이미지 기하학적 구조, 해상도 및 색상 유형 읽기"
-Abstract: "Aspose.PDF for C++를 사용하여 이미지 배치 좌표, 치수, 해상도 및 색상 유형을 검사하는 방법을 학습합니다. 예제는 또한 그리기 행렬을 추적하여 첫 번째 페이지에 표시되는 이미지 크기와 유효 해상도를 계산합니다."
+AlternativeHeadline: C++에서 PDF 이미지 기하학적 구조, 해상도 및 색상 유형 읽기
+Abstract: Aspose.PDF for C++를 사용하여 이미지 배치 좌표, 치수, 해상도 및 색상 유형을 검사하는 방법을 학습합니다. 예제는 또한 그리기 행렬을 추적하여 첫 번째 페이지에 표시되는 이미지 크기와 유효 해상도를 계산합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 이미지 배치 치수, 좌표, 해상도, 색상 유형 및 그리기 변환을 검사합니다.

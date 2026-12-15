@@ -1,17 +1,17 @@
 ---
-title: "PDF에서 C++를 사용하여 이미지 삭제하기"
-linktitle: "이미지 삭제"
+title: PDF에서 C++를 사용하여 이미지 삭제하기
+linktitle: 이미지 삭제
 type: docs
 weight: 20
 url: /ko/cpp/delete-images-from-pdf-file/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 첫 번째 이미지 리소스 삭제하기"
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 첫 번째 이미지 리소스 삭제하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF에서 내장된 이미지 리소스 제거하기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 페이지에서 이미지 리소스를 삭제하는 방법을 알아보세요. 이 예제는 첫 번째 페이지의 첫 번째 이미지를 삭제하고 수정된 문서를 저장합니다."
+AlternativeHeadline: C++에서 PDF에서 내장된 이미지 리소스 제거하기
+Abstract: Aspose.PDF for C++를 사용하여 PDF 페이지에서 이미지 리소스를 삭제하는 방법을 알아보세요. 이 예제는 첫 번째 페이지의 첫 번째 이미지를 삭제하고 수정된 문서를 저장합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 첫 번째 이미지 리소스 삭제하기

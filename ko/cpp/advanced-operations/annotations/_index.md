@@ -1,17 +1,17 @@
 ---
-title: "PDF C++ 주석"
-linktitle: "PDF 주석"
+title: PDF C++ 주석
+linktitle: PDF 주석
 type: docs
 weight: 100
 url: /ko/cpp/annotations/
-description: "Aspose.PDF를 사용하여 C++에서 PDF 주석 추가, 검사, 삭제 및 전송(텍스트 마크업, 메모, 링크, 도형, 미디어, 정보 가림 및 워터마크 포함)."
+description: Aspose.PDF를 사용하여 C++에서 PDF 주석 추가, 검사, 삭제 및 전송(텍스트 마크업, 메모, 링크, 도형, 미디어, 정보 가림 및 워터마크 포함).
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 주석 생성 및 관리"
-Abstract: "Aspose.PDF for C++를 사용한 PDF 주석 워크플로우 탐색. 가이드는 텍스트, 마크업, 대화형, 도형, 미디어 및 워터마크 주석의 생성, 검사 및 삭제, 정보 가림 표시 및 적용, 그리고 PDF 문서 간 주석 복사 방법을 다룹니다."
+AlternativeHeadline: C++에서 PDF 주석 생성 및 관리
+Abstract: Aspose.PDF for C++를 사용한 PDF 주석 워크플로우 탐색. 가이드는 텍스트, 마크업, 대화형, 도형, 미디어 및 워터마크 주석의 생성, 검사 및 삭제, 정보 가림 표시 및 적용, 그리고 PDF 문서 간 주석 복사 방법을 다룹니다.
 ---
 
 PDF 내 주석을 사용하여 메모 추가, 텍스트 강조, 검토용 도형 그리기 및 페이지와 작업 또는 미디어 연결이 가능합니다. 문서 검토, 콘텐츠 마크업 및 대화형 탐색에 사용합니다.

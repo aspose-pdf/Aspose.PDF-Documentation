@@ -1,17 +1,17 @@
 ---
-title: "C++에서 라디오 버튼 필드 채우기"
-linktitle: "라디오 버튼 필드 채우기"
+title: C++에서 라디오 버튼 필드 채우기
+linktitle: 라디오 버튼 필드 채우기
 type: docs
 weight: 30
 url: /ko/cpp/fill-radio-button-fields/
-description: "C++에서 라디오 버튼 필드 채우기 — Aspose.PDF의 폼 파사드 사용"
+description: C++에서 라디오 버튼 필드 채우기 — Aspose.PDF의 폼 파사드 사용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "폼 파사드를 사용하여 라디오 버튼 필드 채우기"
-Abstract: "성별 필드에서 0번 옵션 선택하기"
+AlternativeHeadline: 폼 파사드를 사용하여 라디오 버튼 필드 채우기
+Abstract: 성별 필드에서 0번 옵션 선택하기
 ---
 
 이 작업에는 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용하세요. 아래 예제는 원래의 C++ 코드와 API 참조 단계를 유지합니다.

@@ -1,17 +1,17 @@
 ---
-title: "PDF에 C++로 풋터 추가"
-linktitle: "PDF에 풋터 추가"
+title: PDF에 C++로 풋터 추가
+linktitle: PDF에 풋터 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-footer/
-description: "Aspose.PDF의 PdfFileStamp 페이써드를 사용하여 C++로 PDF에 풋터 추가"
+description: Aspose.PDF의 PdfFileStamp 페이써드를 사용하여 C++로 PDF에 풋터 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileStamp 페이써드를 사용하여 PDF에 풋터 추가"
-Abstract: "3개의 여백 값을 20으로 설정한 오버로드를 사용하여 서식이 지정된 풋터 텍스트 추가. 여백 값이 20인 파일 스트림에서 이미지 풋터 추가. 여백 값이 20인 서식이 지정된 텍스트로 샘플 풋터 추가."
+AlternativeHeadline: PdfFileStamp 페이써드를 사용하여 PDF에 풋터 추가
+Abstract: 3개의 여백 값을 20으로 설정한 오버로드를 사용하여 서식이 지정된 풋터 텍스트 추가. 여백 값이 20인 파일 스트림에서 이미지 풋터 추가. 여백 값이 20인 서식이 지정된 텍스트로 샘플 풋터 추가.
 ---
 
 이 작업에 [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/)를 사용합니다. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

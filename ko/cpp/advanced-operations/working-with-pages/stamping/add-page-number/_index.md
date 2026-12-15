@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 페이지 번호 추가"
-linktitle: "페이지 번호 스탬프"
+title: C++에서 PDF에 페이지 번호 추가
+linktitle: 페이지 번호 스탬프
 type: docs
 weight: 120
 url: /ko/cpp/add-page-number/
-description: "PDF의 첫 번째 페이지에 페이지 번호 스탬프를 추가하거나, Aspose.PDF for C++를 사용하여 모든 페이지에 로마자 숫자 스탬프 사용"
+description: PDF의 첫 번째 페이지에 페이지 번호 스탬프를 추가하거나, Aspose.PDF for C++를 사용하여 모든 페이지에 로마자 숫자 스탬프 사용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지를 10진수 또는 로마자 스탬프로 번호 매기기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF의 첫 번째 페이지에 페이지 번호 스탬프를 추가하는 방법 배우기. 두 번째 예제에서는 모든 페이지에 로마자 숫자 스탬프를 적용합니다."
+AlternativeHeadline: C++에서 PDF 페이지를 10진수 또는 로마자 스탬프로 번호 매기기
+Abstract: Aspose.PDF for C++를 사용하여 PDF의 첫 번째 페이지에 페이지 번호 스탬프를 추가하는 방법 배우기. 두 번째 예제에서는 모든 페이지에 로마자 숫자 스탬프를 적용합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF의 첫 번째 페이지에 페이지 번호 스탬프를 추가하거나 모든 페이지에 로마자 숫자 스탬프 사용

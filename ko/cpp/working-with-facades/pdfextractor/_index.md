@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 텍스트, 이미지 및 첨부 파일 추출"
-linktitle: "PdfExtractor 클래스"
+title: C++에서 PDF 텍스트, 이미지 및 첨부 파일 추출
+linktitle: PdfExtractor 클래스
 type: docs
 weight: 80
 url: /ko/cpp/pdfextractor-class/
-description: "Aspose.PDF for C++를 사용하여 페이스드 API를 통해 콘텐츠 가용성 검사 및 페이지 텍스트, 이미지, 파일 첨부 파일 추출"
+description: Aspose.PDF for C++를 사용하여 페이스드 API를 통해 콘텐츠 가용성 검사 및 페이지 텍스트, 이미지, 파일 첨부 파일 추출
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 콘텐츠 및 첨부 파일 추출"
-Abstract: "PdfExtractor를 사용하여 텍스트, 이미지 리소스 및 포함된 첨부 파일을 검색합니다. 예제에서는 페이지 선택, 추출 모드, 스트림 출력 및 콘텐츠 존재 여부 확인을 설명합니다."
+AlternativeHeadline: C++에서 PDF 콘텐츠 및 첨부 파일 추출
+Abstract: PdfExtractor를 사용하여 텍스트, 이미지 리소스 및 포함된 첨부 파일을 검색합니다. 예제에서는 페이지 선택, 추출 모드, 스트림 출력 및 콘텐츠 존재 여부 확인을 설명합니다.
 ---
 
 [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/)을 사용하여 콘텐츠 가용성을 검사하고 페이크(Facade) API를 통해 페이지 텍스트, 이미지 및 파일 첨부물을 추출합니다.

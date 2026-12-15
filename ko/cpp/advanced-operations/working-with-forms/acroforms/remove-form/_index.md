@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 양식 XObjects 제거"
-linktitle: "양식 XObjects 제거"
+title: C++에서 PDF 양식 XObjects 제거
+linktitle: 양식 XObjects 제거
 type: docs
 weight: 70
 url: /ko/cpp/remove-form/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 모든 양식 XObjects 또는 선택한 타자기 리소스 제거."
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에서 모든 양식 XObjects 또는 선택한 타자기 리소스 제거.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++으로 페이지 양식 XObject 리소스 삭제"
-Abstract: "Aspose.PDF for C++를 사용하여 페이지 양식 XObject 리소스를 지우거나 선택적으로 삭제하는 방법 알아보기. 이러한 예제는 인터랙티브한 AcroForm 필드를 삭제하는 것이 아니라 첫 번째 페이지 리소스 컬렉션에 작동합니다."
+AlternativeHeadline: C++으로 페이지 양식 XObject 리소스 삭제
+Abstract: Aspose.PDF for C++를 사용하여 페이지 양식 XObject 리소스를 지우거나 선택적으로 삭제하는 방법 알아보기. 이러한 예제는 인터랙티브한 AcroForm 필드를 삭제하는 것이 아니라 첫 번째 페이지 리소스 컬렉션에 작동합니다.
 ---
 
 ## 첫 번째 페이지 양식 XObjects 지우기

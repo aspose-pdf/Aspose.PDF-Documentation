@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 서명 정보 추출"
-linktitle: "서명 정보 추출"
+title: C++에서 PDF 서명 정보 추출
+linktitle: 서명 정보 추출
 type: docs
 weight: 40
 url: /ko/cpp/extract-image-and-signature-information/
-description: "서명 알고리즘 세부 정보 읽기, 인증서 또는 서명 외관 이미지 추출 및 Aspose.PDF for C++를 사용한 인증서 추출 확인"
+description: 서명 알고리즘 세부 정보 읽기, 인증서 또는 서명 외관 이미지 추출 및 Aspose.PDF for C++를 사용한 인증서 추출 확인
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 서명 세부 정보 읽기 및 서명 리소스 내보내기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 서명 필드에서 서명 정보 검사 및 리소스 추출 방법 학습. 예제에서는 사용 가능한 첫 번째 인증서 또는 외관 이미지를 저장하고 별도로 인증서 추출 성공 여부를 확인하는 방법을 보여줍니다."
+AlternativeHeadline: C++에서 PDF 서명 세부 정보 읽기 및 서명 리소스 내보내기
+Abstract: Aspose.PDF for C++를 사용하여 PDF 서명 필드에서 서명 정보 검사 및 리소스 추출 방법 학습. 예제에서는 사용 가능한 첫 번째 인증서 또는 외관 이미지를 저장하고 별도로 인증서 추출 성공 여부를 확인하는 방법을 보여줍니다.
 ---
 
 ## 서명 알고리즘 정보 출력

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 헤더 추가"
-linktitle: "PDF에 헤더 추가"
+title: C++에서 PDF에 헤더 추가
+linktitle: PDF에 헤더 추가
 type: docs
 weight: 20
 url: /ko/cpp/add-header/
-description: "Aspose.PDF 내의 PdfFileStamp 파사드를 사용하여 C++에서 PDF에 헤더 추가"
+description: Aspose.PDF 내의 PdfFileStamp 파사드를 사용하여 C++에서 PDF에 헤더 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileStamp 파사드를 사용하여 PDF에 헤더 추가"
-Abstract: "마진 값을 20으로 하여 파란색 12포인트 Helvetica 헤더 추가. 마진 값을 20으로 하여 파일 스트림에서 이미지 헤더 추가. 마진 값을 20으로 하여 서식화된 텍스트로 샘플 헤더 추가."
+AlternativeHeadline: PdfFileStamp 파사드를 사용하여 PDF에 헤더 추가
+Abstract: 마진 값을 20으로 하여 파란색 12포인트 Helvetica 헤더 추가. 마진 값을 20으로 하여 파일 스트림에서 이미지 헤더 추가. 마진 값을 20으로 하여 서식화된 텍스트로 샘플 헤더 추가.
 ---
 
 이 작업에 [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/)을(를) 사용합니다. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

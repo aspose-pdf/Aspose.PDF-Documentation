@@ -1,17 +1,17 @@
 ---
-title: "PDF 페이지 스탬프를 C++로 추가"
-linktitle: "페이지 스탬프"
+title: PDF 페이지 스탬프를 C++로 추가
+linktitle: 페이지 스탬프
 type: docs
 weight: 130
 url: /ko/cpp/page-stamps-in-the-pdf-file/
-description: "Aspose.PDF for C++를 사용하여 다른 PDF의 첫 페이지를 대상 PDF의 첫 페이지 배경 스탬프로 사용"
+description: Aspose.PDF for C++를 사용하여 다른 PDF의 첫 페이지를 대상 PDF의 첫 페이지 배경 스탬프로 사용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 소스 PDF 페이지를 배경으로 오버레이"
-Abstract: "Aspose.PDF for C++의 PdfPageStamp를 사용해 다른 PDF의 첫 페이지를 대상 문서의 첫 페이지에 겹치는 방법을 설명합니다. 스탬프는 배경 모드로 작동하며 새 페이지를 삽입하지 않고 기존 페이지에 콘텐츠를 추가합니다."
+AlternativeHeadline: C++로 소스 PDF 페이지를 배경으로 오버레이
+Abstract: Aspose.PDF for C++의 PdfPageStamp를 사용해 다른 PDF의 첫 페이지를 대상 문서의 첫 페이지에 겹치는 방법을 설명합니다. 스탬프는 배경 모드로 작동하며 새 페이지를 삽입하지 않고 기존 페이지에 콘텐츠를 추가합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 다른 PDF의 첫 페이지를 대상 PDF의 첫 페이지 배경 스탬프로 사용

@@ -1,17 +1,18 @@
 ---
-title: "C++에서 필드 데코레이트하기"
-linktitle: "필드 데코레이트하기"
+title: C++에서 필드 데코레이트하기
+linktitle: 필드 데코레이트하기
 type: docs
 weight: 10
 url: /ko/cpp/decorate-field/
-description: "C++에서 Aspose.PDF의 FormEditor 파사드를 사용하여 필드 데코레이트하기."
+description: C++에서 Aspose.PDF의 FormEditor 파사드를 사용하여 필드 데코레이트하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 파사드를 사용한 필드 데코레이트"
-Abstract: "'First Name'에 붉은색 배경, 파란색 텍스트, 녹색 테두리 및 가운데 정렬 적용하기."
+AlternativeHeadline: FormEditor 파사드를 사용한 필드 데코레이트
+Abstract: |-
+  'First Name'에 붉은색 배경, 파란색 텍스트, 녹색 테두리 및 가운데 정렬 적용하기.
 ---
 
 이 작업에는 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

@@ -1,17 +1,17 @@
 ---
-title: "주요 기능"
-linktitle: "주요 기능"
+title: 주요 기능
+linktitle: 주요 기능
 type: docs
 weight: 20
 url: /ko/cpp/key-features/
-description: "PDF의 생성, 편집, 추출, 변환, 탐색, 보안, 최적화 기능을 Aspose.PDF for C++와 함께 살펴보세요."
+description: PDF의 생성, 편집, 추출, 변환, 탐색, 보안, 최적화 기능을 Aspose.PDF for C++와 함께 살펴보세요.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "네이티브 C++ PDF 처리 기능 탐색"
-Abstract: "Aspose.PDF for C++를 사용하여 문서를 생성하고, 페이지 콘텐츠를 수정하며, 리소스를 추출하고, 대화형 기능을 구성할 수 있습니다. 이 API는 변환, 최적화, 암호화 및 디지털 서명도 지원합니다."
+AlternativeHeadline: 네이티브 C++ PDF 처리 기능 탐색
+Abstract: Aspose.PDF for C++를 사용하여 문서를 생성하고, 페이지 콘텐츠를 수정하며, 리소스를 추출하고, 대화형 기능을 구성할 수 있습니다. 이 API는 변환, 최적화, 암호화 및 디지털 서명도 지원합니다.
 ---
 
 Aspose.PDF for C++는 네이티브 PDF 처리 라이브러리입니다. 응용 프로그램은 Adobe Acrobat을 설치하지 않고도 PDF를 생성하고 수정할 수 있습니다.  문서 처리

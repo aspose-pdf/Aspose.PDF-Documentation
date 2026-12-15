@@ -1,17 +1,17 @@
 ---
-title: "C++의 페이지 정보"
-linktitle: "페이지 정보"
+title: C++의 페이지 정보
+linktitle: 페이지 정보
 type: docs
 weight: 20
 url: /ko/cpp/page-information/
-description: "페이지 치수, 회전 및 오프셋 읽기. Aspose.PDF for C++ 내에서 PdfFileInfo를 사용합니다."
+description: 페이지 치수, 회전 및 오프셋 읽기. Aspose.PDF for C++ 내에서 PdfFileInfo를 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 페이스드를 사용한 페이지 정보"
-Abstract: "페이지 치수, 회전 및 오프셋 읽기. 가이드는 PdfFileInfo 페이스드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: PdfFileInfo 페이스드를 사용한 페이지 정보
+Abstract: 페이지 치수, 회전 및 오프셋 읽기. 가이드는 PdfFileInfo 페이스드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 페이지 치수, 회전 및 오프셋 읽기.

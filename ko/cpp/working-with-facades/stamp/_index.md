@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 이미지 및 텍스트 스탬프를 구성합니다."
-linktitle: "스탬프 클래스"
+title: C++에서 PDF 이미지 및 텍스트 스탬프를 구성합니다.
+linktitle: 스탬프 클래스
 type: docs
 weight: 150
 url: /ko/cpp/stamp-class/
-description: "Aspose.PDF for C++를 사용하여 배치, 회전, 투명도 및 페이지 선택을 포함한 이미지, PDF-페이지 및 텍스트 스탬프를 생성합니다."
+description: Aspose.PDF for C++를 사용하여 배치, 회전, 투명도 및 페이지 선택을 포함한 이미지, PDF-페이지 및 텍스트 스탬프를 생성합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 스탬프 객체를 구성하고 적용하기"
-Abstract: "PdfFileStamp와 스탬프 페이사드를 사용하여 이미지, PDF 페이지 및 서식화된 텍스트를 적용합니다. 예제에서는 기준점, 크기, 회전, 배경 배치, 불투명도 및 대상 페이지를 구성합니다."
+AlternativeHeadline: C++에서 PDF 스탬프 객체를 구성하고 적용하기
+Abstract: PdfFileStamp와 스탬프 페이사드를 사용하여 이미지, PDF 페이지 및 서식화된 텍스트를 적용합니다. 예제에서는 기준점, 크기, 회전, 배경 배치, 불투명도 및 대상 페이지를 구성합니다.
 ---
 
 [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/)를 사용하여 배치, 회전, 투명도 및 페이지 선택을 포함한 이미지, PDF-페이지 및 텍스트 스탬프를 생성합니다.

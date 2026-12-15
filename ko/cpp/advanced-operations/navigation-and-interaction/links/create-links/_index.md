@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 링크 생성하기"
-linktitle: "링크 생성하기"
+title: C++에서 PDF 링크 생성하기
+linktitle: 링크 생성하기
 type: docs
 weight: 10
 url: /ko/cpp/create-links/
-description: "Aspose.PDF for C++를 사용하여 내부 페이지 링크, 원격 PDF 링크, 웹 링크 및 파일 실행 링크를 생성합니다."
+description: Aspose.PDF for C++를 사용하여 내부 페이지 링크, 원격 PDF 링크, 웹 링크 및 파일 실행 링크를 생성합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 페이지, URI 및 실행 액션을 사용해 PDF 링크 추가하기"
-Abstract: "Aspose.PDF for C++를 사용하여 LinkAnnotation 객체를 생성하고, GoToAction, GoToRemoteAction, GoToURIAction 또는 LaunchAction을 할당합니다. 예제는 첫 번째 페이지에 링크를 배치하고, 색상 및 선택된 테두리 스타일을 구성합니다."
+AlternativeHeadline: C++에서 페이지, URI 및 실행 액션을 사용해 PDF 링크 추가하기
+Abstract: Aspose.PDF for C++를 사용하여 LinkAnnotation 객체를 생성하고, GoToAction, GoToRemoteAction, GoToURIAction 또는 LaunchAction을 할당합니다. 예제는 첫 번째 페이지에 링크를 배치하고, 색상 및 선택된 테두리 스타일을 구성합니다.
 ---
 
 각 예제는 1페이지에 링크 주석을 생성합니다. 입력 PDF는 최소한 하나의 페이지를 포함해야 합니다. 내부 링크는 가능하면 4페이지를 대상으로 하고, 그렇지 않으면 마지막 페이지를 대상으로 하며, 외부 대상 및 URL은 제공된 원본에서 그대로 유지됩니다.

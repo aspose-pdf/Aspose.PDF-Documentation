@@ -1,17 +1,17 @@
 ---
-title: "PDF 페이지에 C++에서 스탬프 적용"
-linktitle: "스탬핑"
+title: PDF 페이지에 C++에서 스탬프 적용
+linktitle: 스탬핑
 type: docs
 weight: 100
 url: /ko/cpp/stamping/
-description: "Aspose.PDF for C++를 사용하여 PDF 페이지에 이미지, 텍스트, 페이지 번호 및 PDF 페이지 스탬프 추가"
+description: Aspose.PDF for C++를 사용하여 PDF 페이지에 이미지, 텍스트, 페이지 번호 및 PDF 페이지 스탬프 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 이미지, 텍스트, 페이지 및 번호 스탬프 적용"
-Abstract: "Aspose.PDF for C++와 함께 PDF 스탬핑 워크플로우 탐색. 이 가이드는 이미지 및 텍스트 스탬프, 페이지 번호 매기기, 그리고 다른 PDF 페이지의 콘텐츠를 스탬프로 사용하는 방법을 다룹니다."
+AlternativeHeadline: C++에서 PDF 이미지, 텍스트, 페이지 및 번호 스탬프 적용
+Abstract: Aspose.PDF for C++와 함께 PDF 스탬핑 워크플로우 탐색. 이 가이드는 이미지 및 텍스트 스탬프, 페이지 번호 매기기, 그리고 다른 PDF 페이지의 콘텐츠를 스탬프로 사용하는 방법을 다룹니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 페이지에 이미지, 텍스트, 페이지 번호 및 PDF 페이지 스탬프 추가

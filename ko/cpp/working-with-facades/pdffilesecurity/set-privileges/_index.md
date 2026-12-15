@@ -1,17 +1,17 @@
 ---
-title: "C++에서 기존 PDF 파일에 권한 설정하기"
-linktitle: "기존 PDF 파일에 권한 설정하기"
+title: C++에서 기존 PDF 파일에 권한 설정하기
+linktitle: 기존 PDF 파일에 권한 설정하기
 type: docs
 weight: 40
 url: /ko/cpp/set-privileges/
-description: "Aspose.PDF 내 PdfFileSecurity 페이스드를 사용하여 C++에서 기존 PDF 파일에 권한 설정하기."
+description: Aspose.PDF 내 PdfFileSecurity 페이스드를 사용하여 C++에서 기존 PDF 파일에 권한 설정하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSecurity 페이스드를 사용하여 기존 PDF 파일에 권한 설정하기"
-Abstract: "제공된 샘플 비밀번호를 사용하여 인쇄 허용 및 복사 금지 권한 설정하기. 비밀번호 인자 없는 오버로드를 이용해 인쇄 전용 권한 집합 설정하기. TrySetPrivilege 결과가 true인 경우에만 저장하고, 그렇지 않으면 진단 메시지를 인쇄합니다."
+AlternativeHeadline: PdfFileSecurity 페이스드를 사용하여 기존 PDF 파일에 권한 설정하기
+Abstract: 제공된 샘플 비밀번호를 사용하여 인쇄 허용 및 복사 금지 권한 설정하기. 비밀번호 인자 없는 오버로드를 이용해 인쇄 전용 권한 집합 설정하기. TrySetPrivilege 결과가 true인 경우에만 저장하고, 그렇지 않으면 진단 메시지를 인쇄합니다.
 ---
 
 이 작업에는 [PdfFileSecurity](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/)를 사용하세요. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

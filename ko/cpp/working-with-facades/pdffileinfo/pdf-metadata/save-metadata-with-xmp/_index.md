@@ -1,17 +1,17 @@
 ---
-title: "C++에서 XMP를 사용하여 메타데이터 저장"
-linktitle: "XMP를 사용하여 메타데이터 저장"
+title: C++에서 XMP를 사용하여 메타데이터 저장
+linktitle: XMP를 사용하여 메타데이터 저장
 type: docs
 weight: 30
 url: /ko/cpp/save-metadata-with-xmp/
-description: "Aspose.PDF 내의 PdfFileInfo 파사드를 사용하여 C++에서 XMP로 메타데이터 저장"
+description: Aspose.PDF 내의 PdfFileInfo 파사드를 사용하여 C++에서 XMP로 메타데이터 저장
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 파사드를 사용하여 XMP로 메타데이터 저장"
-Abstract: "주제, 제목, 키워드 및 작성자를 설정하고, 업데이트된 문서 정보를 XMP로 저장합니다."
+AlternativeHeadline: PdfFileInfo 파사드를 사용하여 XMP로 메타데이터 저장
+Abstract: 주제, 제목, 키워드 및 작성자를 설정하고, 업데이트된 문서 정보를 XMP로 저장합니다.
 ---
 
 이 작업에 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)을(를) 사용합니다. 아래 예제는 원래의 C++ 코드와 API 참조 단계를 그대로 유지합니다.

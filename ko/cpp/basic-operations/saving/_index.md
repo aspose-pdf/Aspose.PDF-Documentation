@@ -1,17 +1,17 @@
 ---
-title: "프로그래밍 방식으로 PDF 문서 저장"
-linktitle: "PDF 저장"
+title: 프로그래밍 방식으로 PDF 문서 저장
+linktitle: PDF 저장
 type: docs
 weight: 30
 url: /ko/cpp/save-pdf-document/
-description: "C++에서 PDF 문서를 파일 또는 스트림에 저장하고 Aspose.PDF를 사용하여 PDF/A-3u(으)로 변환"
+description: C++에서 PDF 문서를 파일 또는 스트림에 저장하고 Aspose.PDF를 사용하여 PDF/A-3u(으)로 변환
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF를 파일 또는 스트림에 저장하고 PDF/A(으)로 변환"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서 변경 사항을 파일 또는 스트림에 저장하는 방법을 학습합니다. 별도의 예제는 PDF/A-3u(으)로 문서를 변환하여 저장합니다."
+AlternativeHeadline: C++에서 PDF를 파일 또는 스트림에 저장하고 PDF/A(으)로 변환
+Abstract: Aspose.PDF for C++를 사용하여 PDF 문서 변경 사항을 파일 또는 스트림에 저장하는 방법을 학습합니다. 별도의 예제는 PDF/A-3u(으)로 문서를 변환하여 저장합니다.
 ---
 
 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 사용하여 PDF에 대한 변경 사항을 영구 저장합니다.

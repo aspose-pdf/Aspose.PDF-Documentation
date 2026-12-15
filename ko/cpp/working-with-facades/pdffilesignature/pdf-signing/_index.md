@@ -1,17 +1,17 @@
 ---
-title: "PDF 문서를 C++로 서명하기"
-linktitle: "PDF 문서 서명"
+title: PDF 문서를 C++로 서명하기
+linktitle: PDF 문서 서명
 type: docs
 weight: 10
 url: /ko/cpp/pdf-signing/
-description: "Aspose.PDF의 PdfFileSignature 페이스드를 사용하여 PDF 문서를 C++로 서명하기"
+description: Aspose.PDF의 PdfFileSignature 페이스드를 사용하여 PDF 문서를 C++로 서명하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSignature 페이스드를 사용하여 PDF 문서 서명"
-Abstract: "인증서를 설정하고, 승인 세부정보가 포함된 페이지 1을 서명하며, 표시 플래그를 false로 설정합니다. PKCS7 인증서 객체를 구성하고, 표시 플래그를 false로 설정한 채 페이지 1을 서명합니다."
+AlternativeHeadline: PdfFileSignature 페이스드를 사용하여 PDF 문서 서명
+Abstract: 인증서를 설정하고, 승인 세부정보가 포함된 페이지 1을 서명하며, 표시 플래그를 false로 설정합니다. PKCS7 인증서 객체를 구성하고, 표시 플래그를 false로 설정한 채 페이지 1을 서명합니다.
 ---
 
 이 작업에는 [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 첨부 파일 추가"
-linktitle: "첨부 파일 추가"
+title: C++에서 첨부 파일 추가
+linktitle: 첨부 파일 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-attachment/
-description: "Aspose.PDF 내 PdfContentEditor 페이스드를 사용하여 C++에서 첨부 파일 추가."
+description: Aspose.PDF 내 PdfContentEditor 페이스드를 사용하여 C++에서 첨부 파일 추가.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이스드를 사용하여 첨부 파일 추가"
-Abstract: "지정된 파일 스트림을 파일 이름과 샘플 설명을 사용하여 첨부합니다."
+AlternativeHeadline: PdfContentEditor 페이스드를 사용하여 첨부 파일 추가
+Abstract: 지정된 파일 스트림을 파일 이름과 샘플 설명을 사용하여 첨부합니다.
 ---
 
 이 작업에는 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용하세요. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

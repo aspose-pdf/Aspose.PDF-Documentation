@@ -1,17 +1,17 @@
 ---
-title: "C++에서의 텍스트 주석"
-linktitle: "텍스트 주석"
+title: C++에서의 텍스트 주석
+linktitle: 텍스트 주석
 type: docs
 weight: 10
 url: /ko/cpp/text-based-annotations/
-description: "PDF 파일에서 자유 형식 텍스트, 강조, 취소선, 물결밑줄, 밑줄 주석을 생성, 검사 및 삭제합니다. 이 작업은 Aspose.PDF for C++를 사용합니다."
+description: PDF 파일에서 자유 형식 텍스트, 강조, 취소선, 물결밑줄, 밑줄 주석을 생성, 검사 및 삭제합니다. 이 작업은 Aspose.PDF for C++를 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 텍스트 마크업 생성 및 추출"
-Abstract: "Aspose.PDF for C++를 사용하여 자유 형식 텍스트, 강조, 취소선, 물결밑줄, 밑줄 주석을 생성, 검사 및 삭제합니다. 추가 예제로는 밑줄의 사각형 포인트 설정, 마크업된 텍스트 및 단편 추출, 제목 기준으로 밑줄 필터링, 페이지 콘텐츠에 밑줄을 고정(flatten)하는 작업이 포함됩니다."
+AlternativeHeadline: C++에서 PDF 텍스트 마크업 생성 및 추출
+Abstract: Aspose.PDF for C++를 사용하여 자유 형식 텍스트, 강조, 취소선, 물결밑줄, 밑줄 주석을 생성, 검사 및 삭제합니다. 추가 예제로는 밑줄의 사각형 포인트 설정, 마크업된 텍스트 및 단편 추출, 제목 기준으로 밑줄 필터링, 페이지 콘텐츠에 밑줄을 고정(flatten)하는 작업이 포함됩니다.
 ---
 
 예제는 PDF 첫 번째 페이지의 자유 형식 텍스트 및 텍스트 마크업을 다룹니다. 여기에는 밑줄 사각형, 마크업된 텍스트 추출, 저자/제목 기반 필터링, 고정(flatten) 처리가 포함됩니다.

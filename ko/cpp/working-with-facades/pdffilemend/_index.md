@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지에 텍스트 및 이미지 추가"
-linktitle: "PdfFileMend 클래스"
+title: C++에서 PDF 페이지에 텍스트 및 이미지 추가
+linktitle: PdfFileMend 클래스
 type: docs
 weight: 90
 url: /ko/cpp/pdffilemend-class/
-description: "이미지와 서식이 적용된 텍스트를 PDF 페이지에 배치하고, Aspose.PDF for C++를 사용하여 합성 설정 또는 줄 바꿈을 구성합니다."
+description: 이미지와 서식이 적용된 텍스트를 PDF 페이지에 배치하고, Aspose.PDF for C++를 사용하여 합성 설정 또는 줄 바꿈을 구성합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PdfFileMend를 활용하여 PDF 텍스트 및 이미지 배치하기"
-Abstract: "PdfFileMend를 사용하여 명시적인 좌표에 이미지와 서식이 적용된 텍스트를 배치합니다. 예제에는 합성 설정, 줄 바꿈, 여러 페이지에 텍스트 배치가 포함됩니다."
+AlternativeHeadline: C++에서 PdfFileMend를 활용하여 PDF 텍스트 및 이미지 배치하기
+Abstract: PdfFileMend를 사용하여 명시적인 좌표에 이미지와 서식이 적용된 텍스트를 배치합니다. 예제에는 합성 설정, 줄 바꿈, 여러 페이지에 텍스트 배치가 포함됩니다.
 ---
 
 [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/)를 사용하여 PDF 페이지에 이미지와 서식이 적용된 텍스트를 배치하고, 합성 또는 단어 줄 바꿈을 구성합니다.

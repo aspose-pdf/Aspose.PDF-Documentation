@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF를 시작 부분에서 분할"
-linktitle: "PDF를 시작 부분에서 분할"
+title: C++에서 PDF를 시작 부분에서 분할
+linktitle: PDF를 시작 부분에서 분할
 type: docs
 weight: 10
 url: /ko/cpp/split-pdf-from-beginning/
-description: "C++에서 PDF를 시작 부분에서 분할하되, Aspose.PDF의 PdfFileEditor 페이스드를 사용함."
+description: C++에서 PDF를 시작 부분에서 분할하되, Aspose.PDF의 PdfFileEditor 페이스드를 사용함.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PDF를 시작 부분에서 분할하되, PdfFileEditor 페이스드 사용"
-Abstract: "처음 세 페이지를 새 PDF로 작성."
+AlternativeHeadline: PDF를 시작 부분에서 분할하되, PdfFileEditor 페이스드 사용
+Abstract: 처음 세 페이지를 새 PDF로 작성.
 ---
 
 이 작업에 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용합니다. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

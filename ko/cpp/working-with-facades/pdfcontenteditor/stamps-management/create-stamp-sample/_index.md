@@ -1,17 +1,17 @@
 ---
-title: "C++에서 샘플 이미지 스탬프 생성하기"
-linktitle: "샘플 이미지 스탬프 생성하기"
+title: C++에서 샘플 이미지 스탬프 생성하기
+linktitle: 샘플 이미지 스탬프 생성하기
 type: docs
 weight: 10
 url: /ko/cpp/create-stamp-sample/
-description: "Aspose.PDF의 PdfContentEditor 페이сер드를 사용하여 C++에서 샘플 이미지 스탬프 생성하기."
+description: Aspose.PDF의 PdfContentEditor 페이сер드를 사용하여 C++에서 샘플 이미지 스탬프 생성하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이сер드를 사용하여 샘플 이미지 스탬프 생성하기"
-Abstract: "샘플 PNG 이미지 작성, 1페이지 PDF 생성, ID 1로 이미지 스탬프 적용하기."
+AlternativeHeadline: PdfContentEditor 페이сер드를 사용하여 샘플 이미지 스탬프 생성하기
+Abstract: 샘플 PNG 이미지 작성, 1페이지 PDF 생성, ID 1로 이미지 스탬프 적용하기.
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

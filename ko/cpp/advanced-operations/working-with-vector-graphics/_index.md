@@ -1,17 +1,17 @@
 ---
-title: "C++에서 벡터 그래픽 작업하기"
-linktitle: "벡터 그래픽 작업하기"
+title: C++에서 벡터 그래픽 작업하기
+linktitle: 벡터 그래픽 작업하기
 type: docs
 weight: 110
 url: /ko/cpp/working-with-vector-graphics/
-description: "GraphicsAbsorber와 PDF를 사용하여 Aspose.PDF for C++ 페이지 간에 벡터 그래픽을 검사, 이동, 제거 및 복사합니다."
+description: GraphicsAbsorber와 PDF를 사용하여 Aspose.PDF for C++ 페이지 간에 벡터 그래픽을 검사, 이동, 제거 및 복사합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 GraphicsAbsorber를 사용하여 PDF 벡터 요소를 검사하고 수정하기"
-Abstract: "GraphicsAbsorber를 사용하여 Aspose.PDF for C++에서 벡터 요소 및 해당 연산자를 PDF 페이지에서 검사합니다. 예제는 요소를 이동시키고, 위치 필터를 사용하여 제거하며, 개별 또는 컬렉션 기반의 방법으로 그래픽을 새 페이지로 복사합니다."
+AlternativeHeadline: C++에서 GraphicsAbsorber를 사용하여 PDF 벡터 요소를 검사하고 수정하기
+Abstract: GraphicsAbsorber를 사용하여 Aspose.PDF for C++에서 벡터 요소 및 해당 연산자를 PDF 페이지에서 검사합니다. 예제는 요소를 이동시키고, 위치 필터를 사용하여 제거하며, 개별 또는 컬렉션 기반의 방법으로 그래픽을 새 페이지로 복사합니다.
 ---
 
 Aspose.PDF for C++는 기존 PDF 내의 벡터 그래픽을 검사하고 수정하기 위한 [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/) 클래스를 제공합니다. 페이지를 방문하여 그래픽 요소를 가져온 후, 해당 속성을 검사하고 위치를 변경하거나 제거하거나 다른 페이지로 복사할 수 있습니다.

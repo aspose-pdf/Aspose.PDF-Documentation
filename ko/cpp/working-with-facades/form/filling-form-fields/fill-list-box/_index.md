@@ -1,17 +1,17 @@
 ---
-title: "C++에서 목록 상자 채우기"
-linktitle: "목록 상자 채우기"
+title: C++에서 목록 상자 채우기
+linktitle: 목록 상자 채우기
 type: docs
 weight: 40
 url: /ko/cpp/fill-list-box/
-description: "Aspose.PDF의 Form 퍼사드를 사용한 C++에서 목록 상자 채우기"
+description: Aspose.PDF의 Form 퍼사드를 사용한 C++에서 목록 상자 채우기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "Form 퍼사드를 사용한 목록 상자 채우기"
-Abstract: "favorite_colors를 Red(빨강)로 설정합니다."
+AlternativeHeadline: Form 퍼사드를 사용한 목록 상자 채우기
+Abstract: favorite_colors를 Red(빨강)로 설정합니다.
 ---
 
 이 작업에 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용합니다. 아래 예제는 원본 C++ 코드와 API 참조 단계를 그대로 유지합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에서 이미지 추출하기"
-linktitle: "이미지 추출"
+title: C++에서 PDF에서 이미지 추출하기
+linktitle: 이미지 추출
 type: docs
 weight: 30
 url: /ko/cpp/extract-images-from-pdf-file/
-description: "임베딩된 PDF 이미지 저장하기, 특정 영역에 위치한 이미지의 배치만 추출하고 Aspose.PDF for C++를 사용하여 이미지 대체 텍스트 읽기"
+description: 임베딩된 PDF 이미지 저장하기, 특정 영역에 위치한 이미지의 배치만 추출하고 Aspose.PDF for C++를 사용하여 이미지 대체 텍스트 읽기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 이미지 내보내기 및 대체 텍스트 읽기"
-Abstract: "Aspose.PDF for C++를 사용하여 임베딩된 PDF 이미지를 저장하고 페이지 영역별로 이미지 배치를 필터링하는 방법 알아보기. 별도 예제로는 대체 텍스트를 읽어 각 감지된 배치마다 반환된 첫 번째 항목을 인쇄하는 방법을 설명합니다."
+AlternativeHeadline: C++에서 PDF 이미지 내보내기 및 대체 텍스트 읽기
+Abstract: Aspose.PDF for C++를 사용하여 임베딩된 PDF 이미지를 저장하고 페이지 영역별로 이미지 배치를 필터링하는 방법 알아보기. 별도 예제로는 대체 텍스트를 읽어 각 감지된 배치마다 반환된 첫 번째 항목을 인쇄하는 방법을 설명합니다.
 ---
 
 임베딩된 PDF 이미지 저장하기, 특정 영역에 위치한 이미지의 배치만 추출하고 Aspose.PDF for C++를 사용하여 이미지 대체 텍스트 읽기

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 텍스트 회전"
-linktitle: "텍스트 회전"
+title: C++에서 PDF 텍스트 회전
+linktitle: 텍스트 회전
 type: docs
 weight: 50
 url: /ko/cpp/rotate-text-inside-pdf/
-description: "C++에서 TextBuilder와 페이지 문단을 사용하여 개별 PDF 텍스트 조각과 전체 문단 회전하기."
+description: C++에서 TextBuilder와 페이지 문단을 사용하여 개별 PDF 텍스트 조각과 전체 문단 회전하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 텍스트 조각 및 문단 회전 제어하기"
-Abstract: "TextFragmentState와 TextParagraph를 사용하여 회전된 PDF 텍스트 생성하기. 위치가 지정된 조각, 개별적으로 회전된 문단 줄, 페이지 문단 흐름, 전체 다중행 문단 회전을 비교하기."
+AlternativeHeadline: C++에서 PDF 텍스트 조각 및 문단 회전 제어하기
+Abstract: TextFragmentState와 TextParagraph를 사용하여 회전된 PDF 텍스트 생성하기. 위치가 지정된 조각, 개별적으로 회전된 문단 줄, 페이지 문단 흐름, 전체 다중행 문단 회전을 비교하기.
 ---
 
 TextState를 통해 조각에 회전 적용 또는 전체 TextParagraph 회전하기. 이 예제는 회전된 텍스트로 구성된 새 문서를 생성하며, 입력 PDF의 기존 텍스트를 회전하지 않습니다.

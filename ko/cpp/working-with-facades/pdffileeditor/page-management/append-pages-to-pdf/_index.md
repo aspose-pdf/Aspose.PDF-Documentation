@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 페이지 추가"
-linktitle: "PDF에 페이지 추가"
+title: C++에서 PDF에 페이지 추가
+linktitle: PDF에 페이지 추가
 type: docs
 weight: 10
 url: /ko/cpp/append-pages-to-pdf/
-description: "Aspose.PDF의 PdfFileEditor 페이스드를 사용하여 C++에서 PDF에 페이지 추가"
+description: Aspose.PDF의 PdfFileEditor 페이스드를 사용하여 C++에서 PDF에 페이지 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 페이스드를 사용하여 PDF에 페이지 추가"
-Abstract: "sampleFile의 1페이지를 inputFile에 추가"
+AlternativeHeadline: PdfFileEditor 페이스드를 사용하여 PDF에 페이지 추가
+Abstract: sampleFile의 1페이지를 inputFile에 추가
 ---
 
 이 작업에 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용합니다. 아래 예제는 원본 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

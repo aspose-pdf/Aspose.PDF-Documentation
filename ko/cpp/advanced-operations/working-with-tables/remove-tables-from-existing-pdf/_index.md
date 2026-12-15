@@ -1,17 +1,17 @@
 ---
-title: "C++에서 기존 PDF 문서에서 테이블 제거하기"
-linktitle: "테이블 제거"
+title: C++에서 기존 PDF 문서에서 테이블 제거하기
+linktitle: 테이블 제거
 type: docs
 weight: 50
 url: /ko/cpp/remove-tables-from-existing-pdf/
-description: "C++에서 선택한 PDF 페이지에서 검출된 첫 번째 테이블 또는 모든 검출된 테이블 제거하기."
+description: C++에서 선택한 PDF 페이지에서 검출된 첫 번째 테이블 또는 모든 검출된 테이블 제거하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 TableAbsorber를 사용하여 검출된 PDF 테이블 삭제하기"
-Abstract: "선택한 PDF 페이지에서 테이블을 찾고 검출된 테이블 중 하나 또는 모두 제거하기. 두 예제 모두 첫 번째 페이지를 처리합니다."
+AlternativeHeadline: C++에서 TableAbsorber를 사용하여 검출된 PDF 테이블 삭제하기
+Abstract: 선택한 PDF 페이지에서 테이블을 찾고 검출된 테이블 중 하나 또는 모두 제거하기. 두 예제 모두 첫 번째 페이지를 처리합니다.
 ---
 
 ## 페이지에서 첫 번째 테이블 제거하기

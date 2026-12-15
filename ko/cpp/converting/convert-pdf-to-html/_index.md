@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF를 HTML로 변환"
-linktitle: "PDF를 HTML로 변환"
+title: C++에서 PDF를 HTML로 변환
+linktitle: PDF를 HTML로 변환
 type: docs
 weight: 30
 url: /ko/cpp/convert-pdf-to-html/
-description: "PDF를 HTML로 내보내고, 이미지 폴더, 페이지 분할, SVG 그래픽, 배경 이미지, 본문 마크업, 텍스트 및 레이어를 설정합니다."
+description: PDF를 HTML로 내보내고, 이미지 폴더, 페이지 분할, SVG 그래픽, 배경 이미지, 본문 마크업, 텍스트 및 레이어를 설정합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++을 사용하여 PDF를 HTML로 내보내기"
-Abstract: "HtmlSaveOptions를 설정하여 페이지 분할, 리소스 디렉터리, 압축된 SVG 그래픽 및 PNG 페이지 배경을 구성합니다. 추가 변형으로 본문 전용 마크업, 투명 텍스트, 레이어로 표시된 콘텐츠를 내보냅니다."
+AlternativeHeadline: C++을 사용하여 PDF를 HTML로 내보내기
+Abstract: HtmlSaveOptions를 설정하여 페이지 분할, 리소스 디렉터리, 압축된 SVG 그래픽 및 PNG 페이지 배경을 구성합니다. 추가 변형으로 본문 전용 마크업, 투명 텍스트, 레이어로 표시된 콘텐츠를 내보냅니다.
 ---
 
 PDF를 HTML로 내보내고, 이미지 폴더, 페이지 분할, SVG 그래픽, 배경 이미지, 본문 마크업, 텍스트 및 레이어를 설정합니다.

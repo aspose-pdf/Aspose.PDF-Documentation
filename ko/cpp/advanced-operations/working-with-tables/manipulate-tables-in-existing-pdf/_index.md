@@ -1,17 +1,17 @@
 ---
-title: "C++에서 기존 PDF 문서의 테이블 업데이트"
-linktitle: "테이블 조작"
+title: C++에서 기존 PDF 문서의 테이블 업데이트
+linktitle: 테이블 조작
 type: docs
 weight: 40
 url: /ko/cpp/manipulate-tables-in-existing-pdf/
-description: "C++에서 PDF의 첫 번째 페이지에서 감지된 테이블의 셀 텍스트 변경 또는 감지된 테이블 교체"
+description: C++에서 PDF의 첫 번째 페이지에서 감지된 테이블의 셀 텍스트 변경 또는 감지된 테이블 교체
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 테이블 텍스트 편집 및 테이블 교체"
-Abstract: "TableAbsorber을(를) 사용하여 PDF 페이지에서 테이블 식별. 감지된 셀 조각을 업데이트하거나 감지된 테이블을 새로 빌드한 테이블로 교체."
+AlternativeHeadline: C++에서 PDF 테이블 텍스트 편집 및 테이블 교체
+Abstract: TableAbsorber을(를) 사용하여 PDF 페이지에서 테이블 식별. 감지된 셀 조각을 업데이트하거나 감지된 테이블을 새로 빌드한 테이블로 교체.
 ---
 
 ## 테이블 셀 내 텍스트 교체

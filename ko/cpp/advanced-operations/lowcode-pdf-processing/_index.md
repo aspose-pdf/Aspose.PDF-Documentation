@@ -1,17 +1,17 @@
 ---
-title: "C++에서 로우코드를 사용해 PDF 처리하기"
-linktitle: "로우코어 PDF 처리"
+title: C++에서 로우코드를 사용해 PDF 처리하기
+linktitle: 로우코어 PDF 처리
 type: docs
 weight: 220
 url: /ko/cpp/lowcode-pdf-processing/
-description: "PDF 변환, 병합, 선형화, 암호화 및 서명, 텍스트 추출, 양식 필드 평탄화, 테이블 추가를 C++ 로우코어 API로 수행합니다."
+description: PDF 변환, 병합, 선형화, 암호화 및 서명, 텍스트 추출, 양식 필드 평탄화, 테이블 추가를 C++ 로우코어 API로 수행합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++ 로우코어 API를 사용한 PDF 변환 및 처리"
-Abstract: "파일 입력 및 출력 설정 방법과 Aspose.PDF for C++ 로우코어 프로세서를 활용한 PDF 작업 실행 방법을 학습합니다. 예제는 DOCX 변환, 텍스트 추출, 양식 평탄화, 선형화, 암호화, 서명, 테이블 생성 및 병합을 다룹니다."
+AlternativeHeadline: C++ 로우코어 API를 사용한 PDF 변환 및 처리
+Abstract: 파일 입력 및 출력 설정 방법과 Aspose.PDF for C++ 로우코어 프로세서를 활용한 PDF 작업 실행 방법을 학습합니다. 예제는 DOCX 변환, 텍스트 추출, 양식 평탄화, 선형화, 암호화, 서명, 테이블 생성 및 병합을 다룹니다.
 ---
 
 [Aspose::Pdf::LowCode](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/) 네임스페이스는 일반적인 PDF 작업을 위한 프로세서를 제공합니다. 프로세서와 해당 옵션을 생성하고, [FileDataSource](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/filedatasource/)를 통해 입력 및 출력 경로를 등록한 후 `Process()`를 호출합니다. 텍스트 추출 결과는 [ResultContainer](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/resultcontainer/)를 통해 반환됩니다.

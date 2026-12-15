@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 작업"
-linktitle: "페이지 작업"
+title: C++에서 PDF 페이지 작업
+linktitle: 페이지 작업
 type: docs
 weight: 20
 url: /ko/cpp/working-with-pages/
-description: "PDF 페이지 추가, 삭제, 추출, 이동, 크기 조정, 자르기, 회전 및 스탬프 찍기와 헤더 및 푸터 설정은 Aspose.PDF for C++를 사용하여 수행합니다."
+description: PDF 페이지 추가, 삭제, 추출, 이동, 크기 조정, 자르기, 회전 및 스탬프 찍기와 헤더 및 푸터 설정은 Aspose.PDF for C++를 사용하여 수행합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지 정리, 크기 조정, 회전 및 스탬프 찍기"
-Abstract: "PDF 페이지 수준 작업을 Aspose.PDF for C++와 함께 탐색하세요. 여기에는 페이지 추가, 삭제, 추출 및 이동 방법이 포함되며, 가이드에서는 페이지 속성, 크기, 자르기, 회전, 스탬프, 헤더 및 푸터도 다룹니다."
+AlternativeHeadline: C++에서 PDF 페이지 정리, 크기 조정, 회전 및 스탬프 찍기
+Abstract: PDF 페이지 수준 작업을 Aspose.PDF for C++와 함께 탐색하세요. 여기에는 페이지 추가, 삭제, 추출 및 이동 방법이 포함되며, 가이드에서는 페이지 속성, 크기, 자르기, 회전, 스탬프, 헤더 및 푸터도 다룹니다.
 ---
 
 PDF 페이지 추가, 삭제, 추출, 이동, 크기 조정, 자르기, 회전 및 스탬프 찍기와 헤더 및 푸터 설정은 Aspose.PDF for C++를 사용하여 수행합니다.

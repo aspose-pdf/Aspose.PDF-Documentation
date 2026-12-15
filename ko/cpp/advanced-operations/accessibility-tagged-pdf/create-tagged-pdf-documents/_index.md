@@ -1,17 +1,17 @@
 ---
-title: "C++에서 태그가 지정된 PDF 문서 생성"
-linktitle: "Tagged PDF 생성하기"
+title: C++에서 태그가 지정된 PDF 문서 생성
+linktitle: Tagged PDF 생성하기
 type: docs
 weight: 10
 url: /ko/cpp/create-tagged-pdf/
-description: "C++에서 제목, 그림, 양식, 목차, 자동 태깅 및 PDF/UA 검증 기능을 포함한 태그가 지정된 PDF 생성"
+description: C++에서 제목, 그림, 양식, 목차, 자동 태깅 및 PDF/UA 검증 기능을 포함한 태그가 지정된 PDF 생성
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 Tagged PDF 구조 빌드 및 PDF/UA 검증"
-Abstract: "제목, 단락, 그림, 양식 필드, 목차 등을 포함한 태그가 지정된 PDF 콘텐츠 생성 방법 및 Aspose.PDF for C++ 사용법을 학습합니다. 이 예제는 자동 태깅과 PDF/UA-1 검증도 보여줍니다."
+AlternativeHeadline: C++에서 Tagged PDF 구조 빌드 및 PDF/UA 검증
+Abstract: 제목, 단락, 그림, 양식 필드, 목차 등을 포함한 태그가 지정된 PDF 콘텐츠 생성 방법 및 Aspose.PDF for C++ 사용법을 학습합니다. 이 예제는 자동 태깅과 PDF/UA-1 검증도 보여줍니다.
 ---
 
 Aspose.PDF for C++을 사용하여 PDF 콘텐츠의 논리적 구조 트리를 빌드하고, 언어 및 제목 메타데이터를 설정하며, 가시적 콘텐츠를 구조 요소와 연결합니다. 본 페이지에서는 태그가 지정된 문서 생성, 텍스트 스타일링, 이미지, 양식 필드, 목차, 자동 태깅 및 검증에 대해 다룹니다.

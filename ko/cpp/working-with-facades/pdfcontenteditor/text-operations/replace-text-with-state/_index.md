@@ -1,17 +1,17 @@
 ---
-title: "C++에서 텍스트를 상태로 대체하기"
-linktitle: "텍스트를 상태로 대체하기"
+title: C++에서 텍스트를 상태로 대체하기
+linktitle: 텍스트를 상태로 대체하기
 type: docs
 weight: 50
 url: /ko/cpp/replace-text-with-state/
-description: "C++에서 Aspose.PDF의 PdfContentEditor 파사드를 사용하여 텍스트를 상태로 대체하기."
+description: C++에서 Aspose.PDF의 PdfContentEditor 파사드를 사용하여 텍스트를 상태로 대체하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 파사드를 사용하여 텍스트를 상태로 대체하기"
-Abstract: "텍스트를 파란색 14포트 글꼴과 ReplaceAll 범위를 사용하여 SOFTWARE로 대체하기."
+AlternativeHeadline: PdfContentEditor 파사드를 사용하여 텍스트를 상태로 대체하기
+Abstract: 텍스트를 파란색 14포트 글꼴과 ReplaceAll 범위를 사용하여 SOFTWARE로 대체하기.
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)을(를) 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

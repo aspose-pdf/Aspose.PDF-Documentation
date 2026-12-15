@@ -1,17 +1,17 @@
 ---
-title: "PDF 양식 채우기 및 검사(C++)"
-linktitle: "양식 클래스"
+title: PDF 양식 채우기 및 검사(C++)
+linktitle: 양식 클래스
 type: docs
 weight: 140
 url: /ko/cpp/form-class/
-description: "필드 채우기, FDF, XFDF, XML 데이터 교환, 버튼 이미지 추가, 값 검사, 필드 이름 변경, Aspose.PDF for C++를 사용하여 양식 평면화(flatten)."
+description: 필드 채우기, FDF, XFDF, XML 데이터 교환, 버튼 이미지 추가, 값 검사, 필드 이름 변경, Aspose.PDF for C++를 사용하여 양식 평면화(flatten).
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 AcroForm 데이터 및 필드 값 관리"
-Abstract: "양식 페이са드(Facade)를 사용하여 기존 PDF 필드 채우기 및 양식 데이터 가져오기/내보내기. 예제에서는 값 검사, 필드 이름 변경, 양식 평면화, 이미지 외관 설정도 수행합니다."
+AlternativeHeadline: C++에서 AcroForm 데이터 및 필드 값 관리
+Abstract: 양식 페이са드(Facade)를 사용하여 기존 PDF 필드 채우기 및 양식 데이터 가져오기/내보내기. 예제에서는 값 검사, 필드 이름 변경, 양식 평면화, 이미지 외관 설정도 수행합니다.
 ---
 
 필드 채우기, FDF, XFDF, XML 데이터 교환, 버튼 이미지 추가, 값 검사, 필드 이름 변경, 양식 평면화에 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 사용.

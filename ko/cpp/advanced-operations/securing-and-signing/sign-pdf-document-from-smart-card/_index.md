@@ -1,17 +1,17 @@
 ---
-title: "C++에서 로컬 인증서 및 스마트카드로 PDF 서명하기"
-linktitle: "로컬 인증서 및 스마트카드"
+title: C++에서 로컬 인증서 및 스마트카드로 PDF 서명하기
+linktitle: 로컬 인증서 및 스마트카드
 type: docs
 weight: 50
 url: /ko/cpp/sign-pdf-document-from-smart-card/
-description: "Aspose.PDF for C++에서 제공되는 로컬 인증서 헬퍼와 서명 필드 및 스마트카드 예제의 서명되지 않은 폴백 동작 검토하기"
+description: Aspose.PDF for C++에서 제공되는 로컬 인증서 헬퍼와 서명 필드 및 스마트카드 예제의 서명되지 않은 폴백 동작 검토하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 서명 예제에 인증서 선택 기능 통합하기"
-Abstract: "Aspose.PDF for C++ 예제에서 선택된 인증서를 ExternalSignature를 통해 사용하는 방식 검토하기. 제공된 인증서 선택 헬퍼는 nullptr를 반환하므로, 인증서 선택 기능이 구현될 때까지 예제는 서명되지 않은 폴백 경로를 따릅니다."
+AlternativeHeadline: C++에서 PDF 서명 예제에 인증서 선택 기능 통합하기
+Abstract: Aspose.PDF for C++ 예제에서 선택된 인증서를 ExternalSignature를 통해 사용하는 방식 검토하기. 제공된 인증서 선택 헬퍼는 nullptr를 반환하므로, 인증서 선택 기능이 구현될 때까지 예제는 서명되지 않은 폴백 경로를 따릅니다.
 ---
 
 ## 인증서 선택 플레이스홀더

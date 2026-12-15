@@ -1,17 +1,17 @@
 ---
-title: "C++에서 체크박스 필드 채우기"
-linktitle: "체크박스 필드 채우기"
+title: C++에서 체크박스 필드 채우기
+linktitle: 체크박스 필드 채우기
 type: docs
 weight: 20
 url: /ko/cpp/fill-check-box-fields/
-description: "Aspose.PDF의 폼 페이사드(Facade)를 사용하여 C++에서 체크박스 필드 채우기."
+description: Aspose.PDF의 폼 페이사드(Facade)를 사용하여 C++에서 체크박스 필드 채우기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "폼 페이사드(Facade)를 사용하여 체크박스 필드 채우기"
-Abstract: "subscribe_newsletter 및 accept_terms를 내보내기 값인 예(Yes)로 설정합니다."
+AlternativeHeadline: 폼 페이사드(Facade)를 사용하여 체크박스 필드 채우기
+Abstract: subscribe_newsletter 및 accept_terms를 내보내기 값인 예(Yes)로 설정합니다.
 ---
 
 이 작업에는 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

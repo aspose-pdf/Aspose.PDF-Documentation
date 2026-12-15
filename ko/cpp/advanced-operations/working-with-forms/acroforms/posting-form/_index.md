@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 양식 제출 작업 추가"
-linktitle: "양식 게시"
+title: C++에서 PDF 양식 제출 작업 추가
+linktitle: 양식 게시
 type: docs
 weight: 60
 url: /ko/cpp/posting-form/
-description: "Aspose.PDF for C++를 사용하여 PDF에 제출 버튼 추가 또는 명시적 SubmitFormAction 구성"
+description: Aspose.PDF for C++를 사용하여 PDF에 제출 버튼 추가 또는 명시적 SubmitFormAction 구성
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 제출 버튼 및 제출 대상 구성"
-Abstract: "Aspose.PDF for C++를 사용한 양식 제어 추가 방법 학습. 한 예에서는 FormEditor를 사용하고, 다른 예는 버튼 필드에 SubmitFormAction을 연결합니다."
+AlternativeHeadline: C++에서 PDF 제출 버튼 및 제출 대상 구성
+Abstract: Aspose.PDF for C++를 사용한 양식 제어 추가 방법 학습. 한 예에서는 FormEditor를 사용하고, 다른 예는 버튼 필드에 SubmitFormAction을 연결합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF에 제출 버튼 추가 또는 명시적 SubmitFormAction 구성

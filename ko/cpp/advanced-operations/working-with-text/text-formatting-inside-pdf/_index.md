@@ -1,17 +1,17 @@
 ---
-title: "형식 PDF C++ 텍스트"
-linktitle: "텍스트 서식"
+title: 형식 PDF C++ 텍스트
+linktitle: 텍스트 서식
 type: docs
 weight: 70
 url: /ko/cpp/text-formatting-inside-pdf/
-description: "C++를 사용하여 PDF 텍스트 간격을 제어하고 목록을 생성하며 각주 및 미주를 추가하며 페이지 레이아웃과 탭을 구성합니다."
+description: C++를 사용하여 PDF 텍스트 간격을 제어하고 목록을 생성하며 각주 및 미주를 추가하며 페이지 레이아웃과 탭을 구성합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 간격, 목록, 각주 및 미주, 페이지 레이아웃을 서식 지정합니다."
-Abstract: "TextState, TextParagraph 및 관련 레이아웃 API로 텍스트를 서식 지정합니다. 예제에서는 줄 간격 및 문자 간격, 텍스트 및 마크업 목록, 각주 및 미주, 인라인 콘텐츠, 단락 구성 및 사용자 정의 탭 중지를 보여줍니다."
+AlternativeHeadline: C++에서 PDF 간격, 목록, 각주 및 미주, 페이지 레이아웃을 서식 지정합니다.
+Abstract: TextState, TextParagraph 및 관련 레이아웃 API로 텍스트를 서식 지정합니다. 예제에서는 줄 간격 및 문자 간격, 텍스트 및 마크업 목록, 각주 및 미주, 인라인 콘텐츠, 단락 구성 및 사용자 정의 탭 중지를 보여줍니다.
 ---
 
 Aspose.PDF for C++을 사용하여 텍스트 간격을 제어하고 구조화된 페이지 콘텐츠를 생성합니다. 이 예제에서는 목록, 각주 및 미주, 레이아웃 설정을 포함한 새 문서를 생성합니다. 글꼴 스타일, 색상 및 테두리는 텍스트 삽입 가이드를 참조하십시오.

@@ -1,17 +1,17 @@
 ---
-title: "시스템 요구 사항"
-linktitle: "시스템 요구 사항"
+title: 시스템 요구 사항
+linktitle: 시스템 요구 사항
 type: docs
 weight: 30
 url: /ko/cpp/system-requirements/
-description: "Aspose.PDF for C++를 사용하기 위해 필요한 C++ 개발 도구, 패키지 호환성, 런타임 종속성 및 폰트를 확인하십시오."
+description: Aspose.PDF for C++를 사용하기 위해 필요한 C++ 개발 도구, 패키지 호환성, 런타임 종속성 및 폰트를 확인하십시오.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "호환 가능한 C++ PDF 개발 환경 준비"
-Abstract: "호환되는 컴파일러, SDK 패키지 및 런타임 구성이 포함된 네이티브 C++ 프로젝트를 준비하십시오. 배포 아키텍처를 일치시키고 필요한 폰트 및 입력 리소스를 제공하십시오."
+AlternativeHeadline: 호환 가능한 C++ PDF 개발 환경 준비
+Abstract: 호환되는 컴파일러, SDK 패키지 및 런타임 구성이 포함된 네이티브 C++ 프로젝트를 준비하십시오. 배포 아키텍처를 일치시키고 필요한 폰트 및 입력 리소스를 제공하십시오.
 ---
 
 Aspose.PDF for C++는 네이티브 C++ 개발 환경과 호환되는 SDK 배포가 필요합니다. 설치할 패키지 버전의 요구 사항을 확인하십시오.

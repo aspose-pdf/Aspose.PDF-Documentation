@@ -1,17 +1,17 @@
 ---
-title: "C++로 작성된 필드 스크립트 설정"
-linktitle: "필드 스크립트 설정"
+title: C++로 작성된 필드 스크립트 설정
+linktitle: 필드 스크립트 설정
 type: docs
 weight: 30
 url: /ko/cpp/set-field-script/
-description: "C++로 작성된 필드 스크립트 설정 및 Aspose.PDF 내의 FormEditor 페싸드 사용"
+description: C++로 작성된 필드 스크립트 설정 및 Aspose.PDF 내의 FormEditor 페싸드 사용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페싸드를 사용한 필드 스크립트 설정"
-Abstract: "Script_Demo_Button에 경고 스크립트를 추가한 후, 두 번째 경고 스크립트로 교체"
+AlternativeHeadline: FormEditor 페싸드를 사용한 필드 스크립트 설정
+Abstract: Script_Demo_Button에 경고 스크립트를 추가한 후, 두 번째 경고 스크립트로 교체
 ---
 
 이 작업에는 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)를 사용하세요. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

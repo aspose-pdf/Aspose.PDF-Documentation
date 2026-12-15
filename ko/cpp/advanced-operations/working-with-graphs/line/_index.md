@@ -1,17 +1,17 @@
 ---
-title: "PDF 라인을 C++로 그리기"
-linktitle: "라인 추가"
+title: PDF 라인을 C++로 그리기
+linktitle: 라인 추가
 type: docs
 weight: 40
 url: /ko/cpp/add-line/
-description: "점선을 그리거나 페이지 전체에 걸친 대각선을 그리며, Aspose.PDF for C++를 사용한 비활성화된 라인 예제를 검토합니다."
+description: 점선을 그리거나 페이지 전체에 걸친 대각선을 그리며, Aspose.PDF for C++를 사용한 비활성화된 라인 예제를 검토합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 라인에 스타일 적용 및 페이지 전체에 걸친 대각선 그리기"
-Abstract: "PDF 라인의 점선 패턴을 구성하는 방법과 Aspose.PDF for C++를 사용하여 페이지 전체에 걸친 대각선을 그리는 방법을 배웁니다. 제공된 기본 라인 예제는 주석 처리된 그림 문장과 함께 제공됩니다."
+AlternativeHeadline: C++에서 PDF 라인에 스타일 적용 및 페이지 전체에 걸친 대각선 그리기
+Abstract: PDF 라인의 점선 패턴을 구성하는 방법과 Aspose.PDF for C++를 사용하여 페이지 전체에 걸친 대각선을 그리는 방법을 배웁니다. 제공된 기본 라인 예제는 주석 처리된 그림 문장과 함께 제공됩니다.
 ---
 
 ## 기본 라인: 비활성화된 소스 예제

@@ -1,17 +1,17 @@
 ---
-title: "PDF를 C++에서 DOC 및 DOCX로 변환"
-linktitle: "PDF를 Word로 변환"
+title: PDF를 C++에서 DOC 및 DOCX로 변환
+linktitle: PDF를 Word로 변환
 type: docs
 weight: 10
 url: /ko/cpp/convert-pdf-to-word/
-description: "PDF를 DOC 또는 DOCX로 내보내고 텍스트 인식, 줄 끝 처리, 글머리 기호 인식 및 이미지 해상도를 설정합니다."
+description: PDF를 DOC 또는 DOCX로 내보내고 텍스트 인식, 줄 끝 처리, 글머리 기호 인식 및 이미지 해상도를 설정합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF를 Word로 내보내기"
-Abstract: "DocSaveOptions를 사용하여 DOC 및 DOCX 파일 생성. 각각의 별도 예제는 향상된 흐름 인식, 줄 끝 리턴, 글머리 기호 인식 및 300 DPI 이미지 해상도를 설정합니다."
+AlternativeHeadline: C++를 사용하여 PDF를 Word로 내보내기
+Abstract: DocSaveOptions를 사용하여 DOC 및 DOCX 파일 생성. 각각의 별도 예제는 향상된 흐름 인식, 줄 끝 리턴, 글머리 기호 인식 및 300 DPI 이미지 해상도를 설정합니다.
 ---
 
 PDF를 DOC 또는 DOCX로 내보내고 텍스트 인식, 줄 끝 처리, 글머리 기호 인식 및 이미지 해상도를 설정합니다.

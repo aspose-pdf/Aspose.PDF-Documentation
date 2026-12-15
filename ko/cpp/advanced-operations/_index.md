@@ -1,17 +1,17 @@
 ---
-title: "고급 작업"
-linktitle: "고급 작업"
+title: 고급 작업
+linktitle: 고급 작업
 type: docs
 weight: 90
 url: /ko/cpp/advanced-operations/
-description: "문서 관리, PDF 비교, 접근성, 태깅된 PDF, 그리고 인보이스 XML 첨부 파일을 C++에서 탐색하기."
+description: 문서 관리, PDF 비교, 접근성, 태깅된 PDF, 그리고 인보이스 XML 첨부 파일을 C++에서 탐색하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 문서, 페이지, 접근성, 송장 관리"
-Abstract: "고급 PDF 처리 기능을 Aspose.PDF for C++와 함께 살펴보세요. 여기에는 문서 및 페이지 관리, 비교, 태깅된 콘텐츠가 포함됩니다. 가이드는 접근성 검증 및 인보이스 XML 임베딩도 다룹니다."
+AlternativeHeadline: C++에서 PDF 문서, 페이지, 접근성, 송장 관리
+Abstract: 고급 PDF 처리 기능을 Aspose.PDF for C++와 함께 살펴보세요. 여기에는 문서 및 페이지 관리, 비교, 태깅된 콘텐츠가 포함됩니다. 가이드는 접근성 검증 및 인보이스 XML 임베딩도 다룹니다.
 ---
 
 본 섹션은 기본 문서 생성, 열기, 저장을 넘어서는 PDF 처리 기능을 다룹니다. 다음 가이드를 사용하여 문서 관리, PDF 파일 비교, 접근성 및 논리적 구조 작업, 그리고 인보이스 XML를 C++에 첨부하는 방법을 알아보세요.

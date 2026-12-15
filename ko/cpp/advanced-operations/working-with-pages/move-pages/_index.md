@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 이동"
-linktitle: "페이지 이동"
+title: C++에서 PDF 페이지 이동
+linktitle: 페이지 이동
 type: docs
 weight: 80
 url: /ko/cpp/move-pages/
-description: "Aspose.PDF for C++를 사용하여 페이지를 새 PDF로 이동하거나 페이지를 원래 문서의 끝으로 이동합니다."
+description: Aspose.PDF for C++를 사용하여 페이지를 새 PDF로 이동하거나 페이지를 원래 문서의 끝으로 이동합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지 전송 및 문서 재정렬"
-Abstract: "Aspose.PDF for C++를 사용하여 하나 이상의 페이지를 새 PDF로 이동하는 방법을 알아보세요. 또 다른 예제는 두 번째 페이지를 원래 문서의 끝으로 이동합니다."
+AlternativeHeadline: C++에서 PDF 페이지 전송 및 문서 재정렬
+Abstract: Aspose.PDF for C++를 사용하여 하나 이상의 페이지를 새 PDF로 이동하는 방법을 알아보세요. 또 다른 예제는 두 번째 페이지를 원래 문서의 끝으로 이동합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 페이지를 새 PDF로 이동하거나 페이지를 원래 문서의 끝으로 이동합니다.

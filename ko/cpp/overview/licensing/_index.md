@@ -1,17 +1,17 @@
 ---
-title: "라이선스 및 평가"
-linktitle: "라이선스 및 제한사항"
+title: 라이선스 및 평가
+linktitle: 라이선스 및 제한사항
 type: docs
 weight: 50
 url: /ko/cpp/licensing/
-description: "Aspose.PDF for C++ 평가, 평가 제한사항 이해 및 파일 또는 스트림에서 라이선스 적용"
+description: Aspose.PDF for C++ 평가, 평가 제한사항 이해 및 파일 또는 스트림에서 라이선스 적용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "Aspose.PDF for C++에 라이선스 적용"
-Abstract: "문서 처리 전에 문서화된 평가 제한사항으로 라이브러리를 평가하거나 라이선스를 적용합니다. 예제에서는 명시적인 파일 경로 또는 읽을 수 있는 스트림에서 라이선스를 로드하는 방법을 보여줍니다."
+AlternativeHeadline: Aspose.PDF for C++에 라이선스 적용
+Abstract: 문서 처리 전에 문서화된 평가 제한사항으로 라이브러리를 평가하거나 라이선스를 적용합니다. 예제에서는 명시적인 파일 경로 또는 읽을 수 있는 스트림에서 라이선스를 로드하는 방법을 보여줍니다.
 ---
 
 Aspose.PDF for C++는 구매 전에 평가할 수 있습니다. 평가 문서에는 워터마크가 적용된 출력물 및 컬렉션당 처리 항목 수가 4개로 제한됨이 설명되어 있습니다.

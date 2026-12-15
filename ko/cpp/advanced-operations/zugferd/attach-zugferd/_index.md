@@ -1,17 +1,17 @@
 ---
-title: "ZUGFeRD 첨부, XML 송장, PDF에 첨부"
-linktitle: "ZUGFeRD을(를) PDF에 첨부"
+title: ZUGFeRD 첨부, XML 송장, PDF에 첨부
+linktitle: ZUGFeRD을(를) PDF에 첨부
 type: docs
 weight: 10
 url: /ko/cpp/attach-zugferd/
-description: "C++에서 송장 XML을(를) PDF에 첨부하고, 관련 파일 메타데이터를 구성한 후 문서를 PDF/A-3A(으)로 변환합니다."
+description: C++에서 송장 XML을(를) PDF에 첨부하고, 관련 파일 메타데이터를 구성한 후 문서를 PDF/A-3A(으)로 변환합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 관련 파일 메타데이터가 포함된 송장 XML 첨부"
-Abstract: "Aspose.PDF for C++을(를) 사용하여 기존 송장 XML 파일을 PDF에 임베드하는 방법을 알아봅니다. 첨부 MIME 형식 및 관련 파일 관계를 구성한 후 문서를 PDF/A-3A(으)로 변환합니다."
+AlternativeHeadline: C++에서 관련 파일 메타데이터가 포함된 송장 XML 첨부
+Abstract: Aspose.PDF for C++을(를) 사용하여 기존 송장 XML 파일을 PDF에 임베드하는 방법을 알아봅니다. 첨부 MIME 형식 및 관련 파일 관계를 구성한 후 문서를 PDF/A-3A(으)로 변환합니다.
 ---
 
 Aspose.PDF for C++을(를) 사용하여 기존 XML 송장을 PDF에 임베드합니다. 이 예제에서는 첨부 MIME 형식 및 관련 파일 관계를 설정하고, 문서에 XML을(를) 추가한 후 결과를 PDF/A-3A(으)로 변환합니다.

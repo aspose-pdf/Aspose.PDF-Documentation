@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF/UA 규정 준수 정보 제거"
-linktitle: "PDF/UA를 PDF로 변환"
+title: C++에서 PDF/UA 규정 준수 정보 제거
+linktitle: PDF/UA를 PDF로 변환
 type: docs
 weight: 130
 url: /ko/cpp/convert-pdfua-to-pdf/
-description: "기존 문서에서 PDF/UA 규정 준수 정보 제거 후 결과 저장"
+description: 기존 문서에서 PDF/UA 규정 준수 정보 제거 후 결과 저장
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF/UA를 PDF로 내보내기"
-Abstract: "PDF/UA 문서를 열고 그 규정 준수 정보를 제거한 뒤 PDF로 저장합니다. 이 작업은 문서의 모든 태그를 자동으로 제거하지는 않습니다."
+AlternativeHeadline: C++를 사용하여 PDF/UA를 PDF로 내보내기
+Abstract: PDF/UA 문서를 열고 그 규정 준수 정보를 제거한 뒤 PDF로 저장합니다. 이 작업은 문서의 모든 태그를 자동으로 제거하지는 않습니다.
 ---
 
 기존 문서에서 PDF/UA 규정 준수 정보 제거 후 결과 저장

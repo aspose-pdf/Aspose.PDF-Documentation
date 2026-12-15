@@ -1,17 +1,17 @@
 ---
-title: "C++에서의 서명 정보"
-linktitle: "서명 정보"
+title: C++에서의 서명 정보
+linktitle: 서명 정보
 type: docs
 weight: 60
 url: /ko/cpp/signature-information/
-description: "Aspose.PDF 내의 PdfFileSignature 페이사드와 함께하는 C++에서의 서명 정보."
+description: Aspose.PDF 내의 PdfFileSignature 페이사드와 함께하는 C++에서의 서명 정보.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSignature 페이사드를 사용한 서명 정보"
-Abstract: "서명 이름 목록 가져오기 및 첫 번째 서명의 서명자, 날짜, 이유, 위치를 출력합니다."
+AlternativeHeadline: PdfFileSignature 페이사드를 사용한 서명 정보
+Abstract: 서명 이름 목록 가져오기 및 첫 번째 서명의 서명자, 날짜, 이유, 위치를 출력합니다.
 ---
 
 이 작업에는 [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/)을(를) 사용합니다. 아래 예제는 원본 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

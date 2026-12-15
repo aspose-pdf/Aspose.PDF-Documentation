@@ -1,17 +1,17 @@
 ---
-title: "PDF 페이지 병합, 분할 및 정렬(C++)"
-linktitle: "PdfFileEditor 클래스"
+title: PDF 페이지 병합, 분할 및 정렬(C++)
+linktitle: PdfFileEditor 클래스
 type: docs
 weight: 10
 url: /ko/cpp/pdffileeditor-class/
-description: "Aspose.PDF for C++를 사용하여 PDF 페이지 및 콘텐츠 병합, 덧붙이기, 삽입, 삭제, 추출, 분할, 인쇄 레이아웃 구성 및 크기 조정."
+description: Aspose.PDF for C++를 사용하여 PDF 페이지 및 콘텐츠 병합, 덧붙이기, 삽입, 삭제, 추출, 분할, 인쇄 레이아웃 구성 및 크기 조정.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 파일 처리 및 페이지 정렬"
-Abstract: "PdfFileEditor를 사용하여 파일 기반 페이지 작업 및 문서 인쇄 레이아웃 구성 수행. 예제에는 병합, 분할, 페이지 선택, 여백, 콘텐츠 크기 조정, N-up 출력 및 소책자 생성이 포함됩니다."
+AlternativeHeadline: C++에서 PDF 파일 처리 및 페이지 정렬
+Abstract: PdfFileEditor를 사용하여 파일 기반 페이지 작업 및 문서 인쇄 레이아웃 구성 수행. 예제에는 병합, 분할, 페이지 선택, 여백, 콘텐츠 크기 조정, N-up 출력 및 소책자 생성이 포함됩니다.
 ---
 
 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용하여 PDF 페이지 및 콘텐츠 병합, 덧붙이기, 삽입, 삭제, 추출, 분할, 인쇄 레이아웃 구성 및 크기 조정.

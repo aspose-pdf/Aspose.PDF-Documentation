@@ -1,17 +1,17 @@
 ---
-title: "C++의 페이지 레이아웃 및 여백"
-linktitle: "페이지 레이아웃 및 여백"
+title: C++의 페이지 레이아웃 및 여백
+linktitle: 페이지 레이아웃 및 여백
 type: docs
 weight: 20
 url: /ko/cpp/page-layout-and-margins/
-description: "여백 및 페이지 나눔 추가 또는 페이지 콘텐츠 크기 조정. Aspose.PDF for C++에서 PdfFileEditor를 사용하세요."
+description: 여백 및 페이지 나눔 추가 또는 페이지 콘텐츠 크기 조정. Aspose.PDF for C++에서 PdfFileEditor를 사용하세요.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 페이스드를 사용한 페이지 레이아웃 및 여백"
-Abstract: "여백 및 페이지 나눔 추가 또는 페이지 콘텐츠 크기 조정. 가이드는 PdfFileEditor 페이스드를 사용하며, 각 작업마다 C++ 예제를 포함합니다."
+AlternativeHeadline: PdfFileEditor 페이스드를 사용한 페이지 레이아웃 및 여백
+Abstract: 여백 및 페이지 나눔 추가 또는 페이지 콘텐츠 크기 조정. 가이드는 PdfFileEditor 페이스드를 사용하며, 각 작업마다 C++ 예제를 포함합니다.
 ---
 
 여백 및 페이지 나눔 추가 또는 페이지 콘텐츠 크기 조정.

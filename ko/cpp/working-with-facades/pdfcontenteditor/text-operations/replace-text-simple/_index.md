@@ -1,17 +1,17 @@
 ---
-title: "C++에서 간단한 텍스트 치환"
-linktitle: "간단한 텍스트 치환"
+title: C++에서 간단한 텍스트 치환
+linktitle: 간단한 텍스트 치환
 type: docs
 weight: 40
 url: /ko/cpp/replace-text-simple/
-description: "Aspose.PDF의 PdfContentEditorFacade를 사용하여 C++에서 간단한 텍스트 치환"
+description: Aspose.PDF의 PdfContentEditorFacade를 사용하여 C++에서 간단한 텍스트 치환
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditorFacade를 사용한 간단한 텍스트 치환"
-Abstract: "ReplaceAll 범위 설정 및 33을 XXXIII 뒤에 공백을 두고 치환"
+AlternativeHeadline: PdfContentEditorFacade를 사용한 간단한 텍스트 치환
+Abstract: ReplaceAll 범위 설정 및 33을 XXXIII 뒤에 공백을 두고 치환
 ---
 
 이 작업에는 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

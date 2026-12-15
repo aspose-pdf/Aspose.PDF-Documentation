@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 북마크 관리"
-linktitle: "PdfBookmarkEditor 클래스"
+title: C++에서 PDF 북마크 관리
+linktitle: PdfBookmarkEditor 클래스
 type: docs
 weight: 50
 url: /ko/cpp/pdfbookmarkeditor-class/
-description: "북마크 계층 구조 및 페이지 북마크 생성, 제목 검사 및 업데이트, 북마크 삭제, 그리고 Aspose.PDF for C++를 사용하여 XML 북마크 교환."
+description: 북마크 계층 구조 및 페이지 북마크 생성, 제목 검사 및 업데이트, 북마크 삭제, 그리고 Aspose.PDF for C++를 사용하여 XML 북마크 교환.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 북마크 생성 및 교환"
-Abstract: "PdfBookmarkEditor를 사용하여 페이지 북마크 및 부모-자식 계층 구조 추가. 추가 예제로는 북마크 검사, 제목 업데이트, 항목 삭제, 그리고 XML 가져오기 또는 내보내기를 다룹니다."
+AlternativeHeadline: C++에서 PDF 북마크 생성 및 교환
+Abstract: PdfBookmarkEditor를 사용하여 페이지 북마크 및 부모-자식 계층 구조 추가. 추가 예제로는 북마크 검사, 제목 업데이트, 항목 삭제, 그리고 XML 가져오기 또는 내보내기를 다룹니다.
 ---
 
 [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/)를 사용하여 북마크 계층 구조 및 페이지 북마크 생성, 제목 검사 및 업데이트, 북마크 삭제, 그리고 XML 북마크 교환.

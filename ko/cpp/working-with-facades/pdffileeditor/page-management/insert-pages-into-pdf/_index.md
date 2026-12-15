@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 페이지 삽입"
-linktitle: "PDF에 페이지 삽입"
+title: C++에서 PDF에 페이지 삽입
+linktitle: PDF에 페이지 삽입
 type: docs
 weight: 40
 url: /ko/cpp/insert-pages-into-pdf/
-description: "C++에서 Aspose.PDF의 PdfFileEditor facade를 사용하여 PDF에 페이지 삽입."
+description: C++에서 Aspose.PDF의 PdfFileEditor facade를 사용하여 PDF에 페이지 삽입.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor Facade를 사용하여 PDF에 페이지 삽입"
-Abstract: "sampleFile에서 1페이지와 2페이지를 입력 문서의 2페이지 뒤에 삽입."
+AlternativeHeadline: PdfFileEditor Facade를 사용하여 PDF에 페이지 삽입
+Abstract: sampleFile에서 1페이지와 2페이지를 입력 문서의 2페이지 뒤에 삽입.
 ---
 
 이 작업에 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)을(를) 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

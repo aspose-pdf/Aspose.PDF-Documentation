@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서 분할하기"
-linktitle: "PDF 문서 분할하기"
+title: C++에서 PDF 문서 분할하기
+linktitle: PDF 문서 분할하기
 type: docs
 weight: 50
 url: /ko/cpp/splitting-pdf-documents/
-description: "PDF을 개별 페이지로 분할하거나 시작 범위 또는 끝 범위를 추출합니다. Aspose.PDF for C++에서 PdfFileEditor를 사용합니다."
+description: PDF을 개별 페이지로 분할하거나 시작 범위 또는 끝 범위를 추출합니다. Aspose.PDF for C++에서 PdfFileEditor를 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 페이사드를 사용한 PDF 문서 분할"
-Abstract: "PDF을 개별 페이지로 분할하거나 시작 범위 또는 끝 범위를 추출합니다. 가이드는 PdfFileEditor 페이사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: PdfFileEditor 페이사드를 사용한 PDF 문서 분할
+Abstract: PDF을 개별 페이지로 분할하거나 시작 범위 또는 끝 범위를 추출합니다. 가이드는 PdfFileEditor 페이사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 PDF을 개별 페이지로 분할하거나 시작 범위 또는 끝 범위를 추출합니다.

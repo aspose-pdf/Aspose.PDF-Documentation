@@ -1,17 +1,17 @@
 ---
-title: "C++에서 스탬프 관리"
-linktitle: "스탬프 관리"
+title: C++에서 스탬프 관리
+linktitle: 스탬프 관리
 type: docs
 weight: 90
 url: /ko/cpp/stamps-management/
-description: "스탬프 생성 및 검사, 스탬프 이미지 읽기, 인덱스 또는 식별자를 통해 스탬프 이동. Aspose.PDF for C++에서 PdfContentEditor 사용."
+description: 스탬프 생성 및 검사, 스탬프 이미지 읽기, 인덱스 또는 식별자를 통해 스탬프 이동. Aspose.PDF for C++에서 PdfContentEditor 사용.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이사드를 이용한 스탬프 관리"
-Abstract: "스탬프 생성 및 검사, 스탬프 이미지 읽기, 인덱스 또는 식별자를 통해 스탬프 이동. 가이드는 PdfContentEditor 페이사드를 사용하며, 각 작업에 대한 C++ 예제를 포함."
+AlternativeHeadline: PdfContentEditor 페이사드를 이용한 스탬프 관리
+Abstract: 스탬프 생성 및 검사, 스탬프 이미지 읽기, 인덱스 또는 식별자를 통해 스탬프 이동. 가이드는 PdfContentEditor 페이사드를 사용하며, 각 작업에 대한 C++ 예제를 포함.
 ---
 
 스탬프 생성 및 검사, 스탬프 이미지 읽기, 인덱스 또는 식별자를 통해 스탬프 이동.

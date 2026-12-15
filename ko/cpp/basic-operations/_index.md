@@ -1,17 +1,17 @@
 ---
-title: "PDF 문서의 기본 조작"
-linktitle: "기본 작업"
+title: PDF 문서의 기본 조작
+linktitle: 기본 작업
 type: docs
 weight: 60
 url: /ko/cpp/basic-operations/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서를 생성, 열기, 저장, 병합, 분할 및 보호하는 방법을 알아보세요."
+description: Aspose.PDF for C++를 사용하여 PDF 문서를 생성, 열기, 저장, 병합, 분할 및 보호하는 방법을 알아보세요.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 문서 생성, 열기, 저장 및 보호"
-Abstract: "Aspose.PDF for C++를 사용하여 문서 생성부터 기존 파일 열기 및 저장까지의 기본 PDF 워크플로우를 살펴보세요. 해당 가이드에서는 병합, 분할, 암호화 및 암호 관리도 설명합니다."
+AlternativeHeadline: C++에서 PDF 문서 생성, 열기, 저장 및 보호
+Abstract: Aspose.PDF for C++를 사용하여 문서 생성부터 기존 파일 열기 및 저장까지의 기본 PDF 워크플로우를 살펴보세요. 해당 가이드에서는 병합, 분할, 암호화 및 암호 관리도 설명합니다.
 ---
 Aspose.PDF for C++는 PDF 파일 생성 및 기존 문서 처리에 필요한 기본 작업을 제공합니다.
 

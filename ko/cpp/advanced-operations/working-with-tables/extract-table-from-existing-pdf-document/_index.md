@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에서 표 추출"
-linktitle: "표 추출"
+title: C++에서 PDF에서 표 추출
+linktitle: 표 추출
 type: docs
 weight: 20
 url: /ko/cpp/extract-table-from-existing-pdf-document/
-description: "C++에서 기존 PDF에서 표 행, 셀 및 텍스트 세그먼트 읽기"
+description: C++에서 기존 PDF에서 표 행, 셀 및 텍스트 세그먼트 읽기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 TableAbsorber를 사용하여 PDF 표 콘텐츠 읽기"
-Abstract: "TableAbsorber를 사용하여 PDF의 각 페이지를 스캔하여 표를 찾고, 감지된 각 셀의 텍스트 세그먼트를 읽어 콘솔에 행 단위로 출력하기"
+AlternativeHeadline: C++에서 TableAbsorber를 사용하여 PDF 표 콘텐츠 읽기
+Abstract: TableAbsorber를 사용하여 PDF의 각 페이지를 스캔하여 표를 찾고, 감지된 각 셀의 텍스트 세그먼트를 읽어 콘솔에 행 단위로 출력하기
 ---
 
 ## 모든 페이지에서 표 추출

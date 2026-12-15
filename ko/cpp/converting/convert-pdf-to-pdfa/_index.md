@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF를 PDF/A(으)로 변환"
-linktitle: "PDF를 PDF/A(으)로 변환"
+title: C++에서 PDF를 PDF/A(으)로 변환
+linktitle: PDF를 PDF/A(으)로 변환
 type: docs
 weight: 100
 url: /ko/cpp/convert-pdf-to-pdfa/
-description: "로깅, 글꼴 대체, 첨부 파일 및 자동 태깅 기능을 포함하여 PDF를 PDF/A-1b, PDF/A-3a, 또는 PDF/A-4(으)로 변환"
+description: 로깅, 글꼴 대체, 첨부 파일 및 자동 태깅 기능을 포함하여 PDF를 PDF/A-1b, PDF/A-3a, 또는 PDF/A-4(으)로 변환
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF를 PDF/A(으)로 내보내기"
-Abstract: "변환 보고서와 선택적 글꼴 대체, 첨부 파일 임베딩, 자동 태깅 기능을 포함한 PDF/A 출력 생성. 별도의 예제는 변환된 PDF를 저장하지 않고 PDF/A-1b를 검증합니다."
+AlternativeHeadline: C++를 사용하여 PDF를 PDF/A(으)로 내보내기
+Abstract: 변환 보고서와 선택적 글꼴 대체, 첨부 파일 임베딩, 자동 태깅 기능을 포함한 PDF/A 출력 생성. 별도의 예제는 변환된 PDF를 저장하지 않고 PDF/A-1b를 검증합니다.
 ---
 
 로깅, 글꼴 대체, 첨부 파일 및 자동 태깅 기능을 포함하여 PDF를 PDF/A-1b, PDF/A-3a, 또는 PDF/A-4(으)로 변환

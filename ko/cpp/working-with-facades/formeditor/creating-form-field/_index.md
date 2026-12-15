@@ -1,17 +1,17 @@
 ---
-title: "C++에서 폼 필드 생성"
-linktitle: "폼 필드 생성"
+title: C++에서 폼 필드 생성
+linktitle: 폼 필드 생성
 type: docs
 weight: 50
 url: /ko/cpp/creating-form-field/
-description: "초기 값과 페이지 좌표를 사용하여 체크박스, 콤보 박스 및 텍스트 필드를 생성합니다. Aspose.PDF for C++ 내에서 FormEditor를 사용합니다."
+description: 초기 값과 페이지 좌표를 사용하여 체크박스, 콤보 박스 및 텍스트 필드를 생성합니다. Aspose.PDF for C++ 내에서 FormEditor를 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 파사드를 사용한 폼 필드 생성"
-Abstract: "초기 값과 페이지 좌표를 사용하여 체크박스, 콤보 박스 및 텍스트 필드를 생성합니다. 가이드는 FormEditor 파사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: FormEditor 파사드를 사용한 폼 필드 생성
+Abstract: 초기 값과 페이지 좌표를 사용하여 체크박스, 콤보 박스 및 텍스트 필드를 생성합니다. 가이드는 FormEditor 파사드를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 초기 값과 페이지 좌표를 사용하여 체크박스, 콤보 박스 및 텍스트 필드를 생성합니다.

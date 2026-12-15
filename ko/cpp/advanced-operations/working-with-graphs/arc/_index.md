@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 아크 도형 그리기"
-linktitle: "아크 추가"
+title: C++에서 PDF 아크 도형 그리기
+linktitle: 아크 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-arc/
-description: "PDF 그래프 내에 Aspose.PDF for C++를 사용하여 색상이 있는 아크를 그려Filled Arc 예제 생성하기"
+description: PDF 그래프 내에 Aspose.PDF for C++를 사용하여 색상이 있는 아크를 그려Filled Arc 예제 생성하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 PDF 내 색상 및 채워진 아크 도형 그리기 생성"
-Abstract: "Aspose.PDF for C++를 사용하여 그래프에 아크 도형을 추가하는 방법 학습하기. 예제에서는 스트로크 색상을 설정하고, 아크를 선 세그먼트와 결합하여 채워진 그림을 구성합니다."
+AlternativeHeadline: C++로 PDF 내 색상 및 채워진 아크 도형 그리기 생성
+Abstract: Aspose.PDF for C++를 사용하여 그래프에 아크 도형을 추가하는 방법 학습하기. 예제에서는 스트로크 색상을 설정하고, 아크를 선 세그먼트와 결합하여 채워진 그림을 구성합니다.
 ---
 
 ## 색상 있는 아크 그리기

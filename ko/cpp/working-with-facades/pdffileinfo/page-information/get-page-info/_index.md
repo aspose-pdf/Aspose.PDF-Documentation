@@ -1,17 +1,17 @@
 ---
-title: "C++에서 페이지 정보 가져오기"
-linktitle: "페이지 정보 가져오기"
+title: C++에서 페이지 정보 가져오기
+linktitle: 페이지 정보 가져오기
 type: docs
 weight: 10
 url: /ko/cpp/get-page-info/
-description: "Aspose.PDF의 PdfFileInfo 페이스드를 사용한 C++에서 페이지 정보 가져오기"
+description: Aspose.PDF의 PdfFileInfo 페이스드를 사용한 C++에서 페이지 정보 가져오기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 페이스드를 사용한 페이지 정보 가져오기"
-Abstract: "페이지 1의 너비, 높이 및 회전 각도 인쇄하기."
+AlternativeHeadline: PdfFileInfo 페이스드를 사용한 페이지 정보 가져오기
+Abstract: 페이지 1의 너비, 높이 및 회전 각도 인쇄하기.
 ---
 
 이 작업에는 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

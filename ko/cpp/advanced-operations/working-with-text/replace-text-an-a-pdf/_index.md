@@ -1,17 +1,17 @@
 ---
-title: "PDF 내의 텍스트를 C++로 바꾸기"
-linktitle: "텍스트 바꾸기"
+title: PDF 내의 텍스트를 C++로 바꾸기
+linktitle: 텍스트 바꾸기
 type: docs
 weight: 40
 url: /ko/cpp/replace-text-in-pdf/
-description: "PDF 텍스트 및 글꼴 바꾸기, 바꾸기 레이아웃 조정, C++를 사용해 문서, 페이지 또는 영역에서 텍스트 제거하기."
+description: PDF 텍스트 및 글꼴 바꾸기, 바꾸기 레이아웃 조정, C++를 사용해 문서, 페이지 또는 영역에서 텍스트 제거하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 텍스트 찾기, 바꾸기, 크기 조정, 제거하기"
-Abstract: "기존 PDF 콘텐츠를 TextFragmentAbsorber 및 TextReplaceOptions를 사용해 수정하기. 예제는 문서 전체 및 영역 단위 바꾸기, 글꼴 변경, 바꾸기 적합성 조정, 보이거나 보이지 않는 텍스트 제거를 다룹니다."
+AlternativeHeadline: C++에서 PDF 텍스트 찾기, 바꾸기, 크기 조정, 제거하기
+Abstract: 기존 PDF 콘텐츠를 TextFragmentAbsorber 및 TextReplaceOptions를 사용해 수정하기. 예제는 문서 전체 및 영역 단위 바꾸기, 글꼴 변경, 바꾸기 적합성 조정, 보이거나 보이지 않는 텍스트 제거를 다룹니다.
 ---
 
 TextFragmentAbsorber를 사용해 기존 PDF 텍스트를 찾아 매칭되는 조각을 업데이트하기. 새 텍스트가 다른 직사각형 영역에 맞도록 바꾸기 옵션을 설정합니다. 이러한 예제는 스캔 이미지 내에 포함된 텍스트가 아니라 텍스트 콘텐츠를 대상으로 작동합니다.

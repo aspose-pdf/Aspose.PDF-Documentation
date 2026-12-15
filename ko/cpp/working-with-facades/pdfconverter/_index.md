@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 렌더링 및 이미지 병합"
-linktitle: "PdfConverter 클래스"
+title: C++에서 PDF 렌더링 및 이미지 병합
+linktitle: PdfConverter 클래스
 type: docs
 weight: 70
 url: /ko/cpp/pdfconverter-class/
-description: "PDF 페이지를 JPEG 이미지로 렌더링하고, 입력 이미지를 JPEG, TIFF 또는 PDF 출력으로 병합합니다. Aspose.PDF for C++."
+description: PDF 페이지를 JPEG 이미지로 렌더링하고, 입력 이미지를 JPEG, TIFF 또는 PDF 출력으로 병합합니다. Aspose.PDF for C++.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지 렌더링 및 이미지 결합"
-Abstract: "PdfConverter를 사용하여 PDF 페이지 렌더링, 해상도 및 페이지 선택 구성, 변환 시 폰트 대체. 이미지 예제는 수평, 수직 및 중앙 정렬 배치, 멀티페이지 TIFF, 결합 이미지가 포함된 PDF를 생성합니다."
+AlternativeHeadline: C++에서 PDF 페이지 렌더링 및 이미지 결합
+Abstract: PdfConverter를 사용하여 PDF 페이지 렌더링, 해상도 및 페이지 선택 구성, 변환 시 폰트 대체. 이미지 예제는 수평, 수직 및 중앙 정렬 배치, 멀티페이지 TIFF, 결합 이미지가 포함된 PDF를 생성합니다.
 ---
 
 [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/)를 사용하여 PDF 페이지를 JPEG 이미지로 렌더링하고 입력 이미지를 JPEG, TIFF 또는 PDF 출력으로 결합합니다.

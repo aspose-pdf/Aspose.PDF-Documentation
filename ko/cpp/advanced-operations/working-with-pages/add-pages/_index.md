@@ -1,17 +1,17 @@
 ---
-title: "PDF 페이지를 C++로 추가"
-linktitle: "페이지 추가"
+title: PDF 페이지를 C++로 추가
+linktitle: 페이지 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-pages/
-description: "Aspose.PDF for C++를 사용하여 빈 페이지 추가, 특정 위치에 페이지 삽입, 또는 다른 PDF에서 페이지 복사"
+description: Aspose.PDF for C++를 사용하여 빈 페이지 추가, 특정 위치에 페이지 삽입, 또는 다른 PDF에서 페이지 복사
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 PDF에 페이지 추가, 삽입 및 복사"
-Abstract: "Aspose.PDF for C++를 사용하여 빈 PDF 페이지를 끝에 추가하거나 지정된 위치에 삽입하는 방법을 배웁니다. 별도의 예제는 다른 PDF 문서에서 페이지를 복사합니다."
+AlternativeHeadline: C++로 PDF에 페이지 추가, 삽입 및 복사
+Abstract: Aspose.PDF for C++를 사용하여 빈 PDF 페이지를 끝에 추가하거나 지정된 위치에 삽입하는 방법을 배웁니다. 별도의 예제는 다른 PDF 문서에서 페이지를 복사합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 빈 페이지 추가, 특정 위치에 페이지 삽입, 또는 다른 PDF에서 페이지 복사

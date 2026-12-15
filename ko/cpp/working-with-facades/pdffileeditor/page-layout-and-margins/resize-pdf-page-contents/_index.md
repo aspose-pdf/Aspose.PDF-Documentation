@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 내용 크기 조정"
-linktitle: "PDF 페이지 내용 크기 조정"
+title: C++에서 PDF 페이지 내용 크기 조정
+linktitle: PDF 페이지 내용 크기 조정
 type: docs
 weight: 30
 url: /ko/cpp/resize-pdf-page-contents/
-description: "Aspose.PDF의 PdfFileEditor 파사드를 사용한 C++에서 PDF 페이지 내용 크기 조정"
+description: Aspose.PDF의 PdfFileEditor 파사드를 사용한 C++에서 PDF 페이지 내용 크기 조정
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 파사드를 사용한 PDF 페이지 내용 크기 조정"
-Abstract: "1페이지와 3페이지의 내용을 가로 400, 세로 750의 치수로 크기 조정합니다. ResizeContents가 false를 반환하면 오류를 발생시킵니다. 1페이지와 2페이지의 내용을 양쪽 각 면에 대해 10의 퍼센트 기반 마진으로 크기 조정합니다."
+AlternativeHeadline: PdfFileEditor 파사드를 사용한 PDF 페이지 내용 크기 조정
+Abstract: 1페이지와 3페이지의 내용을 가로 400, 세로 750의 치수로 크기 조정합니다. ResizeContents가 false를 반환하면 오류를 발생시킵니다. 1페이지와 2페이지의 내용을 양쪽 각 면에 대해 10의 퍼센트 기반 마진으로 크기 조정합니다.
 ---
 
 이 작업에는 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

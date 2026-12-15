@@ -1,17 +1,17 @@
 ---
-title: "C++에서 임포트 및 익스포트 주석"
-linktitle: "임포트 및 익스포트 주석"
+title: C++에서 임포트 및 익스포트 주석
+linktitle: 임포트 및 익스포트 주석
 type: docs
 weight: 80
 url: /ko/cpp/import-export-annotations/
-description: "Aspose.PDF for C++를 사용하여 기존 PDF의 첫 번째 페이지에서 주석을 새로운 PDF 문서로 복사하기."
+description: Aspose.PDF for C++를 사용하여 기존 PDF의 첫 번째 페이지에서 주석을 새로운 PDF 문서로 복사하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 문서 간 PDF 주석 전송"
-Abstract: "기존 PDF의 첫 번째 페이지에서 주석을 새로운 PDF 문서로 Aspose.PDF for C++를 사용하여 복사하는 방법을 배워보세요. 이 예제는 대상 페이지를 생성하고, AnnotationCollection::Add를 사용하여 각 소스 주석을 추가한 후 결과를 저장합니다."
+AlternativeHeadline: C++에서 문서 간 PDF 주석 전송
+Abstract: 기존 PDF의 첫 번째 페이지에서 주석을 새로운 PDF 문서로 Aspose.PDF for C++를 사용하여 복사하는 방법을 배워보세요. 이 예제는 대상 페이지를 생성하고, AnnotationCollection::Add를 사용하여 각 소스 주석을 추가한 후 결과를 저장합니다.
 ---
 
 Aspose.PDF for C++는 페이지 Annotations 컬렉션을 통해 PDF 문서 간에 주석을 전송할 수 있도록 지원합니다. 다음 예제는 기존 PDF의 첫 번째 페이지에서 주석을 새로운 문서의 페이지로 복사합니다.

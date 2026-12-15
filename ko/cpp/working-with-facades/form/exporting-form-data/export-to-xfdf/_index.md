@@ -1,17 +1,22 @@
 ---
-title: ", C++에서 XFDF로 내보내기"
-linktitle: ", XFDF로 내보내기"
+title: |-
+  , C++에서 XFDF로 내보내기
+linktitle: |-
+  , XFDF로 내보내기
 type: docs
 weight: 20
 url: /ko/cpp/export-to-xfdf/
-description: ", Aspose.PDF의 Form facade를 사용하여 C++에서 XFDF로 내보내기"
+description: |-
+  , Aspose.PDF의 Form facade를 사용하여 C++에서 XFDF로 내보내기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: ", Form Facade를 사용하여 XFDF로 내보내기"
-Abstract: ", 바인딩된 폼 데이터를 XFDF 출력 스트림으로 내보내기"
+AlternativeHeadline: |-
+  , Form Facade를 사용하여 XFDF로 내보내기
+Abstract: |-
+  , 바인딩된 폼 데이터를 XFDF 출력 스트림으로 내보내기
 ---
 
 , 이 작업에 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 유지합니다.

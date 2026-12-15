@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 파일 복호화"
-linktitle: "PDF 파일 복호화"
+title: C++에서 PDF 파일 복호화
+linktitle: PDF 파일 복호화
 type: docs
 weight: 20
 url: /ko/cpp/decrypt-pdf-file/
-description: "C++에서 PDF 파일을 Aspose.PDF의 PdfFileSecurity 파사드를 사용하여 복호화."
+description: C++에서 PDF 파일을 Aspose.PDF의 PdfFileSecurity 파사드를 사용하여 복호화.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileSecurity 파사드를 사용하여 PDF 파일 복호화"
-Abstract: "소유자 비밀번호를 사용하여 PDF 파일을 복호화하고 결과를 저장합니다. TryDecryptFile이 true를 반환할 경우에만 저장하고, 그렇지 않으면 진단 메시지를 출력합니다."
+AlternativeHeadline: PdfFileSecurity 파사드를 사용하여 PDF 파일 복호화
+Abstract: 소유자 비밀번호를 사용하여 PDF 파일을 복호화하고 결과를 저장합니다. TryDecryptFile이 true를 반환할 경우에만 저장하고, 그렇지 않으면 진단 메시지를 출력합니다.
 ---
 
 이 작업에 [PdfFileSecurity](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/)를 사용합니다. 아래 예제는 원본 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

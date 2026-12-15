@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 파일 메타데이터 사용하기"
-linktitle: "PDF 파일 메타데이터"
+title: C++에서 PDF 파일 메타데이터 사용하기
+linktitle: PDF 파일 메타데이터
 type: docs
 weight: 200
 url: /ko/cpp/pdf-file-metadata/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서 정보 읽기 및 업데이트하고, XMP 네임스페이스 접두어를 등록한 후 XMP 값을 설정합니다."
+description: Aspose.PDF for C++를 사용하여 PDF 문서 정보 읽기 및 업데이트하고, XMP 네임스페이스 접두어를 등록한 후 XMP 값을 설정합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 문서 속성 및 XMP 메타데이터 가져오기 및 설정하기"
-Abstract: "Aspose.PDF for C++를 사용하여 저자, 제목, 키워드, 날짜 등 PDF 정보 필드를 읽고 업데이트하는 방법을 학습합니다. 이 예제는 또한 XMP 네임스페이스 접두어를 등록하고 XmpValue를 통해 타임스탬프 및 문자열 값을 추가합니다."
+AlternativeHeadline: C++에서 PDF 문서 속성 및 XMP 메타데이터 가져오기 및 설정하기
+Abstract: Aspose.PDF for C++를 사용하여 저자, 제목, 키워드, 날짜 등 PDF 정보 필드를 읽고 업데이트하는 방법을 학습합니다. 이 예제는 또한 XMP 네임스페이스 접두어를 등록하고 XmpValue를 통해 타임스탬프 및 문자열 값을 추가합니다.
 ---
 
 이 페이지에서는 파일 정보 읽기, XMP 네임스페이스 접두어 등록, 표준 속성 업데이트, XMP 값 추가를 위한 네 가지 제공 예제를 다룹니다.

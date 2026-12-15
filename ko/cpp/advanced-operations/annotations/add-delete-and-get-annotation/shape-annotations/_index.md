@@ -1,17 +1,17 @@
 ---
-title: "C++에서 도형 주석"
-linktitle: "도형 주석"
+title: C++에서 도형 주석
+linktitle: 도형 주석
 type: docs
 weight: 20
 url: /ko/cpp/shape-annotations/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서에서 사각형, 원, 다각형, 다각선 및 선 주석을 추가하고 검사하며 삭제하는 방법."
+description: Aspose.PDF for C++를 사용하여 PDF 문서에서 사각형, 원, 다각형, 다각선 및 선 주석을 추가하고 검사하며 삭제하는 방법.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 도형 주석 그리기 및 관리"
-Abstract: "Aspose.PDF for C++를 사용하여 사각형, 원, 다각형, 다각선 및 선 주석을 추가하는 방법. 예제에서는 색상, 채우기, 불투명도, 테두리 및 팝업을 구성하고, 주석 기하학적 구조를 검사하며 유형별로 주석을 삭제하는 방법을 설명합니다."
+AlternativeHeadline: C++에서 PDF 도형 주석 그리기 및 관리
+Abstract: Aspose.PDF for C++를 사용하여 사각형, 원, 다각형, 다각선 및 선 주석을 추가하는 방법. 예제에서는 색상, 채우기, 불투명도, 테두리 및 팝업을 구성하고, 주석 기하학적 구조를 검사하며 유형별로 주석을 삭제하는 방법을 설명합니다.
 ---
 
 도형 주석은 첫 번째 페이지에 영역을 표시하고 검토용 도형을 그립니다. 예제에서는 사각형, 원, 다각형, 다각선 및 선을 생성하고, 각 유형을 검사 및 삭제하는 방법을 보여줍니다.

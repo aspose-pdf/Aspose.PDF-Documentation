@@ -1,17 +1,17 @@
 ---
-title: "PDF form 데이터를 C++로 추출"
-linktitle: "AcroForm 추출"
+title: PDF form 데이터를 C++로 추출
+linktitle: AcroForm 추출
 type: docs
 weight: 30
 url: /ko/cpp/extract-form/
-description: "PDF 폼 필드 값을 읽고 Aspose.PDF for C++를 사용하여 name-to-value JSON 객체로 내보내기"
+description: PDF 폼 필드 값을 읽고 Aspose.PDF for C++를 사용하여 name-to-value JSON 객체로 내보내기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "AcroForm 값을 읽고 C++로 필드 데이터를 JSON으로 내보내기"
-Abstract: "Form 패사드를 통해 필드 이름을 열거하고 Aspose.PDF for C++에서 값을 검색하는 방법을 알아보세요. JSON 예제는 문자열을 이스케이프 처리하며, 두 번째 진입점은 동일한 구현에 위임합니다."
+AlternativeHeadline: AcroForm 값을 읽고 C++로 필드 데이터를 JSON으로 내보내기
+Abstract: Form 패사드를 통해 필드 이름을 열거하고 Aspose.PDF for C++에서 값을 검색하는 방법을 알아보세요. JSON 예제는 문자열을 이스케이프 처리하며, 두 번째 진입점은 동일한 구현에 위임합니다.
 ---
 
 PDF 폼 필드 값을 읽고 Aspose.PDF for C++를 사용하여 name-to-value JSON 객체로 내보내기

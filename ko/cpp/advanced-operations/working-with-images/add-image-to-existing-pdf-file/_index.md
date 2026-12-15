@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 이미지 추가"
-linktitle: "이미지 추가"
+title: C++에서 PDF에 이미지 추가
+linktitle: 이미지 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-image-to-existing-pdf-file/
-description: "Aspose.PDF for C++를 사용하여 페이지 사각형, 그리기 연산자, Flate 압축 또는 대체 텍스트를 포함하는 이미지가 들어 있는 PDF 생성"
+description: Aspose.PDF for C++를 사용하여 페이지 사각형, 그리기 연산자, Flate 압축 또는 대체 텍스트를 포함하는 이미지가 들어 있는 PDF 생성
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++을 사용하여 새로운 PDF 페이지에 이미지 삽입"
-Abstract: "Aspose.PDF for C++를 사용하여 이미지를 포함하는 PDF 페이지를 생성하는 방법 익히기. 예제는 페이지 사각형, 그리기 연산자, Flate 압축 및 대체 텍스트 할여 시도를 사용합니다."
+AlternativeHeadline: C++을 사용하여 새로운 PDF 페이지에 이미지 삽입
+Abstract: Aspose.PDF for C++를 사용하여 이미지를 포함하는 PDF 페이지를 생성하는 방법 익히기. 예제는 페이지 사각형, 그리기 연산자, Flate 압축 및 대체 텍스트 할여 시도를 사용합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 페이지 사각형, 그리기 연산자, Flate 압축 또는 대체 텍스트를 포함하는 이미지가 들어 있는 PDF 생성

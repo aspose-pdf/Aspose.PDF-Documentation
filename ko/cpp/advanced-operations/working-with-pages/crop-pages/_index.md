@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 잘라내기"
-linktitle: "페이지 잘라내기"
+title: C++에서 PDF 페이지 잘라내기
+linktitle: 페이지 잘라내기
 type: docs
 weight: 40
 url: /ko/cpp/crop-pages/
-description: "Aspose.PDF for C++를 사용하여 PDF 페이지 박스 변경 또는 첫 번째 페이지를 검색된 첫 번째 이미지 배치 영역으로 잘라내기."
+description: Aspose.PDF for C++를 사용하여 PDF 페이지 박스 변경 또는 첫 번째 페이지를 검색된 첫 번째 이미지 배치 영역으로 잘라내기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지 박스 설정 및 이미지 경계로 잘라내기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 페이지 박스를 지정된 사각형으로 변경하는 방법을 알아보세요. 또 다른 예제는 첫 번째 페이지를 검색된 첫 번째 이미지 배치 영역으로 잘라냅니다."
+AlternativeHeadline: C++에서 PDF 페이지 박스 설정 및 이미지 경계로 잘라내기
+Abstract: Aspose.PDF for C++를 사용하여 PDF 페이지 박스를 지정된 사각형으로 변경하는 방법을 알아보세요. 또 다른 예제는 첫 번째 페이지를 검색된 첫 번째 이미지 배치 영역으로 잘라냅니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 페이지 박스 변경 또는 첫 번째 페이지를 검색된 첫 번째 이미지 배치 영역으로 잘라내기.

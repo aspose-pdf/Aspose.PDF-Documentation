@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 작업 사용"
-linktitle: "작업"
+title: C++에서 PDF 작업 사용
+linktitle: 작업
 type: docs
 weight: 20
 url: /ko/cpp/actions/
-description: "Aspose.PDF for C++를 사용하여 문서 및 페이지 작업, 내비게이션 버튼, 인쇄 및 숨기기 버튼, 폼 제출 작업을 추가합니다."
+description: Aspose.PDF for C++를 사용하여 문서 및 페이지 작업, 내비게이션 버튼, 인쇄 및 숨기기 버튼, 폼 제출 작업을 추가합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 작업 및 대화형 버튼 구성"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서 및 페이지 작업을 생성합니다. 예제에는 내비게이션 컨트롤과 인쇄, 체크박스 숨기기, 폼 데이터 제출용 버튼도 추가됩니다."
+AlternativeHeadline: C++에서 PDF 작업 및 대화형 버튼 구성
+Abstract: Aspose.PDF for C++를 사용하여 PDF 문서 및 페이지 작업을 생성합니다. 예제에는 내비게이션 컨트롤과 인쇄, 체크박스 숨기기, 폼 데이터 제출용 버튼도 추가됩니다.
 ---
 
 PDF 작업은 출력 파일에 저장되며 지원되는 뷰어에서 트리거되면 실행됩니다. 자바스크립트 및 제출 예제는 로컬 서비스 http://localhost:3000.를 참조합니다. 페이지 작업 추가 또는 제거에는 최소 세 개의 입력 페이지가 필요합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 목록 항목 추가"
-linktitle: "목록 항목 추가"
+title: C++에서 목록 항목 추가
+linktitle: 목록 항목 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-list-item/
-description: "Aspose.PDF의 FormEditor 페이사드를 사용하여 C++에서 목록 항목 추가."
+description: Aspose.PDF의 FormEditor 페이사드를 사용하여 C++에서 목록 항목 추가.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페이사드를 사용하여 목록 항목 추가"
-Abstract: "국가 필드에 뉴질랜드를 선택지로 추가."
+AlternativeHeadline: FormEditor 페이사드를 사용하여 목록 항목 추가
+Abstract: 국가 필드에 뉴질랜드를 선택지로 추가.
 ---
 
 이 작업에 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

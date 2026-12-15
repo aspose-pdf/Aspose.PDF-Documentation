@@ -1,17 +1,17 @@
 ---
-title: "PDF 문서를 프로그래밍 방식으로 생성하기"
-linktitle: "PDF 생성하기"
+title: PDF 문서를 프로그래밍 방식으로 생성하기
+linktitle: PDF 생성하기
 type: docs
 weight: 10
 url: /ko/cpp/create-document/
-description: "C++에서 PDF 문서를 생성하고 페이지를 추가한 후 텍스트를 입력하고 Aspose.PDF를 사용하여 저장하기."
+description: C++에서 PDF 문서를 생성하고 페이지를 추가한 후 텍스트를 입력하고 Aspose.PDF를 사용하여 저장하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 텍스트가 포함된 PDF 페이지 생성하기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서를 생성하고 페이지를 추가하며 TextFragment를 삽입하는 방법을 알아보세요. 이 예제는 \"Hello World!\" 텍스트가 포함된 단일 페이지 문서를 저장합니다."
+AlternativeHeadline: C++에서 텍스트가 포함된 PDF 페이지 생성하기
+Abstract: Aspose.PDF for C++를 사용하여 PDF 문서를 생성하고 페이지를 추가하며 TextFragment를 삽입하는 방법을 알아보세요. 이 예제는 "Hello World!" 텍스트가 포함된 단일 페이지 문서를 저장합니다.
 ---
 
 보고서, 청구 송장 및 기타 생성 문서용으로 프로그래밍 방식으로 PDF 파일을 생성하기.

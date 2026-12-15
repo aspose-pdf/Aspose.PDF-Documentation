@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 헤더 및 푸터 아티팩트 추가"
-linktitle: "헤더 및 푸터 추가"
+title: C++에서 PDF 헤더 및 푸터 아티팩트 추가
+linktitle: 헤더 및 푸터 추가
 type: docs
 weight: 70
 url: /ko/cpp/artifacts-header-footer/
-description: "Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에 스타일이 적용된 헤더 및 푸터 아티팩트 추가"
+description: Aspose.PDF for C++를 사용하여 첫 번째 PDF 페이지에 스타일이 적용된 헤더 및 푸터 아티팩트 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 중앙 정렬된 PDF 헤더 및 푸터 텍스트 추가"
-Abstract: "HeaderArtifact 및 FooterArtifact를 사용하여 1페이지에 중앙 정렬된 텍스트 추가. 두 예제 모두 14포인트 Arial과 남색 텍스트를 사용합니다."
+AlternativeHeadline: C++에서 중앙 정렬된 PDF 헤더 및 푸터 텍스트 추가
+Abstract: HeaderArtifact 및 FooterArtifact를 사용하여 1페이지에 중앙 정렬된 텍스트 추가. 두 예제 모두 14포인트 Arial과 남색 텍스트를 사용합니다.
 ---
 
 `HeaderArtifact` 및 `FooterArtifact`를 사용하여 페이지 아티팩트로 실행 중인 텍스트 추가. 각 예제는 첫 번째 페이지만 수정하며, Arial이 사용 가능해야 합니다.

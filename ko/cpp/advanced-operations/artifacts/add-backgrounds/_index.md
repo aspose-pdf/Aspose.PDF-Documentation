@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 배경 추가"
-linktitle: "배경 추가"
+title: C++에서 PDF 배경 추가
+linktitle: 배경 추가
 type: docs
 weight: 20
 url: /ko/cpp/add-backgrounds/
-description: "첫 번째 PDF 페이지에 이미지 또는 단색 배경을 추가하고, Aspose.PDF for C++를 사용하여 이미지 불투명도를 설정합니다."
+description: 첫 번째 PDF 페이지에 이미지 또는 단색 배경을 추가하고, Aspose.PDF for C++를 사용하여 이미지 불투명도를 설정합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 배경 아티팩트 생성"
-Abstract: "기존 PDF의 첫 번째 페이지에 BackgroundArtifact 객체를 추가합니다. 예제는 이미지 스트림을 사용하고, 이미지 불투명도를 0.5로 설정하거나 DarkKhaki 배경 색상을 적용합니다."
+AlternativeHeadline: C++에서 PDF 배경 아티팩트 생성
+Abstract: 기존 PDF의 첫 번째 페이지에 BackgroundArtifact 객체를 추가합니다. 예제는 이미지 스트림을 사용하고, 이미지 불투명도를 0.5로 설정하거나 DarkKhaki 배경 색상을 적용합니다.
 ---
 
 `BackgroundArtifact`를 사용하여 페이지 콘텐츠 뒤에 이미지 또는 단색을 추가합니다. 세 가지 예제 모두 페이지 1을 수정합니다. 이미지 스트림은 문서가 저장될 때까지 활성 상태로 유지합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서 병합"
-linktitle: "PDF 문서 병합"
+title: C++에서 PDF 문서 병합
+linktitle: PDF 문서 병합
 type: docs
 weight: 40
 url: /ko/cpp/merge-pdf-documents/
-description: "PDF 파일을 순차적으로 결합하고, 선택한 범위를 병합하며, 페이지를 삽입하거나 교차 배치하고, Aspose.PDF for C++를 사용하여 섹션 구분자와 북마크를 추가합니다."
+description: PDF 파일을 순차적으로 결합하고, 선택한 범위를 병합하며, 페이지를 삽입하거나 교차 배치하고, Aspose.PDF for C++를 사용하여 섹션 구분자와 북마크를 추가합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 파일, 페이지 범위, 북마크가 지정된 섹션 결합"
-Abstract: "PDF 문서와 선택한 페이지 범위를 Aspose.PDF for C++로 결합하는 방법을 알아보세요. 예제에서는 문서를 삽입하고, 페이지를 교차 배치하며, 섹션 구분자와 북마크를 추가합니다."
+AlternativeHeadline: C++에서 PDF 파일, 페이지 범위, 북마크가 지정된 섹션 결합
+Abstract: PDF 문서와 선택한 페이지 범위를 Aspose.PDF for C++로 결합하는 방법을 알아보세요. 예제에서는 문서를 삽입하고, 페이지를 교차 배치하며, 섹션 구분자와 북마크를 추가합니다.
 ---
 
 PDF 파일을 순차적으로 결합하고, 선택한 범위를 병합하며, 페이지를 삽입하거나 교차 배치하고, Aspose.PDF for C++를 사용하여 섹션 구분자와 북마크를 추가합니다.

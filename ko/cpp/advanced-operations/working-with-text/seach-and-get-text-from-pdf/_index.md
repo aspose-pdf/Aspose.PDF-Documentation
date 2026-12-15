@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 PDF 텍스트 검색 및 추출"
-linktitle: "텍스트 검색 및 가져오기"
+title: C++를 사용하여 PDF 텍스트 검색 및 추출
+linktitle: 텍스트 검색 및 가져오기
 type: docs
 weight: 60
 url: /ko/cpp/search-and-get-text-from-pdf/
-description: "C++를 사용하여 PDF 텍스트 검색 및 추출, 조각 속성 검사, 정규식 사용, 일치하는 항목에 링크 추가"
+description: C++를 사용하여 PDF 텍스트 검색 및 추출, 조각 속성 검사, 정규식 사용, 일치하는 항목에 링크 추가
 lastmod: "2026-12-08"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF 텍스트 추출 및 검색 결과 검사"
-Abstract: "추출된 문자열에는 TextAbsorber를, 텍스트 조각 및 해당 속성에는 TextFragmentAbsorber를 사용합니다. 예제는 페이지 및 영역 필터, 정규식, 여러 패턴, 스타일 검사, 하이퍼링크 및 페이지 이미지 출력을 다룹니다."
+AlternativeHeadline: C++를 사용하여 PDF 텍스트 추출 및 검색 결과 검사
+Abstract: 추출된 문자열에는 TextAbsorber를, 텍스트 조각 및 해당 속성에는 TextFragmentAbsorber를 사용합니다. 예제는 페이지 및 영역 필터, 정규식, 여러 패턴, 스타일 검사, 하이퍼링크 및 페이지 이미지 출력을 다룹니다.
 ---
 
 텍스트 문자열이 필요한 경우 TextAbsorber를, 개별 일치 항목, 위치 또는 글꼴 속성이 필요한 경우 TextFragmentAbsorber를 사용합니다. 예제는 기존 PDF 텍스트를 읽기만 하며, 스캔 이미지에 대한 OCR을 수행하지 않습니다. 이러한 C++ 예제에서의 페이지 인덱스는 1부터 시작합니다.

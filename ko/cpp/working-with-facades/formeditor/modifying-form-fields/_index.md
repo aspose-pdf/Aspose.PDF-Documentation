@@ -1,17 +1,17 @@
 ---
-title: "C++에서 양식 필드 수정하기"
-linktitle: "양식 필드 수정하기"
+title: C++에서 양식 필드 수정하기
+linktitle: 양식 필드 수정하기
 type: docs
 weight: 20
 url: /ko/cpp/modifying-form-fields/
-description: "필드 복사, 이동, 삭제 및 이름 변경, 선택 항목 관리 및 다중 줄 입력 활성화. Aspose.PDF for C++에서 FormEditor 사용."
+description: 필드 복사, 이동, 삭제 및 이름 변경, 선택 항목 관리 및 다중 줄 입력 활성화. Aspose.PDF for C++에서 FormEditor 사용.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페이사드를 활용한 양식 필드 수정"
-Abstract: "필드 복사, 이동, 삭제 및 이름 변경, 선택 항목 관리 및 다중 줄 입력 활성화. 가이드는 FormEditor 페이사드를 사용하며 각 작업에 대한 C++ 예제를 포함."
+AlternativeHeadline: FormEditor 페이사드를 활용한 양식 필드 수정
+Abstract: 필드 복사, 이동, 삭제 및 이름 변경, 선택 항목 관리 및 다중 줄 입력 활성화. 가이드는 FormEditor 페이사드를 사용하며 각 작업에 대한 C++ 예제를 포함.
 ---
 
 필드 복사, 이동, 삭제 및 이름 변경, 선택 항목 관리 및 다중 줄 입력 활성화.

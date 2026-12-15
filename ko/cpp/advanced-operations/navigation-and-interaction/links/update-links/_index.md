@@ -1,17 +1,17 @@
 ---
-title: "PDF 링크를 C++에서 업데이트"
-linktitle: "링크 업데이트"
+title: PDF 링크를 C++에서 업데이트
+linktitle: 링크 업데이트
 type: docs
 weight: 20
 url: /ko/cpp/update-links/
-description: "PDF 링크 색상 변경, 링크 영역 내 텍스트 재색상 및 Aspose.PDF for C++를 사용하여 웹 대상 URI 업데이트"
+description: PDF 링크 색상 변경, 링크 영역 내 텍스트 재색상 및 Aspose.PDF for C++를 사용하여 웹 대상 URI 업데이트
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 링크 모양 및 URI 대상 수정"
-Abstract: "Aspose.PDF for C++를 사용하여 첫 번째 페이지에서 링크 주석 색상, 텍스트 모양 및 웹 대상 업데이트. 텍스트 색상 샘플은 링크 사각형을 확장하고 결과 영역에서 텍스트 조각을 검색합니다."
+AlternativeHeadline: C++에서 PDF 링크 모양 및 URI 대상 수정
+Abstract: Aspose.PDF for C++를 사용하여 첫 번째 페이지에서 링크 주석 색상, 텍스트 모양 및 웹 대상 업데이트. 텍스트 색상 샘플은 링크 사각형을 확장하고 결과 영역에서 텍스트 조각을 검색합니다.
 ---
 
 이 예제는 1페이지의 기존 링크를 수정합니다. 링크 주석이 포함된 PDF를 사용하며, URI 업데이트는 GoToURIAction이 있는 링크에만 적용됩니다.

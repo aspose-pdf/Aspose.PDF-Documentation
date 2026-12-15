@@ -1,17 +1,17 @@
 ---
-title: "C++에서 두 개의 PDF 파일 결합하기"
-linktitle: "두 개의 PDF 파일 결합하기"
+title: C++에서 두 개의 PDF 파일 결합하기
+linktitle: 두 개의 PDF 파일 결합하기
 type: docs
 weight: 60
 url: /ko/cpp/concatenate-two-files/
-description: "C++에서 Aspose.PDF의 PdfFileEditor 페이스드를 사용해 두 개의 PDF 파일 결합하기"
+description: C++에서 Aspose.PDF의 PdfFileEditor 페이스드를 사용해 두 개의 PDF 파일 결합하기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 페이스드를 사용해 두 개의 PDF 파일 결합하기"
-Abstract: "firstInputFile과 secondInputFile을 순서대로 결합하기."
+AlternativeHeadline: PdfFileEditor 페이스드를 사용해 두 개의 PDF 파일 결합하기
+Abstract: firstInputFile과 secondInputFile을 순서대로 결합하기.
 ---
 
 이 작업에 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용하세요. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

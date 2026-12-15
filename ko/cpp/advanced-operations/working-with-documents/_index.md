@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 문서 작업"
-linktitle: "문서 작업"
+title: C++에서 PDF 문서 작업
+linktitle: 문서 작업
 type: docs
 weight: 10
 url: /ko/cpp/working-with-documents/
-description: "Aspose.PDF for C++를 사용하여 PDF 문서를 생성, 서식 지정, 검증, 병합, 최적화, 분할하고 레이어를 관리합니다."
+description: Aspose.PDF for C++를 사용하여 PDF 문서를 생성, 서식 지정, 검증, 병합, 최적화, 분할하고 레이어를 관리합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 문서 생성, 통합, 최적화 및 구성"
-Abstract: "Aspose.PDF for C++와 함께 문서 수준 PDF 워크플로우 탐색하기. 해당 가이드는 생성, 뷰어 기본 설정, 검증, 병합, 최적화, 분할, 레이어 관리를 다룹니다."
+AlternativeHeadline: C++에서 PDF 문서 생성, 통합, 최적화 및 구성
+Abstract: Aspose.PDF for C++와 함께 문서 수준 PDF 워크플로우 탐색하기. 해당 가이드는 생성, 뷰어 기본 설정, 검증, 병합, 최적화, 분할, 레이어 관리를 다룹니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 문서를 생성, 서식 지정, 검증, 병합, 최적화 및 분할하고 페이지 레이어를 관리합니다. 아래 가이드는 제공된 C++ 예제를 사용한 문서 수준 작업을 다룹니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++로 이미지, 텍스트 및 표를 포함하는 PDF 생성"
-linktitle: "복잡한 PDF 생성"
+title: C++로 이미지, 텍스트 및 표를 포함하는 PDF 생성
+linktitle: 복잡한 PDF 생성
 type: docs
 weight: 30
 url: /ko/cpp/complex-pdf-example/
-description: "Aspose.PDF for C++를 사용하여 이미지, 스타일이 적용된 제목 및 문단, 두 컬럼 표가 포함된 PDF 구축."
+description: Aspose.PDF for C++를 사용하여 이미지, 스타일이 적용된 제목 및 문단, 두 컬럼 표가 포함된 PDF 구축.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++ PDF에서 이미지, 스타일이 적용된 텍스트 및 표 결합"
-Abstract: "Aspose.PDF for C++를 사용하여 이미지, 중앙 정렬된 제목, 설명 텍스트 및 서식이 적용된 시간표를 포함하는 PDF 생성. 예제에서는 표 테두리, 셀 패딩, 헤더 색상, 열 개의 샘플 출발 시간을 구성합니다."
+AlternativeHeadline: C++ PDF에서 이미지, 스타일이 적용된 텍스트 및 표 결합
+Abstract: Aspose.PDF for C++를 사용하여 이미지, 중앙 정렬된 제목, 설명 텍스트 및 서식이 적용된 시간표를 포함하는 PDF 생성. 예제에서는 표 테두리, 셀 패딩, 헤더 색상, 열 개의 샘플 출발 시간을 구성합니다.
 ---
 
 ComplexExample 함수는 이미지, 제목, 설명 텍스트 및 두 컬럼 표를 새로운 PDF에 결합합니다. 해당 함수의 배차 제목 및 출발 시간은 샘플 콘텐츠입니다.

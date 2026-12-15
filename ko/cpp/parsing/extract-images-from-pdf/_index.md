@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에서 이미지 추출"
-linktitle: "PDF에서 이미지 추출"
+title: C++에서 PDF에서 이미지 추출
+linktitle: PDF에서 이미지 추출
 type: docs
 weight: 20
 url: /ko/cpp/extract-images-from-the-pdf-file/
-description: "Aspose.PDF for C++를 사용하여 PDF 페이지에 포함된 이미지 리소스를 JPEG로 저장"
+description: Aspose.PDF for C++를 사용하여 PDF 페이지에 포함된 이미지 리소스를 JPEG로 저장
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 이미지를 JPEG로 저장"
-Abstract: "Aspose.PDF for C++를 사용해 PDF 페이지의 첫 번째 이미지 리소스에 접근하는 방법을 익히세요. 이 예제는 해당 XImage를 JPEG로 인코딩해 출력 스트림에 저장합니다."
+AlternativeHeadline: C++에서 PDF 이미지를 JPEG로 저장
+Abstract: Aspose.PDF for C++를 사용해 PDF 페이지의 첫 번째 이미지 리소스에 접근하는 방법을 익히세요. 이 예제는 해당 XImage를 JPEG로 인코딩해 출력 스트림에 저장합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 PDF 페이지에 포함된 이미지 리소스를 JPEG로 저장

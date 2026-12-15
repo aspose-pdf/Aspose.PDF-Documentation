@@ -1,17 +1,17 @@
 ---
-title: "AcroForm 데이터를 C++로 추출"
-linktitle: "AcroForm에서 데이터 추출"
+title: AcroForm 데이터를 C++로 추출
+linktitle: AcroForm에서 데이터 추출
 type: docs
 weight: 50
 url: /ko/cpp/extract-data-from-acroform/
-description: "PDF 양식 필드를 읽고 XML, FDF, XFDF 또는 Aspose.PDF for C++를 사용해 JSON 스타일 파일로 값 내보내기"
+description: PDF 양식 필드를 읽고 XML, FDF, XFDF 또는 Aspose.PDF for C++를 사용해 JSON 스타일 파일로 값 내보내기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++로 PDF 양식 필드 값을 읽고 내보내기"
-Abstract: "Aspose.PDF for C++를 사용해 AcroForm 필드 이름과 값을 읽는 방법 배우기. 예제에서는 양식 데이터를 XML, FDF 및 XFDF로 내보내고 필드 값을 JSON 스타일 파일에 씁니다."
+AlternativeHeadline: C++로 PDF 양식 필드 값을 읽고 내보내기
+Abstract: Aspose.PDF for C++를 사용해 AcroForm 필드 이름과 값을 읽는 방법 배우기. 예제에서는 양식 데이터를 XML, FDF 및 XFDF로 내보내고 필드 값을 JSON 스타일 파일에 씁니다.
 ---
 
 PDF 양식 필드를 읽고 XML, FDF, XFDF 또는 Aspose.PDF for C++를 사용해 JSON 스타일 파일로 값 내보내기

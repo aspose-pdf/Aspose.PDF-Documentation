@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF의 이미지 교체"
-linktitle: "PDF의 이미지 교체"
+title: C++에서 PDF의 이미지 교체
+linktitle: PDF의 이미지 교체
 type: docs
 weight: 30
 url: /ko/cpp/replace-image/
-description: "C++에서 Aspose.PDF의 PdfContentEditor 페이스드를 사용하여 PDF의 이미지 교체."
+description: C++에서 Aspose.PDF의 PdfContentEditor 페이스드를 사용하여 PDF의 이미지 교체.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PDF의 이미지를 PdfContentEditor 페이스드로 교체"
-Abstract: "1페이지의 이미지 인덱스 1을 imageFile로 교체."
+AlternativeHeadline: PDF의 이미지를 PdfContentEditor 페이스드로 교체
+Abstract: 1페이지의 이미지 인덱스 1을 imageFile로 교체.
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)을(를) 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

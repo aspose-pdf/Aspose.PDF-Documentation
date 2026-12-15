@@ -1,17 +1,17 @@
 ---
-title: "C++에서 문서 권한 가져오기"
-linktitle: "문서 권한 가져오기"
+title: C++에서 문서 권한 가져오기
+linktitle: 문서 권한 가져오기
 type: docs
 weight: 10
 url: /ko/cpp/get-document-privileges/
-description: "Aspose.PDF의 PdfFileInfo 페이스드를 사용한 C++에서 문서 권한 가져오기."
+description: Aspose.PDF의 PdfFileInfo 페이스드를 사용한 C++에서 문서 권한 가져오기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 페이스드를 사용한 문서 권한 가져오기"
-Abstract: "문서의 인쇄, 복사, 편집, 주석, 양식, 접근성 및 조립 권한을 인쇄합니다."
+AlternativeHeadline: PdfFileInfo 페이스드를 사용한 문서 권한 가져오기
+Abstract: 문서의 인쇄, 복사, 편집, 주석, 양식, 접근성 및 조립 권한을 인쇄합니다.
 ---
 
 이 작업에는 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)를 사용하세요. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

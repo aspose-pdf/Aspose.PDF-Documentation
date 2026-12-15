@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 메타데이터 설정"
-linktitle: "PDF 메타데이터 설정"
+title: C++에서 PDF 메타데이터 설정
+linktitle: PDF 메타데이터 설정
 type: docs
 weight: 50
 url: /ko/cpp/set-pdf-metadata/
-description: "Aspose.PDF의 PdfFileInfo 파사드를 사용하여 C++에서 PDF 메타데이터 설정"
+description: Aspose.PDF의 PdfFileInfo 파사드를 사용하여 C++에서 PDF 메타데이터 설정
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 파사드를 사용하여 PDF 메타데이터 설정"
-Abstract: "표준 문서 정보 및 사용자 지정 CustomKey 값 설정"
+AlternativeHeadline: PdfFileInfo 파사드를 사용하여 PDF 메타데이터 설정
+Abstract: 표준 문서 정보 및 사용자 지정 CustomKey 값 설정
 ---
 
 이 작업에 [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)을(를) 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

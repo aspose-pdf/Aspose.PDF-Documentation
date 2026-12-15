@@ -1,17 +1,17 @@
 ---
-title: "C++에서 라버스탬프 추가"
-linktitle: "라버스탬프 추가"
+title: C++에서 라버스탬프 추가
+linktitle: 라버스탬프 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-rubber-stamp/
-description: "Aspose.PDF 내 PdfContentEditor 파사드를 사용하여 C++로 라버스탬프 추가."
+description: Aspose.PDF 내 PdfContentEditor 파사드를 사용하여 C++로 라버스탬프 추가.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 파사드를 사용하여 라버스탬프 추가"
-Abstract: "1쪽에 녹색 \"Approved\" 라버스탬프 주석 생성."
+AlternativeHeadline: PdfContentEditor 파사드를 사용하여 라버스탬프 추가
+Abstract: 1쪽에 녹색 "Approved" 라버스탬프 주석 생성.
 ---
 
 이 작업에 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)을(를) 사용합니다. 아래 예제는 원본 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

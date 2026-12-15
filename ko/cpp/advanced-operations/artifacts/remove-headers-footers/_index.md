@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 헤더 및 푸터 아티팩트 제거"
-linktitle: "헤더 및 푸터 제거"
+title: C++에서 PDF 헤더 및 푸터 아티팩트 제거
+linktitle: 헤더 및 푸터 제거
 type: docs
 weight: 110
 url: /ko/cpp/remove-headers-footers/
-description: "PDF의 첫 번째 페이지에서 Aspose.PDF for C++를 사용하여 헤더 및 푸터 쪽수 매기기 아티팩트 제거"
+description: PDF의 첫 번째 페이지에서 Aspose.PDF for C++를 사용하여 헤더 및 푸터 쪽수 매기기 아티팩트 제거
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 헤더 및 푸터 쪽수 매기기 아티팩트 삭제"
-Abstract: "헤더 또는 푸터 하위 유형이 있는 쪽수 매기기로 분류된 첫 페이지 아티팩트를 제거합니다. 예제는 다른 아티팩트 분류 및 일반 페이지 콘텐츠는 유지합니다."
+AlternativeHeadline: C++에서 PDF 헤더 및 푸터 쪽수 매기기 아티팩트 삭제
+Abstract: 헤더 또는 푸터 하위 유형이 있는 쪽수 매기기로 분류된 첫 페이지 아티팩트를 제거합니다. 예제는 다른 아티팩트 분류 및 일반 페이지 콘텐츠는 유지합니다.
 ---
 
 이 예제는 1페이지만 처리하며, 헤더 또는 푸터 하위 유형이 있는 쪽수 매기기 아티팩트를 제거합니다. 단지 헤더 또는 푸터처럼 보일 뿐인 텍스트, 이미지, 주석은 이 필터로 선택되지 않습니다.

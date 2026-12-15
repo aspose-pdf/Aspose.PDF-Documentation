@@ -1,17 +1,17 @@
 ---
-title: "C++에서 텍스트 주석 추가"
-linktitle: "텍스트 주석 추가"
+title: C++에서 텍스트 주석 추가
+linktitle: 텍스트 주석 추가
 type: docs
 weight: 50
 url: /ko/cpp/add-text-annotation/
-description: "Aspose.PDF의 PdfContentEditor 페이사드를 사용하여 C++에서 텍스트 주석 추가."
+description: Aspose.PDF의 PdfContentEditor 페이사드를 사용하여 C++에서 텍스트 주석 추가.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 페이사드를 사용한 텍스트 주석 추가"
-Abstract: "1쪽에 'Text Annotation'이라는 제목의 열린 텍스트 주석 생성."
+AlternativeHeadline: PdfContentEditor 페이사드를 사용한 텍스트 주석 추가
+Abstract: 1쪽에 'Text Annotation'이라는 제목의 열린 텍스트 주석 생성.
 ---
 
 이 작업에는 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

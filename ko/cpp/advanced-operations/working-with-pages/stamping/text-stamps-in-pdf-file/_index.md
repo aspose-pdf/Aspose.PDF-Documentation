@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF에 텍스트 스탬프 추가"
-linktitle: "텍스트 스탬프"
+title: C++에서 PDF에 텍스트 스탬프 추가
+linktitle: 텍스트 스탬프
 type: docs
 weight: 110
 url: /ko/cpp/text-stamps-in-the-pdf-file/
-description: "PDF 페이지에 텍스트 스탬프를 추가하고 Aspose.PDF for C++를 사용하여 글꼴, 색상, 위치 및 회전을 구성합니다."
+description: PDF 페이지에 텍스트 스탬프를 추가하고 Aspose.PDF for C++를 사용하여 글꼴, 색상, 위치 및 회전을 구성합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 텍스트 스탬프의 위치, 회전 및 스타일 지정"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 페이지에 TextStamp를 추가하는 방법을 알아보세요. 저장하기 전에 스탬프의 글꼴, 색상, 위치, 배경 모드 및 회전을 구성합니다."
+AlternativeHeadline: C++에서 PDF 텍스트 스탬프의 위치, 회전 및 스타일 지정
+Abstract: Aspose.PDF for C++를 사용하여 PDF 페이지에 TextStamp를 추가하는 방법을 알아보세요. 저장하기 전에 스탬프의 글꼴, 색상, 위치, 배경 모드 및 회전을 구성합니다.
 ---
 
 PDF 페이지에 텍스트 스탬프를 추가하고 Aspose.PDF for C++를 사용하여 글꼴, 색상, 위치 및 회전을 구성합니다.

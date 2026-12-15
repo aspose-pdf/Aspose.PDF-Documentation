@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 워터마크 아티팩트 제거"
-linktitle: "워터마크 제거"
+title: C++에서 PDF 워터마크 아티팩트 제거
+linktitle: 워터마크 제거
 type: docs
 weight: 90
 url: /ko/cpp/remove-watermarks/
-description: "Aspose.PDF for C++를 사용하여 PDF의 첫 번째 페이지에서 워터마크 페이징 아티팩트만 제거합니다."
+description: Aspose.PDF for C++를 사용하여 PDF의 첫 번째 페이지에서 워터마크 페이징 아티팩트만 제거합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 워터마크 페이징 아티팩트 삭제"
-Abstract: "첫 번째 페이지의 아티팩트 중 페이징(Pagination) 유형 및 워터마크(Watermark) 하위 유형에 해당하는 항목을 필터링한 후, 일치하는 항목을 삭제합니다. 일반 텍스트, 이미지 또는 주석으로 표현된 워터마크는 문서 내에 그대로 유지됩니다."
+AlternativeHeadline: C++에서 PDF 워터마크 페이징 아티팩트 삭제
+Abstract: 첫 번째 페이지의 아티팩트 중 페이징(Pagination) 유형 및 워터마크(Watermark) 하위 유형에 해당하는 항목을 필터링한 후, 일치하는 항목을 삭제합니다. 일반 텍스트, 이미지 또는 주석으로 표현된 워터마크는 문서 내에 그대로 유지됩니다.
 ---
 
 예제는 첫 번째 페이지에서 페이징(Pagination) 유형 및 워터마크(Watermark) 하위 유형을 가진 아티팩트만 삭제합니다. 일반 페이지 텍스트, 이미지 또는 주석으로 저장된 가시적 워터마크는 PDF에 그대로 남아 있습니다. 이 예제는 다른 페이지의 아티팩트를 스캔하거나 수정하지 않습니다.

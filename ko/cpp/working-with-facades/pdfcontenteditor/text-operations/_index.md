@@ -1,17 +1,17 @@
 ---
-title: "C++에서의 텍스트 작업"
-linktitle: "텍스트 작업"
+title: C++에서의 텍스트 작업
+linktitle: 텍스트 작업
 type: docs
 weight: 100
 url: /ko/cpp/text-operations/
-description: "일치하는 텍스트를 선택적 텍스트 스타일링으로 치환합니다. Aspose.PDF for C++에서 PdfContentEditor을(를) 사용합니다."
+description: 일치하는 텍스트를 선택적 텍스트 스타일링으로 치환합니다. Aspose.PDF for C++에서 PdfContentEditor을(를) 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditorFacade를 사용한 텍스트 작업"
-Abstract: "일치하는 텍스트를 선택적 텍스트 스타일링으로 치환합니다. 가이드는 PdfContentEditor Facade를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: PdfContentEditorFacade를 사용한 텍스트 작업
+Abstract: 일치하는 텍스트를 선택적 텍스트 스타일링으로 치환합니다. 가이드는 PdfContentEditor Facade를 사용하며, 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 일치하는 텍스트를 선택적 텍스트 스타일링으로 치환합니다.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 머리글 및 바닥글 추가"
-linktitle: "머리글 및 바닥글 추가"
+title: C++에서 PDF 머리글 및 바닥글 추가
+linktitle: 머리글 및 바닥글 추가
 type: docs
 weight: 20
 url: /ko/cpp/add-headers-and-footers-of-pdf-file/
-description: "Aspose.PDF for C++를 사용하여 텍스트, 이미지, HTML, LaTeX, 표 및 페이지 번호 자리표시자를 PDF 머리글 및 바닥글에 추가합니다."
+description: Aspose.PDF for C++를 사용하여 텍스트, 이미지, HTML, LaTeX, 표 및 페이지 번호 자리표시자를 PDF 머리글 및 바닥글에 추가합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 혼합 콘텐츠가 포함된 PDF 머리글 및 바닥글 생성"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 머리글 및 바닥글에 텍스트, 이미지, HTML, LaTeX 및 표 콘텐츠를 추가하는 방법을 알아보세요. 예제는 페이지 번호 자리표시자도 보여줍니다."
+AlternativeHeadline: C++에서 혼합 콘텐츠가 포함된 PDF 머리글 및 바닥글 생성
+Abstract: Aspose.PDF for C++를 사용하여 PDF 머리글 및 바닥글에 텍스트, 이미지, HTML, LaTeX 및 표 콘텐츠를 추가하는 방법을 알아보세요. 예제는 페이지 번호 자리표시자도 보여줍니다.
 ---
 
 Aspose.PDF for C++를 사용하여 텍스트, 이미지, HTML, LaTeX, 표 및 페이지 번호 자리표시자를 PDF 머리글 및 바닥글에 추가합니다.

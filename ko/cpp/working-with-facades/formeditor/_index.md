@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 양식 필드 생성 및 편집"
-linktitle: "FormEditor 클래스"
+title: C++에서 PDF 양식 필드 생성 및 편집
+linktitle: FormEditor 클래스
 type: docs
 weight: 100
 url: /ko/cpp/formeditor-class/
-description: "Aspose.PDF for C++를 사용하여 양식 필드를 생성, 복사, 이동, 장식, 이름 변경 및 제거하고, 목록, 스크립트 및 제출 작업을 구성합니다."
+description: Aspose.PDF for C++를 사용하여 양식 필드를 생성, 복사, 이동, 장식, 이름 변경 및 제거하고, 목록, 스크립트 및 제출 작업을 구성합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 양식 필드 생성 및 사용자 지정"
-Abstract: "FormEditor를 사용하여 필드를 생성하고 해당 기하학적 구조, 모양 및 동작을 변경합니다. 예제에서는 필드 복사, 선택 항목 관리 및 JavaScript 및 XFDF 제출 설정도 포함됩니다."
+AlternativeHeadline: C++에서 PDF 양식 필드 생성 및 사용자 지정
+Abstract: FormEditor를 사용하여 필드를 생성하고 해당 기하학적 구조, 모양 및 동작을 변경합니다. 예제에서는 필드 복사, 선택 항목 관리 및 JavaScript 및 XFDF 제출 설정도 포함됩니다.
 ---
 
 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)를 사용하여 양식 필드를 생성, 복사, 이동, 장식, 이름 변경 및 제거하고, 목록, 스크립트 및 제출 작업을 구성합니다.

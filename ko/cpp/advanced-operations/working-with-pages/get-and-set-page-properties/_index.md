@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 페이지 속성 검사"
-linktitle: "페이지 속성 가져오기 및 설정"
+title: C++에서 PDF 페이지 속성 검사
+linktitle: 페이지 속성 가져오기 및 설정
 type: docs
 weight: 70
 url: /ko/cpp/get-and-set-page-properties/
-description: "페이지 수, 페이지 박스, 회전 및 색상 유형 검사 및 Aspose.PDF for C++를 사용하여 생성된 문서의 페이지 수를 저장 전에 계산합니다."
+description: 페이지 수, 페이지 박스, 회전 및 색상 유형 검사 및 Aspose.PDF for C++를 사용하여 생성된 문서의 페이지 수를 저장 전에 계산합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지 박스, 회전, 페이지 수 및 색상 읽기"
-Abstract: "Aspose.PDF for C++를 사용하여 페이지 박스, 회전, 페이지 수 및 색상 유형을 검사하는 방법을 알아봅니다. 예제는 생성된 문서의 저장 전 페이지 수도 계산합니다."
+AlternativeHeadline: C++에서 PDF 페이지 박스, 회전, 페이지 수 및 색상 읽기
+Abstract: Aspose.PDF for C++를 사용하여 페이지 박스, 회전, 페이지 수 및 색상 유형을 검사하는 방법을 알아봅니다. 예제는 생성된 문서의 저장 전 페이지 수도 계산합니다.
 ---
 
 페이지 수, 페이지 박스, 회전 및 색상 유형 검사 및 Aspose.PDF for C++를 사용하여 생성된 문서의 페이지 수를 저장 전에 계산합니다.

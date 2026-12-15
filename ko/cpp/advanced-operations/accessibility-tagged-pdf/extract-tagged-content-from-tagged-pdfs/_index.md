@@ -1,17 +1,17 @@
 ---
-title: "C++에서 태깅된 PDF 콘텐츠 검사"
-linktitle: "태깅된 콘텐츠 추출"
+title: C++에서 태깅된 PDF 콘텐츠 검사
+linktitle: 태깅된 콘텐츠 추출
 type: docs
 weight: 20
 url: /ko/cpp/extract-tagged-content-from-tagged-pdfs/
-description: "C++에서 태깅된 PDF 콘텐츠에 접근하고, 구조 루트 및 하위 요소를 검사한 후 접근성 메타데이터를 업데이트합니다."
+description: C++에서 태깅된 PDF 콘텐츠에 접근하고, 구조 루트 및 하위 요소를 검사한 후 접근성 메타데이터를 업데이트합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PDF 구조 루트 검사 및 C++에서 태깅된 콘텐츠 업데이트"
-Abstract: "Aspose.PDF for C++를 사용하여 태깅된 콘텐츠 컨테이너 및 논리 구조 루트에 접근하는 방법을 학습합니다. 하위 요소를 검사하고, 콘텐츠 및 접근성 메타데이터를 업데이트합니다."
+AlternativeHeadline: PDF 구조 루트 검사 및 C++에서 태깅된 콘텐츠 업데이트
+Abstract: Aspose.PDF for C++를 사용하여 태깅된 콘텐츠 컨테이너 및 논리 구조 루트에 접근하는 방법을 학습합니다. 하위 요소를 검사하고, 콘텐츠 및 접근성 메타데이터를 업데이트합니다.
 ---
 
 Aspose.PDF for C++를 사용하여 태깅된 콘텐츠 컨테이너에 접근하고 PDF 문서의 논리 구조를 검사합니다. 예제는 메타데이터 초기화, 구조 루트 접근, 하위 요소의 검사 및 수정 방법을 보여줍니다.

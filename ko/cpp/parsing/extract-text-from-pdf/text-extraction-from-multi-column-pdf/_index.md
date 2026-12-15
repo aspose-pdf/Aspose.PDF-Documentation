@@ -1,17 +1,17 @@
 ---
-title: "C++에서 다열 PDF에서 텍스트 추출하기"
-linktitle: "다열 PDF에서 텍스트 추출하기"
+title: C++에서 다열 PDF에서 텍스트 추출하기
+linktitle: 다열 PDF에서 텍스트 추출하기
 type: docs
 weight: 30
 url: /ko/cpp/text-extraction-from-multi-column-pdf/
-description: "Aspose.PDF for C++를 사용해 다열 PDF 레이아웃에서 텍스트 글꼴 크기를 줄이고 추출 배율을 설정하는 방법을 알아봅니다."
+description: Aspose.PDF for C++를 사용해 다열 PDF 레이아웃에서 텍스트 글꼴 크기를 줄이고 추출 배율을 설정하는 방법을 알아봅니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 다열 PDF 레이아웃의 텍스트 추출 조정하기"
-Abstract: "Aspose.PDF for C++에서 PDF 텍스트 추출 시 글꼴 크기 감소 및 순수(Pure) 포맷팅을 배율 계수와 함께 탐색합니다. 예제는 두 가지 접근 방식을 모두 보여주지만, 추출 순서는 입력 문서마다 확인해야 합니다."
+AlternativeHeadline: C++에서 다열 PDF 레이아웃의 텍스트 추출 조정하기
+Abstract: Aspose.PDF for C++에서 PDF 텍스트 추출 시 글꼴 크기 감소 및 순수(Pure) 포맷팅을 배율 계수와 함께 탐색합니다. 예제는 두 가지 접근 방식을 모두 보여주지만, 추출 순서는 입력 문서마다 확인해야 합니다.
 ---
 
 ## 字體 크기를 줄인 후 텍스트 추출하기

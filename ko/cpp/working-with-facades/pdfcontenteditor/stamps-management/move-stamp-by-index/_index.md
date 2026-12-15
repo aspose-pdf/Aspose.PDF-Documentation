@@ -1,17 +1,17 @@
 ---
-title: "C++에서 인덱스로 스탬프 이동"
-linktitle: "인덱스로 스탬프 이동"
+title: C++에서 인덱스로 스탬프 이동
+linktitle: 인덱스로 스탬프 이동
 type: docs
 weight: 90
 url: /ko/cpp/move-stamp-by-index/
-description: "Aspose.PDF 내의 PdfContentEditor 파사드를 사용한 C++에서 인덱스로 스탬프 이동."
+description: Aspose.PDF 내의 PdfContentEditor 파사드를 사용한 C++에서 인덱스로 스탬프 이동.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor 파사드를 사용한 인덱스로 스탬프 이동"
-Abstract: "페이지 1의 스탬프 인덱스 0을 (200, 200)으로 이동."
+AlternativeHeadline: PdfContentEditor 파사드를 사용한 인덱스로 스탬프 이동
+Abstract: 페이지 1의 스탬프 인덱스 0을 (200, 200)으로 이동.
 ---
 
 이 작업에는 [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)를 사용하세요. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

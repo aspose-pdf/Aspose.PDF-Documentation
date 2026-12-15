@@ -1,17 +1,17 @@
 ---
-title: "C++로 Hello World PDF 생성하기"
-linktitle: "Hello World 예제"
+title: C++로 Hello World PDF 생성하기
+linktitle: Hello World 예제
 type: docs
 weight: 20
 url: /ko/cpp/hello-world-example/
-description: "C++에서 Aspose.PDF를 사용해 PDF를 생성하는 방법을 알아보세요. 정해진 좌표에 스타일이 적용된 \"Hello, world!\" 텍스트를 추가하고 문서를 저장합니다."
+description: C++에서 Aspose.PDF를 사용해 PDF를 생성하는 방법을 알아보세요. 정해진 좌표에 스타일이 적용된 "Hello, world!" 텍스트를 추가하고 문서를 저장합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "단계별 C++ PDF 텍스트 예제"
-Abstract: "PDF 페이지를 생성하고, 명시된 좌표에 스타일이 적용된 TextFragment를 Aspose.PDF for C++를 사용해 추가합니다. 이 예제는 문서를 저장하기 전에 타임스 뉴 롼만(Times New Roman), 12포트 크기, 노란색 텍스트 및 파란색 배경을 적용합니다."
+AlternativeHeadline: 단계별 C++ PDF 텍스트 예제
+Abstract: PDF 페이지를 생성하고, 명시된 좌표에 스타일이 적용된 TextFragment를 Aspose.PDF for C++를 사용해 추가합니다. 이 예제는 문서를 저장하기 전에 타임스 뉴 롼만(Times New Roman), 12포트 크기, 노란색 텍스트 및 파란색 배경을 적용합니다.
 ---
 
 이 튜토리얼에서는 Aspose.PDF for C++를 사용해 C++에서 PDF 문서를 만드는 방법을 설명합니다. 예제는 페이지를 만들고 좌표 (100, 600)에 "Hello, world!" 텍스트를 추가한 다음, 12포인트 Times New Roman 글꼴을 적용하고 결과를 PDF 파일로 저장합니다.

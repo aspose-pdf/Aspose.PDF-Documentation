@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 디지털 서명 검증"
-linktitle: "디지털 서명 검증"
+title: C++에서 PDF 디지털 서명 검증
+linktitle: 디지털 서명 검증
 type: docs
 weight: 30
 url: /ko/cpp/verify-digital-signatures/
-description: "PDF 서명 검증, 인증서 유효성 검사 결과 확인, 및 Aspose.PDF for C++를 사용하여 알려진 서명 침해 지표 검사."
+description: PDF 서명 검증, 인증서 유효성 검사 결과 확인, 및 Aspose.PDF for C++를 사용하여 알려진 서명 침해 지표 검사.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 서명, 인증서 및 서명 커버리지 확인"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 서명을 검증하고 인증서 유효성 검사 결과를 검사하는 방법 알아보기. 예제에는 공개 인증서 검증, ECDSA 검사, 그리고 알려진 서명 침해 방법 탐지기가 포함됩니다."
+AlternativeHeadline: C++에서 PDF 서명, 인증서 및 서명 커버리지 확인
+Abstract: Aspose.PDF for C++를 사용하여 PDF 서명을 검증하고 인증서 유효성 검사 결과를 검사하는 방법 알아보기. 예제에는 공개 인증서 검증, ECDSA 검사, 그리고 알려진 서명 침해 방법 탐지기가 포함됩니다.
 ---
 
 ## 페이스드(Facade)에서 반환된 서명 검증

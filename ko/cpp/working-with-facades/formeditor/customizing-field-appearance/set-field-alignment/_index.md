@@ -1,17 +1,17 @@
 ---
-title: "C++에서 필드 정렬 설정"
-linktitle: "필드 정렬 설정"
+title: C++에서 필드 정렬 설정
+linktitle: 필드 정렬 설정
 type: docs
 weight: 30
 url: /ko/cpp/set-field-alignment/
-description: "Aspose.PDF의 FormEditor 페이스드를 사용하여 C++에서 필드 정렬 설정"
+description: Aspose.PDF의 FormEditor 페이스드를 사용하여 C++에서 필드 정렬 설정
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "FormEditor 페이스드를 사용한 필드 정렬"
-Abstract: "‘이름(First Name)’의 텍스트를 중앙 정렬."
+AlternativeHeadline: FormEditor 페이스드를 사용한 필드 정렬
+Abstract: ‘이름(First Name)’의 텍스트를 중앙 정렬.
 ---
 
 이 작업에는 [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/)을(를) 사용하세요. 아래 예제는 원래 C++ 코드와 API 참조 단계를 그대로 유지합니다.

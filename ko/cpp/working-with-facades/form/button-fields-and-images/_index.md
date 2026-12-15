@@ -1,17 +1,17 @@
 ---
-title: "C++에서의 버튼 필드 및 이미지"
-linktitle: "버튼 필드 및 이미지"
+title: C++에서의 버튼 필드 및 이미지
+linktitle: 버튼 필드 및 이미지
 type: docs
 weight: 40
 url: /ko/cpp/button-fields-and-images/
-description: "Aspose.PDF의 폼 파사드를 사용한 C++에서의 버튼 필드 및 이미지"
+description: Aspose.PDF의 폼 파사드를 사용한 C++에서의 버튼 필드 및 이미지
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "폼 파사드를 사용한 버튼 필드 및 이미지"
-Abstract: "이미지 스트림에서 Image1_af_image 버튼 이미지 필드 채우기"
+AlternativeHeadline: 폼 파사드를 사용한 버튼 필드 및 이미지
+Abstract: 이미지 스트림에서 Image1_af_image 버튼 이미지 필드 채우기
 ---
 
 이 작업에는 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용합니다. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

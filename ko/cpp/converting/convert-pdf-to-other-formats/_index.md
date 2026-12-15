@@ -1,17 +1,17 @@
 ---
-title: "C++로 PDF를 다른 파일 형식으로 변환하기"
-linktitle: "PDF를 다른 형식으로 변환하기"
+title: C++로 PDF를 다른 파일 형식으로 변환하기
+linktitle: PDF를 다른 형식으로 변환하기
 type: docs
 weight: 90
 url: /ko/cpp/convert-pdf-to-other-formats/
-description: "PDF를 EPUB, TeX, 텍스트, XPS, XML, Markdown 및 MobiXML로 내보내기."
+description: PDF를 EPUB, TeX, 텍스트, XPS, XML, Markdown 및 MobiXML로 내보내기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF를 다른 형식으로 내보내기"
-Abstract: "형식별 저장 옵션이나 SaveFormat 값으로 PDF를 내보내기. 텍스트 예제는 페이지 1만 처리하며, XML 예제는 태그가 지정된 PDF 입력을 요구합니다."
+AlternativeHeadline: C++를 사용하여 PDF를 다른 형식으로 내보내기
+Abstract: 형식별 저장 옵션이나 SaveFormat 값으로 PDF를 내보내기. 텍스트 예제는 페이지 1만 처리하며, XML 예제는 태그가 지정된 PDF 입력을 요구합니다.
 ---
 
 PDF를 EPUB, TeX, 텍스트, XPS, XML, Markdown 및 MobiXML로 내보내기.

@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 사각형 그리기"
-linktitle: "사각형 추가"
+title: C++에서 PDF 사각형 그리기
+linktitle: 사각형 추가
 type: docs
 weight: 50
 url: /ko/cpp/add-rectangle/
-description: "Aspose.PDF for C++를 사용하여 채워진 사각형, 알파 색상, 그라데이션 채우기 및 그래프 쌓기 예제 생성하기."
+description: Aspose.PDF for C++를 사용하여 채워진 사각형, 알파 색상, 그라데이션 채우기 및 그래프 쌓기 예제 생성하기.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 사각형 채우기 및 투명도 및 쌓기 제어하기"
-Abstract: "Aspose.PDF for C++에서 단색, 알파 채널 및 축방향 그라데이션 색상을 사용하여 사각형 그림 스타일을 지정하는 방법을 배워보세요. 예제에서는 그래프 ZIndex 값을 설정하고 비활성화된 외곽선 사각형 샘플도 유지합니다."
+AlternativeHeadline: C++에서 PDF 사각형 채우기 및 투명도 및 쌓기 제어하기
+Abstract: Aspose.PDF for C++에서 단색, 알파 채널 및 축방향 그라데이션 색상을 사용하여 사각형 그림 스타일을 지정하는 방법을 배워보세요. 예제에서는 그래프 ZIndex 값을 설정하고 비활성화된 외곽선 사각형 샘플도 유지합니다.
 ---
 
 ## 외곽선 사각형: 비활성화된 소스 예제

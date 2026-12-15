@@ -1,17 +1,17 @@
 ---
-title: "C++에서 N-Up PDF 문서 생성"
-linktitle: "N-Up PDF 문서 생성"
+title: C++에서 N-Up PDF 문서 생성
+linktitle: N-Up PDF 문서 생성
 type: docs
 weight: 10
 url: /ko/cpp/create-n-up-pdf-document/
-description: "Aspose.PDF의 PdfFileEditor 페이ç드를 사용하여 C++로 N-Up PDF 문서 생성"
+description: Aspose.PDF의 PdfFileEditor 페이ç드를 사용하여 C++로 N-Up PDF 문서 생성
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 페이ç드를 사용한 N-Up PDF 문서 생성"
-Abstract: "2×2 레이아웃을 사용하여 N-Up 출력 생성. 2×2 N-Up 문서를 생성하고, MakeNUp가 false를 반환하면 실패 메시지를 출력합니다."
+AlternativeHeadline: PdfFileEditor 페이ç드를 사용한 N-Up PDF 문서 생성
+Abstract: 2×2 레이아웃을 사용하여 N-Up 출력 생성. 2×2 N-Up 문서를 생성하고, MakeNUp가 false를 반환하면 실패 메시지를 출력합니다.
 ---
 
 이 작업에는 [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/)를 사용합니다. 아래 예제는 원래 C++ 코드 및 API 참조 단계를 그대로 유지합니다.

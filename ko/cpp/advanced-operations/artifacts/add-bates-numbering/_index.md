@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 PDF에 배츠 번호 매기기 추가"
-linktitle: "배츠 번호 매기기 추가"
+title: C++를 사용하여 PDF에 배츠 번호 매기기 추가
+linktitle: 배츠 번호 매기기 추가
 type: docs
 weight: 10
 url: /ko/cpp/add-bates-numbering/
-description: "Aspose.PDF for C++를 사용하여 직접 또는 페이지네이션 API를 통해 6자리 배츠 번호 매기기 적용"
+description: Aspose.PDF for C++를 사용하여 직접 또는 페이지네이션 API를 통해 6자리 배츠 번호 매기기 적용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF 페이지에 순차적인 배츠 식별자 적용"
-Abstract: "공유된 BatesNArtifact를 구성하고 AddBatesNumbering 또는 AddPagination을 통해 적용합니다. 두 가지 제공된 C++ 예제는 모든 문서 페이지에 번호 매기기 전에 입력 문서 앞에 빈 페이지 두 장을 추가합니다."
+AlternativeHeadline: C++를 사용하여 PDF 페이지에 순차적인 배츠 식별자 적용
+Abstract: 공유된 BatesNArtifact를 구성하고 AddBatesNumbering 또는 AddPagination을 통해 적용합니다. 두 가지 제공된 C++ 예제는 모든 문서 페이지에 번호 매기기 전에 입력 문서 앞에 빈 페이지 두 장을 추가합니다.
 ---
 
 배츠 번호 매기기는 페이지에 순차적인 식별자를 할당합니다. 두 C++ 추가 예제 모두 전체 페이지 집합에 번호를 매기기 전에 입력 문서에 빈 페이지 두 장을 추가합니다. 이 동작은 기존 페이지에만 번호를 매기는 Python 예제와 다릅니다.

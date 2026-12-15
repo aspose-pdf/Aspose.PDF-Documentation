@@ -1,17 +1,17 @@
 ---
-title: "C++를 사용하여 PDF를 PowerPoint로 변환"
-linktitle: "PDF를 PowerPoint로 변환"
+title: C++를 사용하여 PDF를 PowerPoint로 변환
+linktitle: PDF를 PowerPoint로 변환
 type: docs
 weight: 50
 url: /ko/cpp/convert-pdf-to-powerpoint/
-description: "기본 설정, 이미지 기반 슬라이드 또는 설정된 이미지 해상도를 사용하여 PDF를 PPTX로 내보내기"
+description: 기본 설정, 이미지 기반 슬라이드 또는 설정된 이미지 해상도를 사용하여 PDF를 PPTX로 내보내기
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF를 PowerPoint로 내보내기"
-Abstract: "PptxSaveOptions를 사용하여 PDF 콘텐츠를 PowerPoint로 내보내기. 기본 출력과 이미지 기반 슬라이드 및 별도 이미지 해상도 설정을 비교합니다."
+AlternativeHeadline: C++를 사용하여 PDF를 PowerPoint로 내보내기
+Abstract: PptxSaveOptions를 사용하여 PDF 콘텐츠를 PowerPoint로 내보내기. 기본 출력과 이미지 기반 슬라이드 및 별도 이미지 해상도 설정을 비교합니다.
 ---
 
 기본 설정, 이미지 기반 슬라이드 또는 설정된 이미지 해상도를 사용하여 PDF를 PPTX로 내보내기

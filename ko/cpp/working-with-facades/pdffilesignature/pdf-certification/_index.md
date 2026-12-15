@@ -1,17 +1,17 @@
 ---
-title: "PDF C++ 인증"
-linktitle: "PDF 인증"
+title: PDF C++ 인증
+linktitle: PDF 인증
 type: docs
 weight: 30
 url: /ko/cpp/pdf-certification/
-description: "PDF C++ 인증(PdfFileSignature 파사드, Aspose.PDF 내부 사용)"
+description: PDF C++ 인증(PdfFileSignature 파사드, Aspose.PDF 내부 사용)
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PDF 인증(PdfFileSignature 파사드 사용)"
-Abstract: "PKCS7 서명 생성 및 페이지 1 인증(FillingInForms 수정 권한 및 가시적 서명 포함)"
+AlternativeHeadline: PDF 인증(PdfFileSignature 파사드 사용)
+Abstract: PKCS7 서명 생성 및 페이지 1 인증(FillingInForms 수정 권한 및 가시적 서명 포함)
 ---
 
 본 작업에 [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) 사용. 아래 예제는 원본 C++ 코드 및 API Reference 단계를 유지합니다.

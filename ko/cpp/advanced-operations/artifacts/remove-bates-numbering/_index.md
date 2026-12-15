@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF Bates 번호 매기기 제거"
-linktitle: "Bates 번호 매기기 제거"
+title: C++에서 PDF Bates 번호 매기기 제거
+linktitle: Bates 번호 매기기 제거
 type: docs
 weight: 100
 url: /ko/cpp/remove-bates-numbering/
-description: "Aspose.PDF for C++를 사용하여 문서 페이지 모음에서 Bates 번호 매기기 제거."
+description: Aspose.PDF for C++를 사용하여 문서 페이지 모음에서 Bates 번호 매기기 제거.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 페이지에서 Bates 식별자 제거"
-Abstract: "모든 문서 페이지를 PageCollectionExtensions::DeleteBatesNumbering에 전달하고 결과를 저장합니다. 이 작업은 임의의 페이지 번호 텍스트가 아닌 Bates 번호 매기기를 대상으로 합니다."
+AlternativeHeadline: C++에서 PDF 페이지에서 Bates 식별자 제거
+Abstract: 모든 문서 페이지를 PageCollectionExtensions::DeleteBatesNumbering에 전달하고 결과를 저장합니다. 이 작업은 임의의 페이지 번호 텍스트가 아닌 Bates 번호 매기기를 대상으로 합니다.
 ---
 
 전체 문서 페이지 모음을 DeleteBatesNumbering()에 전달합니다. 첫 번째 페이지 아티팩트 예제와 달리, 이 함수는 문서 전반에 걸친 Bates 번호 매기기를 처리합니다.

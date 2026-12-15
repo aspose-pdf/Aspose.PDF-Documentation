@@ -1,17 +1,17 @@
 ---
-title: "개요"
-linktitle: "개요"
+title: 개요
+linktitle: 개요
 type: docs
 weight: 20
 url: /ko/cpp/overview/
-description: "PDF 처리 기능, 지원되는 형식, 설치, 라이선스 및 Aspose.PDF for C++에 대한 지원 개요."
+description: PDF 처리 기능, 지원되는 형식, 설치, 라이선스 및 Aspose.PDF for C++에 대한 지원 개요.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서의 PDF 처리 기능 개요"
-Abstract: "Aspose.PDF for C++는 Adobe Acrobat 없이 PDF 문서를 생성하고 처리하기 위한 네이티브 API입니다. 이 API는 텍스트 및 이미지 조작, 페이지 관리, 표, 그래픽, 탐색, 주석, 메타데이터, 보안 및 형식 변환 기능을 제공합니다. 본 개요는 지원되는 형식, 설치 요구 사항, 라이선스 및 기술 지원에 대한 링크를 제공합니다."
+AlternativeHeadline: C++에서의 PDF 처리 기능 개요
+Abstract: Aspose.PDF for C++는 Adobe Acrobat 없이 PDF 문서를 생성하고 처리하기 위한 네이티브 API입니다. 이 API는 텍스트 및 이미지 조작, 페이지 관리, 표, 그래픽, 탐색, 주석, 메타데이터, 보안 및 형식 변환 기능을 제공합니다. 본 개요는 지원되는 형식, 설치 요구 사항, 라이선스 및 기술 지원에 대한 링크를 제공합니다.
 ---
 
 _이 페이지는 Aspose.PDF for C++ 기능에 대한 개요입니다._

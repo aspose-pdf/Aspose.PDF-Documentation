@@ -1,17 +1,22 @@
 ---
-title: ", C++로 FDF(으)로 내보내기"
-linktitle: ", FDF(으)로 내보내기"
+title: |-
+  , C++로 FDF(으)로 내보내기
+linktitle: |-
+  , FDF(으)로 내보내기
 type: docs
 weight: 10
 url: /ko/cpp/export-to-fdf/
-description: ", C++로 FDF(으)로 내보내기 및 Aspose.PDF의 폼 파사드 사용"
+description: |-
+  , C++로 FDF(으)로 내보내기 및 Aspose.PDF의 폼 파사드 사용
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: ", 폼 파사드를 사용하여 FDF(으)로 내보내기"
-Abstract: ", 바인딩된 폼 데이터를 FDF 출력 스트림으로 내보내기"
+AlternativeHeadline: |-
+  , 폼 파사드를 사용하여 FDF(으)로 내보내기
+Abstract: |-
+  , 바인딩된 폼 데이터를 FDF 출력 스트림으로 내보내기
 ---
 
 , 이 작업에 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 사용. 아래 예제는 원래의 C++ 코드 및 API 참조 단계를 유지합니다.

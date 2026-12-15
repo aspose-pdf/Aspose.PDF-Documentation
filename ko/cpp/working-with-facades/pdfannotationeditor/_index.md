@@ -1,17 +1,18 @@
 ---
-title: ", C++에서 PDF 주석 관리하기"
-linktitle: "PdfAnnotationEditor 클래스"
+title: |-
+  , C++에서 PDF 주석 관리하기
+linktitle: PdfAnnotationEditor 클래스
 type: docs
 weight: 40
 url: /ko/cpp/pdfannotationeditor-class/
-description: "주석 삭제, 추출, 평면화(flatting), 수정 및 이전, 그리고 Aspose.PDF for C++를 통해 XFDF를 통해 주석 데이터 교환."
+description: 주석 삭제, 추출, 평면화(flatting), 수정 및 이전, 그리고 Aspose.PDF for C++를 통해 XFDF를 통해 주석 데이터 교환.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 주석 데이터 편집 및 교환하기"
-Abstract: "PdfAnnotationEditor를 사용해 주석 필터링, 수정, 제거, 또는 다른 PDF로 전달, 그리고 XFDF 왕복 예제, 텍스트 추출, 작성자 교체, 평면화 설정 등을 수행합니다."
+AlternativeHeadline: C++에서 PDF 주석 데이터 편집 및 교환하기
+Abstract: PdfAnnotationEditor를 사용해 주석 필터링, 수정, 제거, 또는 다른 PDF로 전달, 그리고 XFDF 왕복 예제, 텍스트 추출, 작성자 교체, 평면화 설정 등을 수행합니다.
 ---
 
 [PdfAnnotationEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfannotationeditor/)를 사용해 주석 삭제, 추출, 평면화, 수정 및 이전, 그리고 XFDF를 통해 주석 데이터 교환하기.

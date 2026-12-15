@@ -1,17 +1,17 @@
 ---
-title: "PDF C++ 메타데이터"
-linktitle: "PDF 메타데이터"
+title: PDF C++ 메타데이터
+linktitle: PDF 메타데이터
 type: docs
 weight: 30
 url: /ko/cpp/pdf-metadata/
-description: "PDF 문서 정보를 읽고 업데이트 및 지우고 XMP를 사용하여 정보를 저장합니다. Aspose.PDF for C++에서 PdfFileInfo를 사용합니다."
+description: PDF 문서 정보를 읽고 업데이트 및 지우고 XMP를 사용하여 정보를 저장합니다. Aspose.PDF for C++에서 PdfFileInfo를 사용합니다.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileInfo 페이사드를 사용한 PDF 메타데이터"
-Abstract: "PDF 문서 정보를 읽고 업데이트 및 지우고 XMP를 사용하여 정보를 저장합니다. 가이드는 PdfFileInfo 페이사드를 사용하며 각 작업에 대한 C++ 예제를 포함합니다."
+AlternativeHeadline: PdfFileInfo 페이사드를 사용한 PDF 메타데이터
+Abstract: PDF 문서 정보를 읽고 업데이트 및 지우고 XMP를 사용하여 정보를 저장합니다. 가이드는 PdfFileInfo 페이사드를 사용하며 각 작업에 대한 C++ 예제를 포함합니다.
 ---
 
 PDF 문서 정보를 읽고 업데이트 및 지우고 XMP를 사용하여 정보를 저장합니다.

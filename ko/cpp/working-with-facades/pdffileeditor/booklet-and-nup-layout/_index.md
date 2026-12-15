@@ -1,17 +1,17 @@
 ---
-title: "C++를 활용한 브로슈어 및 N-업 레이아웃 매뉴얼"
-linktitle: "브로슈어 및 N-업 레이아웃"
+title: C++를 활용한 브로슈어 및 N-업 레이아웃 매뉴얼
+linktitle: 브로슈어 및 N-업 레이아웃
 type: docs
 weight: 10
 url: /ko/cpp/booklet-and-nup-layout/
-description: "브로슈어 또는 N-업 레이아웃 생성 및 작업 결과 확인. Aspose.PDF for C++ 내에서 PdfFileEditor 사용."
+description: 브로슈어 또는 N-업 레이아웃 생성 및 작업 결과 확인. Aspose.PDF for C++ 내에서 PdfFileEditor 사용.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfFileEditor 페이사드를 활용한 브로슈어 및 N-업 레이아웃"
-Abstract: "브로슈어 또는 N-업 레이아웃 생성 및 작업 결과 확인. 설명서는 PdfFileEditor 페이사드를 활용하며, 각 작업에 대한 C++ 예제를 포함."
+AlternativeHeadline: PdfFileEditor 페이사드를 활용한 브로슈어 및 N-업 레이아웃
+Abstract: 브로슈어 또는 N-업 레이아웃 생성 및 작업 결과 확인. 설명서는 PdfFileEditor 페이사드를 활용하며, 각 작업에 대한 C++ 예제를 포함.
 ---
 
 브로슈어 또는 N-업 레이아웃 생성 및 작업 결과 확인.

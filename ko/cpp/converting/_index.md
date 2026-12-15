@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF 및 기타 파일 형식 변환"
-linktitle: "PDF 문서 변환"
+title: C++에서 PDF 및 기타 파일 형식 변환
+linktitle: PDF 문서 변환
 type: docs
 weight: 70
 url: /ko/cpp/converting/
-description: "PDF(으)로 파일 변환, PDF를 문서 및 이미지로 내보내기, Aspose.PDF for C++를 사용하여 PDF 표준 작업"
+description: PDF(으)로 파일 변환, PDF를 문서 및 이미지로 내보내기, Aspose.PDF for C++를 사용하여 PDF 표준 작업
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++에서 PDF 문서 가져오기 및 내보내기"
-Abstract: "이미지 및 기타 파일에서 PDF 생성 가이드 또는 PDF를 Word, 스프레드시트, HTML, 프레젠테이션 및 이미지로 내보내기 가이드를 선택하세요. PDF/A, PDF/E, PDF/X의 변환, 검증 및 준수, 정보 제거에 대한 세부 정보를 살펴보세요."
+AlternativeHeadline: C++에서 PDF 문서 가져오기 및 내보내기
+Abstract: 이미지 및 기타 파일에서 PDF 생성 가이드 또는 PDF를 Word, 스프레드시트, HTML, 프레젠테이션 및 이미지로 내보내기 가이드를 선택하세요. PDF/A, PDF/E, PDF/X의 변환, 검증 및 준수, 정보 제거에 대한 세부 정보를 살펴보세요.
 ---
 
 Aspose.PDF for C++을(를) 사용하여 이미지, 텍스트, 마크업 및 페이지 설명 파일에서 PDF 문서를 생성합니다. 이 섹션에서는 제공된 C++ 예제로 구현된 변환 및 기존 문서에서 PDF/A 준수 정보를 제거하는 방법을 다룹니다.

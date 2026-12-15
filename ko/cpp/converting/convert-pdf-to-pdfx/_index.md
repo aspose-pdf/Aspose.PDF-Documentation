@@ -1,17 +1,17 @@
 ---
-title: "C++에서 PDF를 PDF/X(으)로 변환"
-linktitle: "PDF를 PDF/X(으)로 변환"
+title: C++에서 PDF를 PDF/X(으)로 변환
+linktitle: PDF를 PDF/X(으)로 변환
 type: docs
 weight: 115
 url: /ko/cpp/convert-pdf-to-pdfx/
-description: "변환 옵션, 출력 의도, 선택적 ICC 프로파일을 사용하여 PDF를 PDF/X-4(으)로 변환"
+description: 변환 옵션, 출력 의도, 선택적 ICC 프로파일을 사용하여 PDF를 PDF/X-4(으)로 변환
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "C++를 사용하여 PDF를 PDF/X(으)로 내보내기"
-Abstract: "FOGRA39 출력 의도를 사용하여 PDF/X-4 변환을 구성합니다. 이 예제는 입력 PDF 옆에 예상 파일이 존재할 경우 ICC 프로파일을 사용합니다."
+AlternativeHeadline: C++를 사용하여 PDF를 PDF/X(으)로 내보내기
+Abstract: FOGRA39 출력 의도를 사용하여 PDF/X-4 변환을 구성합니다. 이 예제는 입력 PDF 옆에 예상 파일이 존재할 경우 ICC 프로파일을 사용합니다.
 ---
 
 변환 옵션, 출력 의도, 선택적 ICC 프로파일을 사용하여 PDF를 PDF/X-4(으)로 변환
