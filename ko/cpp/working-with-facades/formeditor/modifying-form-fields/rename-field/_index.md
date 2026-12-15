@@ -4,7 +4,7 @@ linktitle: "필드 이름 변경"
 type: docs
 weight: 70
 url: /ko/cpp/rename-field/
-description: "Aspose.PDF 내의 FormEditor 페이サ드를 사용한 C++에서 필드 이름 변경."
+description: "Aspose.PDF 내의 FormEditor 페이사드를 사용한 C++에서 필드 이름 변경."
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
