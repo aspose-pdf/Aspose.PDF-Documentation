@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: "C++에서 벡터 도형 및 스타일이 적용된 PDF 그림 만들기"
-Abstract: "Aspose.PDF for C++에서 그래프 컨테이너와 도형 객체를 사용해 PDF 그림을 생성하는 방법을 익혀 보세요. 이 가이드는 선 두께, 채우기, 텍스트 라벨, 투명도, 그라데이션, 그래프 층 쌓기,以及 비활성화된 경계 검사 샘플을 다룹니다."
+Abstract: "Aspose.PDF for C++에서 그래프 컨테이너와 도형 객체를 사용해 PDF 그림을 생성하는 방법을 익혀 보세요. 이 가이드는 선 두께, 채우기, 텍스트 라벨, 투명도, 그라데이션, 그래프 층 쌓기 및 비활성화된 경계 검사 샘플을 다룹니다."
 ---
 
 - [아크 추가](/pdf/ko/cpp/add-arc/) — Aspose.PDF for C++를 사용해 PDF 그래프 내에 색상이 적용된 호를 그리고 채워진 호 예제를 생성해 보세요.
