@@ -1,11 +1,11 @@
 ---
-title: "Управление штампами в C++"
+title: "Управление штампами на C++"
 linktitle: "Управление штампами"
 type: docs
 weight: 90
 url: /ru/cpp/stamps-management/
 description: "Создание и проверка штампов, чтение изображения штампа и перемещение штампов по индексу или идентификатору. Использовать PdfContentEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

@@ -1,11 +1,11 @@
 ---
-title: "Управление XMP-метаданными PDF в C++"
+title: "Управление XMP-метаданными PDF на C++"
 linktitle: "Класс PdfXmpMetadata"
 type: docs
 weight: 130
 url: /ru/cpp/pdfxmpmetadata-class/
 description: "Добавление, обновление, удаление и чтение XMP-свойств, а также регистрация пользовательского пространства имен метаданных с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -31,8 +31,8 @@ Abstract: "Использование PdfXmpMetadata для записи ста�
 
 1. Создайте [PdfXmpMetadata](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Добавление XMP-свойства с помощью [PdfXmpMetadata::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/add/).
-1. Удаление XMP-свойства с помощью [PdfXmpMetadata::Remove()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/remove/).
+1. Добавьте XMP-свойство с помощью [PdfXmpMetadata::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/add/).
+1. Удалите XMP-свойство с помощью [PdfXmpMetadata::Remove()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/remove/).
 1. Зарегистрируйте пользовательское пространство имен с помощью [PdfXmpMetadata::RegisterNamespaceURI()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/registernamespaceuri/).
 1. Обновите значение метаданных с помощью [PdfXmpMetadata::idx_set()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/idx_set/).
 1. Сохраните полученный PDF с помощью [PdfXmpMetadata](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfxmpmetadata/)::`Save()`.

@@ -1,11 +1,11 @@
 ---
-title: "Извлечение данных формы PDF в C++"
-linktitle: "Извлечение AcroForm"
+title: "Извлечение данных из формы PDF на C++"
+linktitle: "Извлечение данных формы"
 type: docs
 weight: 30
 url: /ru/cpp/extract-form/
 description: "Считать значения поля формы PDF и экспортировать объект JSON «имя-значение», используя Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -50,8 +50,8 @@ void GetValuesFromAllFields(String inputFile, String outputFile)
 Экспортируются только имена и значения, а не полные определения полей, геометрия виджетов или настройки отображения.
 
 1. Создайте фасад [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) для входных данных PDF.
-1. Определение вспомогательной функции, экранирующей кавычки, обратные слэши и управляющие символы.
-1. Перебор имен полей (FieldNames) и извлечение каждого значения с помощью [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) из [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Определите вспомогательную функцию, экранирующую кавычки, обратные слэши и управляющие символы.
+1. Переберите имена полей (FieldNames) и извлеките каждое значение с помощью [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) из [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
 1. Сгенерируйте объект JSON, свойства которого сопоставляются именам полей и строковым значениям.
 1. Запишите текст JSON в outputFile и закрытие фасада.
 

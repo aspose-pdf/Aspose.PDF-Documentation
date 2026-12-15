@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /ru/cpp/annotation-and-special-text/
 description: "Чтение выделенного текста, текста штампов и флагов надстрочного или подстрочного индекса из PDF-файлов с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,9 +21,9 @@ Abstract: "Узнайте, как считывать выделенный тек
 Прочитать текст, помеченный выделениями-аннотациями на странице 1.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Перебрать аннотации на первой странице.
-1. Выберите аннотации-выделения и привести их к типу [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
-1. Вызовите [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) и вывести результат.
+1. Переберите аннотации на первой странице.
+1. Выберите аннотации-выделения и приведите их к типу [HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/).
+1. Вызовите [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) и выведите результат.
 
 ```cpp
 #include <system/console.h>
@@ -57,10 +57,10 @@ void ExtractHighlightedText(String inputFile) {
 Для этого требуется соответствующий обычный внешний вид, содержащий извлекаемый текст; OCR для штампов, содержащих только изображения, не выполняется.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Перебрать аннотации на первой странице и выбрать штампы.
+1. Переберите аннотации на первой странице и выберите штампы.
 1. Создайте [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
-1. Получите обычную запись внешнего вида N и выполнить приведение к типу XForm.
-1. Обойти внешний вид с помощью абсорбера и вывести его текст.
+1. Получите обычную запись внешнего вида N и выполните приведение к типу XForm.
+1. Обойдите внешний вид с помощью абсорбера и выведите его текст.
 
 ```cpp
 #include <system/console.h>
@@ -101,7 +101,7 @@ void ExtractStampText(String inputFile) {
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
-1. Выберите pageNumber и вызвать Accept() с абсорбером.
+1. Выберите pageNumber и вызовите Accept() с абсорбером.
 1. Запишите извлеченный текст в выходной файл.
 
 ```cpp
@@ -132,8 +132,8 @@ void ExtractSuperSubText(String inputFile, String outputFile, int pageNumber) {
 Сформировать отчет о тексте и флагах форматирования для каждого фрагмента на выбранной странице.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Обработать pageNumber с помощью [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
-1. Перебрать извлеченные фрагменты.
+1. Обработайте pageNumber с помощью [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
+1. Переберите извлеченные фрагменты.
 1. Прочитайте текст каждого фрагмента и флаги верхнего и нижнего индекса из его текстового состояния.
 1. Запишите сведения в выходной файл.
 

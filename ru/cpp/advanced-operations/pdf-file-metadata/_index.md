@@ -1,11 +1,11 @@
 ---
-title: "Работа с метаданными файла PDF в C++"
-linktitle: "PDF — метаданные файла"
+title: "Работа с метаданными PDF на C++"
+linktitle: "Метаданные PDF"
 type: docs
 weight: 200
 url: /ru/cpp/pdf-file-metadata/
 description: "Чтение и обновление информации о документе PDF, регистрация префиксов пространства имен XMP и установка значений XMP с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -26,7 +26,7 @@ Abstract: "Узнайте, как считывать и обновлять по�
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Получите доступ к [DocumentInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/documentinfo/) с помощью метода get_Info().
-1. Считать значения Author (Автор), CreationDate (Дата создания), Keywords (Ключевые слова), ModDate (Дата изменения), Subject (Тема) и Title (Заголовок).
+1. Считайте значения Author (Автор), CreationDate (Дата создания), Keywords (Ключевые слова), ModDate (Дата изменения), Subject (Тема) и Title (Заголовок).
 1. Выведите значения в консоль.
 
 ```cpp
@@ -56,8 +56,8 @@ void PdfFileMetadataExamples:: GetPdfFileInformation(System::String inputFile)
 Зарегистрировать префикс xmp для пространства имен Adobe XMP и добавить метку времени модификации.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Получите доступ к [Metadata](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) и вызвать [RegisterNamespaceUri()](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) с префиксом xmp и URI пространства имен.
-1. Получите текущее значение [DateTimeOffset](https://reference.aspose.com/pdf/cpp/system/datetimeoffset/) и отформатировать его с помощью формата round-trip o (обратного цикла о).
+1. Получите доступ к [Metadata](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) и вызовите [RegisterNamespaceUri()](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) с префиксом xmp и URI пространства имен.
+1. Получите текущее значение [DateTimeOffset](https://reference.aspose.com/pdf/cpp/system/datetimeoffset/) и отформатируйте его с помощью формата round-trip o (обратного цикла о).
 1. Оберните отформатированную метку времени в [XmpValue](https://reference.aspose.com/pdf/cpp/aspose.pdf/xmpvalue/) и вызовите [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/metadata/) для xmp:ModifyDate.
 1. Сохраните обновлённый PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -92,7 +92,7 @@ void PdfFileMetadataExamples:: SetPrefixMetadata(System::String inputFile, Syste
 1. Получите текущее время с помощью [DateTime::get_Now()](https://reference.aspose.com/pdf/cpp/system/datetime/).
 1. Задайте автора, дату создания, ключевые слова, дату изменения, тему и заголовок.
 1. Задайте производителя и создателя.
-1. Сохраните PDF с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) и вывести путь к выходному файлу.
+1. Сохраните PDF с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) и выведите путь к выходному файлу.
 
 ```cpp
 #include <iostream>

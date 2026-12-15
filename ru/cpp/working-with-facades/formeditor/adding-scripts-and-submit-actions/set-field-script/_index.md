@@ -1,11 +1,11 @@
 ---
-title: "Сценарий установки поля на C++"
-linktitle: "Сценарий установки поля"
+title: "Настройка сценария для поля формы на C++"
+linktitle: "Настройка сценария поля"
 type: docs
 weight: 30
 url: /ru/cpp/set-field-script/
 description: "Сценарий установки поля на C++ с помощью фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

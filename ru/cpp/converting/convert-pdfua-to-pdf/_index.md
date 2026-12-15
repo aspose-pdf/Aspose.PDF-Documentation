@@ -1,11 +1,11 @@
 ---
-title: "Удаление информации о соответствии PDF/UA в C++"
-linktitle: "Преобразование PDF/UA в PDF"
+title: "Удаление сведений о соответствии PDF/UA на C++"
+linktitle: "Удаление сведений о соответствии PDF/UA"
 type: docs
 weight: 130
 url: /ru/cpp/convert-pdfua-to-pdf/
 description: "Удалите информацию о соответствии PDF/UA из существующего документа и сохраните результат."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Откройте документ PDF/UA, удалите из нег�
 Вызовите RemovePdfUaCompliance() перед сохранением. Удаление информации о соответствии само по себе не удаляет все теги документа.
 
 1. Откройте входной документ PDF/UA.
-1. Вызов [Document::RemovePdfUaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfuacompliance/).
+1. Вызовите [Document::RemovePdfUaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfuacompliance/).
 1. Сохраните результат как PDF.
 
 ```cpp

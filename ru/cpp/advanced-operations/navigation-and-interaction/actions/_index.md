@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /ru/cpp/actions/
 description: "Добавление действий документа и страниц, кнопок навигации, кнопок печати и скрытия, а также действий отправки формы с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,8 +23,8 @@ PDF сохраняются в выходной файл и выполняютс�
 Установка JavaScript-действий для открытия, сохранения и печати PDF. Несмотря на название функции, данный пример создает объекты JavascriptAction, а не LaunchAction. URL-адреса указывают на локальный сервис http://localhost:3000.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание [JavascriptAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/javascriptaction/) для каждого скрипта launchURL.
-1. Установка документного [OpenAction](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_openaction/).
+1. Создайте [JavascriptAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/javascriptaction/) для каждого скрипта launchURL.
+1. Задайте для документа [OpenAction](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_openaction/).
 1. Установите значения BeforeSaving и BeforePrinting через [DocumentActionCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/documentactioncollection/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -56,9 +56,9 @@ void AddLaunchActions(System::String inputFile, System::String outputFile)
 Требуется минимум три страницы и настройка действий на странице 3. Открытие этой страницы использует действие GoToAction сXYZ-назначением; закрытие вызывает локальный URL через JavaScript.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Проверьте количество экземпляров [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) и вернуть результат, если их меньше трёх.
-1. Выберите страницу 3 и создать [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) с [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/) при масштабе 1.
-1. Назначить OnOpen и OnClose через [PageActionCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/).
+1. Проверьте количество экземпляров [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) и верните результат, если их меньше трёх.
+1. Выберите страницу 3 и создайте [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) с [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/) при масштабе 1.
+1. Назначьте OnOpen и OnClose через [PageActionCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -102,7 +102,7 @@ void AddPageActions(System::String inputFile, System::String outputFile)
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Проверьте количество [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
-1. Выберите страницу 3 и вызвать [PageActionCollection::RemoveActions()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/removeactions/).
+1. Выберите страницу 3 и вызовите [PageActionCollection::RemoveActions()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageactioncollection/removeactions/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -138,7 +138,7 @@ void RemovePageActions(System::String inputFile, System::String outputFile)
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выполните итерацию по [Pages](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_pages/) документа.
-1. Создайте четыре объекта [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) на каждой странице и настроить их метки и внешний вид.
+1. Создайте четыре объекта [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) на каждой странице и настройте их метки и внешний вид.
 1. Установите режим «Только для чтения» на границах документа через свойства [Field](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/field/).
 1. Назначьте объекты [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) для соответствующих значений [PredefinedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/predefinedaction/).
 1. Добавьте поля с помощью [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
@@ -270,9 +270,9 @@ void AddNamedActionPrint(System::String inputFile, System::String outputFile)
 Собрать поля-флажки и создать кнопку «Скрыть флажки» на странице 1. Кнопка использует HideAction, хотя имя исходной функции включает NamedAction.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Собрать объекты [CheckboxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/checkboxfield/) из формы.
+1. Соберите объекты [CheckboxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/checkboxfield/) из формы.
 1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) на странице 1.
-1. Присвоить [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/), нацеленный на собранные аннотации, с установленным флагом скрытия в значение true.
+1. Присвойте [HideAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/hideaction/), нацеленный на собранные аннотации, с установленным флагом скрытия в значение true.
 1. Добавьте кнопку с помощью [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

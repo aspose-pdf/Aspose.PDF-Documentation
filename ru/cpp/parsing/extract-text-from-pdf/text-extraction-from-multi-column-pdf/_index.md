@@ -1,11 +1,11 @@
 ---
-title: "Извлечение текста из многостраничных PDF-файлов на C++"
-linktitle: "Извлечение текста из многостолбцовых PDF-файлов"
+title: "Извлечение текста из PDF с несколькими колонками на C++"
+linktitle: "Извлечение текста из нескольких колонок"
 type: docs
 weight: 30
 url: /ru/cpp/text-extraction-from-multi-column-pdf/
 description: "Изучите настройки уменьшения размера шрифта и масштаба извлечения для текста в многострочных PDF макетах с Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,10 +21,10 @@ Abstract: "Изучите уменьшение размера шрифта и ч
 Этот метод изменяет промежуточный документ. Проверьте порядок извлечения для вашего входного документа; приведенный пример не гарантирует правильный порядок колонок.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) и обработать все страницы.
-1. Умножить размер шрифта каждого фрагмента на reduceRatio.
+1. Создайте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) и обработайте все страницы.
+1. Умножьте размер шрифта каждого фрагмента на reduceRatio.
 1. Сохраните измененный документ в поток памяти с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Перезагрузить документ из потока и обработать его с помощью [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
+1. Перезагрузите документ из потока и обработайте его с помощью [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/).
 1. Запишите извлеченный текст в выходной файл.
 
 ```cpp
@@ -69,8 +69,8 @@ void ExtractTextReduceFont(String inputFile, String outputFile, float reduceRati
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) и [TextExtractionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textextractionoptions/) с чистым форматированием.
-1. Установите ScaleFactor в reduceRatio и назначить параметры извлечения.
-1. Обработать все страницы.
+1. Установите ScaleFactor в reduceRatio и назначьте параметры извлечения.
+1. Обработайте все страницы.
 1. Запишите извлеченный текст в выходной файл.
 
 ```cpp

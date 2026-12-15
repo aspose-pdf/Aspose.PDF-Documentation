@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /ru/cpp/convert-pdf-to-word/
 description: "Экспортируйте PDF в DOC или DOCX и настройте распознавание текста, знаки переноса строк, распознавание маркеров и разрешение изображений."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -134,7 +134,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Узнавать маркеры
+## Распознавание маркеров
 
 Включить RecognizeBullets для вывода DOCX.
 

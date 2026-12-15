@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /ru/cpp/remove-tables-from-existing-pdf/
 description: "Удалить первую обнаруженную таблицу или все обнаруженные таблицы с выбранной PDF-страницы на C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -18,7 +18,7 @@ Abstract: "Найти таблицы на выбранной PDF-страниц�
 
 После обнаружения таблиц на странице 1, код удаляет первую и сохраняет измененный PDF.
 
-1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выбрать страницу 1.
+1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выберите страницу 1.
 2. Вызовите [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) для поиска таблиц на этой странице.
 3. Вызовите [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) с первой обнаруженной таблицей и сохраните PDF.
 
@@ -52,7 +52,7 @@ void RemoveOneTable(String inputFile, String outputFile)
 
 Чтобы очистить страницу 1 от обнаруженных таблиц, код удаляет каждую из них и сохраняет обновленный PDF.
 
-1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выбрать страницу 1.
+1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выберите страницу 1.
 2. Вызовите [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) для поиска таблиц на этой странице.
 3. Скопируйте обнаруженные [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) объекты в вектор перед их удалением.
 4. Вызовите [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) для каждого скопированного таблицы и сохраните PDF.

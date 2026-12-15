@@ -1,11 +1,11 @@
 ---
-title: "Проанализировать тегированное содержимое PDF в C++"
-linktitle: "Извлечение тегированного содержимого"
+title: "Анализ тегированного содержимого PDF на C++"
+linktitle: "Анализ тегированного содержимого"
 type: docs
 weight: 20
 url: /ru/cpp/extract-tagged-content-from-tagged-pdfs/
 description: "Получить доступ к тегированному содержимому PDF в C++, проанализировать корневые элементы и дочерние элементы структуры, а также обновить метаданные доступности."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,8 +22,8 @@ Abstract: "Изучите, как получить доступ к контей�
 
 В данном примере создается новый документ; извлечение текста из существующего PDF не производится.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -51,8 +51,8 @@ void GetTaggedContent(System::String outputFile)
 
 Получить корень дерева структуры и корневой элемент документа.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Получите корень дерева структуры с [get_StructTreeRootElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Получите корень документа с [get_RootElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Выведите строковые представления обоих корней.
@@ -93,11 +93,11 @@ void GetRootStructure(System::String outputFile)
 
 В примере предполагается, что корень содержит дочерний элемент с индексом 1. Перед применением такой же индексации к другому документу проверьте входную структуру.
 
-1. Откройте помеченный вход PDF в качестве [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получить его [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Считать дочерние элементы корня дерева структуры с помощью [get_ChildElements()](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/element/).
-1. Привести каждый применимый дочерний элемент к [StructureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/) и вывести его заголовок, язык, фактический текст, текст-расширение и альтернативный текст.
-1. Выберите дочерний элемент корня с индексом 1 и выполнить итерацию по его дочерним элементам.
-1. Обновить метаданные каждого применимого дочернего элемента.
+1. Откройте помеченный вход PDF в качестве [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите его [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Считайте дочерние элементы корня дерева структуры с помощью [get_ChildElements()](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/element/).
+1. Приведите каждый применимый дочерний элемент к [StructureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/) и выведите его заголовок, язык, фактический текст, текст-расширение и альтернативный текст.
+1. Выберите дочерний элемент корня с индексом 1 и выполните итерацию по его дочерним элементам.
+1. Обновите метаданные каждого применимого дочернего элемента.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

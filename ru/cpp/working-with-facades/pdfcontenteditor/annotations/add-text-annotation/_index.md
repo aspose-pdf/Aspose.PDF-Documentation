@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /ru/cpp/add-text-annotation/
 description: "Добавление текстовых аннотаций на C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Создание открытой текстовой аннотаци
 
 1. Создайте [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Создание текстовой аннотации с помощью [PdfContentEditor::CreateText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/createtext/).
+1. Создайте текстовую аннотацию с помощью [PdfContentEditor::CreateText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/createtext/).
 1. Сохраните полученный PDF с помощью [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)::`Save()`.
 
 ```cpp

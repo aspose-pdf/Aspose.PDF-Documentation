@@ -1,11 +1,11 @@
 ---
-title: "Заполнение полей переключателей в C++"
+title: "Заполнение полей переключателей на C++"
 linktitle: "Заполнение полей переключателей"
 type: docs
 weight: 30
 url: /ru/cpp/fill-radio-button-fields/
 description: "Заполнить поля переключателей в C++ с помощью фасада формы в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /ru/cpp/replace-image-in-existing-pdf-file/
 description: "Замените ресурс изображения или первое обнаруженное размещение изображения на первой PDF-странице с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Узнайте, как заменить первый ресурс и�
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Откройте sample_new.jpg из каталога PDF.
 1. Выберите первую страницу [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) и вызовите [Replace(1, stream)](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/).
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 1. Закройте поток замены изображения.
 
 ```cpp
@@ -58,9 +58,9 @@ void ReplaceImage(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Откройте sample_new.jpg из каталога PDF.
-1. Посетить страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Обработайте страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
 1. Если существует размещение, вызовите [Replace()](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/) на первом [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/) с потоком.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 1. Закройте поток замены изображения.
 
 ```cpp

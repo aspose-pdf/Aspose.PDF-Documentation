@@ -1,11 +1,11 @@
 ---
-title: "Обновление таблиц в существующих PDF-документах на C++"
-linktitle: "Обработка таблиц"
+title: "Обновление таблиц в PDF на C++"
+linktitle: "Обновление таблиц"
 type: docs
 weight: 40
 url: /ru/cpp/manipulate-tables-in-existing-pdf/
 description: "Изменение текста ячейки или замена обнаруженной таблицы на первой странице PDF на C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -18,7 +18,7 @@ Abstract: "Использовать TableAbsorber для определения 
 
 Для обновления одной ячейки код изменяет второй текстовый фрагмент в верхней левой ячейке первой обнаруженной таблицы на странице 1 и сохраняет PDF.
 
-1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выбрать страницу 1.
+1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выберите страницу 1.
 2. Вызовите [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) для поиска таблиц на этой странице.
 3. Выберите первую таблицу, первую строку и первую [`AbsorbedCell`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedcell/).
 4. Установите текст второго [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) в `New Value`. Образец требует как минимум два текстовых фрагмента в этой ячейке.
@@ -67,7 +67,7 @@ void ReplaceCells(String inputFile, String outputFile)
 
 Новая двухстрочная, трехстолбцовная таблица заменяет первую обнаруженную таблицу на странице 1.
 
-1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выбрать страницу 1.
+1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и выберите страницу 1.
 2. Вызовите [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) для поиска таблиц на этой странице.
 3. Создайте новую [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) с двумя строками, тремя столбцами и стандартными границами ячеек.
 4. Вызовите [`TableAbsorber::Replace()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/replace/) для замены первой обнаруженной таблицы, затем сохраните PDF.

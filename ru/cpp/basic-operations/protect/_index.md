@@ -5,7 +5,7 @@ type: docs
 weight: 70
 url: /ru/cpp/protect-pdf-file/
 description: "Шифрование и расшифровка PDF-файлов на C++, настройка разрешений, изменение паролей и проверка защиты паролем."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,8 +21,8 @@ Abstract: "Узнайте, как шифровать и расшифровыва
 ## Шифрование PDF с ограниченными разрешениями
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Запретить все операции с объектом [DocumentPrivilege::get_ForbidAll()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/).
-1. Включить доступ для средств чтения экрана для объекта [DocumentPrivilege](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/).
+1. Запретите все операции с объектом [DocumentPrivilege::get_ForbidAll()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/).
+1. Включите доступ для средств чтения экрана для объекта [DocumentPrivilege](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/).
 1. Вызовите [Encrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/encrypt/) с паролями пользователя и владельца, привилегиями и [CryptoAlgorithm](https://reference.aspose.com/pdf/cpp/aspose.pdf/cryptoalgorithm/), установленными на AESx128.
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -58,7 +58,7 @@ void EncryptPassword(System::String path_infile, System::String path_outfile)
 ## Шифрование PDF со всеми разрешенными разрешениями
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Разрешить все операции с [DocumentPrivilege::get_AllowAll()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/).
+1. Разрешите все операции с [DocumentPrivilege::get_AllowAll()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/).
 1. Вызовите [Encrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/encrypt/) с паролями пользователя и владельца, привилегиями и [CryptoAlgorithm](https://reference.aspose.com/pdf/cpp/aspose.pdf/cryptoalgorithm/), установленными на RC4x128.
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -147,7 +147,7 @@ namespace SecuringAndSigningExamples {
 1. Для каждого кандидата откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) внутри блока try.
 1. Считайте количество страниц с помощью [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/).
 1. Если документ содержит хотя бы одну страницу, отметьте кандидата как верный.
-1. Поймать [InvalidPasswordException](https://reference.aspose.com/pdf/cpp/aspose.pdf/) и сообщить о неверном кандидате.
+1. Перехватите [InvalidPasswordException](https://reference.aspose.com/pdf/cpp/aspose.pdf/) и сообщите о неверном кандидате.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

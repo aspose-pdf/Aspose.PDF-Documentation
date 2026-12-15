@@ -1,11 +1,11 @@
 ---
-title: "Создание образца штампа изображения на C++"
-linktitle: "Создание образца изображения штампа"
+title: "Создание образца штампа из изображения на C++"
+linktitle: "Создание образца штампа из изображения"
 type: docs
 weight: 10
 url: /ru/cpp/create-stamp-sample/
 description: "Создание образца штампа изображения на C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -24,7 +24,7 @@ Abstract: "Запись образца PNG-изображения, создан�
 1. Создайте или откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и подготовьте его страницы, как показано на рисунке.
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Привяжите изображение штампа с помощью [Stamp::BindImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/bindimage/).
-1. Установка идентификатора штампа с помощью [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/) с использованием примерных значений.
+1. Задайте идентификатор штампа с помощью [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/) с использованием примерных значений.
 1. Установите номер страницы с помощью [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/), используя примеры значений.
 1. Задайте размещение штампа с помощью [Stamp::SetOrigin()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/setorigin/).
 1. Примените настроенный штамп с помощью [PdfFileStamp::AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/addstamp/).

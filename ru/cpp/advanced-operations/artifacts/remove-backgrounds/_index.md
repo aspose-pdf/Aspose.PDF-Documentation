@@ -1,11 +1,11 @@
 ---
-title: "Удаление фоновых артефактов PDF в C++"
-linktitle: "Удаление фона"
+title: "Удаление фоновых артефактов из PDF на C++"
+linktitle: "Удаление фоновых артефактов"
 type: docs
 weight: 80
 url: /ru/cpp/remove-backgrounds/
 description: "Удалить артефакты разрывов страниц и фона с первой PDF-страницы с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

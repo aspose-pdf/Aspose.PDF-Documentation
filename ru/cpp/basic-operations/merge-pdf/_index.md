@@ -1,11 +1,11 @@
 ---
-title: "Объединяйте файлы PDF на C++"
+title: "Объединение файлов PDF на C++"
 linktitle: "Объединение PDF-файлов"
 type: docs
 weight: 50
 url: /ru/cpp/merge-pdf/
 description: "Объединить два PDF-файла в один документ на C++, добавляя страницы с Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

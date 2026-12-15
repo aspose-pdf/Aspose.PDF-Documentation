@@ -1,11 +1,11 @@
 ---
-title: "Изменить размер содержимого страницы PDF в C++"
-linktitle: "Изменить размер содержимого страницы PDF"
+title: "Изменение размера содержимого страницы PDF на C++"
+linktitle: "Изменение размера содержимого страницы PDF"
 type: docs
 weight: 30
 url: /ru/cpp/resize-pdf-page-contents/
 description: "Изменить размер содержимого страницы PDF в C++ с использованием фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,12 +16,12 @@ Abstract: "Изменить размер содержимого на стран�
 
 Для выполнения этой задачи используйте [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/). Примеры ниже сохраняют исходный код на C++ и шаги справочника API.
 
-## Изменить размер содержимого страницы PDF
+## Изменение размера содержимого страницы PDF
 
 Изменить размер содержимого на страницах 1 и 3 с использованием размеров 400 и 750. Вызвать ошибку, если ResizeContents возвращает false.
 
 1. Создайте [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/).
-1. Изменить размер содержимого страницы с [PdfFileEditor::ResizeContents()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/resizecontents/).
+1. Измените размер содержимого страницы с [PdfFileEditor::ResizeContents()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/resizecontents/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/PdfFileEditor.h>
@@ -46,12 +46,12 @@ void ResizePdfPageContents(String inputFile, String outputFile)
 } // namespace  Facades::Examples::PDF_FileEditor
 ```
 
-## Изменить размер содержимого с учетом отступов в процентах
+## Изменение размера содержимого с учётом отступов в процентах
 
 Изменить размер содержимого на страницах 1 и 2 с использованием процентных отступов по 10 с каждой стороны.
 
 1. Создайте [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/).
-1. Изменить размер содержимого страницы с [PdfFileEditor::ResizeContents()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/resizecontents/).
+1. Измените размер содержимого страницы с [PdfFileEditor::ResizeContents()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/resizecontents/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/PdfFileEditor.h>

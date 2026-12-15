@@ -1,11 +1,11 @@
 ---
-title: "Извлечение PDF ссылки на C++"
+title: "Извлечение ссылок из PDF на C++"
 linktitle: "Извлечение ссылок"
 type: docs
 weight: 30
 url: /ru/cpp/extract-links/
 description: "Считать расположение аннотаций ссылок и извлечь URI веб-назначений с первой PDF-страницы с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,9 +23,9 @@ Abstract: "Проверить объекты LinkAnnotation на первой с
 Просмотр страницы 1 и вывод индекса страницы и прямоугольника каждой аннотации ссылки. В данном примере не производится извлечение видимого текста ссылки.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Перебор элементов на первой странице [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Фильтрация по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) и приведение типов совпадающих объектов к [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
-1. Вывод индекса страницы и прямоугольника из каждой [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. Переберите элементы на первой странице [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте аннотации по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) и приведите совпадающие объекты к [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. Выведите индекс страницы и прямоугольник из каждой [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
 
 ```cpp
 #include <iostream>

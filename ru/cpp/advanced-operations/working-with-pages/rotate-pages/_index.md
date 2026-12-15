@@ -1,11 +1,11 @@
 ---
-title: "Поверните PDF-страницы в C++"
-linktitle: "Повернуть страницы"
+title: "Поворот страниц PDF на C++"
+linktitle: "Поворот страниц"
 type: docs
 weight: 90
 url: /ru/cpp/rotate-pages/
 description: "Установите поворот каждой PDF-страницы на 90 градусов с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

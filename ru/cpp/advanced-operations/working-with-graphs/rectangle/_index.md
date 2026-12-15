@@ -1,11 +1,11 @@
 ---
-title: "Нарисовать PDF прямоугольники в C++"
-linktitle: "Добавление прямоугольника"
+title: "Рисование прямоугольников в PDF на C++"
+linktitle: "Рисование прямоугольников"
 type: docs
 weight: 50
 url: /ru/cpp/add-rectangle/
 description: "Создать примеры заполненных прямоугольников, цветов с альфа-каналом, градиентных заливок и наложения графиков с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Узнайте, как оформлять рисунки прямоу
 1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Изучите закомментированные инструкции страницы, текста, [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) и [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/).
 1. Проанализируйте закомментированные вызовы добавления границы графика и формы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -60,14 +60,14 @@ void AddRectangle(String outputFile)
 }
 ```
 
-## Нарисовать закрашенный прямоугольник
+## Рисование прямоугольника с заливкой
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
-1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 400 и добавить его на страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
+1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 400 и добавьте его на страницу.
 1. Создайте [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/) для рисования в точке (100, 100) с шириной 200 и высотой 120.
 1. Задайте для его свойства FillColor значение red через [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/).
 1. Добавьте прямоугольник в коллекцию Shapes.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -103,12 +103,12 @@ void CreateRectangleFilled(String outputFile)
 
 Указанные прямоугольники выходят за пределы объявленной ширины графика. Учитывайте эту геометрию при оценке рисования или включении проверок границ.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 100×400 и добавьте его на страницу.
 1. Создайте два перекрывающихся объекта рисования [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/).
 1. Используйте [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf/color/)::FromArgb() с альфа-значениями 128 и 160 для их заливки.
 1. Добавьте оба прямоугольника в Shapes.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -146,13 +146,13 @@ void CreateRectangleWithAlphaColorChannel(String outputFile)
 
 ## Применение осевого градиента заливки
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
-1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 400 и добавить его на страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
+1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 400 и добавьте его на страницу.
 1. Создайте рисунок размером 300×300 [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/).
 1. Создайте [GradientAxialShading](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/gradientaxialshading/) от красного к синему и задайте его начальную и конечную точки.
 1. Назначьте его [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf/color/) PatternColorSpace и используйте этот цвет в качестве FillColor.
 1. Добавьте прямоугольник в коллекцию Shapes.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -195,13 +195,13 @@ void AddDrawingWithGradientFill(String outputFile)
 
 ZIndex задается для графика, содержащего каждый прямоугольник, а не для самого прямоугольника.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Установите размер страницы в 375 на 300 и установите ее левый и верхний отступы в ноль.
 1. Используйте addRectangleToPage() для создания отдельного [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) для каждого [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/).
 1. Установите IsChangePosition в false и разместите каждый график с помощью Left и Top.
 1. Присвойте графикам красного, синего и зеленого цветов значения ZIndex: 2, 1 и 0 соответственно.
 1. Добавьте каждый график в разделы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>

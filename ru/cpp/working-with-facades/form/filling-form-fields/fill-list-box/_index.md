@@ -1,11 +1,11 @@
 ---
-title: "Заполнение списка в C++"
-linktitle: "Заполнение списка"
+title: "Заполнение поля списка на C++"
+linktitle: "Заполнение поля списка"
 type: docs
 weight: 40
 url: /ru/cpp/fill-list-box/
 description: "Заполните список в C++ с использованием фасада форм в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

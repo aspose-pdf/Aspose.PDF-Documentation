@@ -1,11 +1,11 @@
 ---
-title: "Изменение полей формы в C++"
+title: "Изменение полей формы на C++"
 linktitle: "Изменение полей формы"
 type: docs
 weight: 20
 url: /ru/cpp/modifying-form-fields/
 description: "Копирование, перемещение, удаление и переименование полей, управление вариантами выбора и включение многострочного ввода. Используйте FormEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

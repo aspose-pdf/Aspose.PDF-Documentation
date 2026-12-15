@@ -1,11 +1,11 @@
 ---
-title: "Получить, обновить и раскрыть закладки PDF в C++"
-linktitle: "Получение, обновление и раскрытие закладки"
+title: "Получение, обновление и раскрытие закладок PDF на C++"
+linktitle: "Получение, обновление и раскрытие закладок"
 type: docs
 weight: 20
 url: /ru/cpp/get-update-and-expand-bookmark/
 description: "Считать заголовки закладок, стили и номера страниц, обновить дочернюю закладку и раскрыть верхнеуровневые структуры с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -18,13 +18,13 @@ Abstract: "Считать свойства закладок и номера це
 
 Настройте Aspose.PDF for C++ SDK и создайте выходную директорию перед запуском примеров, сохраняющих файл. Фрагменты сохраняют подключенные исходные файлы, параметры функций, координаты и настройки действий, при этом заголовок редактора проекта опущен.
 
-## Считать bookmarks верхнего уровня
+## Чтение закладок верхнего уровня
 
 Вывести заголовок каждого bookmarks верхнего уровня, а также флаги курсива, полужирности и цвет.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выполните перебор индексов [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/), начиная с единицы.
-1. Считать и вывести заголовок и свойства стиля [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/).
+1. Считайте и выведите заголовок и свойства стиля [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/).
 
 ```cpp
 #include <iostream>
@@ -48,7 +48,7 @@ void GetBookmarks(System::String inputFile)
 }
 ```
 
-## Считать дочерние bookmarks
+## Чтение дочерних закладок
 
 Вывести свойства bookmarks верхнего уровня, а также те же свойства для их непосредственных дочерних элементов. В данном примере рекурсия в более глубокие уровни не выполняется.
 
@@ -96,7 +96,7 @@ void GetChildBookmarks(System::String inputFile)
 Используйте PdfBookmarkEditor для извлечения закладок и распечатайте заголовок, целевую страницу и действие. Отступ формируется на основе уровня каждой закладки.
 
 1. Создайте [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) и привяжите входной PDF.
-1. Вызов [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/).
+1. Вызовите [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/).
 1. Прочитайте каждый уровень [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/), заголовок, номер страницы и действие, а затем распечатайте их.
 1. Закройте [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/).
 
@@ -132,7 +132,7 @@ void GetBookmarkPageNumber(System::String inputFile)
 }
 ```
 
-## Обновить дочернюю закладку
+## Обновление дочерней закладки
 
 Выбрать первый дочерний элемент первой верхнеуровневой закладки, переименовать его в «Обновлённая структура» и включить полужирное и курсивное форматирование текста. Входные данные должны содержать указанную иерархию.
 
@@ -163,7 +163,7 @@ void UpdateBookmarks(System::String inputFile, System::String outputFile)
 }
 ```
 
-## Развернуть верхнеуровневые закладки
+## Раскрытие закладок верхнего уровня
 
 Установить режим отображения страниц документа на UseOutlines и отметить каждую верхнеуровневую закладку как открытую. В примере рекурсивная установка параметра Open для всех дочерних элементов не выполняется.
 

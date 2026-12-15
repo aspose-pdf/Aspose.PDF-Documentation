@@ -1,11 +1,11 @@
 ---
-title: "Аннотации в C++"
+title: "Текстовые аннотации в PDF на C++"
 linktitle: "Текстовые аннотации"
 type: docs
 weight: 10
 url: /ru/cpp/text-based-annotations/
 description: "Создание, просмотр и удаление аннотаций свободного текста, выделения, зачёркивания, волнистого подчёркивания и подчёркивания в файлах PDF с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -69,9 +69,9 @@ namespace WorkingWithAnnotationsExamples::Text {
 Найти аннотации с произвольным текстом на первой странице и вывести их ограничивающие прямоугольники.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Отфильтровать аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и вывести их на печать.
+1. Пройдитесь по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и выведите их на печать.
 
 ```cpp
 #include <iostream>
@@ -109,8 +109,8 @@ void FreeTextAnnotationGet(System::String inputFile)
 Собрать аннотации с произвольным текстом на первой странице, затем удалить собранные объекты. Коллекция не изменяется в процессе перебора.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать соответствующие аннотации перед внесением изменений в коллекцию.
+1. Пройдитесь по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтруйте по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите соответствующие аннотации перед внесением изменений в коллекцию.
 1. Удалите каждую собранную аннотацию с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -197,9 +197,9 @@ void TextHighlightAnnotationAdd(System::String inputFile, System::String outputF
 Найти выделенные аннотации на первой странице и напечатать их ограничивающие прямоугольники.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Отфильтровать аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и вывести их на печать.
+1. Пройдитесь по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и выведите их на печать.
 
 ```cpp
 #include <iostream>
@@ -237,8 +237,8 @@ void TextHighlightAnnotationGet(System::String inputFile)
 Собрать выделенные аннотации на первой странице, затем удалить собранные объекты. Коллекция не изменяется во время перебора.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать соответствующие аннотации перед внесением изменений в коллекцию.
+1. Пройдитесь по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтруйте по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите соответствующие аннотации перед внесением изменений в коллекцию.
 1. Удалите каждую собранную аннотацию с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -329,9 +329,9 @@ void TextSquigglyAnnotationAdd(System::String inputFile, System::String outputFi
 Найти волнистые аннотации на первой странице и напечатать их ограничивающие прямоугольники.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Отфильтровать аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и вывести их на печать.
+1. Пройдитесь по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и выведите их на печать.
 
 ```cpp
 #include <iostream>
@@ -369,8 +369,8 @@ void TextSquigglyAnnotationGet(System::String inputFile)
 Собрать волнистые аннотации на первой странице, затем удалить собранные объекты. Коллекция не изменяется в процессе перечисления.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать соответствующие аннотации перед внесением изменений в коллекцию.
+1. Пройдитесь по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтруйте по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите соответствующие аннотации перед внесением изменений в коллекцию.
 1. Удалите каждую собранную аннотацию с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -463,9 +463,9 @@ void TextStrikeoutAnnotationAdd(System::String inputFile, System::String outputF
 Найти аннотации с перечеркиванием на первой странице и вывести их ограничивающие прямоугольники.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Отфильтровать аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и вывести их на печать.
+1. Пройдитесь по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и выведите их на печать.
 
 ```cpp
 #include <iostream>
@@ -503,8 +503,8 @@ void TextStrikeoutAnnotationGet(System::String inputFile)
 Собрать аннотации с перечеркиванием на первой странице, затем удалить собранные объекты. Коллекция не изменяется в процессе перечисления.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать соответствующие аннотации перед внесением изменений в коллекцию.
+1. Пройдитесь по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтруйте по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите соответствующие аннотации перед внесением изменений в коллекцию.
 1. Удалите каждую собранную аннотацию с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -597,9 +597,9 @@ void TextUnderlineAnnotationAdd(System::String inputFile, System::String outputF
 Найти аннотации подчеркивания на первой странице и вывести их ограничительные прямоугольники.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Отфильтровать аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и вывести их на печать.
+1. Пройдитесь по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и выведите их на печать.
 
 ```cpp
 #include <iostream>
@@ -637,8 +637,8 @@ void TextUnderlineAnnotationGet(System::String inputFile)
 Собрать аннотации подчеркивания на первой странице, а затем удалить собранные объекты. Коллекция не изменяется во время перечисления.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать соответствующие аннотации перед внесением изменений в коллекцию.
+1. Пройдитесь по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтруйте по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите соответствующие аннотации перед внесением изменений в коллекцию.
 1. Удалите каждую собранную аннотацию с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -684,8 +684,8 @@ void TextUnderlineAnnotationDelete(System::String inputFile, System::String outp
 Собирать и удалять только подчёркнутые аннотации, заголовок которых равен «Aspose User».
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Фильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) и приводить совпадения к типу [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/).
-1. Проверьте заголовок [MarkupAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/markupannotation/) и собрать соответствующие подчёркнутые аннотации.
+1. Отфильтруйте аннотации по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) и приведите совпадения к типу [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/).
+1. Проверьте заголовок [MarkupAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/markupannotation/) и соберите соответствующие подчёркнутые аннотации.
 1. Удалите собранные аннотации с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -734,9 +734,9 @@ void TextUnderlineByTitleDelete(System::String inputFile, System::String outputF
 Создать синее подчёркивание и объединить его с содержимым страницы. После объединения оно больше не будет редактируемой подчёркнутой аннотацией.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте и настроить [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/).
+1. Создайте и настройте [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/).
 1. Добавьте её с помощью [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
-1. Вызов [Annotation::Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/flatten/).
+1. Вызовите [Annotation::Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/flatten/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -784,7 +784,7 @@ void TextUnderlineFlattenAdd(System::String inputFile, System::String outputFile
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Приведите соответствующие аннотации к типу [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/).
-1. Вызов [GetMarkedTextFragments()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/textmarkupannotation/getmarkedtextfragments/) и чтение каждого [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Вызовите [GetMarkedTextFragments()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/textmarkupannotation/getmarkedtextfragments/) и прочитайте каждый [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
 
 ```cpp
 #include <iostream>
@@ -828,8 +828,8 @@ namespace WorkingWithAnnotationsExamples::Text {
 Отфильтровать аннотации-подчеркивания на странице 1 и распечатать текст, покрытый каждой аннотацией.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Фильтрация по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) и приведение к [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/) каждого найденного совпадения.
-1. Вызов [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/textmarkupannotation/getmarkedtext/) и печать возвращаемого текста.
+1. Отфильтруйте аннотации по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) и приведите к [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/) каждое найденное совпадение.
+1. Вызовите [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/textmarkupannotation/getmarkedtext/) и выведите возвращаемый текст.
 
 ```cpp
 #include <iostream>
@@ -869,8 +869,8 @@ void TextUnderlineMarkedTextGet(System::String inputFile)
 Создание синего подчеркивания, пригодного для печати, с явным заданием четырех квадратных точек на основе прямоугольника аннотации.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/) и настройка его заголовка, темы, флага печати и цвета.
-1. Установка четырехугольника через [TextMarkupAnnotation::set_QuadPoints()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/textmarkupannotation/set_quadpoints/).
+1. Создайте [UnderlineAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/underlineannotation/) и настройте заголовок, тему, флаг печати и цвет.
+1. Задайте четырёхугольник через [TextMarkupAnnotation::set_QuadPoints()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/textmarkupannotation/set_quadpoints/).
 1. Добавьте объекты аннотаций с помощью [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

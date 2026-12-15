@@ -1,11 +1,11 @@
 ---
 title: "Создание PDF с изображениями, текстом и таблицей на C++"
-linktitle: "Создание сложного PDF"
+linktitle: "PDF с изображениями, текстом и таблицей"
 type: docs
 weight: 30
 url: /ru/cpp/complex-pdf-example/
 description: "Создайте PDF, содержащий изображение, стилизованное заголовок и абзац, и двухстолбцовую таблицу с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -30,7 +30,7 @@ Abstract: "Создайте PDF с изображением, центриров�
 1. Добавьте заголовочную строку с помощью [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/), включая ячейки Departs City и Departs Island, с серыми фонами и текстом WhiteSmoke.
 1. Добавьте десять строк данных с помощью [Rows](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) и [Cells](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/), начиная с 06:00 и увеличивая каждую следующую ячейку на 30 минут.
 1. Добавьте таблицу в коллекцию [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы.
-1. Сохранение PDF с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

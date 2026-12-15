@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /ru/cpp/export-to-xfdf/
 description: "Экспорт в XFDF на C++ с использованием фасада Form в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Экспорт связанных данных формы в пото
 1. Создайте [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Запишите данные XFDF с использованием [Form::ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/exportxfdf/).
-1. Использование выходного потока в качестве экспортируемого файла данных.
+1. Используйте выходной поток в качестве экспортируемого файла данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/Form.h>

@@ -1,11 +1,11 @@
 ---
-title: "Преобразование PDF и другие форматы файлов на C++"
-linktitle: "Преобразование документа PDF"
+title: "Преобразование PDF в другие форматы и обратно на C++"
+linktitle: "Преобразование PDF"
 type: docs
 weight: 70
 url: /ru/cpp/converting/
 description: "Конвертируйте файлы в PDF, экспортируйте PDF-файлы в документы и изображения, и работайте с PDF стандартами с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

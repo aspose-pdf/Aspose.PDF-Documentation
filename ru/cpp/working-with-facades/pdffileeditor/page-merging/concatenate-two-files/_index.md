@@ -5,7 +5,7 @@ type: docs
 weight: 60
 url: /ru/cpp/concatenate-two-files/
 description: "Объединение двух файлов PDF на C++ с использованием фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Объединение firstInputFile и secondInputFile в указ�
 Объединение firstInputFile и secondInputFile в указанном порядке.
 
 1. Создайте [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/).
-1. Объединение входных файлов с помощью [PdfFileEditor::Concatenate()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/concatenate/).
+1. Объедините входные файлы с помощью [PdfFileEditor::Concatenate()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/concatenate/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/PdfFileEditor.h>

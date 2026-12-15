@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /ru/cpp/decrypt-pdf-file/
 description: "Расшифровка файла PDF на C++ с использованием фасада PdfFileSecurity в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -47,13 +47,13 @@ void DecryptPdfWithOwnerPassword(String inputFile, String outputFile)
 } // namespace Facades::Examples::PDF_FileSecurity
 ```
 
-## Попробовать расшифровать PDF без исключения
+## Попытка расшифровки PDF без исключения
 
 Проверить TryDecryptFile и сохранять только при возврате значения true; в противном случае вывести диагностическое сообщение.
 
 1. Создайте [PdfFileSecurity](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Попытаться расшифровать и проверить результат [PdfFileSecurity::TryDecryptFile()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/trydecryptfile/).
+1. Попытайтесь расшифровать PDF и проверьте результат [PdfFileSecurity::TryDecryptFile()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/trydecryptfile/).
 1. Сохраните PDF с [PdfFileSecurity](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/)::`Save()` только после успешного завершения операции.
 1. Закройте фасад с помощью [PdfFileSecurity](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesecurity/)::`Close()`.
 1. Выведите результаты или диагностические сообщения, показанные в примере.

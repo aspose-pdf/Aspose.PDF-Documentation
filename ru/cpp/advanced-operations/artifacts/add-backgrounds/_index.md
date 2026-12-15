@@ -1,11 +1,11 @@
 ---
-title: "Добавление фонов PDF в C++"
-linktitle: "Добавление фонов"
+title: "Добавление фона в PDF на C++"
+linktitle: "Добавление фона"
 type: docs
 weight: 20
 url: /ru/cpp/add-backgrounds/
 description: "Добавление фонов с изображениями или однотонных фонов на первую страницу PDF и настройка прозрачности изображения с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -25,7 +25,7 @@ Abstract: "Добавление объектов BackgroundArtifact на пер�
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Откройте imageFile как файловый поток.
 1. Создайте [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/).
-1. Назначить поток с помощью [set_BackgroundImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/set_backgroundimage/).
+1. Назначьте поток с помощью [set_BackgroundImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/set_backgroundimage/).
 1. Добавьте артефакт на первую страницу с помощью [ArtifactCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifactcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -60,7 +60,7 @@ void AddBackgroundImageToPdf(System::String inputFile, System::String imageFile,
 Добавить фоновое изображение с непрозрачностью 0,5.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Откройте imageFile в виде потока файлов и создать [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/).
+1. Откройте imageFile в виде потока файлов и создайте [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/).
 1. Установите его изображение с помощью [set_BackgroundImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/set_backgroundimage/).
 1. Установите непрозрачность 0,5 с помощью [Artifact::set_Opacity()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/set_opacity/).
 1. Добавьте артефакт на первую страницу с помощью [ArtifactCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifactcollection/add/).

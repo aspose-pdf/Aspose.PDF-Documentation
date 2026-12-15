@@ -1,11 +1,11 @@
 ---
-title: "PDF навигация и взаимодействие в C++"
+title: "Навигация и взаимодействие в PDF на C++"
 linktitle: "Навигация и взаимодействие"
 type: docs
 weight: 120
 url: /ru/cpp/navigation-and-interaction/
 description: "Создание и управление PDF ссылками, закладками, действиями и элементами управления навигацией с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

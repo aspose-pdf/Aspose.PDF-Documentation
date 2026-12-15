@@ -1,11 +1,11 @@
 ---
-title: "Импорт данных FDF на C++"
-linktitle: "Импорт данных FDF"
+title: "Импорт данных из FDF на C++"
+linktitle: "Импорт данных из FDF"
 type: docs
 weight: 10
 url: /ru/cpp/import-fdf-data/
 description: "Импорт данных FDF на C++ с использованием фасада Form в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

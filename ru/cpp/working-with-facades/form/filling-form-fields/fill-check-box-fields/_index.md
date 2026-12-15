@@ -1,11 +1,11 @@
 ---
-title: "Заполнение полей флажков в C++"
+title: "Заполнение полей флажков на C++"
 linktitle: "Заполнение полей флажков"
 type: docs
 weight: 20
 url: /ru/cpp/fill-check-box-fields/
 description: "Заполнение полей флажков в C++ с помощью фасада формы в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

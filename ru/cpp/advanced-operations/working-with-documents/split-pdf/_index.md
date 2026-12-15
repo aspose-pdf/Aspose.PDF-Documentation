@@ -5,7 +5,7 @@ type: docs
 weight: 60
 url: /ru/cpp/split-pdf-document/
 description: "Разделите PDF-документы на отдельные страницы, сбалансированные части, диапазоны страниц, пользовательские группы или нечетные и четные страницы с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -90,9 +90,9 @@ void SplitDocumentsIntoTwoParts(String inputFile, String outputDir)
 
 ## Разделение на группы по N страниц
 
-1. Требовать положительное значение pagesPerPart и создать выходную директорию.
+1. Убедитесь, что значение pagesPerPart положительно, и создайте выходной каталог.
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вычислить каждый последовательный диапазон, содержащий не более N страниц.
+1. Вычислите каждый последовательный диапазон, содержащий не более N страниц.
 1. Скопируйте каждый диапазон в новый [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), используя [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
 1. Сохраните каждую часть с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -140,8 +140,8 @@ void SplitDocumentsEveryNPages(String inputFile, String outputDir, int pagesPerP
 1. Создайте выходной каталог.
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Используйте предоставленные диапазоны 1–3, 4–6 и 7 до последней страницы.
-1. Ограничить концы диапазонов количеством страниц и пропускать пустые диапазоны.
-1. Скопируйте каждый диапазон с помощью [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) и сохранить его с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Ограничьте концы диапазонов количеством страниц и пропускайте пустые диапазоны.
+1. Скопируйте каждый диапазон с помощью [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) и сохраните его с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <system/io/path.h>
@@ -179,12 +179,12 @@ void SplitDocumentsByPageRanges(String inputFile, String outputDir)
 }
 ```
 
-## Отделить первую страницу
+## Отделение первой страницы
 
 1. Создайте выходной каталог.
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Возврат при отсутствии страниц.
-1. Скопируйте страницу 1 в новый [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и сохранить его с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Завершите выполнение при отсутствии страниц.
+1. Скопируйте страницу 1 в новый [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и сохраните его с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 1. Скопируйте страницы со 2-й до последней, используя [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/), и сохраните их при наличии.
 
 ```cpp
@@ -220,11 +220,11 @@ void SplitDocumentsFirstPageAndRest(String inputFile, String outputDir)
 }
 ```
 
-## Отделите последнюю страницу
+## Отделение последней страницы
 
 1. Создайте выходной каталог.
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Возврат при отсутствии страниц.
+1. Завершите выполнение при отсутствии страниц.
 1. Скопируйте последнюю страницу в новый [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и сохраните её с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 1. Удалите последнюю страницу из исходного [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) и сохраните предшествующие страницы при наличии.
 

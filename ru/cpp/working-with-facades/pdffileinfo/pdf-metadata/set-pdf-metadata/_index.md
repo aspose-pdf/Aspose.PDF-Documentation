@@ -1,11 +1,11 @@
 ---
-title: "Установка метаданных PDF в C++"
+title: "Установка метаданных PDF на C++"
 linktitle: "Установка метаданных PDF"
 type: docs
 weight: 50
 url: /ru/cpp/set-pdf-metadata/
 description: "Установка метаданных PDF в C++ с использованием фасада PdfFileInfo в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,11 +21,11 @@ Abstract: "Установка стандартной информации док
 Установка стандартной информации документа и пользовательского значения CustomKey.
 
 1. Создайте [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с путём ввода PDF.
-1. Установка темы через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Установка заголовка через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Установка ключевых слов через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Установка создателя через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Установка пользовательских метаданных с помощью [PdfFileInfo::SetMetaInfo()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/setmetainfo/).
+1. Задайте тему через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Задайте заголовок через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Задайте ключевые слова через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Укажите создателя через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Задайте пользовательские метаданные с помощью [PdfFileInfo::SetMetaInfo()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/setmetainfo/).
 1. Сохраните полученный PDF с помощью [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)::`Save()`.
 1. Закройте фасад с помощью [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)::`Close()`.
 

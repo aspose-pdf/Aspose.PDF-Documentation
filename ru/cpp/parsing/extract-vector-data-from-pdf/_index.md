@@ -1,11 +1,11 @@
 ---
-title: "Извлечение векторной графики из PDF в C++"
-linktitle: "Извлечение векторных данных из PDF"
+title: "Извлечение векторной графики из PDF на C++"
+linktitle: "Извлечение векторной графики"
 type: docs
 weight: 80
 url: /ru/cpp/extract-vector-data-from-pdf/
 description: "Изучите свойства векторной графики и экспортируйте страницу или элементы графики в формат SVG с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,8 +23,8 @@ Abstract: "Узнайте, как исследовать границы, поз�
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/) и перейдите к странице 1.
 1. Выполните итерацию по коллекции [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
-1. Прямоугольник чтения, позиция и количество операторов.
-1. Запись отчёта в выходной файл.
+1. Считайте прямоугольник, позицию и количество операторов.
+1. Запишите отчёт в выходной файл.
 
 ```cpp
 #include <system/io/file.h>
@@ -74,7 +74,7 @@ void ExtractGraphicsElements(System::String inputFile, System::String outputFile
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выберите первую [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
-1. Вызов [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) с путём к выходному файлу.
+1. Вызовите [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) с путём к выходному файлу.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -97,7 +97,7 @@ void SaveVectorGraphicsToSvg(System::String inputFile, System::String outputFile
 Экспортировать каждый поглощенный графический элемент в файл в подкаталоге subpaths.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Посетить страницу 1 с помощью [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
+1. Обработайте страницу 1 с помощью [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
 1. Создайте выходной каталог subpaths.
 1. Выполните итерацию по коллекции [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
 1. Вызовите [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) с уникальным именем файла subpath_N.svg.
@@ -133,18 +133,18 @@ void ExtractSubpathsToSvgs(System::String inputFile, System::String outputDir)
 }
 ```
 
-## Объединить графические элементы в один SVG
+## Объединение графических элементов в один SVG
 
 Сформировать SVG-документ из сериализованного содержимого поглощённых элементов.
 
 Вспомогательная функция проверяет отсутствие SVG-тегов, однако представляет собой вспомогательную функцию извлечения на основе строк. Она не объединяет атрибуты оболочки и не разрешает конфликты пространств имён и идентификаторов.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Посетить страницу 1 с помощью [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
+1. Обработайте страницу 1 с помощью [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
 1. Создайте корневой элемент SVG в StringBuilder.
-1. Сериализовать каждый [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) с помощью [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
+1. Сериализуйте каждый [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) с помощью [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).
 1. Используйте extractSvgContent() для удаления внешней обертки SVG.
-1. Добавьте внутреннее содержимое, закрыть корневой элемент SVG и записать выходной файл.
+1. Добавьте внутреннее содержимое, закройте корневой элемент SVG и запишите выходной файл.
 
 ```cpp
 #include <system/io/file.h>
@@ -216,7 +216,7 @@ String extractSvgContent(String svgData) {
 Функция может не дать вывода, если запрашиваемые элементы отсутствуют. Эти индексы коллекции не зависят от индексов страниц, нумерация которых начинается с единицы.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Посетить страницу 1 с помощью [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
+1. Обработайте страницу 1 с помощью [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).
 1. Убедитесь, что коллекция графики содержит более одного элемента.
 1. Выберите элемент с индексом 1.
 1. Если это [XFormPlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/xformplacement/), при наличии экспортируйте вложенный элемент с индексом 2.

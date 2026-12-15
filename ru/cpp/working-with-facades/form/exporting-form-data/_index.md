@@ -1,11 +1,11 @@
 ---
-title: "Экспорт данных формы в C++"
+title: "Экспорт данных формы на C++"
 linktitle: "Экспорт данных формы"
 type: docs
 weight: 10
 url: /ru/cpp/exporting-form-data/
 description: "Экспорт существующих значений формы PDF в файлы данных FDF, XFDF или XML. Использование компонента Form в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

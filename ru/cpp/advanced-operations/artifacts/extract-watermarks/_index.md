@@ -1,11 +1,11 @@
 ---
-title: "Извлечение PDF детали водяного знака на C++"
-linktitle: "Извлечение сведений о водяном знаке"
+title: "Извлечение сведений о водяных знаках из PDF на C++"
+linktitle: "Сведения о водяных знаках"
 type: docs
 weight: 50
 url: /ru/cpp/extract-watermarks/
 description: "Считать текст и прямоугольник артефактов водяного знака для нумерации страниц на первой странице PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,9 +23,9 @@ Abstract: "Считать свойства артефакта водяного �
 Вывод текста и границ для первых совпадающих артефактов на первой странице. Фильтр выбирает только подтип Watermark.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Перебор [Page::get_Artifacts()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_artifacts/) на первой странице.
-1. Фильтрация с использованием [Artifact::get_Type()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_type/) и [get_Subtype()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_subtype/).
-1. Вывод [Artifact::get_Text()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_text/) и [get_Rectangle()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_rectangle/).
+1. Переберите [Page::get_Artifacts()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_artifacts/) на первой странице.
+1. Отфильтруйте артефакты с использованием [Artifact::get_Type()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_type/) и [get_Subtype()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_subtype/).
+1. Выведите [Artifact::get_Text()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_text/) и [get_Rectangle()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_rectangle/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

@@ -1,11 +1,11 @@
 ---
-title: "Копирование внутреннего поля в C++"
-linktitle: "Копировать внутреннее поле"
+title: "Копирование внутреннего поля на C++"
+linktitle: "Копирование внутреннего поля"
 type: docs
 weight: 20
 url: /ru/cpp/copy-inner-field/
 description: "Скопировать внутреннее поле в C++ с использованием фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

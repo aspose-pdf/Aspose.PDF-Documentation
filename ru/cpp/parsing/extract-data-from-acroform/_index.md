@@ -1,11 +1,11 @@
 ---
-title: "Извлечение данных AcroForm на C++"
+title: "Извлечение данных из формы AcroForm на C++"
 linktitle: "Извлечение данных из AcroForm"
 type: docs
 weight: 50
 url: /ru/cpp/extract-data-from-acroform/
 description: "Считать поля формы PDF и экспортировать значения в XML, FDF, XFDF или в файл формата JSON с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,13 +16,13 @@ Abstract: "Узнайте, как считывать имена и значен�
 
 Считать поля формы PDF и экспортировать значения в XML, FDF, XFDF или в файл формата JSON с использованием Aspose.PDF for C++.
 
-## Считать имена и значения полей
+## Чтение имён и значений полей
 
 Вывести частичное имя и значение каждого поля формы.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Получите поля формы документа.
-1. Проанализировать поля и считать значения PartialName и Value.
+1. Проанализируйте поля и считайте значения PartialName и Value.
 1. Выведите каждое имя и значение.
 
 ```cpp
@@ -137,9 +137,9 @@ void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
 Вспомогательная функция экранирует только обратные слэши и кавычки. Значения, содержащие управляющие символы, такие как символы новой строки, требуют дополнительного экранирования JSON. В приведённом примере путь к полученному JSON-выходу перезаписывается.
 
 1. Создайте фасад [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) из входного файла.
-1. Считать имена полей (FieldNames) и получить каждое значение с помощью [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
-1. Экранировать обратные слэши и кавычки с помощью предоставленной вспомогательной функции.
-1. Сформировать текст объекта с помощью StringBuilder.
+1. Считайте имена полей (FieldNames) и получите каждое значение с помощью [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Экранируйте обратные слэши и кавычки с помощью предоставленной вспомогательной функции.
+1. Сформируйте текст объекта с помощью StringBuilder.
 1. Сохраните текст в inputFile + .json.
 
 ```cpp

@@ -1,11 +1,11 @@
 ---
-title: "Получение привилегий документа на C++"
-linktitle: "Получение привилегий документа"
+title: "Получение прав доступа к документу на C++"
+linktitle: "Получение прав доступа к документу"
 type: docs
 weight: 10
 url: /ru/cpp/get-document-privileges/
 description: "Получение привилегий документа на C++ с использованием фасада PdfFileInfo в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

@@ -1,11 +1,11 @@
 ---
-title: "Замена изображений в PDF на C++"
+title: "Замена изображений в PDF с помощью PdfContentEditor на C++"
 linktitle: "Замена изображений в PDF"
 type: docs
 weight: 30
 url: /ru/cpp/replace-image/
 description: "Заменить изображения в PDF на C++ с использованием фасада PdfContentEditor из Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

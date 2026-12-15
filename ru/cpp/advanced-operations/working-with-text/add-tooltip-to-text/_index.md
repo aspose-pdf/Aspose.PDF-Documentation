@@ -1,11 +1,11 @@
 ---
-title: "Добавление всплывающих подсказок к тексту PDF на C++"
-linktitle: "PDF Подсказка"
+title: "Добавление всплывающих подсказок к тексту в PDF на C++"
+linktitle: "Всплывающие подсказки"
 type: docs
 weight: 20
 url: /ru/cpp/pdf-tooltip/
 description: "Добавьте подсказки к найденному PDF тексту и отображайте скрытое текстовое поле при наведении с помощью C++ форм и действий."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -30,9 +30,9 @@ Abstract: "Используйте результаты поиска текста
 
 Найти сгенерированный текст на всех страницах и создать объекты ButtonField над соответствующими прямоугольниками. Установите AlternateName на короткий или длинный текст подсказки и добавьте поля на страницу 1, которая является единственной страницей, созданной в этом примере.
 
-1. Создайте и сохранить однотабличный PDF, содержащий фразы для поиска.
-1. Перезапустить PDF и использовать [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) для поиска обеих фраз по всему документу.
-1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) над каждым совпадением, установить его `AlternateName` на текст подсказки и добавить поля на страницу 1.
+1. Создайте и сохраните однотабличный PDF, содержащий фразы для поиска.
+1. Откройте заново PDF и используйте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) для поиска обеих фраз по всему документу.
+1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) над каждым совпадением, установите его `AlternateName` на текст подсказки и добавьте поля на страницу 1.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -97,7 +97,7 @@ void AddToolTipToSearchedText(String inputFile, String outputFile)
 }
 ```
 
-### Показать скрытый текстовый блок при наведении мыши
+### Отображение скрытого текстового блока при наведении указателя мыши
 
 Найдите сгенерированную фразу и используйте первый ее совпадение в качестве триггерного прямоугольника. Добавьте скрытое, только для чтения поле TextBoxField на странице 1 в координатах (100, 700, 220, 740), затем прикрепите объекты HideAction к событиям OnEnter и OnExit кнопки, чтобы показывать и скрывать поле.
 

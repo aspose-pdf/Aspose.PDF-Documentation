@@ -1,11 +1,11 @@
 ---
-title: "Работа с изображениями в PDF с использованием C++"
+title: "Работа с изображениями в PDF на C++"
 linktitle: "Работа с изображениями"
 type: docs
 weight: 40
 url: /ru/cpp/working-with-images/
 description: "Добавляйте, удаляйте, извлекайте, заменяйте и проверяйте изображения в документах PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

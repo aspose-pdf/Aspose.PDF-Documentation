@@ -1,11 +1,11 @@
 ---
-title: "Создание PDF-документа программно"
+title: "Создание PDF-документа на C++"
 linktitle: "Создание PDF"
 type: docs
 weight: 10
 url: /ru/cpp/create-document/
 description: "Создание PDF-документа на C++, добавление страницы и текста и сохранение с помощью Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

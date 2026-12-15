@@ -1,11 +1,11 @@
 ---
-title: "PDF метаданные в C++"
-linktitle: "PDF метаданные"
+title: "Метаданные PDF на C++"
+linktitle: "Метаданные PDF"
 type: docs
 weight: 30
 url: /ru/cpp/pdf-metadata/
 description: "Чтение, обновление и очистка PDF информации о документе и сохранение информации с использованием XMP. Использование PdfFileInfo в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

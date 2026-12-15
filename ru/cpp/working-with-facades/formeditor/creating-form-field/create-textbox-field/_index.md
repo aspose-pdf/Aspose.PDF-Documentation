@@ -1,11 +1,11 @@
 ---
-title: "Создание поля текстового поля (TextBox) на C++"
-linktitle: "Создание поля ввода текста (TextBox)"
+title: "Создание текстового поля (TextBox) на C++"
+linktitle: "Создание текстового поля (TextBox)"
 type: docs
 weight: 60
 url: /ru/cpp/create-textbox-field/
 description: "Создать поле текстового поля (TextBox) на C++ с фасадом FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

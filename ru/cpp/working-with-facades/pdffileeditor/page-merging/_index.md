@@ -1,11 +1,11 @@
 ---
-title: "Объединение файлов PDF в C++"
+title: "Объединение файлов PDF с помощью PdfFileEditor на C++"
 linktitle: "Объединение файлов PDF"
 type: docs
 weight: 40
 url: /ru/cpp/page-merging/
 description: "Объединить два входных файла PDF в один выходной документ. Использовать PdfFileEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

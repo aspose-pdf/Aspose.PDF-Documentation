@@ -1,11 +1,11 @@
 ---
-title: "Проверка информации о файле PDF в C++"
+title: "Проверка информации о файле PDF на C++"
 linktitle: "Класс PdfFileInfo"
 type: docs
 weight: 110
 url: /ru/cpp/pdffileinfo-class/
 description: "Считать и обновлять метаданные, проверять размеры страниц, смещения, привилегии, флаги шифрования и версию PDF с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

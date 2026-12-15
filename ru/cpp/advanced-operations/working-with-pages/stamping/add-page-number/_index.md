@@ -1,11 +1,11 @@
 ---
 title: "Добавление номеров страниц в PDF на C++"
-linktitle: "Водяные знаки номеров страниц"
+linktitle: "Нумерация страниц"
 type: docs
 weight: 120
 url: /ru/cpp/add-page-number/
 description: "Добавьте водяной знак с номером страницы на первую PDF-страницу или используйте римские номера на всех страницах с Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -63,7 +63,7 @@ void AddPageNumStamp(System::String inputFile, System::String outputFile)
 }
 ```
 
-## Нумеровать все страницы римскими цифрами
+## Нумерация всех страниц римскими цифрами
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [PageNumberStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagenumberstamp/) с StartingNumber, установленным в 42.

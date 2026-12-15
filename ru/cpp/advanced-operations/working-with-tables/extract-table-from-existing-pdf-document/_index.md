@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /ru/cpp/extract-table-from-existing-pdf-document/
 description: "Чтение строк, ячеек и текстовых сегментов таблицы из существующего PDF на C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -18,7 +18,7 @@ Abstract: "Сканирование каждой страницы PDF на на�
 
 Сканирование каждой страницы существующего PDF позволяет получить текст обнаруженных таблиц, который код выводит в консоль по одной строке за раз.
 
-1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и перебрать его страницы.
+1. Откройте входной PDF как [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и переберите его страницы.
 2. Создайте свежий [`TableAbsorber`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) для каждой страницы и вызовите [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/).
 3. Пройдитесь по строкам [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) и объектам [`AbsorbedCell`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedcell/). Выведите текстовые сегменты каждой ячейки и завершайте каждую строку символом новой строки.
 

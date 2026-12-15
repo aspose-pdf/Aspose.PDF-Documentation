@@ -1,11 +1,11 @@
 ---
-title: "Добавление многоугольной аннотации на C++"
+title: "Добавление аннотации в виде многоугольника на C++"
 linktitle: "Добавление аннотации в виде многоугольника"
 type: docs
 weight: 40
 url: /ru/cpp/add-polygon-annotation/
 description: "Добавить многоугольную аннотацию на C++ с использованием фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

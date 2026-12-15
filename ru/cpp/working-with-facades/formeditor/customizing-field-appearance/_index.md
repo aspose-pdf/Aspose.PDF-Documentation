@@ -1,11 +1,11 @@
 ---
-title: "Настройка внешнего вида полей в C++"
-linktitle: "Настройка внешнего вида поля"
+title: "Настройка внешнего вида полей на C++"
+linktitle: "Настройка внешнего вида полей"
 type: docs
 weight: 30
 url: /ru/cpp/customizing-field-appearance/
 description: "Оформляйте поля с помощью цветов и выравнивания или задавайте выравнивание текста напрямую. Используйте FormEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

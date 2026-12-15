@@ -1,11 +1,11 @@
 ---
-title: "Добавление резинового штампа на C++"
-linktitle: "Добавление резинового штампа"
+title: "Добавление аннотации в виде штампа на C++"
+linktitle: "Добавление штампа"
 type: docs
 weight: 10
 url: /ru/cpp/add-rubber-stamp/
 description: "Добавление резинового штампа на C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

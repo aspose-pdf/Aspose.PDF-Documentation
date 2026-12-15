@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /ru/cpp/working-with-table-in-tagged-pdfs/
 description: "Создание и форматирование тегированных PDF таблиц на C++, включая заголовки, строки основной части, нижние колонтитулы, объединённые ячейки, резюмирующие элементы и позиционирование."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,8 +22,8 @@ Abstract: "Изучите, как создавать тегированные PD
 
 Пример создает 50 строк тела таблицы и использует шрифт Arial для текста ячеек. Убедитесь, что шрифт доступен.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте таблицу с помощью [CreateTableElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте её в корень.
 1. Настройте границы и создайте заголовок, тело и подвал таблицы.
 1. Создайте строку заголовка с ячейками TH.
@@ -153,20 +153,20 @@ void CreateTable(System::String outputFile)
 }
 ```
 
-## Оформить таблицу с тегами
+## Оформление таблицы с тегами
 
 Настроить макет таблицы, границы, параметры ячеек по умолчанию и повторяющиеся строки и столбцы.
 
 В данном примере ветвь объединённых ячеек отключена. См. пример оформления ячеек для активных диапазонов строк и столбцов.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте таблицу с помощью [CreateTableElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте её в корень.
 1. Задайте фон, границы, выравнивание, ширину столбцов и корректировку столбцов.
 1. Настройте границы ячеек по умолчанию, отступы и форматирование текста.
 1. Задайте положение таблицы и настройки повторяющихся строк и столбцов.
 1. Создайте строки заголовка, основной части и нижнего колонтитула.
-1. Примените стили для каждой ячейки и заполнить ячейки текстом.
+1. Примените стили для каждой ячейки и заполните ячейки текстом.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -305,12 +305,12 @@ void StyleTable(System::String outputFile)
 
 Применить высоту строк, постраничную навигацию, границы, отступы и параметры текста по умолчанию для ячеек.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте таблицу с помощью [CreateTableElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте её в корень.
 1. Создайте заголовок, основную часть и нижний колонтитул таблицы.
-1. Заполнить строку заголовка.
-1. Создайте семь строк основной части и задать для них фон, границы, минимальную высоту и фиксированную высоту.
+1. Заполните строку заголовка.
+1. Создайте семь строк основной части и задайте для них фон, границы, минимальную высоту и фиксированную высоту.
 1. Настройте разрывы строк на странице, разделение строк, форматирование ячеек по умолчанию, отступы и вертикальное выравнивание.
 1. Заполните ячейки тела и нижнего колонтитула.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -391,15 +391,15 @@ void StyleTableRow(System::String outputFile)
 
 Настройте внешний вид ячеек и объедините ячейку через два ряда и два столбца.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте таблицу с помощью [CreateTableElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте её в корень.
 1. Создайте заголовок, основную часть и нижний колонтитул таблицы.
 1. Создайте заголовочные ячейки и настройте их форматирование.
 1. Создайте ячейки тела и задайте текст, фон, границы, отступы, выравнивание и состояние текста.
 1. Настройте перенос слов и вертикальное выравнивание.
 1. Установите ColSpan и RowSpan для объединённой ячейки, пропуская позиции закрываемых ячеек.
-1. Заполнить и стилизовать нижний колонтитул.
+1. Заполните и оформите нижний колонтитул.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -511,17 +511,17 @@ void StyleTableCell(System::String outputFile)
 }
 ```
 
-## Настроить положение таблицы
+## Настройка положения таблицы
 
 Применить PositionSettings к помеченной таблице до добавления её строк и ячеек.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте таблицу с помощью [CreateTableElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте её в корень.
 1. Создайте PositionSettings с левым отступом и явно заданными флагами выравнивания и разбиения на страницы.
 1. Примените настройки к таблице с помощью метода AdjustPosition().
 1. Создайте строки заголовка, основной части и нижнего колонтитула.
-1. Заполнить и стилизовать ячейки, включая объединённую ячейку.
+1. Заполните и оформите ячейки, включая объединённую ячейку.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

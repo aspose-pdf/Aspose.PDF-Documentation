@@ -1,11 +1,11 @@
 ---
-title: "Удаление вложений в C++"
+title: "Удаление вложений на C++"
 linktitle: "Удаление вложений"
 type: docs
 weight: 50
 url: /ru/cpp/remove-attachments/
 description: "Удалить вложения в C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

@@ -1,11 +1,11 @@
 ---
-title: "Разделение PDF до конца на C++"
-linktitle: "Разделение PDF до конца"
+title: "Извлечение страниц с указанной страницы до конца PDF на C++"
+linktitle: "Извлечение последних страниц"
 type: docs
 weight: 40
 url: /ru/cpp/split-pdf-to-end/
 description: "Разделить PDF с начала и до конца в C++ с использованием фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

@@ -1,11 +1,11 @@
 ---
-title: "Создание PDF брошюру на C++"
-linktitle: "Создание PDF брошюру"
+title: "Создание буклета из PDF на C++"
+linktitle: "Создание буклета"
 type: docs
 weight: 20
 url: /ru/cpp/create-pdf-booklet/
 description: "Создать PDF брошюру на C++ с использованием фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -41,7 +41,7 @@ void CreatePdfBooklet(String inputFile, String outputFile)
 } // namespace  Facades::Examples::PDF_FileEditor
 ```
 
-## Попытаться создать буклет PDF
+## Попытка создания буклета PDF
 
 Создать буклет и вывести сообщение об ошибке, если метод MakeBooklet вернёт значение false.
 

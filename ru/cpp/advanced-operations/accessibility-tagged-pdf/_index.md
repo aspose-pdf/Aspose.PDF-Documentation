@@ -1,11 +1,11 @@
 ---
-title: "Доступность и тегированные PDF-документы в C++"
-linktitle: "Доступность. Tagged PDF"
+title: "Доступность и тегированные PDF-документы на C++"
+linktitle: "Доступность и тегированные PDF"
 type: docs
 weight: 180
 url: /ru/cpp/accessibility-tagged-pdf/
 description: "Создание и проверка тегированных PDF-документов в C++, настройка свойств структуры и таблиц, а также валидация PDF/UA с помощью Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

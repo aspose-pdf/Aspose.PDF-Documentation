@@ -1,11 +1,11 @@
 ---
-title: "Установка свойств структурного элемента PDF, помеченного тегом, в C++"
-linktitle: "Установка свойств Structure Elements"
+title: "Настройка свойств элементов структуры тегированного PDF на C++"
+linktitle: "Свойства элементов структуры"
 type: docs
 weight: 30
 url: /ru/cpp/setting-structure-elements-properties/
 description: "Установка свойств структуры с меткой PDF в C++: включает текст, язык, альтернативные описания, ссылки, примечания и пользовательские имена тегов."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,10 +20,10 @@ Abstract: "Узнайте, как задавать текст, язык и ал�
 
 Добавление метаданных о доступности к заголовку, вложенному в раздел.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Создание раздела с помощью [CreateSectElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и его добавление к корневому элементу.
-1. Создайте заголовок первого уровня и добавить его к разделу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте раздел с помощью [CreateSectElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте его к корневому элементу.
+1. Создайте заголовок первого уровня и добавьте его к разделу.
 1. Задайте текст заголовка.
 1. Задайте заголовок, язык, альтернативный текст, текст расширения и основной текст для [StructureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/).
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -70,10 +70,10 @@ void SetProperties(System::String outputFile)
 
 Добавить помеченный абзац с текстом в корень документа.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте абзац с [CreateParagraphElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Задайте текст абзаца и добавить его в корень.
+1. Задайте текст абзаца и добавьте его в корень.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -107,9 +107,9 @@ void SetTextElements(System::String outputFile)
 
 Построение заголовков уровней один через шесть, за которыми следует абзац.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Создание заголовков уровней один через шесть с [CreateHeaderElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте заголовки уровней с первого по шестой с [CreateHeaderElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Установите текст каждого заголовка и добавление его в корень.
 1. Создайте абзац, задайте его текст и добавьте его в корневой элемент.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -151,11 +151,11 @@ void SetTextBlockElements(System::String outputFile)
 
 Компоновка заголовков и абзацев из элементов встроенного span.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Создание заголовков уровней один через шесть.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте заголовки уровней с первого по шестой.
 1. Создайте два элемента span для каждого заголовка с [CreateSpanElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте их в заголовок.
-1. Создайте абзац и добавить его в корневой элемент.
+1. Создайте абзац и добавьте его в корневой элемент.
 1. Создайте десять элементов span, задайте их текст и добавьте их в абзац.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -212,8 +212,8 @@ void SetInlineElements(System::String outputFile)
 
 Предоставьте существующий файл изображения. В примере содержится многострочная текстовая ссылка.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте абзацы и добавьте объекты [LinkElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/linkelement/) с [CreateLinkElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Присвойте каждой ссылке WebHyperlink, текст ссылки и альтернативное описание.
 1. Создайте еще одну ссылку и загрузите изображение в [FigureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/figureelement/).
@@ -288,8 +288,8 @@ void SetElements(System::String imageFile, System::String outputFile)
 
 Несмотря на название функции AddLinkElement, в данном примере создаются фрагменты. Не создаются гиперссылки; см. предыдущий пример со ссылкой.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте четыре абзаца с [CreateParagraphElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте по два элемента span для каждого абзаца с [CreateSpanElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Задайте префикс абзаца и текст span.
@@ -338,9 +338,9 @@ void AddLinkElement(System::String outputFile)
 
 Создайте элементы примечаний с автоматически сгенерированными и явно заданными идентификаторами.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Создайте абзац и добавить его в корневой элемент.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте абзац и добавьте его в корневой элемент.
 1. Создайте три примечания с [CreateNoteElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте их к абзацу.
 1. Установите текст заметки.
 1. Сохраните сгенерированный идентификатор для первой заметки и присвойте явные идентификаторы остальным заметкам с помощью [SetId()](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/).
@@ -392,9 +392,9 @@ void SetNoteElement(System::String outputFile)
 
 Присвойте пользовательские теги абзацам и элементам span внутри раздела.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Создание раздела с помощью [CreateSectElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и его добавление к корневому элементу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте раздел с помощью [CreateSectElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте его к корневому элементу.
 1. Создайте элементы абзаца и span и установите их текст.
 1. Присвойте образцовые пользовательские имена с помощью [SetTag()](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/).
 1. Добавьте каждый элемент span в его абзац и каждый абзац в раздел.

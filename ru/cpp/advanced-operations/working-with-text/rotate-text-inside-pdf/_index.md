@@ -1,11 +1,11 @@
 ---
-title: "Повернуть PDF текст на C++"
-linktitle: "Повернуть текст"
+title: "Поворот текста в PDF на C++"
+linktitle: "Поворот текста"
 type: docs
 weight: 50
 url: /ru/cpp/rotate-text-inside-pdf/
 description: "Повернуть отдельные PDF фрагменты текста и целые абзацы с помощью TextBuilder и абзацев страницы на C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -24,9 +24,9 @@ Abstract: "Создать повёрнутый PDF текст с помощью 
 
 Основные API, используемые здесь: [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/), [TextFragmentState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/), [TextParagraph](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textparagraph/), [TextBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textbuilder/).
 
-## Повернуть фрагменты текста
+## Поворот фрагментов текста
 
-### Поверните расположенные фрагменты с помощью TextBuilder
+### Поворот размещённых фрагментов с помощью TextBuilder
 
 Создайте три фрагмента в разных горизонтальных позициях. Оставьте первый неповернутым и поверните следующие два на 45 и 90 градусов, затем добавьте каждый с помощью TextBuilder.
 
@@ -81,7 +81,7 @@ void RotateTextInsidePdf1(String inputFile, String outputFile)
 }
 ```
 
-### Поверните отдельные строки абзаца
+### Поворот отдельных строк абзаца
 
 Добавьте три фрагмента в абзац в позиции (200, 600). Поверните первый фрагмент на 45 градусов и третий на -45 градусов, оставив средний фрагмент неповернутым.
 
@@ -138,7 +138,7 @@ void RotateTextInsidePdf2(String inputFile, String outputFile)
 }
 ```
 
-### Поверните фрагменты в потоке абзацев страницы
+### Поворот фрагментов в потоке абзацев страницы
 
 Добавьте три фрагмента напрямую в абзацы страницы. Оставьте первый неповёрнутым и установите повороты на 315 и 270 градусов для остальных двух.
 
@@ -188,9 +188,9 @@ void RotateTextInsidePdf3(String inputFile, String outputFile)
 }
 ```
 
-## Поверните весь абзац
+## Поворот всего абзаца
 
-### Поверните многострочные абзацы
+### Поворот многострочных абзацев
 
 Используйте встроенный помощник rotatedLine для создания трех стилизованных строк на каждый абзац. Нарисуйте четыре абзаца в точке (200, 600), повернутых на 45, 135, 225 и 315 градусов.
 

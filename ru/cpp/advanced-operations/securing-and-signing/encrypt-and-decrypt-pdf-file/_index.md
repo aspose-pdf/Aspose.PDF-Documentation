@@ -1,11 +1,11 @@
 ---
-title: "Шифрование и расшифровка файлов PDF на C++"
-linktitle: "Шифрование и расшифровка PDF"
+title: "Шифрование PDF и управление паролями и правами доступа на C++"
+linktitle: "Шифрование и права доступа"
 type: docs
 weight: 10
 url: /ru/cpp/set-privileges-encrypt-and-decrypt-pdf-file/
 description: "Установка разрешений PDF, шифрование или расшифровка документов, изменение паролей и проверка предоставленных кандидатов на пароль с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -18,8 +18,8 @@ Abstract: "Узнайте, как применять шифрование пар
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выберите [Permissions](https://reference.aspose.com/pdf/cpp/aspose.pdf/permissions/)::ExtractContent и [CryptoAlgorithm](https://reference.aspose.com/pdf/cpp/aspose.pdf/cryptoalgorithm/)::AESx128.
-1. Вызов [Encrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/encrypt/) с образцом пользовательского и владельческого паролей.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Вызовите [Encrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/encrypt/) с образцом пользовательского и владельческого паролей.
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <system/exceptions.h>
@@ -46,10 +46,10 @@ namespace SecuringAndSigningExamples {
 ## Установка прав доступа к документу
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Начать с [DocumentPrivilege](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/)::get_ForbidAll().
-1. Включить AllowScreenReaders.
+1. Начните с [DocumentPrivilege](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/documentprivilege/)::get_ForbidAll().
+1. Включите AllowScreenReaders.
 1. Вызовите [Encrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/encrypt/) с паролями, правами доступа, AESx128 и значением false для encryptMetadata.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <system/exceptions.h>
@@ -83,8 +83,8 @@ void SetPrivilegesOnExistingPdfFile(System::String inputFile, System::String out
 Литеральный пароль должен совпадать с вводом PDF. Явное указание System::String выбирает перегрузку конструктора пароля.
 
 1. Откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с использованием примера пароля, обёрнутого в System::String.
-1. Вызов [Decrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/decrypt/).
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Вызовите [Decrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/decrypt/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <system/exceptions.h>
@@ -109,8 +109,8 @@ namespace SecuringAndSigningExamples {
 ## Изменение паролей пользователя и владельца
 
 1. Откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с использованием текущего пароля владельца.
-1. Вызов [ChangePasswords()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/changepasswords/) с использованием старого пароля владельца и новых паролей пользователя и владельца.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Вызовите [ChangePasswords()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/changepasswords/) с использованием старого пароля владельца и новых паролей пользователя и владельца.
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <system/exceptions.h>
@@ -137,9 +137,9 @@ namespace SecuringAndSigningExamples {
 
 1. Создайте [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/), выведите IsEncrypted и закройте фасад.
 1. Выполните итерацию по предоставленным кандидатам в пароли.
-1. Попытка открыть [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с каждым кандидатом.
+1. Попытайтесь открыть [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с каждым кандидатом.
 1. Выведите успешный пароль и количество страниц, когда доступна хотя бы одна страница.
-1. Перехватить System::Exception и перейти к следующему кандидату.
+1. Перехватите System::Exception и перейдите к следующему кандидату.
 
 ```cpp
 #include <iostream>
@@ -191,9 +191,9 @@ namespace SecuringAndSigningExamples {
 
 1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с метаданными и текстовой страницей.
 1. Вызовите [Encrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/encrypt/) с пользовательским и владельцеским паролями, разрешениями PrintDocument и указанным алгоритмом.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Открыть выходной файл с использованием пароля пользователя и вывести его метаданные и извлечённый текст.
-1. Вызовите [Decrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/decrypt/) и сохранить pubsec_decrypted_out.pdf.
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Откройте выходной файл с использованием пароля пользователя и выведите его метаданные и извлечённый текст.
+1. Вызовите [Decrypt()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/decrypt/) и сохраните pubsec_decrypted_out.pdf.
 1. Выведите имена файлов сертификатов и образец пароля.
 
 ```cpp

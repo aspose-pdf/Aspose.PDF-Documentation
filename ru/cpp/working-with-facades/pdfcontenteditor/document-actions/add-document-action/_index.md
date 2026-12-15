@@ -1,11 +1,11 @@
 ---
-title: "Добавление действия документа на C++"
-linktitle: "Добавление действия с документом"
+title: "Добавление действия для документа на C++"
+linktitle: "Добавление действия для документа"
 type: docs
 weight: 20
 url: /ru/cpp/add-document-action/
 description: "Добавить действие документа на C++ с использованием фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

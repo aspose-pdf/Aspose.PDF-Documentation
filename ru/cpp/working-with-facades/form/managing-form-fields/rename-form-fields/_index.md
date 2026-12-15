@@ -1,11 +1,11 @@
 ---
-title: "Переименовать поля формы в C++"
-linktitle: "Переименовать поля формы"
+title: "Переименование полей формы на C++"
+linktitle: "Переименование полей формы"
 type: docs
 weight: 30
 url: /ru/cpp/rename-form-fields/
 description: "Переименовать поля формы в C++ с помощью фасада формы в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,7 +16,7 @@ Abstract: "Переименовать «Имя» и «Фамилия» в NewFir
 
 Для выполнения этой задачи используйте [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/). Примеры ниже сохраняют исходный код на C++ и шаги справочника API.
 
-## Переименовать поля формы
+## Переименование полей формы
 
 Переименовать «Имя» и «Фамилия» в NewFirstName и NewLastName.
 

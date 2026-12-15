@@ -1,11 +1,11 @@
 ---
-title: "Добавление текста и изображений на страницы PDF в C++"
+title: "Добавление текста и изображений на страницы PDF на C++"
 linktitle: "Класс PdfFileMend"
 type: docs
 weight: 90
 url: /ru/cpp/pdffilemend-class/
 description: "Размещение изображений и форматированного текста на страницах PDF и настройка компоновки или переноса текста с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -228,7 +228,7 @@ void AddImage04(String inputFile, String outputFile)
 1. Создайте текстовое содержимое и форматирование с помощью [FormattedText](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formattedtext/).
 1. Создайте [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Вставить форматированный текст с [PdfFileMend::AddText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/addtext/).
+1. Вставьте форматированный текст с [PdfFileMend::AddText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/addtext/).
 1. Сохраните полученный PDF с помощью [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/)::`Save()`.
 
 ```cpp
@@ -264,7 +264,7 @@ void AddText01(String inputFile, String outputFile)
 1. Создайте текстовое содержимое и форматирование с помощью [FormattedText](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formattedtext/).
 1. Создайте [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Вставить форматированный текст с [PdfFileMend::AddText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/addtext/).
+1. Вставьте форматированный текст с [PdfFileMend::AddText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/addtext/).
 1. Установите режим переноса строк через [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/), используя приведённые значения в качестве примера.
 1. Сохраните полученный PDF с помощью [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/)::`Save()`.
 
@@ -304,7 +304,7 @@ void AddText02(String inputFile, String outputFile)
 1. Создайте [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/).
 1. Создайте или откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и подготовьте его страницы, как показано на рисунке.
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Вставить форматированный текст с [PdfFileMend::AddText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/addtext/).
+1. Вставьте форматированный текст с [PdfFileMend::AddText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/addtext/).
 1. Сохраните полученный PDF с помощью [PdfFileMend](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilemend/)::`Save()`.
 
 ```cpp

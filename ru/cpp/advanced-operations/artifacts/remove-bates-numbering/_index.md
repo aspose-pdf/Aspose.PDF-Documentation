@@ -1,11 +1,11 @@
 ---
-title: "Удаление нумерации Бейтса в C++ из PDF"
+title: "Удаление нумерации Бейтса из PDF на C++"
 linktitle: "Удаление нумерации Бейтса"
 type: docs
 weight: 100
 url: /ru/cpp/remove-bates-numbering/
 description: "Удалить нумерацию Бейтса из коллекции страниц документа с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

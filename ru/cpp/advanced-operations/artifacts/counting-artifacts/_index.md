@@ -1,11 +1,11 @@
 ---
-title: "Подсчитайте артефакты нумерации страниц PDF в C++"
-linktitle: "Подсчет артефактов"
+title: "Подсчёт артефактов нумерации страниц PDF на C++"
+linktitle: "Подсчёт артефактов"
 type: docs
 weight: 40
 url: /ru/cpp/counting-artifacts/
 description: "Подсчет водяных знаков, фонов, элементов заголовка и нижнего колонтитула, а также артефактов нумерации страниц на первой странице PDF с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,9 +23,9 @@ Abstract: "Фильтрация первой коллекции артефакт
 Инициализация четырех счетчиков, пропуск артефактов, тип которых не является Pagination (Нумерация страниц), и инкрементация соответствующего счетчика для каждого распознанного подтипа. Вывод подсчитанных значений без сохранения измененной версии PDF.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции первой страницы [Artifacts](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_artifacts/).
-1. Проверьте [Artifact::get_Type()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_type/) и пропустить артефакты, не относящиеся к нумерации страниц.
-1. Включить [Artifact::get_Subtype()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_subtype/) для подсчета водяных знаков, фонов, заголовков и нижних колонтитулов.
+1. Пройдитесь по коллекции первой страницы [Artifacts](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_artifacts/).
+1. Проверьте [Artifact::get_Type()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_type/) и пропустите артефакты, не относящиеся к нумерации страниц.
+1. Учитывайте результат [Artifact::get_Subtype()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/get_subtype/) для подсчета водяных знаков, фонов, заголовков и нижних колонтитулов.
 1. Распечатайте четыре счетчика.
 
 ```cpp

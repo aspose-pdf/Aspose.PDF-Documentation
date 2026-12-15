@@ -1,11 +1,11 @@
 ---
-title: "Нарисуйте PDF линии на C++"
-linktitle: "Добавление линии"
+title: "Рисование линий в PDF на C++"
+linktitle: "Рисование линий"
 type: docs
 weight: 40
 url: /ru/cpp/add-line/
 description: "Нарисуйте пунктирную линию и диагонали, охватывающие всю страницу, а также изучите пример отключенной линии с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Узнайте, как настроить шаблон пунктир
 1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Проанализируйте закомментированные страницы, [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) и [Line](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/line/), а также инструкции их построения.
 1. Ознакомьтесь с закомментированными настройками пунктирной линии и добавлением элементов в Shapes.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -58,13 +58,13 @@ void AddLine(String outputFile)
 
 Координаты исходной линии выходят за пределы объявленной ширины графика. При адаптации этого примера обратите внимание на размеры и поведение границ графика.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 100 на 400 и добавьте его в абзацы страницы.
 1. Создайте [Line](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/line/) из точки (100, 100) в точку (200, 100).
 1. Установите цвет обводки красным.
 1. Установите DashArray равным {0, 1, 0}, а DashPhase — 1 через [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/).
 1. Добавьте линию в Shapes.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -99,16 +99,16 @@ void AddDottedDashedLine(String outputFile)
 }
 ```
 
-## Нарисуйте две диагонали по всей странице
+## Рисование двух диагоналей на всю страницу
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Установите все поля страницы равными нулю.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) с шириной и высотой страницы.
 1. Прочитайте координаты углов прямоугольника страницы.
-1. Создать два объекта [Line](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/line/), соединяющих противоположные углы.
+1. Создайте два объекта [Line](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/line/), соединяющих противоположные углы.
 1. Добавьте обе линии в Shapes.
 1. Добавьте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) в абзацы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

@@ -1,11 +1,11 @@
 ---
-title: "Защитите и подпишите PDF-файлы на C++"
-linktitle: "Защита и подпись"
+title: "Защита и подписание PDF-файлов на C++"
+linktitle: "Защита и подписание PDF"
 type: docs
 weight: 210
 url: /ru/cpp/securing-and-signing/
 description: "Зашифруйте и расшифруйте PDF-файлы, управляйте разрешениями документов, подписывайте файлы, проверяйте подписи и извлекайте ресурсы подписи с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

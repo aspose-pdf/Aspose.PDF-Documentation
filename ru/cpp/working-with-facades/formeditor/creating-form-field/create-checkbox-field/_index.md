@@ -1,11 +1,11 @@
 ---
-title: "Создание поля флажка (CheckBox) в C++"
+title: "Создание поля флажка (CheckBox) на C++"
 linktitle: "Создание поля флажка (CheckBox)"
 type: docs
 weight: 10
 url: /ru/cpp/create-checkbox-field/
 description: "Создать поле флажка (CheckBox) в C++ с использованием фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

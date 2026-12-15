@@ -1,11 +1,11 @@
 ---
-title: "Создание PDF-ссылок на C++"
+title: "Создание ссылок в PDF на C++"
 linktitle: "Создание ссылок"
 type: docs
 weight: 10
 url: /ru/cpp/create-links/
 description: "Создание внутренних ссылок страниц, удалённых PDF-ссылок, веб-ссылок и ссылок на запуск файлов с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -113,7 +113,7 @@ void CreateLinkAnnotationGoToRemoteAction(System::String inputFile, System::Stri
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) с примерным прямоугольником.
-1. Назначить [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/) с исходным URL.
+1. Назначьте [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/) с исходным URL.
 1. Добавьте её через [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -151,8 +151,8 @@ void CreateLinkAnnotationGoToUriAction(System::String inputFile, System::String 
 Добавить зеленую пунктирную ссылку на странице 1, используя LaunchAction с inputFile в качестве цели запуска. Активация зависит от PDF просматривателя.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) и настроить его [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/) и цвет.
-1. Назначить [LaunchAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/launchaction/) с путём к документу и входному файлу.
+1. Создайте [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) и настройте его [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/) и цвет.
+1. Назначьте [LaunchAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/launchaction/) с путём к документу и входному файлу.
 1. Добавьте ссылку с [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

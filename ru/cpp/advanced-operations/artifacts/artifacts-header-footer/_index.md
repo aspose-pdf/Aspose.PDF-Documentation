@@ -1,11 +1,11 @@
 ---
-title: "Добавление артефактов заголовка и нижнего колонтитула PDF в C++"
+title: "Добавление колонтитулов в PDF в виде артефактов на C++"
 linktitle: "Добавление колонтитулов"
 type: docs
 weight: 70
 url: /ru/cpp/artifacts-header-footer/
 description: "Добавьте стилизованные артефакты заголовка и нижнего колонтитула на первую страницу PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Используйте HeaderArtifact и FooterArtifact для доб
 Добавить центрированный текст «Образец заголовка» на первую страницу.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [HeaderArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerartifact/) и установить его текст.
+1. Создайте [HeaderArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerartifact/) и установите его текст.
 1. Настройте его [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) с шрифтом Arial, размером 14 и цветом текста темно-синим.
 1. Установите горизонтальное выравнивание для [Artifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/) по центру.
 1. Добавьте артефакт на первую страницу с помощью [ArtifactCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifactcollection/add/).
@@ -64,7 +64,7 @@ void AddHeaderArtifact(System::String inputFile, System::String outputFile)
 Добавьте выровненный по центру текст «Sample Footer» на первую страницу.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [FooterArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/footerartifact/) и установить его текст.
+1. Создайте [FooterArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/footerartifact/) и установите его текст.
 1. Настройте его [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) с шрифтом Arial, размером 14 и цветом текста темно-синим.
 1. Установите горизонтальное выравнивание для [Artifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/) по центру.
 1. Добавьте артефакт на первую страницу с помощью [ArtifactCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifactcollection/add/).

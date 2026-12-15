@@ -1,11 +1,11 @@
 ---
-title: "Добавление PDF водяные знаки на страницы C++"
-linktitle: "Водяные знаки страниц"
+title: "Добавление страницы PDF в качестве штампа на C++"
+linktitle: "Штампы из страниц PDF"
 type: docs
 weight: 130
 url: /ru/cpp/page-stamps-in-the-pdf-file/
 description: "Используйте первую страницу другого PDF в качестве водяного знака на первой странице целевого PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,13 +16,13 @@ Abstract: "Изучите, как использовать PdfPageStamp для �
 
 Используйте первую страницу другого PDF в качестве водяного знака на первой странице целевого PDF с помощью Aspose.PDF for C++.
 
-## Наложите страницу из другого PDF
+## Наложение страницы из другого PDF
 
 Оба PDF-документа должны содержать хотя бы одну страницу. Это наложение содержимого страницы, а не добавление новой страницы в целевой документ.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [PdfPageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfpagestamp/) из файла pageStampFile и страницы источника номер 1.
-1. Включить режим фоновой работы.
+1. Включите режим фоновой работы.
 1. Вызовите [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) на целевой странице 1.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

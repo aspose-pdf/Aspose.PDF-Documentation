@@ -1,11 +1,11 @@
 ---
-title: "Добавление PDF заголовки и подвалы на C++"
+title: "Добавление колонтитулов в PDF на C++"
 linktitle: "Добавление колонтитулов"
 type: docs
 weight: 20
 url: /ru/cpp/add-headers-and-footers-of-pdf-file/
 description: "Добавьте текст, изображения, HTML, LaTeX, таблицы и маркеры номеров страниц в PDF заголовки и подвалы с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

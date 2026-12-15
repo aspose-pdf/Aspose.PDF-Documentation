@@ -1,11 +1,11 @@
 ---
-title: "Удаление элемента списка в C++"
+title: "Удаление элемента списка на C++"
 linktitle: "Удаление элемента списка"
 type: docs
 weight: 40
 url: /ru/cpp/del-list-item/
 description: "Удалить элемент списка в C++ с помощью фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

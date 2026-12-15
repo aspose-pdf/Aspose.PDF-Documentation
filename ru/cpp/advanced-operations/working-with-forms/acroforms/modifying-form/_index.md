@@ -1,11 +1,11 @@
 ---
-title: "Изменение полей формы PDF в C++"
-linktitle: "Изменение AcroForm"
+title: "Изменение полей формы PDF на C++"
+linktitle: "Изменение полей формы"
 type: docs
 weight: 50
 url: /ru/cpp/modifying-form/
 description: "Считывание и установка ограничений текстовых полей, изменение внешнего вида полей, удаление именованного поля и очистка текста в выбранных Form XObjects с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,13 +16,13 @@ Abstract: "Узнайте, как изменить настройки текст
 
 Считывание и установка ограничений текстовых полей, изменение внешнего вида полей, удаление именованного поля и очистка текста в выбранных Form XObjects с помощью Aspose.PDF for C++.
 
-## Считать ограничение на количество символов для первого текстового поля
+## Чтение ограничения на количество символов в первом текстовом поле
 
 Форма должна содержать хотя бы одно поле. Проверяется только первое поле; outputFile не используется.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выберите индекс 0 из массива Fields формы.
-1. Приведение типа поля к [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/).
+1. Приведите поле к [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/).
 1. Выведите значение MaxLen при успешном приведении типа.
 
 ```cpp
@@ -77,7 +77,7 @@ void SetFieldLimit(String inputFile, String outputFile)
 1. Выберите индекс поля формы 0 и выполните приведение к типу [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/).
 1. Создайте [DefaultAppearance](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/defaultappearance/), используя шрифт Calibri из [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/), размер 10 и черный цвет текста.
 1. Назначьте внешний вид при успешном выполнении операции приведения типов.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -110,7 +110,7 @@ void SetFormFieldFont(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Вызовите Delete() для [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/), соответствующего полю с именем First Name.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -128,7 +128,7 @@ void DeleteFormField(String inputFile, String outputFile)
 }
 ```
 
-## Очистите текст в соответствующих X-объектах Typewriter
+## Очистка текста в соответствующих X-объектах Typewriter
 
 Это изменяет выбранные X-объекты форм, но не значения всех полей AcroForm.
 
@@ -137,7 +137,7 @@ void DeleteFormField(String inputFile, String outputFile)
 1. Выберите ресурсы, у которых тип IT — Письменная машинка (Typewriter), а подтип — Форма (Form).
 1. Посетите каждый выбранный ресурс с помощью [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
 1. Присвойте каждому обнаруженному тексту фрагмента пустую строку.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

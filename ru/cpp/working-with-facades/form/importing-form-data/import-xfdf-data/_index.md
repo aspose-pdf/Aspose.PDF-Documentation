@@ -1,11 +1,11 @@
 ---
-title: "Импорт данных XFDF на C++"
-linktitle: "Импорт данных XFDF"
+title: "Импорт данных из XFDF на C++"
+linktitle: "Импорт данных из XFDF"
 type: docs
 weight: 20
 url: /ru/cpp/import-xfdf-data/
 description: "Импорт данных XFDF на C++ с использованием фасада Form в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

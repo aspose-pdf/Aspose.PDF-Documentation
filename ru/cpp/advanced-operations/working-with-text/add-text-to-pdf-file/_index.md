@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /ru/cpp/add-text-to-pdf-file/
 description: "Добавьте текст, абзацы, гиперссылки, фрагменты LaTeX в PDF-документы, и загружайте пользовательские шрифты с помощью C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -30,7 +30,7 @@ Abstract: "Создайте PDF текст с помощью TextFragment, TextP
 
 Создайте страницу, разместите TextFragment в точке (100, 600), добавьте его в разделы страницы и сохраните PDF.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) и установите его позицию в (100, 600).
 1. Добавьте фрагмент в параграфы страницы.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -275,7 +275,7 @@ void DetermineLineBreak(String inputFile, String outputFile)
 }
 ```
 
-### Измерьте ширину текста
+### Измерение ширины текста
 
 Сравните Font::MeasureString и TextState::MeasureString для символов от A до z при размере 14 пунктов. Этот диагностический тест записывает сообщения только в случае, если измерения отличаются от проверок; он не создает PDF, и ни один из параметров файла не используется. Ожидаемые фиксированные ширины зависят от шрифта Arial, доступного в системе.
 
@@ -327,8 +327,8 @@ void GetTextWidthDynamically(String inputFile, String outputFile)
 
 Создать фрагмент из нескольких объектов TextSegment и назначить WebHyperlink только на сегмент, помеченный как Link to Aspose. Стилизовать этот сегмент синим и курсивным текстом.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с одной страницей и создать [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) из нескольких [TextSegment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsegment/) объектов.
-1. Назначить [WebHyperlink](https://reference.aspose.com/pdf/cpp/aspose.pdf/webhyperlink/) на сегмент Link to Aspose и стилизовать его синим и курсивным текстом.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с одной страницей и создайте [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) из нескольких [TextSegment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsegment/) объектов.
+1. Назначьте [WebHyperlink](https://reference.aspose.com/pdf/cpp/aspose.pdf/webhyperlink/) на сегмент Link to Aspose и оформите его синим и курсивным текстом.
 1. Добавьте фрагмент в параграфы страницы.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -634,7 +634,7 @@ void AddTextInvisible(String inputFile, String outputFile)
 }
 ```
 
-### Нарисуйте текстовую рамку
+### Рисование текстовой рамки
 
 Установите фон, передний план и цвет обводки фрагмента, затем включите DrawTextRectangleBorder, чтобы обвести его текстовый прямоугольник.
 
@@ -680,7 +680,7 @@ void AddTextBorder(String inputFile, String outputFile)
 }
 ```
 
-### Зачеркнуть текст
+### Зачёркивание текста
 
 Включите StrikeOut для жирного текстового фрагмента с светло-серым фоном и красным передним планом, затем разместите его с помощью TextBuilder.
 
@@ -827,7 +827,7 @@ void ApplyGradientRadialShadingToText(String inputFile, String outputFile)
 
 Добавьте TeXFragment, содержащий фигурные скобки, аннотации и формулу, в абзацы страницы.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/), содержащий формулу LaTeX, и добавьте его в абзацы страницы.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

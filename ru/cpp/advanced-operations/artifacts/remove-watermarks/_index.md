@@ -1,11 +1,11 @@
 ---
-title: "Удаление артефактов водяного знака PDF в C++"
+title: "Удаление артефактов водяных знаков из PDF на C++"
 linktitle: "Удаление водяных знаков"
 type: docs
 weight: 90
 url: /ru/cpp/remove-watermarks/
 description: "Удалите только артефакты водяного знака с постраничной нумерации на первой странице PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

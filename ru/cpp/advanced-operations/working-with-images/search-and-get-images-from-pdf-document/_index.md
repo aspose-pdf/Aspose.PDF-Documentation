@@ -1,11 +1,11 @@
 ---
-title: "Просмотрите изображения в PDF на C++"
-linktitle: "Поиск и получение изображений"
+title: "Проверка свойств изображений в PDF на C++"
+linktitle: "Свойства изображений"
 type: docs
 weight: 50
 url: /ru/cpp/search-and-get-images-from-pdf-document/
 description: "Просмотрите размеры, координаты, разрешение, типы цветов и преобразования рисования размещения изображений на первой PDF-странице с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Изучите, как просматривать координат�
 Размеры и координаты размещения указаны в PDF точках, а не в пикселях исходного изображения. Параметр outputFile не используется; результаты записываются в консоль.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Посетить страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Обработайте страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
 1. Проходите по каждому [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/).
 1. Считайте ширину, высоту и координаты нижнего левого угла размещения [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
 1. Считайте горизонтальное и вертикальное разрешение и выведите результаты.
@@ -60,12 +60,12 @@ void ExtractParams(String inputFile, String outputFile)
 }
 ```
 
-## Подсчитайте типы цветов размещения изображения
+## Подсчёт размещённых изображений по типу цвета
 
 Это подсчитывает обнаруженные размещения, поэтому одно ресурсное изображение может быть подсчитано более одного раза. Результаты BlackAndWhite и Undefined включаются в общее количество, но не в счетчики ни одной категории. Параметр outputFile не используется.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Посетить страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Обработайте страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
 1. Считайте [GetColorType()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) из каждого размещения [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/).
 1. Подсчитайте значения [ColorType](https://reference.aspose.com/pdf/cpp/aspose.pdf/colortype/) Grayscale и Rgb.
 1. Выведите общее количество размещений и количество элементов в двух категориях.

@@ -1,11 +1,11 @@
 ---
-title: "Извлечение информации о подписи PDF в C++"
+title: "Извлечение информации о подписи PDF на C++"
 linktitle: "Извлечение информации о подписи"
 type: docs
 weight: 40
 url: /ru/cpp/extract-image-and-signature-information/
 description: "Считать сведения об алгоритме подписи, извлекать сертификат или изображение визуального представления подписи и проверять извлечение сертификата с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -17,8 +17,8 @@ Abstract: "Изучить, как проверять информацию о п�
 ## Вывод информации об алгоритме подписи
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание фасада [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
-1. Вызов [GetSignaturesInfo()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/).
+1. Создайте фасад [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
+1. Вызовите [GetSignaturesInfo()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/).
 1. Выведите результат ToString() для каждого возвращаемого объекта информации.
 
 ```cpp
@@ -55,8 +55,8 @@ void GetSignaturesInfo(System::String inputFile)
 
 1. Откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с использованием образца пароля владельца.
 1. Выполните итерацию по полям формы и выберите объекты [SignatureField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/).
-1. Вызов [ExtractCertificate()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/) с пропуском нулевых потоков.
-1. Скопируйте первый доступный поток сертификата в outputFile, закрыть выходной поток и вернуться.
+1. Вызовите [ExtractCertificate()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/) с пропуском нулевых потоков.
+1. Скопируйте первый доступный поток сертификата в outputFile, закройте выходной поток и вернитесь.
 
 ```cpp
 #include <system/exceptions.h>
@@ -109,8 +109,8 @@ namespace SecuringAndSigningExamples {
 Этот пример получает поток сертификата, но не записывает его в файл.
 
 1. Откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с использованием образца пароля владельца.
-1. Создание фасада [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
-1. Перечислить имена подписей.
+1. Создайте фасад [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
+1. Перечислите имена подписей.
 1. Вызовите [TryExtractCertificate()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/) для каждого имени.
 1. Выведите сообщение при успешном извлечении.
 

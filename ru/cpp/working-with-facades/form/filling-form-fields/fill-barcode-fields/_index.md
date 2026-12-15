@@ -1,11 +1,11 @@
 ---
-title: "Заполнение полей штрих-кода на C++"
-linktitle: "Заполнение полей штрих-кода"
+title: "Заполнение полей штрихкода на C++"
+linktitle: "Заполнение полей штрихкода"
 type: docs
 weight: 50
 url: /ru/cpp/fill-barcode-fields/
 description: "Заполнение полей штрих-кода на C++ с помощью фасада Form в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Установить product_barcode в значение 123456789012
 
 1. Создайте [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Установка значения поля штрих-кода с помощью [Form::FillBarcodeField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/fillbarcodefield/).
+1. Задайте значение поля штрих-кода с помощью [Form::FillBarcodeField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/fillbarcodefield/).
 1. Сохраните полученный PDF с помощью [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)::`Save()`.
 
 ```cpp

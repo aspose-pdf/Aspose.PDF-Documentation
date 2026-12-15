@@ -5,7 +5,7 @@ type: docs
 weight: 100
 url: /ru/cpp/convert-pdf-to-pdfa/
 description: "Конвертируйте PDF в PDF/A-1b, PDF/A-3a или PDF/A-4 с логированием, заменой шрифтов, вложениями и автоматической маркировкой."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -50,7 +50,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Замените отсутствующий шрифт
+## Замена отсутствующего шрифта
 
 Попробуйте найти AgencyFB. Если он отсутствует, зарегистрируйте SimpleFontSubstitution от AgencyFB к Arial перед конвертацией в PDF/A-1b.. Убедитесь, что Arial установлен.
 
@@ -96,8 +96,8 @@ namespace ConvertingExamples
 Открыть вложение, встроить его с оригинальным именем файла и описанием Image attachment, затем преобразовать в PDF_A_3A. Сохранить поток вложения до сохранения.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Получить путь отчета о конвертации и открыть `attachmentFile` как поток для чтения.
-1. Создайте [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/) с оригинальным именем вложения и добавить его в документ [EmbeddedFileCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/embeddedfilecollection/).
+1. Получите путь отчета о конвертации и откройте `attachmentFile` как поток для чтения.
+1. Создайте [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/) с оригинальным именем вложения и добавьте его в документ [EmbeddedFileCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/embeddedfilecollection/).
 1. Преобразуйте в `PdfFormat::PDF_A_3A` с [Document::Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -128,7 +128,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Включить автоматическое добавление тегов
+## Включение автоматического добавления тегов
 
 Настроить PdfFormatConversionOptions для PDF_A_1B, включить AutoTaggingSettings и выбрать HeadingRecognitionStrategy::Auto перед конвертацией.
 
@@ -198,7 +198,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Проверьте соответствие PDF/A-1b
+## Проверка соответствия PDF/A-1b
 
 Вызовите Validate() для PDF_A_1B и напечатайте его логический результат. Здесь outputFile — это путь к отчету о проверке, а не файл PDF; пример не модифицирует или не сохраняет входной PDF.
 

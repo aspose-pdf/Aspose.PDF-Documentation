@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /ru/cpp/replace-text-in-pdf/
 description: "Заменить текст и шрифты PDF, настроить размещение замены, и удалить текст из документов, страниц или областей с помощью C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -30,8 +30,8 @@ Abstract: "Изменить существующее PDF содержимое с
 
 Найти на каждой странице точную фразу PDF и заменить каждое совпадение на pdf, затем сохранить измененный документ.
 
-1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и создать [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) для точной фразы `PDF`.
-1. Посетить все страницы и установить текст каждого совпадения на `pdf`.
+1. Откройте входной PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и создайте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) для точной фразы `PDF`.
+1. Обработайте все страницы и установите текст каждого совпадения на `pdf`.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -112,7 +112,7 @@ void ReplaceTextInParticularPageRegion(String inputFile, String outputFile)
 }
 ```
 
-### Измените ширину замены, не устанавливая размер шрифта
+### Изменение ширины текста замены без указания размера шрифта
 
 Возьмите первый фрагмент на странице 1, переместите левую границу прямоугольника внутрь на 50 пунктов и правую границу внутрь на 50 пунктов, и дублируйте его текст. Пример использует AdjustSpaceWidth и не явно изменяет размер шрифта.
 
@@ -254,7 +254,7 @@ void ReplaceTextAndResizeAndExpandFont(String inputFile, String outputFile)
 }
 ```
 
-### Сократите текст замены, чтобы он вписался
+### Сокращение текста замены до доступной длины
 
 Возьмите первый фрагмент на странице 1 и сохраните его исходный прямоугольник как границы замены. Дублируйте его текст и объедините ShrinkToFit с AdjustSpaceWidth. Каждый пример первого фрагмента вызывает исключение, если страница не содержит фрагментов текста.
 

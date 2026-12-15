@@ -1,11 +1,11 @@
 ---
-title: "Управление подписями в C++"
+title: "Управление подписями на C++"
 linktitle: "Управление подписями"
 type: docs
 weight: 80
 url: /ru/cpp/signature-management/
 description: "Управление подписями в C++ с помощью фасада PdfFileSignature в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Удаление первой подписи и сохранение 
 
 1. Создайте [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Считывание идентификаторов подписи с помощью [PdfFileSignature::GetSignatureNames()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/getsignaturenames/).
+1. Считайте идентификаторы подписи с помощью [PdfFileSignature::GetSignatureNames()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/getsignaturenames/).
 1. Удалите выбранную подпись с [PdfFileSignature::RemoveSignature()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/removesignature/).
 1. Сохраните полученный PDF с помощью [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/)::`Save()`.
 

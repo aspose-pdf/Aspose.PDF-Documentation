@@ -1,11 +1,11 @@
 ---
-title: "Добавление вложения в C++"
+title: "Добавление вложения на C++"
 linktitle: "Добавление вложения"
 type: docs
 weight: 10
 url: /ru/cpp/add-attachment/
 description: "Добавление вложения в C++ с использованием фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Присоединить предоставленный поток ф
 
 1. Создайте [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Прикрепить файл с [PdfContentEditor::AddDocumentAttachment()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/adddocumentattachment/).
+1. Прикрепите файл с [PdfContentEditor::AddDocumentAttachment()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/adddocumentattachment/).
 1. Сохраните полученный PDF с помощью [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/)::`Save()`.
 
 ```cpp

@@ -1,11 +1,11 @@
 ---
-title: "Создание и редактирование PDF полей формы в C++"
+title: "Создание и редактирование полей формы PDF на C++"
 linktitle: "Класс FormEditor"
 type: docs
 weight: 100
 url: /ru/cpp/formeditor-class/
 description: "Создание, копирование, перемещение, оформление, переименование и удаление полей формы, а также настройка списков, скриптов и действий при отправке с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

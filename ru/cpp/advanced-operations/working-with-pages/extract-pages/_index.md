@@ -5,7 +5,7 @@ type: docs
 weight: 60
 url: /ru/cpp/extract-pages/
 description: "Копировать выбранные PDF-страницы в новый документ, сохраняя входной файл с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,7 +20,7 @@ Abstract: "Изучите, как извлечь одну или несколь�
 
 Входной PDF должен содержать страницу 2. Источник не изменяется.
 
-1. Откройте входной PDF и создать выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте входной PDF и создайте выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Вызовите [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) для копирования страницы 2 в выходной документ.
 1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -46,7 +46,7 @@ void ExtractPage(System::String inputFile, System::String outputFile)
 
 Входной PDF должен содержать не менее трех страниц.
 
-1. Откройте входной PDF и создать выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте входной PDF и создайте выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте массив, содержащий номера страниц 2 и 3.
 1. Вызовите [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) для каждой выбранной страницы в указанном порядке.
 1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).

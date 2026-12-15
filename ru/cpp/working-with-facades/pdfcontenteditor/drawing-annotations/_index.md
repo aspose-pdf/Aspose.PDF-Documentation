@@ -1,11 +1,11 @@
 ---
-title: "Рисование аннотаций на C++"
-linktitle: "Рисование аннотаций"
+title: "Графические аннотации на C++"
+linktitle: "Графические аннотации"
 type: docs
 weight: 50
 url: /ru/cpp/drawing-annotations/
 description: "Создание линейных и многоугольных аннотаций через фасад редактора содержимого. Используйте PdfContentEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

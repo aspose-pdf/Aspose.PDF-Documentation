@@ -5,7 +5,7 @@ type: docs
 weight: 60
 url: /ru/cpp/interactive-annotations/
 description: "Добавление, просмотр и удаление ссылок PDF, а также создание аннотаций в виде линий, кнопок навигации и кнопки печати с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -84,9 +84,9 @@ namespace WorkingWithAnnotationsExamples::Interactive {
 Найти первое вхождение слова «file» на странице 1 и разместить ссылку на https://www.aspose.com над его прямоугольником. Исходная страница должна содержать указанный текст.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Найти текст с [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
+1. Найдите текст с [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/).
 1. Создайте [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) над первым совпадающим фрагментом.
-1. Назначить [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/) для ссылки.
+1. Назначьте [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/) для ссылки.
 1. Добавьте объекты аннотаций с помощью [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -133,9 +133,9 @@ namespace WorkingWithAnnotationsExamples::Interactive {
 Найти аннотации ссылок на первой странице и вывести их ограничивающие прямоугольники.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Отфильтровать аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и вывести их на печать.
+1. Пройдитесь по коллекции первой страницы [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте аннотации с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Прочитайте соответствующие [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) прямоугольники и выведите их на печать.
 
 ```cpp
 #include <iostream>
@@ -173,8 +173,8 @@ void LinkGet(System::String inputFile)
 Собрать аннотации-ссылки на первой странице, а затем удалить собранные объекты. Коллекция не изменяется в процессе перечисления.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать соответствующие аннотации перед внесением изменений в коллекцию.
+1. Пройдитесь по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтруйте по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите соответствующие аннотации перед внесением изменений в коллекцию.
 1. Удалите каждую собранную аннотацию с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -222,8 +222,8 @@ namespace WorkingWithAnnotationsExamples::Interactive {
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Добавьте страницу через [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
 1. Создайте каждый [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) с его прямоугольником, меткой и внешним видом.
-1. Назначить [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) для навигации на предыдущую или следующую страницу.
-1. Зарегистрировать кнопки с помощью [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
+1. Назначьте [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) для навигации на предыдущую или следующую страницу.
+1. Зарегистрируйте кнопки с помощью [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -284,8 +284,8 @@ void NavigationButtonsAdd(System::String inputFile, System::String outputFile)
 
 1. Создайте PDF с [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Добавьте страницу через [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
-1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) и задать её метку и границу.
-1. Назначить [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) с помощью File_Print.
+1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) и задайте её метку и границу.
+1. Назначьте [NamedAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/namedaction/) с помощью File_Print.
 1. Добавьте поле с [Form::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

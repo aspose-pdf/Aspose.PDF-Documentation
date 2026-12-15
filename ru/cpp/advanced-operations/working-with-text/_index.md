@@ -1,11 +1,11 @@
 ---
-title: "Работа с текстом в PDF с использованием C++"
+title: "Работа с текстом в PDF на C++"
 linktitle: "Работа с текстом"
 type: docs
 weight: 30
 url: /ru/cpp/working-with-text/
 description: "Добавление, поиск, извлечение, форматирование, замена и поворот PDF текста с примерами на C++, включая подсказки и всплывающие окна."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7

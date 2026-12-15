@@ -1,11 +1,11 @@
 ---
-title: "Разбить PDF-файлы на C++"
-linktitle: "Разбить PDF-файлы"
+title: "Разделение PDF-файлов на C++"
+linktitle: "Разделение PDF-файлов"
 type: docs
 weight: 60
 url: /ru/cpp/split-pdf/
 description: "Разбить PDF на отдельные односторонние файлы на C++ с помощью Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

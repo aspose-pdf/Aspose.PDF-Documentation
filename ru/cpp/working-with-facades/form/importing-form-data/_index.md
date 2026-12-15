@@ -1,11 +1,11 @@
 ---
-title: "Импорт данных формы в C++"
+title: "Импорт данных формы на C++"
 linktitle: "Импорт данных формы"
 type: docs
 weight: 20
 url: /ru/cpp/importing-form-data/
 description: "Импорт значений FDF, XFDF или XML в существующую форму PDF. Используйте Form в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

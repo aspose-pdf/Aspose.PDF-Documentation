@@ -1,11 +1,11 @@
 ---
-title: "Добавление заголовков, нижние колонтитулы и номера страниц на C++ с помощью PDF"
+title: "Добавление колонтитулов и номеров страниц в PDF на C++"
 linktitle: "Класс PdfFileStamp"
 type: docs
 weight: 155
 url: /ru/cpp/pdffilestamp-class/
 description: "Добавьте текстовые или графические заголовки и нижние колонтитулы, графические штампы и номера страниц с настраиваемым положением и стилем с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

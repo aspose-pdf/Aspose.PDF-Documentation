@@ -1,11 +1,11 @@
 ---
-title: "Удаление страниц PDF в C++"
+title: "Удаление страниц PDF на C++"
 linktitle: "Удаление страниц"
 type: docs
 weight: 50
 url: /ru/cpp/delete-pages/
 description: "Удалить одну страницу или выбранную группу страниц из документа PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Узнайте, как удалить одну страницу PDF �
 Входные данные PDF должны содержать страницу 2.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызов[Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) на [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) для страницы 2.
+1. Вызовите [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) на [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) для страницы 2.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

@@ -1,11 +1,11 @@
 ---
-title: "Управление страницами в C++"
+title: "Управление страницами на C++"
 linktitle: "Управление страницами"
 type: docs
 weight: 30
 url: /ru/cpp/page-management/
 description: "Добавить, вставить, извлечь и удалить выбранные PDF-страницы. Использовать PdfFileEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

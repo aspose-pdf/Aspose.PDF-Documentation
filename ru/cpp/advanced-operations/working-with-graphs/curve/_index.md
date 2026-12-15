@@ -1,11 +1,11 @@
 ---
-title: "Нарисуйте кривые с помощью PDF на C++"
-linktitle: "Добавление кривой"
+title: "Рисование кривых в PDF на C++"
+linktitle: "Рисование кривых"
 type: docs
 weight: 30
 url: /ru/cpp/add-curve/
 description: "Нарисуйте обведённые и заливные кривые по массивам точек, используя Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,14 +14,14 @@ AlternativeHeadline: "Создайте обведённые и заливные 
 Abstract: "Узнайте, как построить кривую по предоставленному массиву координат в Aspose.PDF for C++. Отдельные примеры применяют цвет контура или цвет заливки перед сохранением PDF."
 ---
 
-## Нарисуйте обведённую кривую
+## Рисование контура кривой
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 200 с зелёной рамкой.
 1. Постройте [Curve](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/curve/) из восьми предоставленных значений координат.
-1. Установите его цвет обводки через [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/) и добавить в Shapes.
+1. Установите его цвет обводки через [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/) и добавьте в Shapes.
 1. Добавьте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) в абзацы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -57,14 +57,14 @@ void AddCurve(String outputFile)
 }
 ```
 
-## Нарисовать закрашенную кривую
+## Рисование кривой с заливкой
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 200 с зелёной рамкой.
-1. Создать [Curve](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/curve/) на основе предоставленного массива координат.
-1. Установите FillColor в GreenYellow и добавить кривую в Shapes.
+1. Создайте [Curve](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/curve/) на основе предоставленного массива координат.
+1. Установите FillColor в GreenYellow и добавьте кривую в Shapes.
 1. Добавьте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) в абзацы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>

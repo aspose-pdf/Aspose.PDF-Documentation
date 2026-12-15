@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /ru/cpp/sign-pdf-document-from-smart-card/
 description: "Ознакомьтесь с предоставленным вспомогательным модулем локального сертификата и неподписанной резервной логикой поведения в примерах поля подписи и смарт-карты в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -105,7 +105,7 @@ namespace SecuringAndSigningExamples {
 Предоставленный код не выбирает и не обращается к смарт-карте. Реализуйте выбор сертификата и сделайте его поставщик закрытого ключа доступным до ожидания подписанного вывода.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание фасада [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
+1. Создайте фасад [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
 1. Вызовите GetLocalCertificate().
 1. При возврате вспомогательной функцией значения nullptr выведите сообщение, сохраните неподписанный PDF и завершите выполнение.
 1. При наличии сертификата создайте [ExternalSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/externalsignature/).

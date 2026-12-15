@@ -1,11 +1,11 @@
 ---
-title: "Замена текста состоянием в C++"
-linktitle: "Замена текста состоянием"
+title: "Замена текста с настройкой форматирования на C++"
+linktitle: "Замена текста с форматированием"
 type: docs
 weight: 50
 url: /ru/cpp/replace-text-with-state/
 description: "Замена текста состоянием в C++ с использованием фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,7 +20,7 @@ Abstract: "Заменить программное обеспечение на S
 
 Заменить программное обеспечение на SOFTWARE, используя синий шрифт размером 14 пунктов и область действия ReplaceAll.
 
-1. Настройка внешнего вида текста через [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/).
+1. Настройте внешний вид текста через [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/).
 1. Создайте [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Замените совпадающий текст на [PdfContentEditor::ReplaceText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/replacetext/).

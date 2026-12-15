@@ -1,11 +1,11 @@
 ---
-title: "Компоновка страниц и поля в C++"
+title: "Макет страницы и поля на C++"
 linktitle: "Макет страницы и поля"
 type: docs
 weight: 20
 url: /ru/cpp/page-layout-and-margins/
 description: "Добавить поля и разрывы страниц или изменить размер содержимого страницы. Использовать PdfFileEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

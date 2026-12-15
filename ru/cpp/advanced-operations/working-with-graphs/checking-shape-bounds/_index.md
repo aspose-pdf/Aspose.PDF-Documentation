@@ -1,11 +1,11 @@
 ---
-title: "Проверка PDF ограничений формы в C++"
+title: "Проверка границ фигуры в PDF на C++"
 linktitle: "Проверка границ фигуры"
 type: docs
 weight: 70
 url: /ru/cpp/checking-shape-bounds/
 description: "Анализ предоставленного отключённого примера проверки, умещается ли форма внутри графа PDF, с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Изучение того, как предоставленный ис
 1. Изучите чертеж [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/), расположенный в точке x = -1.
 1. Проверьте вызов метода UpdateBoundsCheckMode() с ThrowExceptionIfDoesNotFit.
 1. Изучите добавление фигур и обработчик System::Exception.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>

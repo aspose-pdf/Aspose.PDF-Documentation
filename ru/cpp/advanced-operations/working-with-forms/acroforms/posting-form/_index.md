@@ -1,11 +1,11 @@
 ---
-title: "Добавление действий отправки формы PDF в C++"
-linktitle: "Публикация форм"
+title: "Настройка отправки данных формы PDF на C++"
+linktitle: "Отправка данных формы"
 type: docs
 weight: 60
 url: /ru/cpp/posting-form/
 description: "Добавьте кнопку отправки или настройте явное действие SubmitFormAction в PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Узнайте, как добавить элементы управл
 URL-адрес localhost является образцовым адресом для отправки. Создание PDF не приводит к отправке формы; отправка происходит только при активации в поддерживающем PDF приложении и наличии доступной конечной точки.
 
 1. Создайте [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/) с указанием путей ввода и вывода.
-1. Вызов [AddSubmitBtn()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/) с именем кнопки, страницей 1, надписью, целевым URL-адресом и прямоугольником.
+1. Вызовите [AddSubmitBtn()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/) с именем кнопки, страницей 1, надписью, целевым URL-адресом и прямоугольником.
 1. Сохраните отредактированный PDF.
 
 ```cpp
@@ -44,11 +44,11 @@ void AddSubmitButton(String inputFile, String outputFile)
 В примере используется http://localhost:3000/submit в качестве локального тестового конечного пункта. Следует адаптировать его под целевое приложение; данный фрагмент не запускает сервер и не выполняет отправку.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [SubmitFormAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/submitformaction/) и задать его URL с помощью [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/).
+1. Создайте [SubmitFormAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/submitformaction/) и задайте его URL с помощью [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/).
 1. Установите флаги ExportFormat и SubmitCoordinates.
-1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) на странице 1, задать его имя и подпись, а также назначить OnActivated.
+1. Создайте [ButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/buttonfield/) на странице 1, задайте его имя и подпись, а также назначить OnActivated.
 1. Добавьте кнопку в [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) на странице 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/RadioButtonField.h>

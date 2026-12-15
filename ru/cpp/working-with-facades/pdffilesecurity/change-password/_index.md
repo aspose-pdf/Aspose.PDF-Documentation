@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /ru/cpp/change-password/
 description: "Изменение пароля файла PDF на C++ с помощью фасада PdfFileSecurity в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -84,7 +84,7 @@ void ChangeUserAndOwnerPassword(String inputFile, String outputFile)
 } // namespace Facades::Examples::PDF_FileSecurity
 ```
 
-## Попробовать изменить пароль без исключения
+## Попытка изменения пароля без исключения
 
 Проверьте TryChangePassword и сохраните изменения только в случае возврата значения true; в противном случае выведите диагностическое сообщение.
 

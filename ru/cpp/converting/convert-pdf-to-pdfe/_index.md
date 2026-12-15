@@ -1,11 +1,11 @@
 ---
-title: "Преобразование и проверка PDF/E на C++"
-linktitle: "Преобразование PDF в PDF/E"
+title: "Преобразование PDF в PDF/E-1 и проверка соответствия на C++"
+linktitle: "Преобразование в PDF/E-1 и проверка"
 type: docs
 weight: 110
 url: /ru/cpp/convert-pdf-to-pdfe/
 description: "Конвертируйте PDF в PDF/E-1 и проверяйте документы в соответствии со стандартом PDF/E-1."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -50,7 +50,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Проверьте соответствие PDF/E-1
+## Проверка соответствия PDF/E-1
 
 Вызовите Validate() для PDF_E_1 и распечатайте его булев результат. outputFile указывает на отчет о проверке, а не на преобразованный PDF. Входной документ не сохраняется или не изменяется.
 

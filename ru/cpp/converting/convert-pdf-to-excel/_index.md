@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /ru/cpp/convert-pdf-to-excel/
 description: "Экспортируйте PDF в XLSX, XLSM, CSV, ODS или SpreadsheetML и настройте параметры листа и столбцов."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -77,7 +77,7 @@ void ConvertPdfToXlsxWithBlankColumn(String inputFile, String outputFile)
 }
 ```
 
-## Минимизировать количество листов
+## Минимизация количества листов
 
 Установить значение MinimizeTheNumberOfWorksheets в true для вывода XLSX. Пример запрашивает меньшее количество листов без ручного объединения содержимого листов.
 

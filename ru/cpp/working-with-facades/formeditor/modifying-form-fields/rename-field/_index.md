@@ -1,11 +1,11 @@
 ---
-title: "Переименование поля в C++"
-linktitle: "Переименовать поле"
+title: "Переименование поля на C++"
+linktitle: "Переименование поля"
 type: docs
 weight: 70
 url: /ru/cpp/rename-field/
 description: "Переименование поля в C++ с помощью фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,7 +16,7 @@ Abstract: "Переименовать поле City в Town."
 
 Для выполнения этой задачи используйте [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/). Примеры ниже сохраняют исходный код на C++ и шаги справочника API.
 
-## Переименовать поле
+## Переименование поля
 
 Переименовать поле City в Town.
 

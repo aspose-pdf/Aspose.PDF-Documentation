@@ -1,11 +1,11 @@
 ---
-title: "Макеты брошюры и N-на-странице на C++"
-linktitle: "Формат буклета и размещение N-на-странице"
+title: "Создание буклетов и размещение нескольких страниц на листе на C++"
+linktitle: "Буклеты и несколько страниц на листе"
 type: docs
 weight: 10
 url: /ru/cpp/booklet-and-nup-layout/
 description: "Создание макетов брошюры или N-на-странице и проверка результатов операции. В Aspose.PDF for C++ используется PdfFileEditor."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

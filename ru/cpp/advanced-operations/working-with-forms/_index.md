@@ -1,11 +1,11 @@
 ---
-title: "Работа с формами PDF в C++"
+title: "Работа с формами PDF на C++"
 linktitle: "Работа с формами"
 type: docs
 weight: 60
 url: /ru/cpp/working-with-forms/
 description: "Создание, заполнение, извлечение, изменение и обмен данными форм PDF, настройка элементов управления отправкой, а также преобразование форм XFA с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

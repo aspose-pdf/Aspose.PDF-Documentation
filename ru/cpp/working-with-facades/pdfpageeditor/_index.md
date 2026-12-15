@@ -1,11 +1,11 @@
 ---
-title: "Изменить свойства страницы PDF в C++"
+title: "Изменение свойств страницы PDF на C++"
 linktitle: "Класс PdfPageEditor"
 type: docs
 weight: 120
 url: /ru/cpp/pdfpageeditor-class/
 description: "Изменить размеры страниц, вращение, выравнивание, переходы, позицию, масштаб и проверить коробки страниц с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -64,21 +64,21 @@ namespace Facades::Examples::PDF_PageEditor
 } // namespace Facades::Examples::PDF_PageEditor
 ```
 
-## Редактировать страницы PDF {#edit-pdf-pages}
+## Редактирование страниц PDF {#edit-pdf-pages}
 
 Настроить страницу 1 с размером Ledger, выравниванием по правому краю, поворотом на 90 градусов, масштабом 1 и параметрами времени презентации.
 
 1. Создайте [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Установите страницы обработки через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
-1. Установка горизонтального выравнивания через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
-1. Установка типа перехода через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
-1. Установка длительности перехода через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
-1. Установка длительности отображения через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
+1. Задайте горизонтальное выравнивание через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
+1. Задайте тип перехода через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
+1. Задайте длительность перехода через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
+1. Задайте длительность отображения через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
 1. Установите размер страницы через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
 1. Установите поворот через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
-1. Установка масштаба через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
-1. Считать поворот страницы с помощью [PdfPageEditor::GetPageRotation()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpagerotation/).
+1. Задайте масштаб через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
+1. Считайте угол поворота страницы с помощью [PdfPageEditor::GetPageRotation()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpagerotation/).
 1. Считайте количество страниц с помощью [PdfPageEditor::GetPages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpages/).
 1. Сохраните полученный PDF с помощью [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/)::`Save()`.
 1. Выведите результаты или диагностические сообщения, показанные в примере.
@@ -124,9 +124,9 @@ void EditPdfPages(String inputFile, String outputFile)
 
 1. Создайте [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Считать поворот страницы с помощью [PdfPageEditor::GetPageRotation()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpagerotation/).
+1. Считайте угол поворота страницы с помощью [PdfPageEditor::GetPageRotation()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpagerotation/).
 1. Считайте количество страниц с помощью [PdfPageEditor::GetPages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpages/).
-1. Считать boxes страниц с помощью [PdfPageEditor::GetPageBoxSize()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpageboxsize/).
+1. Считайте размеры областей страниц с помощью [PdfPageEditor::GetPageBoxSize()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/getpageboxsize/).
 1. Запишите собранные значения в выходной текстовый файл.
 
 ```cpp
@@ -235,7 +235,7 @@ void RotatePages2(String inputFile, String outputFile)
 1. Создайте [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Переместите содержимое страницы с помощью [PdfPageEditor::MovePosition()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/moveposition/).
-1. Установка масштаба через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
+1. Задайте масштаб через [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/) с использованием примерных значений.
 1. Сохраните полученный PDF с помощью [PdfPageEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfpageeditor/)::`Save()`.
 
 ```cpp

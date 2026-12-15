@@ -1,11 +1,11 @@
 ---
-title: "Сохранение метаданных с использованием XMP в C++"
+title: "Сохранение метаданных с помощью XMP на C++"
 linktitle: "Сохранение метаданных с помощью XMP"
 type: docs
 weight: 30
 url: /ru/cpp/save-metadata-with-xmp/
 description: "Сохранение метаданных с использованием XMP в C++ с помощью фасада PdfFileInfo в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,11 +21,11 @@ Abstract: "Установка темы, заголовка, ключевых с�
 Установка темы, заголовка, ключевых слов и создателя, а также сохранение обновленной информации о документе с помощью XMP.
 
 1. Создайте [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с путём ввода PDF.
-1. Установка темы через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Установка заголовка через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Установка ключевых слов через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Установка создателя через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
-1. Сохранение информации о документе и XMP с помощью [PdfFileInfo::SaveNewInfoWithXmp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/savenewinfowithxmp/).
+1. Задайте тему через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Задайте заголовок через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Задайте ключевые слова через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Укажите создателя через [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с использованием примеров значений.
+1. Сохраните информацию о документе и XMP с помощью [PdfFileInfo::SaveNewInfoWithXmp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/savenewinfowithxmp/).
 1. Закройте фасад с помощью [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)::`Close()`.
 
 ```cpp

@@ -1,11 +1,11 @@
 ---
-title: "Удаление действия открытия в C++"
-linktitle: "Удаление действия «Открыть»"
+title: "Удаление действия при открытии документа на C++"
+linktitle: "Удаление действия при открытии"
 type: docs
 weight: 30
 url: /ru/cpp/remove-open-action/
 description: "Удалить действие открытия в C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

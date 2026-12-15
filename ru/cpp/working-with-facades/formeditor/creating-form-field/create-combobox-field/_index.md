@@ -1,11 +1,11 @@
 ---
-title: "Создание поля выпадающего списка (ComboBox) на C++"
+title: "Создание поля со списком (ComboBox) на C++"
 linktitle: "Создание поля со списком (ComboBox)"
 type: docs
 weight: 20
 url: /ru/cpp/create-combobox-field/
 description: "Создать поле выпадающего списка (ComboBox) на C++ с помощью фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

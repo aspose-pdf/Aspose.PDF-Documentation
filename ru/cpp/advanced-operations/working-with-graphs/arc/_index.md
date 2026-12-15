@@ -1,11 +1,11 @@
 ---
-title: "Рисование дуг PDF на C++"
-linktitle: "Добавление дуги"
+title: "Рисование дуг в PDF на C++"
+linktitle: "Рисование дуг"
 type: docs
 weight: 10
 url: /ru/cpp/add-arc/
 description: "Рисование цветных дуг и построение заполненного примера дуги внутри PDF графиков с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,13 +16,13 @@ Abstract: "Узнайте, как добавлять дуговые фигуры
 
 ## Рисование цветных дуг
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте график размером 400 на 400 [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) и задайте ему зеленый [BorderInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/).
 1. Создайте три объекта [Arc](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/arc/) с заданными центрами, радиусами и углами.
 1. Установите для каждой дуги [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/) отдельный цвет контура.
 1. Добавьте дуги в коллекцию Shapes графика.
 1. Добавьте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) в абзацы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -69,13 +69,13 @@ void AddArc(String outputFile)
 
 Источник объединяет дугу и отрезки линий; линия является частью предоставленного заполненного рисунка.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 400 с зелёной рамкой.
 1. Добавьте [Arc](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/arc/) с центром в точке (100, 100), радиусом 95 и углами 0 и 90.
 1. Установите его FillColor в GreenYellow.
 1. Добавьте [Line](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/line/), проходящий через три указанные точки, и установите его FillColor.
 1. Добавьте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) в абзацы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>

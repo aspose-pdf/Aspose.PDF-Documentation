@@ -1,11 +1,11 @@
 ---
-title: "Создание приветственного сообщения Hello World PDF на C++"
+title: "Создание PDF с текстом «Hello World» на C++"
 linktitle: "Пример «Hello World»"
 type: docs
 weight: 20
 url: /ru/cpp/hello-world-example/
 description: "Изучите, как создать PDF на C++ с помощью Aspose.PDF, добавить стилизованное приветственное сообщение Hello, world! в точных координатах и сохранить документ."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

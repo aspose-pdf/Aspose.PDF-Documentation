@@ -1,11 +1,11 @@
 ---
-title: "Читайте и изменяйте PDF размер страницы в C++"
-linktitle: "Изменение размера страницы"
+title: "Чтение и изменение размера страницы PDF на C++"
+linktitle: "Размер страницы"
 type: docs
 weight: 30
 url: /ru/cpp/change-page-size/
 description: "Читайте PDF размеры страницы, сравнивайте прямоугольники с и без вращения, и устанавливайте размер страницы с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -47,8 +47,8 @@ void GetPageSize(System::String inputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Установите поворот страницы 1 на 90 градусов с помощью [Rotation](https://reference.aspose.com/pdf/cpp/aspose.pdf/rotation/).
-1. Вызов [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) с false и вывод размеров.
-1. Вызов [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) с true и вывод размеров.
+1. Вызовите [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) с false и вывод размеров.
+1. Вызовите [GetPageRect()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/getpagerect/) с true и вывод размеров.
 
 ```cpp
 #include <iostream>
@@ -80,7 +80,7 @@ void GetPageSizeRotation(System::String inputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выберите первый [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) и выведите его размеры страницы.
-1. Вызов [SetPageSize()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/setpagesize/) с шириной 597,6 и высотой 842,4.
+1. Вызовите [SetPageSize()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/setpagesize/) с шириной 597,6 и высотой 842,4.
 1. Выведите полученные размеры страницы.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

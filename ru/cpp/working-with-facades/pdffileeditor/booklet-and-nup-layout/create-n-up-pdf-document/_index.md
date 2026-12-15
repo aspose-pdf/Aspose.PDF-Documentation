@@ -1,11 +1,11 @@
 ---
-title: "Создание N-Up PDF-документа на C++"
-linktitle: "Создание N-Up PDF-документа"
+title: "Размещение нескольких страниц PDF на одном листе (N-Up) на C++"
+linktitle: "Несколько страниц на листе (N-Up)"
 type: docs
 weight: 10
 url: /ru/cpp/create-n-up-pdf-document/
 description: "Создание N-Up PDF-документа на C++ с использованием фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Создание N-Up выходных данных с помощью
 Создание N-Up выходных данных с помощью макета 2×2.
 
 1. Создайте [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/).
-1. Генерация N-Up выходных данных с помощью [PdfFileEditor::MakeNUp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/makenup/).
+1. Создайте документ N-Up с помощью [PdfFileEditor::MakeNUp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/makenup/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/PdfFileEditor.h>
@@ -46,7 +46,7 @@ void CreateNupPdfDocument(String inputFile, String outputFile)
 Создать N-up-документ размером 2×2 и вывести сообщение об ошибке, если метод MakeNUp возвращает false.
 
 1. Создайте [PdfFileEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/).
-1. Генерация N-Up выходных данных с помощью [PdfFileEditor::MakeNUp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/makenup/).
+1. Создайте документ N-Up с помощью [PdfFileEditor::MakeNUp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileeditor/makenup/).
 1. Выведите результаты или диагностические сообщения, показанные в примере.
 
 ```cpp

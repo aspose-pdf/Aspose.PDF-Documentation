@@ -1,11 +1,11 @@
 ---
-title: "Добавление отступов к страницам PDF в C++"
+title: "Добавление отступов к страницам PDF на C++"
 linktitle: "Добавление отступов к страницам PDF"
 type: docs
 weight: 10
 url: /ru/cpp/add-margins-to-pdf-pages/
 description: "Добавить отступы к страницам PDF в C++ с использованием фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

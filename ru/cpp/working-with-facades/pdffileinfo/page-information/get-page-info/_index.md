@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /ru/cpp/get-page-info/
 description: "Получить информацию о странице на C++ с помощью фасада PdfFileInfo в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,9 +21,9 @@ Abstract: "Вывести ширину, высоту и угол поворот�
 Вывести ширину, высоту и угол поворота страницы 1.
 
 1. Создайте [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с путём ввода PDF.
-1. Считать ширину страницы с помощью [PdfFileInfo::GetPageWidth()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpagewidth/).
-1. Считать высоту страницы с помощью [PdfFileInfo::GetPageHeight()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpageheight/).
-1. Считать поворот страницы с помощью [PdfFileInfo::GetPageRotation()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpagerotation/).
+1. Считайте ширину страницы с помощью [PdfFileInfo::GetPageWidth()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpagewidth/).
+1. Считайте высоту страницы с помощью [PdfFileInfo::GetPageHeight()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpageheight/).
+1. Считайте угол поворота страницы с помощью [PdfFileInfo::GetPageRotation()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpagerotation/).
 1. Закройте фасад с помощью [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)::`Close()`.
 1. Выведите результаты или диагностические сообщения, показанные в примере.
 

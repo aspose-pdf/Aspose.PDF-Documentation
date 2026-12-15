@@ -1,11 +1,11 @@
 ---
-title: "Обрезать PDF-страницы на C++"
+title: "Обрезка страниц PDF на C++"
 linktitle: "Обрезка страниц"
 type: docs
 weight: 40
 url: /ru/cpp/crop-pages/
 description: "Изменить PDF рамки страниц или обрезать первую страницу до первого обнаруженного расположения изображения с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Изучите, как изменить PDF рамки страниц
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) с помощью заданных координат.
-1. УстановкаCropBox, TrimBox, ArtBox и BleedBox для первой страницы [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Задайте CropBox, TrimBox, ArtBox и BleedBox для первой страницы [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -52,9 +52,9 @@ void CropPage(System::String inputFile, System::String outputFile)
 Эта команда обрезает только до первого размещения изображения; она не вычисляет ограничивающую рамку для всего текста, изображений или другого содержимого.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/) и обработать страницу 1.
-1. Если имеется размещение изображения, назначить его прямоугольник первой области обрезки CropBox [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
-1. В противном случае вывести сообщение о том, что изображения не найдены.
+1. Создайте [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/) и обработайте страницу 1.
+1. Если имеется размещение изображения, назначьте его прямоугольник первой области обрезки CropBox [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. В противном случае выведите сообщение о том, что изображения не найдены.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

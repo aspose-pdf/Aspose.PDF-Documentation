@@ -1,11 +1,11 @@
 ---
-title: "Свойства документов в C++"
+title: "Свойства документов на C++"
 linktitle: "Свойства документов"
 type: docs
 weight: 10
 url: /ru/cpp/document-properties/
 description: "Чтение разрешений документа и версия PDF. Используйте PdfFileInfo в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

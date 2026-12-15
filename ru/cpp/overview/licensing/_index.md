@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /ru/cpp/licensing/
 description: "Оцените Aspose.PDF for C++, понимайте ограничения оценки, и примените лицензию из файла или потока."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Aspose.PDF for C++ можно оценить до покупки. Докумен
 ## Применение лицензии из файла
 
 1. Создайте объект [License](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/).
-1. Вызов [SetLicense()](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/setlicense/) с путем к лицензии до обработки PDF-файлов.
+1. Вызовите [SetLicense()](https://reference.aspose.com/pdf/cpp/aspose.pdf/license/setlicense/) с путем к лицензии до обработки PDF-файлов.
 
 ```cpp
 #include <Aspose.PDF.Cpp/License.h>

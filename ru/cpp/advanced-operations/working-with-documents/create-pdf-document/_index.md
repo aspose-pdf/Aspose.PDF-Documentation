@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /ru/cpp/create-pdf-document/
 description: "Создание документов PDF из текста и подготовка отсканированных PDF-файлов с возможностью поиска с помощью Tesseract OCR на основе Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -58,10 +58,10 @@ void CreateNewDocument(String outputFile) {
 
 1. Укажите путь к исполняемому файлу Tesseract и код установленного языка OCR.
 1. Создайте обратный вызов `Document::CallBackGetHocr`, сохраняющий каждое изображение во временный растровый файл.
-1. Выполните Tesseract для генерации hOCR и проверить код возврата.
-1. Прочитайте выходные данные hOCR и удалить временные файлы.
+1. Выполните Tesseract для генерации hOCR и проверьте код возврата.
+1. Прочитайте выходные данные hOCR и удалите временные файлы.
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызовите [Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) с обратным вызовом и проверить возвращённый результат.
+1. Вызовите [Convert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/convert/) с обратным вызовом и проверьте возвращённый результат.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

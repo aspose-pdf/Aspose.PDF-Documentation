@@ -1,11 +1,11 @@
 ---
-title: "Форматирование PDF текста на C++"
+title: "Форматирование текста в PDF на C++"
 linktitle: "Форматирование текста"
 type: docs
 weight: 70
 url: /ru/cpp/text-formatting-inside-pdf/
 description: "Управление пробелами в PDF-тексте, создание списков, добавление сносок и примечаний в конец документа, а также настройка макета страницы и табуляции с помощью C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -371,7 +371,7 @@ void CreateNumberedListHtmlVersion(String inputFile, String outputFile)
 
 Отобразить четыре элемента в LaTeX окружении itemize с помощью TeXFragment.
 
-1. Создайте страницу и построить [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) с четырьмя элементами в окружении `itemize`.
+1. Создайте страницу и создайте [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) с четырьмя элементами в окружении `itemize`.
 1. Добавьте фрагмент в параграфы страницы.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -403,7 +403,7 @@ void CreateBulletListLatexVersion(String inputFile, String outputFile)
 
 Отобразить четыре элемента в LaTeX окружении enumerate с помощью TeXFragment.
 
-1. Создайте страницу и построить [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) с четырьмя элементами в окружении `enumerate`.
+1. Создайте страницу и создайте [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) с четырьмя элементами в окружении `enumerate`.
 1. Добавьте фрагмент в параграфы страницы.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -572,7 +572,7 @@ void AddFootnoteCustomText(String inputFile, String outputFile)
 }
 ```
 
-### Стилизуйте разделитель примечания
+### Оформление разделителя примечания
 
 Установите стиль страницы NoteLineStyle с красной пунктирной линией толщиной 2 пункта GraphInfo, затем добавьте два фрагмента с примечаниями.
 
@@ -784,12 +784,12 @@ void AddEndnoteCustomText(String inputFile, String outputFile)
 
 ## Управление макетом и страницами
 
-### Начать таблицу на новой странице
+### Начало таблицы на новой странице
 
 Создать таблицу с пятью строками и тремя столбцами и установить IsInNewPage перед добавлением ее в абзацы страницы.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с страницей и настроить таблицу с тремя столбцами и границами ячеек.
-1. Заполнить пять строк и включить [IsInNewPage](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/) для таблицы.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) со страницей и настройте таблицу с тремя столбцами и границами ячеек.
+1. Заполните пять строк и включите [IsInNewPage](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/) для таблицы.
 1. Добавьте таблицу в абзацы страницы.
 1. Сохраните PDF в `outputFile` с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -833,7 +833,7 @@ void ForceNewPage(String inputFile, String outputFile)
 }
 ```
 
-### Объедините встроенный текст и изображение
+### Объединение встроенного текста и изображения
 
 Прочитайте logo.jpg из каталога входных данных. Добавьте начальный фрагмент текста, встроенный изображение размером 30 на 30 пунктов, встроенный фрагмент продолжения и финальный фрагмент, который начинает новый абзац.
 

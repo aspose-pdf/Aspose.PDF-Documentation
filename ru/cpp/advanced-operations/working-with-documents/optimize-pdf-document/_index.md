@@ -1,11 +1,11 @@
 ---
-title: "Оптимизация документов PDF в C++"
+title: "Оптимизация документов PDF на C++"
 linktitle: "Оптимизация документов PDF"
 type: docs
 weight: 50
 url: /ru/cpp/optimize-pdf/
 description: "Оптимизация ресурсов PDF, сжатие изображений, удаление неиспользуемых данных, упрощение интерактивного контента и преобразование страниц в оттенки серого с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -85,9 +85,9 @@ void OptimizePdf(String inputFile, String outputFile)
 ## Оптимизация ресурсов с использованием настроек по умолчанию
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызов [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с использованием его настроек по умолчанию.
+1. Вызовите [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с использованием его настроек по умолчанию.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Вывод размеров входных и выходных данных.
+1. Выведите размеры входных и выходных данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -124,10 +124,10 @@ void ReduceSizePdf(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/).
-1. Включение CompressImages и установка ImageQuality в значение 50 через [ImageCompressionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/imagecompressionoptions/).
-1. Вызов [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
+1. Включите CompressImages и задайте для ImageQuality значение 50 через [ImageCompressionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/imagecompressionoptions/).
+1. Вызовите [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Вывод размеров входных и выходных данных.
+1. Выведите размеры входных и выходных данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -164,10 +164,10 @@ void ShrinkingOrCompressingAllImages(String inputFile, String outputFile)
 ## Удаление неиспользуемых объектов
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) и включение RemoveUnusedObjects.
-1. Вызов [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
+1. Создайте [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) и включите RemoveUnusedObjects.
+1. Вызовите [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Вывод размеров входных и выходных данных.
+1. Выведите размеры входных и выходных данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -202,10 +202,10 @@ void RemovingUnusedObjects(String inputFile, String outputFile)
 ## Удаление неиспользуемых потоков
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) и включение RemoveUnusedStreams.
-1. Вызов [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
+1. Создайте [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) и включите RemoveUnusedStreams.
+1. Вызовите [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Вывод размеров входных и выходных данных.
+1. Выведите размеры входных и выходных данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -241,10 +241,10 @@ void RemovingUnusedStreams(String inputFile, String outputFile)
 ## Связывание дублирующих потоков
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) и включение LinkDuplicateStreams.
-1. Вызов [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
+1. Создайте [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) и включите LinkDuplicateStreams.
+1. Вызовите [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Вывод размеров входных и выходных данных.
+1. Выведите размеры входных и выходных данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -282,9 +282,9 @@ void LinkingDuplicateStreams(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/) и включите UnembedFonts.
-1. Вызов [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
+1. Вызовите [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Вывод размеров входных и выходных данных.
+1. Выведите размеры входных и выходных данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -370,7 +370,7 @@ void FlattenAnnotations(String inputFile, String outputFile)
 1. Получите форму документа и сделайте снимок его полей.
 1. Вызовите [Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/field/) для каждого поля из снимка.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
-1. Вывод размеров входных и выходных данных.
+1. Выведите размеры входных и выходных данных.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -441,7 +441,7 @@ void ConvertPdfFromRgbColorspaceToGrayscale(String inputFile, String outputFile)
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [OptimizationOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/optimizationoptions/).
 1. Установите свойство [ImageCompressionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.optimization/imagecompressionoptions/) Encoding в значение ImageEncoding::Flate.
-1. Вызов [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
+1. Вызовите [OptimizeResources()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/optimizeresources/) с параметрами.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)
 
 ```cpp

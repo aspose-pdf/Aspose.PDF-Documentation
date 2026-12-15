@@ -1,11 +1,11 @@
 ---
-title: "Формат PDF-документов на C++"
-linktitle: "Формат PDF-документов"
+title: "Форматирование PDF-документов на C++"
+linktitle: "Форматирование PDF-документов"
 type: docs
 weight: 20
 url: /ru/cpp/formatting-pdf-document/
 description: "Проверка и настройка настроек просмотра PDF, встраивания шрифтов, подмножеств шрифтов и масштаба при открытии с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -19,7 +19,7 @@ Abstract: "Узнайте, как считывать и настраивать �
 ## Чтение параметров просмотра
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Считывание свойств окна, направления, макета страницы и режима страницы из [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Считайте свойства окна, направление, макет страницы и режим страницы из [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выведите значения свойств.
 
 ```cpp
@@ -89,13 +89,13 @@ void SetDocumentWindow(String inputFile, String outputFile) {
 }
 ```
 
-## Встроить шрифты в существующий PDF
+## Встраивание шрифтов в существующий PDF
 
 Сделать необходимые шрифты доступными в среде выполнения.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Включить EmbedStandardFonts для [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Пройтись по ресурсам шрифтов страницы и установить IsEmbedded для каждого не встроенного [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/).
+1. Включите EmbedStandardFonts для [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Пройдитесь по ресурсам шрифтов страницы и установите IsEmbedded для каждого не встроенного [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/).
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -128,12 +128,12 @@ void EmbeddedFonts(String inputFile, String outputFile) {
 }
 ```
 
-## Встроить шрифт в новый PDF
+## Встраивание шрифта в новый PDF
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
-1. Найти Arial с помощью [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/) и установить IsEmbedded для [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/).
-1. Назначить шрифт состоянию текста и применить его к текстовому сегменту.
-1. Добавьте сегмент в [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) и добавить фрагмент на страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
+1. Найдите Arial с помощью [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/) и установите IsEmbedded для [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/).
+1. Назначьте шрифт состоянию текста и примените его к текстовому сегменту.
+1. Добавьте сегмент в [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) и добавьте фрагмент на страницу.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -175,7 +175,7 @@ void EmbeddedFontsInNewDocument(String outputFile) {
 ## Установка шрифта по умолчанию для сохранения
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [PdfSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfsaveoptions/) и установить DefaultFontName в значение Arial.
+1. Создайте [PdfSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pdfsaveoptions/) и установите DefaultFontName в значение Arial.
 1. Вызовите [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), передав путь вывода и параметры сохранения.
 
 ```cpp
@@ -202,7 +202,7 @@ void SetDefaultFont(String inputFile, String outputFile) {
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Получите все шрифты с помощью утилит шрифтов документа.
-1. Прочитайте FontName из каждого [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) и вывести его.
+1. Прочитайте FontName из каждого [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) и выведите его.
 
 ```cpp
 #include <system/string.h>
@@ -301,8 +301,8 @@ void SetZoomFactor(String inputFile, String outputFile) {
 ## Открытие масштабирования при запуске
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Приведение типа OpenAction к [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/).
-1. Приведение типа его назначения к [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/).
+1. Приведите OpenAction к [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/).
+1. Приведите его назначение к [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/xyzexplicitdestination/).
 1. Выведите значение масштабирования, если оно задано, либо вывести сообщение о том, что масштабирование не установлено.
 
 ```cpp

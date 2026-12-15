@@ -1,11 +1,11 @@
 ---
-title: "Работа с фасадами PDF в C++"
+title: "Работа с фасадами PDF на C++"
 linktitle: "Работа с фасадами PDF"
 type: docs
 weight: 100
 url: /ru/cpp/working-with-aspose-pdf-facades/
 description: "Используйте API фасадов Aspose.PDF в C++, чтобы обрабатывать файлы, управлять формами и аннотациями, отображать и извлекать содержимое, наносить штампы, анализировать метаданные, настраивать безопасность и подписывать PDF-документы."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

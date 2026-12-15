@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /ru/cpp/get-field-values/
 description: "Получение значений полей на C++ с использованием фасада формы в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,8 +22,8 @@ Abstract: "Перебор имен полей и вывод текущего з�
 
 1. Создайте [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Считать имена полей с помощью [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
-1. Считать значение каждого поля с помощью [Form::GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/getfield/).
+1. Считайте имена полей с помощью [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Считайте значение каждого поля с помощью [Form::GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/getfield/).
 1. Выведите результаты или диагностические сообщения, показанные в примере.
 
 ```cpp

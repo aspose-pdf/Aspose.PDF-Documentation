@@ -1,11 +1,11 @@
 ---
-title: "Копирование внешнего поля в C++"
-linktitle: "Копировать внешнее поле"
+title: "Копирование внешнего поля на C++"
+linktitle: "Копирование внешнего поля"
 type: docs
 weight: 30
 url: /ru/cpp/copy-outer-field/
 description: "Скопируйте внешнее поле в C++ с использованием фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

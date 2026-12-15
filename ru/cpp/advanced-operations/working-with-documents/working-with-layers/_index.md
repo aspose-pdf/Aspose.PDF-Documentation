@@ -1,11 +1,11 @@
 ---
-title: "Работа со слоями PDF в C++"
+title: "Работа со слоями PDF на C++"
 linktitle: "Работа со слоями PDF"
 type: docs
 weight: 70
 url: /ru/cpp/working-with-layers/
 description: "Изучите предоставленный пример создания слоев и заблокируйте, экспортируйте, объедините в один слой или объедините слои на первой странице PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -60,8 +60,8 @@ void LockLayer(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Проверьте наличие страницы 1 и её слоёв.
-1. Формирование имен выходных файлов с числами на основе указанного пути вывода.
-1. Вызов [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) для каждого [Layer](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) с использованием его имени выходного файла.
+1. Сформируйте имена выходных файлов с числами на основе указанного пути вывода.
+1. Вызовите [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) для каждого [Layer](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) с использованием его имени выходного файла.
 
 ```cpp
 #include <system/console.h>
@@ -110,8 +110,8 @@ void ExtractLayers(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Проверьте наличие страницы 1 и её слоёв.
-1. Создание записываемого файлового потока.
-1. Вызов [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) для первого [Layer](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) с передачей потока.
+1. Создайте файловый поток для записи.
+1. Вызовите [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) для первого [Layer](https://reference.aspose.com/pdf/cpp/aspose.pdf/layer/) с передачей потока.
 1. Закройте поток.
 
 ```cpp
@@ -149,7 +149,7 @@ void ExtractLayersStream(String inputFile, String outputFile)
 }
 ```
 
-## Свернуть слои на первой странице
+## Сведение слоёв на первой странице
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Проверьте наличие страницы 1 и её слоёв.

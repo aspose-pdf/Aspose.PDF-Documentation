@@ -1,11 +1,11 @@
 ---
 title: "Обработка PDF-файлов с помощью LowCode на C++"
-linktitle: "Обработка с помощью LowCode PDF"
+linktitle: "Обработка PDF с помощью LowCode"
 type: docs
 weight: 220
 url: /ru/cpp/lowcode-pdf-processing/
 description: "Преобразование, объединение, линеаризация, шифрование и подписание PDF-файлов, извлечение текста, сглаживание полей форм и добавление таблиц с помощью API LowCode на C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -56,7 +56,7 @@ namespace LowCodePdfProcessingExamples
 
 1. Создайте [TextExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/textextractor/) и [TextExtractorOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/textextractoroptions/).
 2. Добавьте путь ввода PDF и вызовите `Process()`.
-3. Выполните итерацию по коллекции результатов и вывести каждый результат с помощью `ToString()`.
+3. Выполните итерацию по коллекции результатов и выведите каждый результат с помощью `ToString()`.
 
 ```cpp
 #include <Aspose.PDF.Cpp/LowCode/TextExtractor/TextExtractor.h>
@@ -88,7 +88,7 @@ namespace LowCodePdfProcessingExamples
 }
 ```
 
-## Уплотнить все поля формы PDF
+## Преобразование всех полей формы PDF в статическое содержимое
 
 Сгладить каждое поле в заполненной форме PDF, чтобы её визуальный вид стал частью содержимого страницы.
 
@@ -119,13 +119,13 @@ namespace LowCodePdfProcessingExamples
 }
 ```
 
-## Линеаризовать PDF
+## Линеаризация PDF
 
 Подготовить PDF для поэтапной загрузки, сохранив его линеаризованную копию.
 
 1. Создайте [Optimizer](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/optimizer/) и [OptimizeOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/optimizeoptions/).
 2. Добавьте пути к входному и выходному PDF-файлам.
-3. Вызов `Process()` для записи линеаризованного PDF.
+3. Вызовите `Process()` для записи линеаризованного PDF.
 
 ```cpp
 #include <Aspose.PDF.Cpp/LowCode/Optimizer/Optimizer.h>
@@ -156,8 +156,8 @@ namespace LowCodePdfProcessingExamples
 
 1. Создайте [Security](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/security/) процессор.
 2. Создайте [EncryptionOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/encryptionoptions/) с паролями владельца и пользователя, предустановкой привилегий ForbidAll и алгоритмом AES-256.
-3. Добавьте пути ввода и вывода PDF, затем вызвать `Process()`.
-4. Прочитайте первый результат операции и вывести путь вывода, возвращенный `ToFile()`.
+3. Добавьте пути ввода и вывода PDF, затем вызовите `Process()`.
+4. Прочитайте первый результат операции и выведите путь вывода, возвращенный `ToFile()`.
 
 ```cpp
 #include <Aspose.PDF.Cpp/LowCode/Security/Security.h>
@@ -194,9 +194,9 @@ namespace LowCodePdfProcessingExamples
 
 Подписать первую страницу PDF и разместить видимую подпись в указанном прямоугольнике. Использовать PDF, содержащий хотя бы одну страницу, и сертификат формата PFX или P12 с закрытым ключом.
 
-1. Создайте процессор [Signature](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/signature/) и инициализировать [SignOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/signoptions/) путем к сертификату и паролем.
-2. Установите номер страницы на 1, включить видимость подписи и указать прямоугольник и причину подписания.
-3. Добавьте пути входных и выходных PDF, затем вызвать `Process()` для сохранения подписанного PDF.
+1. Создайте процессор [Signature](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/signature/) и инициализируйте [SignOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/signoptions/) путем к сертификату и паролем.
+2. Установите номер страницы на 1, включите видимость подписи и укажите прямоугольник и причину подписания.
+3. Добавьте пути входных и выходных PDF, затем вызовите `Process()` для сохранения подписанного PDF.
 
 ```cpp
 #include <Aspose.PDF.Cpp/LowCode/Implementations/FileDataSource.h>
@@ -231,8 +231,8 @@ namespace LowCodePdfProcessingExamples
 Добавить двухколоночную таблицу с одной заголовочной строкой и одной строкой данных в существующий PDF.
 
 1. Создайте [TableGenerator](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tablegenerator/) и [TableOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tableoptions/). Добавить пути ввода и вывода PDF.
-2. Вызовите метод AddTable у объекта options, затем использовать [TableBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tablebuilder/) и [TableRowBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tablerowbuilder/) для создания двух строк по две ячейки в каждой.
-3. Примените [TableCellBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tablecellbuilder/), чтобы добавить текстовый фрагмент в каждую ячейку, затем вызвать метод Process для сохранения PDF.
+2. Вызовите метод AddTable у объекта options, затем используйте [TableBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tablebuilder/) и [TableRowBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tablerowbuilder/) для создания двух строк по две ячейки в каждой.
+3. Примените [TableCellBuilder](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/tablecellbuilder/), чтобы добавить текстовый фрагмент в каждую ячейку, затем вызовите метод Process для сохранения PDF.
 
 ```cpp
 #include <Aspose.PDF.Cpp/LowCode/PdfGenerator/TableGenerator.h>
@@ -279,7 +279,7 @@ namespace LowCodePdfProcessingExamples
 
 1. Создайте [Merger](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/merger/) и [MergeOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.lowcode/mergeoptions/).
 2. Добавьте пути PDF ввода в том порядке, в котором должны отображаться их страницы.
-3. Добавьте путь PDF вывода и вызвать `Process()` для записи объединённого файла.
+3. Добавьте путь PDF вывода и вызовите `Process()` для записи объединённого файла.
 
 ```cpp
 #include <Aspose.PDF.Cpp/LowCode/Merger/Merger.h>

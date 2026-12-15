@@ -1,11 +1,11 @@
 ---
-title: "Создание полей PDF формы в C++"
-linktitle: "Создание AcroForm"
+title: "Создание полей формы PDF на C++"
+linktitle: "Создание полей формы"
 type: docs
 weight: 10
 url: /ru/cpp/create-form/
 description: "Создание текстовых полей, флажков, полей выбора, штрих-кодов и полей подписей без подписи в документах PDF с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,10 +20,10 @@ Abstract: "Узнайте, как создавать AcroForm поля с исп
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Добавьте страницу и создание [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/) с использованием [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
-1. Установка PartialName, Value и [DefaultAppearance](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/defaultappearance/).
-1. Настройка пунктирной [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/), а также цветов границы, фона и заливки.
+1. Задайте PartialName, Value и [DefaultAppearance](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/defaultappearance/).
+1. Настройте пунктирную границу [Border](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/border/), а также цвета границы, фона и заливки.
 1. Добавьте поле с помощью [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/), используя номер страницы 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TextBoxField.h>
@@ -79,7 +79,7 @@ void AddTextBoxField(String inputFile, String outputFile)
 1. Создайте [TextBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/textboxfield/) из прямоугольников и задайте его имя и значение.
 1. Назначьте различное отображение по умолчанию для каждого виджета.
 1. Установите общую границу и цвета, затем добавьте поле в [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) на странице 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TextBoxField.h>
@@ -152,7 +152,7 @@ void AddTextBoxFieldNt(String inputFile, String outputFile)
 1. Создайте [CheckboxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/checkboxfield/) с помощью заданного прямоугольника.
 1. Установите его цвет фона и стиль круглой рамки.
 1. Добавьте поле в [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) на странице 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -192,7 +192,7 @@ void AddCheckboxFieldToPdf(String inputFile, String outputFile)
 1. Создайте [ComboBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/comboboxfield/) в указанном прямоугольнике.
 1. Добавьте параметры красного, желтого, зеленого и синего цветов.
 1. Установите значение «Selected» в 3 и добавьте поле в [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) на странице 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ComboBoxField.h>
@@ -232,7 +232,7 @@ void AddComboBox(String inputFile, String outputFile)
 1. Создайте [ListBoxField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/listboxfield/) и назовите его list.
 1. Добавьте параметры красного, зеленого и синего цветов.
 1. Добавьте поле в [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) на странице 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/ListBoxField.h>
@@ -271,7 +271,7 @@ void AddListBoxFieldToPdf(String inputFile, String outputFile)
 1. Создайте [RadioButtonField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/radiobuttonfield/) для страницы.
 1. Добавьте два варианта с отдельными прямоугольниками.
 1. Добавьте поле в [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) на странице 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/RadioButtonField.h>
@@ -308,7 +308,7 @@ void AddRadioButton(String inputFile, String outputFile)
 1. Создайте [BarcodeField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/barcodefield/) и命名为 Barcode1.
 1. Вызовите [AddBarcode()](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/barcodefield/) со sample-значением 1234567890.
 1. Добавьте поле в [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) на странице 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Rectangle.h>
@@ -343,10 +343,10 @@ void AddBarcodeField(String inputFile, String outputFile)
 Это добавляет беззнаковое поле; криптографическая подпись не применяется. Как в примере с текстовым полем, конструктор использует добавленную страницу, а Form::Add указывает страницу 1.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Добавьте страницу и создать [SignatureField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/), используя её прямоугольник.
+1. Добавьте страницу и создайте [SignatureField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/), используя её прямоугольник.
 1. Установите PartialName равным Signature1.
 1. Добавьте поле с помощью [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/), используя номер страницы 1.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/SignatureField.h>

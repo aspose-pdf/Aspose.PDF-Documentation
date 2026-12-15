@@ -1,11 +1,11 @@
 ---
-title: "Работа с закладками в PDF в C++"
+title: "Работа с закладками в PDF на C++"
 linktitle: "Закладки"
 type: docs
 weight: 30
 url: /ru/cpp/bookmarks/
 description: "Добавление, удаление, просмотр, обновление и расширение закладок в PDF, а также чтение номеров страниц с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

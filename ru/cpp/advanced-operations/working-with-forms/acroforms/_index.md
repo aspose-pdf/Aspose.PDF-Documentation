@@ -1,11 +1,11 @@
 ---
-title: "Работа с PDF AcroForms в C++"
+title: "Работа с формами AcroForm в PDF на C++"
 linktitle: "Формы AcroForm"
 type: docs
 weight: 10
 url: /ru/cpp/acroforms/
 description: "Создание, заполнение, чтение, изменение и обмен AcroForm полями данных с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

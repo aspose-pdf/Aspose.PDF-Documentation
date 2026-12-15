@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ru/cpp/manipulate-pdf-document/
 description: "Проверка документов PDF/A, создание и форматирование оглавления, добавление уведомления об истечении срока действия и упрощение PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,8 +21,8 @@ Abstract: "Узнайте, как проверять документы PDF/A и
 Путь вывода представляет собой отчёт о проверке, а не преобразованный PDF. Проверка не включает в себя преобразование документа.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызов [Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) с путём вывода отчёта и PdfFormat::PDF_A_1A.
-1. Использование логического результата для вывода статуса проверки.
+1. Вызовите [Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) с путём вывода отчёта и PdfFormat::PDF_A_1A.
+1. Используйте логический результат для вывода статуса проверки.
 
 ```cpp
 #include <system/string.h>
@@ -48,8 +48,8 @@ void ValidatePdfaStandardA1a(String inputFile, String outputFile) {
 ## Проверка PDF/A-1b
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызов [Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) с путём вывода отчёта и PdfFormat::PDF_A_1B.
-1. Использование логического результата для вывода статуса проверки.
+1. Вызовите [Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/validate/) с путём вывода отчёта и PdfFormat::PDF_A_1B.
+1. Используйте логический результат для вывода статуса проверки.
 
 ```cpp
 #include <system/string.h>
@@ -78,9 +78,9 @@ void ValidatePdfaStandardA1b(String inputFile, String outputFile) {
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Вставьте новую страницу в позицию 1.
-1. Создайте [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/) и установить её заголовок с помощью [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Создайте [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/) и установите её заголовок с помощью [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
 1. Создайте [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) записи для максимум двух исходных страниц.
-1. Установите каждую целевую страницу и верхнюю координату, а затем добавить каждую запись на страницу оглавления.
+1. Установите каждую целевую страницу и верхнюю координату, а затем добавьте каждую запись на страницу оглавления.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -134,10 +134,10 @@ void AddTableOfContents(String inputFile, String outputFile) {
 ## Формат уровней оглавления
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Добавьте страницу оглавления и назначить [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Добавьте страницу оглавления и назначьте [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
 1. Настройте четыре формата уровней с отступами, заполнителями и стилями текста.
 1. Добавьте страницу содержания с объектами [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) для уровней 1–4.
-1. Включить автоматическую нумерацию и включение в оглавление.
+1. Включите автоматическую нумерацию заголовков и добавьте их в оглавление.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -208,10 +208,10 @@ void SetTocLevels(String inputFile, String outputFile)
 }
 ```
 
-## Скрыть номера страниц в оглавлении
+## Скрытие номеров страниц в оглавлении
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Добавьте страницу с оглавлением и настроить [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
+1. Добавьте страницу с оглавлением и настройте [TocInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/tocinfo/).
 1. Установите IsShowPageNumbers в значение false.
 1. Настройте форматы уровней и добавьте образец [Heading](https://reference.aspose.com/pdf/cpp/aspose.pdf/heading/) на новую страницу содержания.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -333,10 +333,10 @@ void CustomizePageNumbersInToc(String inputFile, String outputFile) {
 
 Отображает предупреждение в просмотрах, поддерживающих и включающих PDF JavaScript. Это не препятствует доступу к файлу и заменяет любое существующее действие открытия.
 
-1. Проверяет предоставленную дату календаря.
+1. Проверьте предоставленную дату календаря.
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создает JavaScript, используя дату окончания с месяцем, нумеруемым с нуля.
-1. Назначает [JavascriptAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/javascriptaction/) действию OpenAction.
+1. Создайте JavaScript, используя дату окончания с месяцем, нумеруемым с нуля.
+1. Назначьте [JavascriptAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/javascriptaction/) действию OpenAction.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -364,12 +364,12 @@ void SetPdfExpiryDate(String inputFile, String outputFile, int year, int month, 
 }
 ```
 
-## Сглаживает PDF
+## Сведение PDF
 
 Сглаживание превращает интерактивное содержимое в содержимое страницы. Сохраните исходный PDF, если необходимо сохранить редактируемые поля или аннотации.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызывает [Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/flatten/) для документа.
+1. Вызовите [Flatten()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/flatten/) для документа.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

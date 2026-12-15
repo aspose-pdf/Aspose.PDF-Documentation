@@ -1,11 +1,11 @@
 ---
-title: "Сравнение документов PDF в C++"
+title: "Сравнение документов PDF на C++"
 linktitle: "Сравнение PDF"
 type: docs
 weight: 130
 url: /ru/cpp/compare-pdf-documents/
 description: "Сравнение страниц PDF и всего документа в C++ со сторонним выводом PDF, графическими отчетами и растровыми изображениями различий в формате PNG."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,10 +22,10 @@ Aspose.PDF for C++ предоставляет API для сравнения вы
 
 Экспорт графических различий между первой страницей каждого входного PDF в виде изображения PNG. В примере также сохраняется реконструированное целевое изображение.
 
-1. Открытие обоих входных PDF-файлов в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание [GraphicalPdfComparer](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/graphicalpdfcomparer/) и выбор страницы 1 из каждого документа.
-1. Вызов [GetDifference()](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/graphicalpdfcomparer/) для получения объекта [ImagesDifference](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/).
-1. Генерация изображения различий с помощью DifferenceToImage(), где изменения выделяются красным цветом, а фон — белым.
+1. Откройте оба входных PDF-файла в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Создайте [GraphicalPdfComparer](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/graphicalpdfcomparer/) и выберите страницу 1 из каждого документа.
+1. Вызовите [GetDifference()](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/graphicalpdfcomparer/) для получения объекта [ImagesDifference](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/).
+1. Создайте изображение различий с помощью DifferenceToImage(), где изменения выделяются красным цветом, а фон — белым.
 1. Сохраните изображение различий в формате PNG.
 1. Получите целевое изображение с помощью метода GetDestinationImage() и сохраните его в формате PNG.
 1. Освободите результат сравнения с помощью метода Dispose().
@@ -71,7 +71,7 @@ void ComparePdfWithGetDifferenceMethod(System::String inputFile1, System::String
 
 Индексы коллекции страниц начинаются с 1. Измените выбранные индексы, чтобы сравнить другую пару страниц. Откройте выходной файл в режиме двухстраничного просмотра, чтобы проверить пару бок о бок.
 
-1. Открытие обоих входных PDF-файлов в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте оба входных PDF-файла в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [SideBySideComparisonOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/).
 1. Включите дополнительные маркеры изменений и установите [ComparisonMode](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/) в значение IgnoreSpaces.
 1. Выберите страницу 1 из каждого документа.
@@ -109,7 +109,7 @@ void ComparingSpecificPages(System::String inputFile1, System::String inputFile2
 
 Создайте PDF отчет, в котором подчеркиваются графические различия между двумя документами. Настройте чувствительность сравнения, цвет выделения и разрешение рендеринга перед созданием отчета.
 
-1. Открытие обоих входных PDF-файлов в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте оба входных PDF-файла в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [GraphicalPdfComparer](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/graphicalpdfcomparer/).
 1. Установите порог сравнения на 3,0 процента и цвет выделения — синий.
 1. Установите разрешение 300 точек на дюйм с [Resolution](https://reference.aspose.com/pdf/cpp/aspose.pdf.devices/resolution/).
@@ -146,11 +146,11 @@ void ComparePdfWithCompareDocumentsToPdfMethod(System::String inputFile1, System
 
 Сравнение двух файлов PDF постранично и сохранение выделенных результатов в один файл PDF. Выходной файл содержит страницы первого и второго документа поочередно.
 
-1. Открытие обоих входных PDF-файлов в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте оба входных PDF-файла в виде объектов [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [SideBySideComparisonOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/).
 1. Включите дополнительные маркеры изменений и установите [ComparisonMode](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/) в значение IgnoreSpaces.
-1. Передача обоих документов, пути выходного файла и параметров в [SideBySidePdfComparer::Compare()](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/sidebysidepdfcomparer/compare/).
-1. Открытие полученного файла PDF в режиме двухстраничного просмотра для одновременного анализа соответствующих страниц бок о бок.
+1. Передайте оба документа, путь выходного файла и параметры в [SideBySidePdfComparer::Compare()](https://reference.aspose.com/pdf/cpp/aspose.pdf.comparison/sidebysidepdfcomparer/compare/).
+1. Откройте полученный файл PDF в режиме двухстраничного просмотра для одновременного анализа соответствующих страниц бок о бок.
 
 ```cpp
 

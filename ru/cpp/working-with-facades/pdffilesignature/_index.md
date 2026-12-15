@@ -1,11 +1,11 @@
 ---
-title: "Подпишите и проверьте подписи PDF на C++"
+title: "Подписание PDF и проверка подписей на C++"
 linktitle: "Класс PdfFileSignature"
 type: docs
 weight: 60
 url: /ru/cpp/pdffilesignature-class/
 description: "Подпишите или сертифицируйте документы PDF, проверьте и подтвердите подписи, извлеките сертификаты и удалите подпись с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

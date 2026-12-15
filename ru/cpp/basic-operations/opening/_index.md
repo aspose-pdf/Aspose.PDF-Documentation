@@ -1,11 +1,11 @@
 ---
-title: "Открытие PDF-документа программно"
+title: "Открытие PDF-документа на C++"
 linktitle: "Открытие PDF"
 type: docs
 weight: 20
 url: /ru/cpp/open-pdf-document/
 description: "Открыть PDF-файлы на C++ из пути, потока или памяти и загрузить защищенные паролем документы."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -106,7 +106,7 @@ void OpenDocumentMemory(String path_infile)
 1. Передайте путь к входному файлу и пароль в [Конструктор документа](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/).
 1. Прочитайте количество страниц с помощью [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/).
 1. Выведите количество страниц.
-1. Перехватить [InvalidPasswordException](https://reference.aspose.com/pdf/cpp/aspose.pdf/) в случае неверного пароля.
+1. Перехватите [InvalidPasswordException](https://reference.aspose.com/pdf/cpp/aspose.pdf/) в случае неверного пароля.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

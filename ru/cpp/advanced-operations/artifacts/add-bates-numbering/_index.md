@@ -1,11 +1,11 @@
 ---
-title: "Добавление нумерации Бейтса в PDF в C++"
-linktitle: "Добавление номерации Бейтса"
+title: "Добавление нумерации Бейтса в PDF на C++"
+linktitle: "Добавление нумерации Бейтса"
 type: docs
 weight: 10
 url: /ru/cpp/add-bates-numbering/
 description: "Применение шестизначной нумерации Бейтса с помощью прямых или API нумерации страниц с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -96,8 +96,8 @@ void AddBatesNArtifact(System::String inputFile, System::String outputFile)
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Добавьте две страницы с [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
-1. Вызов CreateBatesArtifact() и добавление результата в список объектов [PaginationArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/paginationartifact/).
-1. Вызов [PageCollectionExtensions::AddPagination()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollectionextensions/addpagination/) для коллекции страниц документа.
+1. Вызовите CreateBatesArtifact() и добавьте результат в список объектов [PaginationArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/paginationartifact/).
+1. Вызовите [PageCollectionExtensions::AddPagination()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollectionextensions/addpagination/) для коллекции страниц документа.
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

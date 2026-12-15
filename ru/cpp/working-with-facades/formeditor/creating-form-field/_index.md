@@ -1,11 +1,11 @@
 ---
-title: "Создание поля формы в C++"
+title: "Создание поля формы на C++"
 linktitle: "Создание поля формы"
 type: docs
 weight: 50
 url: /ru/cpp/creating-form-field/
 description: "Создайте флажки, поля со списками и текстовые поля с начальными значениями и координатами на странице. Используйте FormEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

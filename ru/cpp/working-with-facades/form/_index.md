@@ -1,11 +1,11 @@
 ---
-title: "Заполнение и проверка форм PDF в C++"
+title: "Заполнение и проверка форм PDF на C++"
 linktitle: "Класс Form"
 type: docs
 weight: 140
 url: /ru/cpp/form-class/
 description: "Заполнение полей, обмен данными FDF, XFDF и XML, добавление изображений кнопок, проверка значений, переименование полей и упрощение форм с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

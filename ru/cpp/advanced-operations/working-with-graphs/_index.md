@@ -1,11 +1,11 @@
 ---
-title: "Работа с PDF графами в C++"
-linktitle: "Работа с графами"
+title: "Рисование фигур в PDF на C++"
+linktitle: "Рисование фигур"
 type: docs
 weight: 70
 url: /ru/cpp/working-with-graphs/
 description: "Построение дуг, окружностей, кривых, линий, прямоугольников и эллипсов в PDF-файлах с использованием Aspose.PDF for C++, а также проверка предоставленного примера проверки ограничений."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

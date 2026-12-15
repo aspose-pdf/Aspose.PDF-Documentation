@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ru/cpp/page-number/
 description: "Добавить номер страницы в PDF на C++ с помощью фасада PdfFileStamp в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -109,8 +109,8 @@ void AddPageNumbersWithPositionAndMargins(String inputFile, String outputFile)
 
 1. Создайте [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Установка стиля нумерации через [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/) с использованием примерных значений.
-1. Установка начального номера через [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/) с использованием примерных значений.
+1. Задайте стиль нумерации через [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/) с использованием примерных значений.
+1. Задайте начальный номер через [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/) с использованием примерных значений.
 1. Добавьте нумерацию страниц с [PdfFileStamp::AddPageNumber()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/addpagenumber/).
 1. Сохраните полученный PDF с помощью [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/)::`Save()`.
 

@@ -1,11 +1,11 @@
 ---
-title: "Управление паролями и правами доступа к PDF в C++"
+title: "Управление паролями и правами доступа к PDF на C++"
 linktitle: "Класс PdfFileSecurity"
 type: docs
 weight: 125
 url: /ru/cpp/pdffilesecurity-class/
 description: "Шифрование и расшифровка файлов PDF, изменение паролей и применение прав доступа к документам с помощью прямого метода или метода Try, используя Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

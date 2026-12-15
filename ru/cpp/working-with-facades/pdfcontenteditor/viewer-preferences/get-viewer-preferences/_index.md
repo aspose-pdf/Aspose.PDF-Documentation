@@ -1,11 +1,11 @@
 ---
-title: "Получение PDF Параметры просмотра в C++"
-linktitle: "Получение PDF Параметры просмотра"
+title: "Получение параметров просмотра PDF на C++"
+linktitle: "Получение параметров просмотра PDF"
 type: docs
 weight: 20
 url: /ru/cpp/get-viewer-preferences/
 description: "Получение параметров просмотра PDF в C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

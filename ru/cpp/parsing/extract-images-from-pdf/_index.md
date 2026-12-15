@@ -1,11 +1,11 @@
 ---
-title: "Извлечение изображений из PDF на C++"
-linktitle: "Извлечение изображений из PDF"
+title: "Извлечение изображения из PDF в формате JPEG на C++"
+linktitle: "Сохранение изображения в JPEG"
 type: docs
 weight: 20
 url: /ru/cpp/extract-images-from-the-pdf-file/
 description: "Сохранение вложенного ресурса изображения из страницы PDF в формате JPEG с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

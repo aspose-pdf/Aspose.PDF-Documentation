@@ -1,11 +1,11 @@
 ---
-title: "Привязка потока PDF и сохранить на C++"
-linktitle: "Привязка потока PDF и сохранить"
+title: "Привязка PDF из потока и сохранение документа на C++"
+linktitle: "Привязка PDF из потока и сохранение"
 type: docs
 weight: 10
 url: /ru/cpp/bind-from-stream-and-save/
 description: "Привязать поток PDF и сохранить на C++ с использованием фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

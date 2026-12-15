@@ -1,11 +1,11 @@
 ---
-title: "Обновите ссылки PDF в C++"
+title: "Обновление ссылок в PDF на C++"
 linktitle: "Обновление ссылок"
 type: docs
 weight: 20
 url: /ru/cpp/update-links/
 description: "Измените цвета ссылок PDF, перекрасьте текст в областях ссылок и обновите URI веб-назначений с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Обновить цвет аннотации ссылки, внешн
 Установить для каждой аннотации ссылки на странице 1 красный цвет. Несмотря на имя файла, пример изменяет только цвет; толщина границы и параметры пунктира не изменяются.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Отфильтровать аннотации страницы 1 по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Отфильтруйте аннотации страницы 1 по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
 1. Приведите соответствующие объекты к типу [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
 1. Установите для [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/set_color/) аннотации красный цвет.
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -116,8 +116,8 @@ void LinkAnnotationUpdateTextColor(System::String inputFile, System::String outp
 Изменить существующие цели GoToURIAction на странице 1 на https://www.aspose.com.; другие типы ссылочных действий пропускаются.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Фильтрация объектов [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) на странице 1.
-1. Проверка каждого действия на предмет [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/).
+1. Отфильтруйте объекты [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) на странице 1.
+1. Проверьте каждое действие на наличие [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/).
 1. Установите [URI](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/set_uri/) в качестве URL-адреса замены.
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

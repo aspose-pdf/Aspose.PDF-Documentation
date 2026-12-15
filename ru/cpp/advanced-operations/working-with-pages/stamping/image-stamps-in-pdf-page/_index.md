@@ -1,11 +1,11 @@
 ---
-title: "Добавление водяных знаков с изображениями в PDF на C++"
-linktitle: "Изображения Штампы"
+title: "Добавление штампов из изображений в PDF на C++"
+linktitle: "Штампы из изображений"
 type: docs
 weight: 100
 url: /ru/cpp/image-stamps-in-pdf-page/
 description: "Добавьте водяные знаки изображений с настройками позиции, размера, поворота, прозрачности или качества и добавьте фоновое изображение в плавающей рамке с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

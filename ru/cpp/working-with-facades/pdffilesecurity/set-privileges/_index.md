@@ -1,11 +1,11 @@
 ---
-title: "Задание привилегий для существующего файла PDF на C++"
-linktitle: "Задание привилегий для существующего файла PDF"
+title: "Настройка прав доступа к существующему PDF на C++"
+linktitle: "Настройка прав доступа"
 type: docs
 weight: 40
 url: /ru/cpp/set-privileges/
 description: "Задать привилегии для существующего файла PDF на C++ с использованием фасада PdfFileSecurity в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -87,7 +87,7 @@ void SetPdfPrivilegesWithoutPasswords(String inputFile, String outputFile)
 } // namespace Facades::Examples::PDF_FileSecurity
 ```
 
-## Попытаться установить привилегии PDF без возникновения исключений
+## Попытка настройки прав доступа к PDF без исключения
 
 Проверьте TrySetPrivilege и сохраняйте только в случае возврата true; в противном случае выведите диагностическое сообщение.
 

@@ -1,11 +1,11 @@
 ---
-title: "Заполнение полей формы PDF на C++"
-linktitle: "Заполнение AcroForm"
+title: "Заполнение формы PDF на C++"
+linktitle: "Заполнение формы"
 type: docs
 weight: 20
 url: /ru/cpp/fill-form/
 description: "Заполните выбранные именованные поля в существующей форме PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -19,10 +19,10 @@ Abstract: "Узнайте, как сопоставлять существующ�
 Заполняются только поля с совпадающими именами. В образце не проверяется логический результат метода FillField().
 
 1. Создайте фасад [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) для входных данных PDF.
-1. Подготовка указанных имён и значений для поля «Имя», «Фамилия», «Город» и «Страна».
-1. Перебор FieldNames и сопоставление четырёх целевых имён.
-1. Вызов [FillField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) для [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) для полей с совпадающими именами.
-1. Сохраните фасад в outputFile и закрыть его.
+1. Подготовьте указанные имена и значения для полей «Имя», «Фамилия», «Город» и «Страна».
+1. Переберите FieldNames и сопоставьте четыре целевых имени.
+1. Вызовите [FillField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) для [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) для полей с совпадающими именами.
+1. Сохраните фасад в outputFile и закройте его.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/Form.h>

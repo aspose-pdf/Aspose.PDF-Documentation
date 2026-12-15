@@ -1,11 +1,11 @@
 ---
-title: "Разделение PDF от начала на C++"
-linktitle: "Разделение PDF от начала"
+title: "Извлечение страниц с начала PDF до указанной страницы на C++"
+linktitle: "Извлечение начальных страниц"
 type: docs
 weight: 10
 url: /ru/cpp/split-pdf-from-beginning/
 description: "Разделить PDF с начала на C++ с помощью фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

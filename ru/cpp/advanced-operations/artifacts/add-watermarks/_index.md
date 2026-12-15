@@ -1,11 +1,11 @@
 ---
-title: "Добавление артефактов водяных знаков в виде PDF в C++"
+title: "Добавление водяных знаков в PDF в виде артефактов на C++"
 linktitle: "Добавление водяных знаков"
 type: docs
 weight: 30
 url: /ru/cpp/add-watermarks/
 description: "Добавление артефакта водяного знака в виде стилизованного текста на первую PDF-страницу с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

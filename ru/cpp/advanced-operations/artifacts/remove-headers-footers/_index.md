@@ -1,11 +1,11 @@
 ---
-title: "Удаление артефактов заголовка и нижнего колонтитула PDF в C++"
-linktitle: "Удаление заголовков и подвалов"
+title: "Удаление артефактов колонтитулов из PDF на C++"
+linktitle: "Удаление колонтитулов"
 type: docs
 weight: 110
 url: /ru/cpp/remove-headers-footers/
 description: "Удалить артефакты разметки страницы (нумерации) в виде заголовка и нижнего колонтитула с первой страницы PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

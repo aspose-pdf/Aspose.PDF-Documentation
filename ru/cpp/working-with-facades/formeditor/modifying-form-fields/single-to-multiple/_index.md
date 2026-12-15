@@ -1,11 +1,11 @@
 ---
-title: "Преобразовать односторочное поле в многострочное в C++"
-linktitle: "Поле одиночной строки в поле многострочного ввода"
+title: "Преобразование однострочного поля в многострочное на C++"
+linktitle: "Преобразование поля в многострочное"
 type: docs
 weight: 80
 url: /ru/cpp/single-to-multiple/
 description: "Преобразовать односторочное поле в многострочное в C++ с использованием фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Преобразовать поле City из односторочн�
 
 1. Создайте [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Включение многострочного ввода с помощью [FormEditor::Single2Multiple()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/single2multiple/).
+1. Включите многострочный ввод с помощью [FormEditor::Single2Multiple()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/single2multiple/).
 1. Сохраните полученный PDF с помощью [SaveableFacade::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/saveablefacade/save/).
 
 ```cpp

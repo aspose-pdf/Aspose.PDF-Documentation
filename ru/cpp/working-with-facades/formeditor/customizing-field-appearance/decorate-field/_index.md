@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /ru/cpp/decorate-field/
 description: "Оформление поля на C++ с помощью фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,11 +20,11 @@ Abstract: "Применить красный фон, синий текст, зе
 
 Применить красный фон, синий текст, зелёную рамку и выравнивание по центру к полю «Имя».
 
-1. Настройка цветов и выравнивания поля с помощью [FormFieldFacade](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formfieldfacade/).
+1. Настройте цвета и выравнивание поля с помощью [FormFieldFacade](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formfieldfacade/).
 1. Создайте [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Установка фасада через [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/) с использованием примерных значений.
-1. Применение настроенного внешнего вида с помощью [FormEditor::DecorateField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/decoratefield/).
+1. Задайте фасад через [FormEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/) с использованием примерных значений.
+1. Примените настроенный внешний вид с помощью [FormEditor::DecorateField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formeditor/decoratefield/).
 1. Сохраните полученный PDF с помощью [SaveableFacade::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/saveablefacade/save/).
 
 ```cpp

@@ -1,11 +1,11 @@
 ---
-title: "Аннотации безопасности в C++"
-linktitle: "Аннотации по безопасности"
+title: "Аннотации для удаления конфиденциальных данных из PDF на C++"
+linktitle: "Аннотации для удаления данных"
 type: docs
 weight: 75
 url: /ru/cpp/security-annotations/
 description: "Пометка текстовых и графических областей для редактирования и применение существующих аннотаций редактирования в файлах PDF с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -25,8 +25,8 @@ Abstract: "Узнайте, как пометить совпадающий тек
 Собрать аннотации редакционных правок на странице 1 и применить каждую из них перед сохранением. Отмеченный контент удаляется при вызове Redact().
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Отфильтровать аннотации первой страницы посредством [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать совпадения в виде объектов [RedactionAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/redactionannotation/).
+1. Отфильтруйте аннотации первой страницы посредством [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите совпадения в виде объектов [RedactionAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/redactionannotation/).
 1. Вызовите [Redact()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/redactionannotation/redact/) для каждой собранной аннотации.
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -67,14 +67,14 @@ void ApplyRedaction(System::String inputFile, System::String outputFile)
 } // namespace WorkingWithAnnotations::Security
 ```
 
-## Пометить соответствующий текст для редакционного удаления
+## Разметка найденного текста для удаления
 
 Выполнить поиск по всем страницам с помощью регулярного выражения, переданного в качестве searchTerm. Добавить аннотации редакционного удаления с повторяющимся наложением REDACTED; данная функция не применяет их.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создайте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) с searchTerm и включить регулярные выражения с помощью [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/).
-1. Поиск на страницах документа и получение прямоугольников текста, соответствующих запросу.
-1. Создание [RedactionAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/redactionannotation/) для каждого совпадения и настройка его наложения и цветов.
+1. Создайте [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) с searchTerm и включите регулярные выражения с помощью [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/).
+1. Выполните поиск на страницах документа и получите прямоугольники текста, соответствующих запросу.
+1. Создайте [RedactionAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/redactionannotation/) для каждого совпадения и настройте параметры наложения и цвета.
 1. Добавьте аннотации с помощью [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -131,9 +131,9 @@ void MarkTextRedaction(System::String inputFile, System::String outputFile, Syst
 Поиск второго места размещения изображения на странице 1 и выделение его прямоугольника для редактирования (удаления). Должно существовать как минимум два места размещения изображения. Несмотря на название, эта функция не вызывает Redact().
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Переход на первую страницу с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
-1. Получение второго прямоугольника [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/).
-1. Создание и настройка [RedactionAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/redactionannotation/).
+1. Обработайте первую страницу с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Получите второй прямоугольник [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/).
+1. Создайте и настройте [RedactionAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/redactionannotation/).
 1. Добавьте её через [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

@@ -1,11 +1,11 @@
 ---
-title: "Импорт данных XML на C++"
-linktitle: "Импорт данных XML"
+title: "Импорт данных из XML на C++"
+linktitle: "Импорт данных из XML"
 type: docs
 weight: 40
 url: /ru/cpp/import-xml-data/
 description: "Импорт данных XML на C++ с использованием фасада Form в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

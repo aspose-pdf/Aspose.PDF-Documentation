@@ -1,11 +1,11 @@
 ---
-title: "Работа с таблицами в PDF с помощью C++"
+title: "Работа с таблицами в PDF на C++"
 linktitle: "Работа с таблицами"
 type: docs
 weight: 50
 url: /ru/cpp/working-with-tables/
 description: "Создавайте, извлекайте, обновляйте и удаляйте PDF таблицы и импортируйте данные CSV на C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7

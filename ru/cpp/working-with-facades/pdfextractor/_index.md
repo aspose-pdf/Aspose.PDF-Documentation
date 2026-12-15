@@ -1,11 +1,11 @@
 ---
-title: "Извлечение PDF текст, изображения и вложения на C++"
+title: "Извлечение текста, изображений и вложений из PDF на C++"
 linktitle: "Класс PdfExtractor"
 type: docs
 weight: 80
 url: /ru/cpp/pdfextractor-class/
 description: "Проверить доступность содержимого и извлечь текст страниц, изображения и вложенные файлы с помощью фасадных API, используя Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -32,15 +32,15 @@ Abstract: "Использовать PdfExtractor для извлечения т�
 - [Режим извлечения текста](#extract-text-extraction-mode)
 - [Извлечь текст](#extract-text)
 
-## Проверить, содержит ли PDF текст или изображения {#check-if-pdf-contains-text-or-images}
+## Проверка наличия текста или изображений в PDF {#check-if-pdf-contains-text-or-images}
 
 Начать извлечение текста и изображений и вывести сообщение о том, содержит ли PDF какой-либо тип содержимого.
 
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Подготовить извлечение текста с помощью [PdfExtractor::ExtractText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extracttext/).
+1. Подготовьте извлечение текста с помощью [PdfExtractor::ExtractText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extracttext/).
 1. Проверьте наличие другой страницы текста с помощью [PdfExtractor::HasNextPageText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextpagetext/).
-1. Подготовка извлечения изображений с [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
+1. Подготовьте извлечение изображений с помощью [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfExtractor::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextimage/).
 1. Выведите результаты или диагностические сообщения, показанные в примере.
 
@@ -81,8 +81,8 @@ namespace  Facades::Examples::PDF_Extractor
 
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Подготовка извлечения вложений с [PdfExtractor::ExtractAttachment()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractattachment/).
-1. Считывание имен вложений с [PdfExtractor::GetAttachNames()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getattachnames/).
+1. Подготовьте извлечение вложений с помощью [PdfExtractor::ExtractAttachment()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractattachment/).
+1. Считайте имена вложений с помощью [PdfExtractor::GetAttachNames()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getattachnames/).
 1. Запишите вложения с [PdfExtractor::GetAttachment()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getattachment/).
 
 ```cpp
@@ -118,7 +118,7 @@ namespace  Facades::Examples::PDF_Extractor
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Настройте режим извлечения изображений через [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/) с использованием примерных значений.
-1. Подготовка извлечения изображений с [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
+1. Подготовьте извлечение изображений с помощью [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfExtractor::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfExtractor::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getnextimage/).
 
@@ -167,9 +167,9 @@ void ExtractImagesImageExtractionMode(String inputFile, String outputDir)
 
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Установка начальной страницы через [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/) с использованием примеров значений.
+1. Задайте начальную страницу через [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/) с использованием примеров значений.
 1. Установите конечную страницу с помощью [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/), используя приведённые примеры значений.
-1. Подготовка извлечения изображений с [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
+1. Подготовьте извлечение изображений с помощью [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfExtractor::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfExtractor::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getnextimage/).
 
@@ -218,9 +218,9 @@ void ExtractImagesParticularPage(String inputFile, String outputDir)
 
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Установка начальной страницы через [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/) с использованием примеров значений.
+1. Задайте начальную страницу через [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/) с использованием примеров значений.
 1. Установите конечную страницу с помощью [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/), используя приведённые примеры значений.
-1. Подготовка извлечения изображений с [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
+1. Подготовьте извлечение изображений с помощью [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfExtractor::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfExtractor::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getnextimage/).
 
@@ -269,7 +269,7 @@ void ExtractImagesRangePages(String inputFile, String outputDir)
 
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Подготовка извлечения изображений с [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
+1. Подготовьте извлечение изображений с помощью [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfExtractor::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfExtractor::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getnextimage/).
 
@@ -315,7 +315,7 @@ void ExtractImagesWholePDFStreams(String inputFile, String outputDir)
 
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Подготовка извлечения изображений с [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
+1. Подготовьте извлечение изображений с помощью [PdfExtractor::ExtractImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extractimage/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfExtractor::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfExtractor::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getnextimage/).
 
@@ -354,7 +354,7 @@ void ExtractImagesWholePDF(String inputFile, String outputDir)
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Установите режим извлечения текста с помощью [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/), используя примеры значений.
-1. Подготовить извлечение текста с помощью [PdfExtractor::ExtractText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extracttext/).
+1. Подготовьте извлечение текста с помощью [PdfExtractor::ExtractText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extracttext/).
 1. Проверьте наличие другой страницы текста с помощью [PdfExtractor::HasNextPageText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextpagetext/).
 1. Запишите текст каждой страницы с помощью [PdfExtractor::GetNextPageText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getnextpagetext/).
 
@@ -394,7 +394,7 @@ void ExtractTextExtractionMode(String inputFile, String outputDir)
 
 1. Создайте [PdfExtractor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Подготовить извлечение текста с помощью [PdfExtractor::ExtractText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extracttext/).
+1. Подготовьте извлечение текста с помощью [PdfExtractor::ExtractText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/extracttext/).
 1. Проверьте наличие другой страницы текста с помощью [PdfExtractor::HasNextPageText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/hasnextpagetext/).
 1. Запишите текст каждой страницы с помощью [PdfExtractor::GetNextPageText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfextractor/getnextpagetext/).
 

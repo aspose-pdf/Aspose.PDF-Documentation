@@ -1,11 +1,11 @@
 ---
-title: "Редактирование содержимого PDF и действий на C++"
+title: "Редактирование содержимого и действий в PDF на C++"
 linktitle: "Класс PdfContentEditor"
 type: docs
 weight: 30
 url: /ru/cpp/pdfcontenteditor-class/
 description: "Замена текста и изображений, управление вложениями и штампами, создание аннотаций, а также настройка действий над документами и предпочтений просмотрщика с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

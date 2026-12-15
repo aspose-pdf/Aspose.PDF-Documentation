@@ -1,11 +1,11 @@
 ---
-title: "PDF Сертификация на C++"
-linktitle: "PDF Сертификация"
+title: "Сертификация PDF на C++"
+linktitle: "Сертификация PDF"
 type: docs
 weight: 30
 url: /ru/cpp/pdf-certification/
 description: "PDF Сертификация на C++ с фасадом PdfFileSignature в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,7 +20,7 @@ Abstract: "Создание подписи PKCS7 и сертификация с�
 
 Создание подписи PKCS7 и сертификация страницы 1 с разрешениями на изменение FillInForms и видимой подписью.
 
-1. Загрузка сертификата и настройка объекта подписи [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/).
+1. Загрузите сертификат и настройте объект подписи [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/).
 1. Установите разрешения на сертификацию с помощью [DocMDPSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/docmdpsignature/).
 1. Создайте [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).

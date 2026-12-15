@@ -1,11 +1,11 @@
 ---
-title: "Преобразование форм XFA в AcroForms с использованием C++"
-linktitle: "Формы XFA"
+title: "Преобразование форм XFA в AcroForm на C++"
+linktitle: "Преобразование XFA в AcroForm"
 type: docs
 weight: 80
 url: /ru/cpp/xfa-forms/
 description: "Преобразование формы XFA в стандартную AcroForm с возможным игнорированием флага NeedsRendering с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -17,8 +17,8 @@ Abstract: "Узнайте, как задать тип формы PDF как ст
 ## Преобразование динамической формы XFA
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Получите [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) и задать его тип равным [FormType](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/formtype/)::Standard.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Получите [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) и задайте его тип равным [FormType](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/formtype/)::Standard.
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -43,9 +43,9 @@ void ConvertDynamicXfaToAcroform(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Получите [Aspose::Pdf::Forms::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/) и убедиться, что он не является null.
-1. Если HasXfa и NeedsRendering имеют значение true, задать IgnoreNeedsRendering равным true.
+1. Если HasXfa и NeedsRendering имеют значение true, задайте IgnoreNeedsRendering равным true.
 1. Задайте тип равным [FormType](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/formtype/)::Standard.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

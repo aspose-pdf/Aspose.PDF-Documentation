@@ -1,11 +1,11 @@
 ---
-title: "Добавление и удаление PDF закладок в C++"
-linktitle: "Добавление и удаление закладки"
+title: "Добавление и удаление закладок в PDF на C++"
+linktitle: "Добавление и удаление закладок"
 type: docs
 weight: 10
 url: /ru/cpp/add-and-delete-bookmark/
 description: "Создание закладок и иерархий структуры «родитель-потомок», а также удаление одной или всех закладок с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ PDF закладки представляют собой элементы дер
 Создание жирной курсивной закладки «Test Outline», направленной на страницу 1.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) в дереве структуры документа.
+1. Создайте [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) в дереве структуры документа.
 1. Установите его заголовок, флаг курсива и флаг полужирного начертания.
 1. Назначьте [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/), нацеленный на страницу 1.
 1. Добавьте элемент с помощью [OutlineCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/add/).

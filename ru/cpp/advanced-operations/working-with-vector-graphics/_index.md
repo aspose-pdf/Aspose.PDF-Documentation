@@ -1,11 +1,11 @@
 ---
-title: "Работа с векторной графикой в C++"
+title: "Работа с векторной графикой на C++"
 linktitle: "Работа с векторной графикой"
 type: docs
 weight: 110
 url: /ru/cpp/working-with-vector-graphics/
 description: "Просмотр, перемещение, удаление и копирование векторной графики между PDF-страницами с помощью GraphicsAbsorber с Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -24,7 +24,7 @@ GraphicsAbsorber читает графические элементы с выб�
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/) и вызовите [Visit()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/visit/) на первой странице.
-1. Перебрать [GraphicsAbsorber::get_Elements()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/get_elements/).
+1. Переберите [GraphicsAbsorber::get_Elements()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/get_elements/).
 1. Прочитайте [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) источник страницы, позицию и операторы и выведите значения.
 
 ```cpp

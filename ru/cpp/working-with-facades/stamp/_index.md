@@ -1,11 +1,11 @@
 ---
-title: "Настройка изображения и текстовые штампы PDF в C++"
-linktitle: "Класс штампа"
+title: "Настройка штампов из изображений, страниц PDF и текста на C++"
+linktitle: "Класс Stamp"
 type: docs
 weight: 150
 url: /ru/cpp/stamp-class/
 description: "Создайте изображение, PDF-страничный и текстовый штампы с позиционированием, поворотом, прозрачностью и выбором страницы с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -80,7 +80,7 @@ namespace Facades::Examples::PDF_Stamp
 1. Создайте [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/) и [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Привяжите изображение штампа с помощью [Stamp::BindImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/bindimage/).
-1. Установка идентификатора штампа с помощью [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/) с использованием примерных значений.
+1. Задайте идентификатор штампа с помощью [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/) с использованием примерных значений.
 1. Задайте размещение штампа с помощью [Stamp::SetOrigin()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/setorigin/).
 1. Примените настроенный штамп с помощью [PdfFileStamp::AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/addstamp/).
 1. Сохраните полученный PDF с помощью [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/)::`Save()`.
@@ -111,7 +111,7 @@ void AddImageStamp(String inputFile, String imageFile, String outputFile)
 } // namespace Facades::Examples::PDF_Stamp
 ```
 
-## Добавление PDF-страницы как штамп {#add-pdf-page-as-stamp}
+## Добавление страницы PDF в качестве штампа {#add-pdf-page-as-stamp}
 
 Используйте страницу 1 из stampPdf в качестве штампа на странице 1 целевого PDF в точке (36, 250).
 
@@ -159,8 +159,8 @@ void AddPdfPageAsStamp(String inputFile, String stampPdf, String outputFile)
 1. Установите страницы с помощью [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/), используя примерные значения.
 1. Установите поворот через [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/) с использованием примерных значений.
 1. Задайте размещение штампа с помощью [Stamp::SetOrigin()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/setorigin/).
-1. Считать ширину страницы с помощью [PdfFileInfo::GetPageWidth()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpagewidth/).
-1. Считать высоту страницы с помощью [PdfFileInfo::GetPageHeight()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpageheight/).
+1. Считайте ширину страницы с помощью [PdfFileInfo::GetPageWidth()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpagewidth/).
+1. Считайте высоту страницы с помощью [PdfFileInfo::GetPageHeight()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/getpageheight/).
 1. Задайте размеры изображения-штампа с помощью [Stamp::SetImageSize()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/setimagesize/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Примените настроенный штамп с помощью [PdfFileStamp::AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/addstamp/).
@@ -254,11 +254,11 @@ void AddStampToSpecificPages(String inputFile, String imageFile, String outputFi
 Привязать отформатированный текст одобрения и TextState к штампу и применить его в точке (36, 700) с поворотом на 15 градусов.
 
 1. Создайте текстовое содержимое и форматирование с помощью [FormattedText](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/formattedtext/).
-1. Настройка внешнего вида текста через [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/).
+1. Настройте внешний вид текста через [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/).
 1. Создайте [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/) и [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Привяжите отформатированный текст штампа с помощью [Stamp::BindLogo()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/bindlogo/).
-1. Установка стиля текста метки с [Stamp::BindTextState()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/bindtextstate/).
+1. Задайте стиль текста метки с помощью [Stamp::BindTextState()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/bindtextstate/).
 1. Задайте размещение штампа с помощью [Stamp::SetOrigin()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/setorigin/).
 1. Установите поворот через [Stamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/stamp/) с использованием примерных значений.
 1. Примените настроенный штамп с помощью [PdfFileStamp::AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/addstamp/).

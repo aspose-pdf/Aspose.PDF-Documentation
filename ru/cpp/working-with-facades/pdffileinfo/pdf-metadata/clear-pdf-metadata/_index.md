@@ -1,11 +1,11 @@
 ---
-title: "Очистка метаданных PDF в C++"
+title: "Очистка метаданных PDF на C++"
 linktitle: "Очистка метаданных PDF"
 type: docs
 weight: 10
 url: /ru/cpp/clear-pdf-metadata/
 description: "Очистка метаданных PDF в C++ с помощью фасада PdfFileInfo в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -21,7 +21,7 @@ Abstract: "Очистка информации о документе, сохра
 Очистка информации о документе, сохранение результатов и закрытие PdfFileInfo.
 
 1. Создайте [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/) с путём ввода PDF.
-1. Очистка информации о документе с помощью [PdfFileInfo::ClearInfo()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/clearinfo/).
+1. Очистите информацию о документе с помощью [PdfFileInfo::ClearInfo()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/clearinfo/).
 1. Сохраните полученный PDF с помощью [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)::`Save()`.
 1. Закройте фасад с помощью [PdfFileInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffileinfo/)::`Close()`.
 

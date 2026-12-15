@@ -1,11 +1,11 @@
 ---
-title: "Медиа-аннотации на C++"
-linktitle: "Медиааннотации"
+title: "Мультимедийные аннотации на C++"
+linktitle: "Мультимедийные аннотации"
 type: docs
 weight: 40
 url: /ru/cpp/media-annotations/
 description: "Создайте и проверьте аудио-, экранную, многосреднюю и 3D-аннотации PDF и удалите многосредние аннотации с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -105,8 +105,8 @@ namespace WorkingWithAnnotationsExamples::Media {
 Выведите имя типа и прямоугольник аннотаций Screen, Sound и RichMedia на первой странице. Этот фильтр не включает 3D-аннотации.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Перебрать [Page::get_Annotations()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Отфильтровать по экрану, звуку или RichMedia с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Переберите [Page::get_Annotations()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
+1. Отфильтруйте по экрану, звуку или RichMedia с помощью [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
 1. Выведите на печать каждый подходящий тип [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/) и прямоугольник.
 
 ```cpp
@@ -209,8 +209,8 @@ namespace WorkingWithAnnotationsExamples::Media {
 Соберите аннотации многомедиа-элементов на первой странице, затем удалите собранные объекты. Коллекция не изменяется во время перечисления.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Последовательно пройтись по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтровать по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Собрать соответствующие аннотации перед внесением изменений в коллекцию.
+1. Пройдитесь по коллекции [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) первой страницы и отфильтруйте по [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Соберите соответствующие аннотации перед внесением изменений в коллекцию.
 1. Удалите каждую собранную аннотацию с помощью [AnnotationCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/delete/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -302,9 +302,9 @@ void ScreenAnnotationWithMediaAdd(System::String mediaFile, System::String outpu
 Загрузить файл_example_WAV_1MG.wav из входного каталога PDF и добавить синюю звуковую аннотацию с всплывающим окном на странице 1.
 
 1. Откройте входной файл PDF с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Найти WAV-файл рядом с входным PDF.
-1. Создайте [SoundAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/soundannotation/) и установить его заголовок, тему и цвет.
-1. Прикрепить [PopupAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/popupannotation/).
+1. Найдите WAV-файл рядом с входным PDF.
+1. Создайте [SoundAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/soundannotation/) и установите его заголовок, тему и цвет.
+1. Прикрепите [PopupAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/popupannotation/).
 1. Добавьте звуковую аннотацию с помощью [AnnotationCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/add/).
 1. Сохраните результат с помощью [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 

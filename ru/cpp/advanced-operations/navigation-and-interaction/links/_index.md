@@ -1,11 +1,11 @@
 ---
-title: "Работа со ссылками PDF в C++"
+title: "Работа со ссылками в PDF на C++"
 linktitle: "Ссылки"
 type: docs
 weight: 10
 url: /ru/cpp/links/
 description: "Создание, извлечение и обновление ссылок на страницы PDF, веб-адресов, удаленных ссылок PDF и действий запуска с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

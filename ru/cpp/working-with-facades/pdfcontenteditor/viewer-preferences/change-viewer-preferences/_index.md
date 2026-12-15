@@ -1,11 +1,11 @@
 ---
-title: "Изменение настроек просмотра PDF в C++"
+title: "Изменение настроек просмотра PDF на C++"
 linktitle: "Изменение настроек просмотра PDF"
 type: docs
 weight: 10
 url: /ru/cpp/change-viewer-preferences/
 description: "Изменение настроек просмотра PDF в C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

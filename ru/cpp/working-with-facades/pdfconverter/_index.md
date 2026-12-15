@@ -5,7 +5,7 @@ type: docs
 weight: 70
 url: /ru/cpp/pdfconverter-class/
 description: "Визуализация страниц PDF в виде изображений JPEG и объединение входных изображений в выходные файлы JPEG, TIFF или PDF с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -31,13 +31,13 @@ Abstract: "Использование PdfConverter для визуализаци
 - [Создать многостраничный TIFF из изображений](#create-a-multipage-tiff-from-images)
 - [Разместить объединённые изображения в PDF](#place-merged-images-in-a-pdf)
 
-## Отрендерить страницы PDF как изображения JPEG {#render-pdf-pages-as-jpeg-images}
+## Преобразование страниц PDF в изображения JPEG {#render-pdf-pages-as-jpeg-images}
 
 Отрисовать PDF и сохранить каждое изображение страницы в отдельный JPEG-файл с порядковым номером.
 
 1. Создайте [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Подготовить отрисовку страницы с помощью [PdfConverter::DoConvert()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/doconvert/).
+1. Подготовьте отрисовку страницы с помощью [PdfConverter::DoConvert()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/doconvert/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfConverter::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfConverter::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/getnextimage/).
 
@@ -83,8 +83,8 @@ namespace Facades::Examples::PDF_Converter
 1. Установите тип координат через [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/), используя приведённые примеры значений.
 1. Установите разрешение через [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/), используя приведённые примеры значений.
 1. Установите режим представления формы через [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/) с использованием примеров значений.
-1. Установка начальной страницы через [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/) с использованием примеров значений.
-1. Подготовить отрисовку страницы с помощью [PdfConverter::DoConvert()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/doconvert/).
+1. Задайте начальную страницу через [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/) с использованием примеров значений.
+1. Подготовьте отрисовку страницы с помощью [PdfConverter::DoConvert()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/doconvert/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfConverter::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfConverter::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/getnextimage/).
 
@@ -133,7 +133,7 @@ void ConvertPdfPagesToImages02(String inputFile, String outputFolder)
 
 1. Создайте [PdfConverter](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Подготовить отрисовку страницы с помощью [PdfConverter::DoConvert()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/doconvert/).
+1. Подготовьте отрисовку страницы с помощью [PdfConverter::DoConvert()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/doconvert/).
 1. Выполните проверку на наличие дополнительного изображения с помощью [PdfConverter::HasNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/hasnextimage/).
 1. Сохраните каждое изображение с помощью [PdfConverter::GetNextImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/getnextimage/).
 
@@ -189,7 +189,7 @@ void ConvertWithFontSubstitution(String inputFile, String outputFolder)
 
 Сортировка соответствующих входных JPEG-файлов и их вертикальное объединение в выходной JPEG-файл.
 
-1. Объединение подготовленных потоков изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
+1. Объедините подготовленные потоки изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/ImageMergeMode.h>
@@ -237,7 +237,7 @@ void MergeImages01(String inputDirectory, String outputFile)
 
 Сортировка соответствующих входных JPEG-файлов и их горизонтальное объединение в выходной JPEG-файл.
 
-1. Объединение подготовленных потоков изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
+1. Объедините подготовленные потоки изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/ImageMergeMode.h>
@@ -285,7 +285,7 @@ void MergeImages02(String inputDirectory, String outputFile)
 
 Объединение соответствующих входных JPEG-файлов в режиме Center с использованием заданных аргументов интервала 2 на 2.
 
-1. Объединение подготовленных потоков изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
+1. Объедините подготовленные потоки изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/ImageMergeMode.h>
@@ -401,12 +401,12 @@ void MergeImages04(String inputDirectory, String outputFile)
 } // namespace Facades::Examples::PDF_Converter
 ```
 
-## Поместите объединённые изображения в PDF {#place-merged-images-in-a-pdf}
+## Размещение объединённых изображений в PDF {#place-merged-images-in-a-pdf}
 
 Объедините входные изображения вертикально, поместите объединённое изображение на новую страницу PDF и сохраните PDF.
 
 1. Создайте или откройте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и подготовьте его страницы, как показано на рисунке.
-1. Объединение подготовленных потоков изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
+1. Объедините подготовленные потоки изображений с использованием [PdfConverter::MergeImages()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfconverter/mergeimages/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

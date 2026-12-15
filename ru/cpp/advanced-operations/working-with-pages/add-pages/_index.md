@@ -1,11 +1,11 @@
 ---
-title: "Добавление PDF-страниц в C++"
+title: "Добавление PDF-страниц на C++"
 linktitle: "Добавление страниц"
 type: docs
 weight: 10
 url: /ru/cpp/add-pages/
 description: "Добавьте пустые страницы, вставьте страницу в определенное положение или скопируйте страницу из другого PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -19,7 +19,7 @@ Abstract: "Изучите, как добавить пустую PDF-страни
 ## Добавление пустой страницы в конец
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызов [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/) на документе [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Вызовите [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/) на документе [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 
@@ -45,7 +45,7 @@ void AddEmptyPageToEnd(System::String inputFile, System::String outputFile)
 Использование входного PDF с хотя бы одной страницей.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызов [Insert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/insert/) на [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) в позиции 2.
+1. Вызовите [Insert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/insert/) на [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) в позиции 2.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -69,7 +69,7 @@ void InsertEmptyPage(System::String inputFile, System::String outputFile)
 
 Вывод содержит новую текстовую страницу, за которой следует скопированная страница.
 
-1. Создание выходного [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и открытие входного PDF.
+1. Создайте выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и откройте входной PDF.
 1. Добавьте первую страницу с [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
 1. Вызовите [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) для добавления страницы 1 из входного PDF.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).

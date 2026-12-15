@@ -1,11 +1,11 @@
 ---
-title: "Объединять, разделять и упорядочивать страницы PDF в C++"
+title: "Объединение, разделение и упорядочивание страниц PDF на C++"
 linktitle: "Класс PdfFileEditor"
 type: docs
 weight: 10
 url: /ru/cpp/pdffileeditor-class/
 description: "Объединять, добавлять, вставлять, удалять, извлекать, разделять, формировать и изменять размер страниц PDF и их содержимого с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

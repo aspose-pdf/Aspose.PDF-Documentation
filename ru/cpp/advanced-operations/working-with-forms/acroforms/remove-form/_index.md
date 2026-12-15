@@ -1,11 +1,11 @@
 ---
-title: "Удаление объектов форм PDF в C++"
-linktitle: "Удаление объектов формы X"
+title: "Удаление объектов Form XObject из PDF на C++"
+linktitle: "Удаление объектов Form XObject"
 type: docs
 weight: 70
 url: /ru/cpp/remove-form/
 description: "Удалить все объекты форм или выбранные ресурсы инструмента «Пишущая машинка» с первой страницы PDF с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -19,9 +19,9 @@ Abstract: "Узнайте, как очистить или выполнить в�
 Это приводит к удалению всех объектных ресурсов XObject на странице 1, включая те, которые не представляют интерактивные поля формы.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Извлечение [XFormCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/xformcollection/) из ресурсов страницы 1.
-1. Вызов Clear() для коллекции.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Извлеките [XFormCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/xformcollection/) из ресурсов страницы 1.
+1. Вызовите Clear() для коллекции.
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -49,9 +49,9 @@ void RemoveAllForms(String inputFile, String outputFile)
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Перечислите ресурсы [XForm](https://reference.aspose.com/pdf/cpp/aspose.pdf/xform/) на странице 1.
-1. Сбор имен ресурсов при условии, что ИТ — «Печатная машинка», а подтип — «Форма».
-1. Удаление собранных имен из [XFormCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/xformcollection/).
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Соберите имена ресурсов, для которых `get_IT()` возвращает `Typewriter`, а `get_Subtype()` — `Form`.
+1. Удалите собранные имена из [XFormCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/xformcollection/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

@@ -1,11 +1,11 @@
 ---
-title: "Управление PDF закладками в C++"
+title: "Управление закладками PDF на C++"
 linktitle: "Класс PdfBookmarkEditor"
 type: docs
 weight: 50
 url: /ru/cpp/pdfbookmarkeditor-class/
 description: "Создание иерархий закладок и закладок на страницы, просмотр и обновление заголовков, удаление закладок, а также обмен XML закладок с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -424,13 +424,13 @@ void ImportBookmarksFromXML(String inputFile, String outputFile)
 } // namespace Facades::Examples::PDF_BookmarkEditor
 ```
 
-## Обновить существующую закладку {#update-existing-bookmark}
+## Обновление существующей закладки {#update-existing-bookmark}
 
 Обновление существующего названия закладки с помощью метода ModifyBookmarks().
 
 1. Создайте [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Изменение названия закладки с помощью [PdfBookmarkEditor::ModifyBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/modifybookmarks/).
+1. Измените название закладки с помощью [PdfBookmarkEditor::ModifyBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/modifybookmarks/).
 1. Сохраните полученный PDF с помощью [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/)::`Save()`.
 
 ```cpp

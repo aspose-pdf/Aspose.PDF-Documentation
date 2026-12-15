@@ -1,11 +1,11 @@
 ---
-title: "Вывести список штампов на C++"
+title: "Вывод списка штампов на C++"
 linktitle: "Список штампов"
 type: docs
 weight: 70
 url: /ru/cpp/list-stamps/
 description: "Вывести список штампов на C++ с помощью фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Вывести количество штампов, возвращё�
 
 1. Создайте [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Считать информацию штампа со страницы с использованием [PdfContentEditor::GetStamps()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/getstamps/).
+1. Считайте сведения о штампе со страницы с использованием [PdfContentEditor::GetStamps()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/getstamps/).
 1. Выведите результаты или диагностические сообщения, показанные в примере.
 
 ```cpp

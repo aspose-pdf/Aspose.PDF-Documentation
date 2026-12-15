@@ -1,11 +1,11 @@
 ---
-title: "Преобразование PDF/A в стандартный PDF в C++"
+title: "Преобразование PDF/A в стандартный PDF на C++"
 linktitle: "Преобразование PDF/A в PDF"
 type: docs
 weight: 120
 url: /ru/cpp/convert-pdfa-to-pdf/
 description: "Удалите информацию о соответствии PDF/A и сохраните стандартный PDF-документ на C++ с помощью Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Изучите, как открыть существующий PDF/A 
 Данная операция удаляет информацию о соответствии PDF/A. Она не конвертирует документ в другой архивный PDF стандарт.
 
 1. Откройте файл PDF/A в качестве [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Вызов [RemovePdfaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfacompliance/).
+1. Вызовите [RemovePdfaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfacompliance/).
 1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

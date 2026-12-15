@@ -1,11 +1,11 @@
 ---
-title: "Добавление элемента списка в C++"
+title: "Добавление элемента списка на C++"
 linktitle: "Добавление элемента списка"
 type: docs
 weight: 10
 url: /ru/cpp/add-list-item/
 description: "Добавить элемент списка в C++ с помощью фасада FormEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

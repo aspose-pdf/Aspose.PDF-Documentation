@@ -1,11 +1,11 @@
 ---
-title: "Операции с изображениями в C++"
+title: "Операции с изображениями на C++"
 linktitle: "Операции с изображениями"
 type: docs
 weight: 60
 url: /ru/cpp/image-operations/
 description: "Удалить изображения из PDF или заменить существующее изображение. Используйте PdfContentEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

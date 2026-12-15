@@ -1,11 +1,11 @@
 ---
 title: "Простая замена текста на C++"
-linktitle: "Замена текста (простая)"
+linktitle: "Простая замена текста"
 type: docs
 weight: 40
 url: /ru/cpp/replace-text-simple/
 description: "Простая замена текста на C++ с использованием фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

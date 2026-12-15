@@ -1,11 +1,11 @@
 ---
-title: "Подпишите документы PDF на C++"
-linktitle: "Подпишите документы PDF"
+title: "Подписание документов PDF на C++"
+linktitle: "Подписание документов PDF"
 type: docs
 weight: 10
 url: /ru/cpp/pdf-signing/
 description: "Подпишите документы PDF на C++ с использованием фасада PdfFileSignature в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,7 +16,7 @@ Abstract: "Установите сертификат и подпишите ст�
 
 Для выполнения этой задачи используйте [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/). Примеры ниже сохраняют исходный код на C++ и шаги справочника API.
 
-## Подписать PDF с использованием базовых параметров
+## Подписание PDF с базовыми параметрами
 
 Установить сертификат и подписать страницу 1 с указанием данных одобрения и флага видимости, установленного в значение false.
 
@@ -49,11 +49,11 @@ void SignPdfWithBasicParameters(String inputFile, String certificateFile, String
 } // namespace Facades::Examples::PDF_FileSignature
 ```
 
-## Подписать PDF с использованием объекта сертификата
+## Подписание PDF с помощью объекта сертификата
 
 Настроить объект сертификата PKCS7 и подписать страницу 1 с флагом видимости, установленным в значение false.
 
-1. Загрузка сертификата и настройка объекта подписи [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/).
+1. Загрузите сертификат и настройте объект подписи [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/).
 1. Создайте [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Примените цифровую подпись с использованием [PdfFileSignature::Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/).

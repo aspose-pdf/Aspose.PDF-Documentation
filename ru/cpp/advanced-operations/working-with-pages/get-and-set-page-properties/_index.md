@@ -1,11 +1,11 @@
 ---
-title: "Проверка свойств страницы PDF на C++"
-linktitle: "Получение и настройка свойств страниц"
+title: "Проверка свойств страниц PDF на C++"
+linktitle: "Проверка свойств страниц"
 type: docs
 weight: 70
 url: /ru/cpp/get-and-set-page-properties/
 description: "Проверьте свойства страницы: количество страниц, границы страниц, поворот и типы цветов, и рассчитайте количество страниц в генерируемом документе перед сохранением с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -83,14 +83,14 @@ void GetPageCount(System::String inputFile)
 }
 ```
 
-## Вычислить количество страниц перед сохранением
+## Подсчёт страниц перед сохранением
 
 Это создает документ в памяти и не требует входного PDF или сохранения выходного файла.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Добавьте 300 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) абзацев.
 1. Вызовите [ProcessParagraphs()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/processparagraphs/) для размещения сгенерированного содержимого.
-1. Прочитайте и вывести количество [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Прочитайте и выведите количество [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
 
 ```cpp
 #include <iostream>

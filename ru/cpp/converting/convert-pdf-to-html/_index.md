@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ru/cpp/convert-pdf-to-html/
 description: "Экспортировать PDF в HTML и настроить папки изображений, разделение страниц, SVG-графики, фоновые изображения, форматирование тела, текст и слои."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -44,7 +44,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Выберите папку с изображениями
+## Выбор папки с изображениями
 
 Установите SpecialFolderForAllImages на папку html_images, расположенную рядом с выходным файлом.
 
@@ -73,7 +73,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Выберите папку SVG
+## Выбор папки для SVG
 
 Установите SpecialFolderForSvgImages в каталог html_svg, расположенный рядом с выходным файлом.
 
@@ -102,7 +102,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Сжимать графические SVG-изображения
+## Сжатие графики SVG
 
 Установите SpecialFolderForSvgImages в каталог html_svg_compressed, расположенный рядом с выходным файлом, и включите CompressSvgGraphicsIfAny.
 
@@ -219,7 +219,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Сохранять прозрачный текст
+## Сохранение прозрачного текста
 
 Включите SaveTransparentTexts и SaveShadowedTextsAsTransparentTexts.
 

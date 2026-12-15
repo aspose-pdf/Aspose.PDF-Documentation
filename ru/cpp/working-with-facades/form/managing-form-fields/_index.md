@@ -1,11 +1,11 @@
 ---
-title: "Управление полями формы в C++"
+title: "Управление полями формы на C++"
 linktitle: "Управление полями формы"
 type: docs
 weight: 50
 url: /ru/cpp/managing-form-fields/
 description: "Упрощение полей формы или переименование существующих полей. В руководствах используется класс Form из Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

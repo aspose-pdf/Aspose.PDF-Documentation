@@ -1,11 +1,11 @@
 ---
-title: "PDF аннотации в C++"
-linktitle: "PDF Аннотации"
+title: "Аннотации в PDF на C++"
+linktitle: "Аннотации"
 type: docs
 weight: 100
 url: /ru/cpp/annotations/
 description: "Добавление, просмотр, удаление и перенос PDF аннотаций в C++ с помощью Aspose.PDF, включая текстовое выделение, заметки, ссылки, фигуры, мультимедиа, сведения об удалении и водяные знаки."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

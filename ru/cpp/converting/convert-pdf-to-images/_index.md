@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /ru/cpp/convert-pdf-to-images/
 description: "Отображать PDF-страницы в форматах BMP, GIF, JPEG, PNG или многостраничный TIFF и экспортировать файлы SVG."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -18,7 +18,7 @@ Abstract: "Отображать каждую PDF-страницу в номер�
 
 Настройте SDK Aspose.PDF for C++ перед запуском этих функций. Передайте существующий входной файл и путь назначения, который можно записывать; создайте любые необходимые выходные каталоги заранее. Каждая функция является независимым примером, и ее параметры не распространяются на другие примеры.
 
-## Отображать каждую PDF-страницу в формате BMP
+## Преобразование каждой страницы PDF в BMP
 
 Отображать все страницы при 300 DPI с помощью BmpDevice. Каждое имя файла дополняется номером страницы (от 1) и расширением .bmp для outputFile; передавайте префикс, например output/page-, а не полное имя файла изображения.
 
@@ -55,7 +55,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Отрендерьте каждую PDF-страницу в формате GIF
+## Преобразование каждой страницы PDF в GIF
 
 Отрендерьте все страницы с разрешением 300 DPI с помощью GifDevice. Каждое имя файла дополняется номером страницы (начиная с 1) и расширением .gif; передавайте префикс, например output/page-, а не полное имя изображения.
 
@@ -92,7 +92,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Отрендерьте каждую PDF-страницу в формате JPEG
+## Преобразование каждой страницы PDF в JPEG
 
 Рендерить все страницы при 300 DPI с помощью JpegDevice. В каждом имени файла добавляется номер страницы (от 1) и .jpeg к outputFile; передавайте префикс, например output/page-, а не полное имя изображения.
 
@@ -129,7 +129,7 @@ namespace ConvertingExamples
 }
 ```
 
-## Рендерить каждую PDF-страницу в формате PNG
+## Преобразование каждой страницы PDF в PNG
 
 Рендерить все страницы при 300 DPI с помощью PngDevice. В каждом имени файла добавляется номер страницы (от 1) и .png к outputFile; передавайте префикс, например output/page-, а не полное имя изображения.
 
@@ -166,12 +166,12 @@ namespace ConvertingExamples
 }
 ```
 
-## Рендерить PNG с запасным шрифтом
+## Создание PNG с запасным шрифтом
 
 Рендерить каждую страницу при 300 DPI после установки RenderingOptions::DefaultFontName в Arial. Убедитесь, что Arial доступен. Имена вывода добавляют номер страницы и .png к outputFile.
 
-1. Откройте PDF и создать [PngDevice](https://reference.aspose.com/pdf/cpp/aspose.pdf.devices/pngdevice/) с [Resolution](https://reference.aspose.com/pdf/cpp/aspose.pdf.devices/resolution/)(300).
-1. Создайте [RenderingOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/renderingoptions/), установить DefaultFontName в Arial и назначить эти параметры устройству.
+1. Откройте PDF и создайте [PngDevice](https://reference.aspose.com/pdf/cpp/aspose.pdf.devices/pngdevice/) с [Resolution](https://reference.aspose.com/pdf/cpp/aspose.pdf.devices/resolution/)(300).
+1. Создайте [RenderingOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/renderingoptions/), установите DefaultFontName в Arial и назначьте эти параметры устройству.
 1. Проходите по всем страницам, обрабатывайте каждую страницу в поток PNG с номерами, и закрывайте поток.
 
 ```cpp

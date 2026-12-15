@@ -1,11 +1,11 @@
 ---
-title: "Сохранение PDF-документа программно"
+title: "Сохранение PDF-документа на C++"
 linktitle: "Сохранение PDF"
 type: docs
 weight: 30
 url: /ru/cpp/save-pdf-document/
 description: "Сохранить PDF-документы на C++ в файлы или потоки и преобразовать документы в PDF/A-3u с помощью Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

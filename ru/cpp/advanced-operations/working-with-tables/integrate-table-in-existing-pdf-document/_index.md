@@ -1,11 +1,11 @@
 ---
-title: "Создание PDF Таблиц из CSV на C++"
-linktitle: "Интеграция таблиц с источниками данных"
+title: "Создание таблиц в PDF из данных CSV на C++"
+linktitle: "Создание таблиц из CSV"
 type: docs
 weight: 30
 url: /ru/cpp/integrate-table/
 description: "Чтение выбранных столбцов CSV и запись таблицы в PDF на C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: monthly
     priority: 0.7

@@ -1,11 +1,11 @@
 ---
-title: "Извлечение изображения из штампа в C++"
+title: "Извлечение изображения из штампа на C++"
 linktitle: "Извлечение изображения из штампа"
 type: docs
 weight: 10
 url: /ru/cpp/extract-image-from-stamp/
 description: "Извлечение изображения из штампа в C++ с использованием фасада PdfContentEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,7 +22,7 @@ Abstract: "Считывание штампов страницы 1 и сохра�
 
 1. Создайте [PdfContentEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
-1. Считать информацию штампа со страницы с использованием [PdfContentEditor::GetStamps()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/getstamps/).
+1. Считайте сведения о штампе со страницы с использованием [PdfContentEditor::GetStamps()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfcontenteditor/getstamps/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Facades/PdfContentEditor.h>

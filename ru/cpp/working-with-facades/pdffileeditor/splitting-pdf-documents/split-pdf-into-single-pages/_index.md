@@ -1,11 +1,11 @@
 ---
-title: "Разделение PDF на отдельные страницы в C++"
+title: "Разделение PDF на отдельные страницы на C++"
 linktitle: "Разделение PDF на отдельные страницы"
 type: docs
 weight: 30
 url: /ru/cpp/split-pdf-into-single-pages/
 description: "Разделить PDF на отдельные страницы на C++ с помощью фасада PdfFileEditor в Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

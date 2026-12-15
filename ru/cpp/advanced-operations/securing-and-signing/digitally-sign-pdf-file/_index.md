@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /ru/cpp/digitally-sign-pdf-file/
 description: "Подпись файлов PDF с использованием PKCS#7 или отсоединенных подписей и настройка сервера меток времени с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -17,7 +17,7 @@ Abstract: "Как подписать первую страницу PDF с исп
 ## Подписание с использованием PKCS#7
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание фасада [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
+1. Создайте фасад [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
 1. Загрузите [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) из PFX-файла с образцом пароля 12345.
 1. Вызовите [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) для страницы 1 с видимым прямоугольником подписи.
 1. Сохраните подписанную версию PDF с помощью [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
@@ -50,10 +50,10 @@ namespace SecuringAndSigningExamples {
 } // namespace SecuringAndSigningExamples
 ```
 
-## Подписать с помощью отделенной подписи SHA-256
+## Подписание с помощью отделённой подписи SHA-256
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание фасада [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
+1. Создайте фасад [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
 1. Создайте [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) из пути к PFX и пароля с помощью [DigestHashAlgorithm](https://reference.aspose.com/pdf/cpp/aspose.pdf/digesthashalgorithm/)::Sha256.
 1. Вызовите [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) для страницы 1 с предоставленным видимым прямоугольником.
 1. Сохраните подписанную версию PDF с помощью [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
@@ -94,7 +94,7 @@ void SignDocumentPkcs7Detached(System::String inputFile, System::String outputFi
 Предоставленный README-файл сообщает, что SDK 26.7.0 отклонил алгоритм 1.2.840.10045.2.1 при выполнении этого примера. Вызовы исходного кода сохранены; подтвердите поддержку в вашем SDK перед использованием данного рабочего процесса.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание фасада [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
+1. Создайте фасад [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
 1. Загрузите предоставленный PFX-файл ECDSA в [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) с использованием SHA-256.
 1. Вызовите [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) для страницы 1.
 1. Сохраните подписанную версию PDF с помощью [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
@@ -131,14 +131,14 @@ void SignEcdsa(System::String inputFile, System::String outputFile, System::Stri
 } // namespace SecuringAndSigning
 ```
 
-## Подписать с использованием сервера временных меток
+## Подписание с использованием сервера меток времени
 
 При запуске этого примера происходит обращение к https://freetsa.org/tsr.. Требуется доступ в сеть и доступность службы временных меток; проверки генерации документации не обращаются к этой службе.
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Создание фасада [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
+1. Создайте фасад [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) для документа.
 1. Создайте [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) подпись с использованием пути к файлу PFX и пароля.
-1. Назначить [TimestampSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/timestampsettings/) с использованием URL-адреса тестового сервера и SHA-256.
+1. Назначьте [TimestampSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/timestampsettings/) с использованием URL-адреса тестового сервера и SHA-256.
 1. Вызовите [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) для страницы 1 с указанными причиной, контактом, местоположением и прямоугольником.
 1. Сохраните подписанную версию PDF с помощью [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/).
 

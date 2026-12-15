@@ -1,11 +1,11 @@
 ---
-title: "Преобразование форматов изображений в PDF на C++"
+title: "Преобразование изображений в PDF на C++"
 linktitle: "Преобразование изображений в PDF"
 type: docs
 weight: 60
 url: /ru/cpp/convert-images-format-to-pdf/
 description: "Преобразуйте изображения BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM и SVG в PDF на C++ с помощью Aspose.PDF."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -105,8 +105,8 @@ namespace ConvertingExamples
 Источник добавляет один и тот же объект изображения дважды; он сохраняется ниже, а не корректируется тихо. Проверьте результат, если вам нужен один размещенный объект изображения. Размеры пикселей битмапа назначаются напрямую PDF размерам страницы; в примере не рассчитывается размер страницы из DPI изображения.
 
 1. Создайте пустой [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу с [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
-1. Откройте файл изображения и создать System::Drawing::Bitmap.
-1. Создайте [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) и добавить его в коллекцию [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы.
+1. Откройте файл изображения и создайте System::Drawing::Bitmap.
+1. Создайте [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) и добавьте его в коллекцию [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы.
 1. Задайте высоту и ширину [PageInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/pageinfo/) на основе размеров растрового изображения.
 1. Установите все поля страницы равными нулю.
 1. Добавьте изображение в коллекцию параграфов еще раз, как показано в предоставленном исходном тексте.
@@ -244,7 +244,7 @@ void ConvertEMFtoPDF(String path_infile, String path_outfile)
 Поместить изображение DICOM на страницу в новый документ PDF.
 
 1. Создайте пустой [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу с [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/).
-1. Создайте [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) и установить его свойство File в путь к DICOM.
+1. Создайте [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) и установите его свойство File в путь к DICOM.
 1. Установите FileType в ImageFileType::Dicom.
 1. Добавьте изображение в коллекцию [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) страницы.
 1. Сохраните выходной файл с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).

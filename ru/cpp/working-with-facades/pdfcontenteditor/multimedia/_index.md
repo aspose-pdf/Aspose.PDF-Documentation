@@ -1,11 +1,11 @@
 ---
-title: "Мультимедиа в C++"
+title: "Мультимедиа на C++"
 linktitle: "Мультимедиа"
 type: docs
 weight: 80
 url: /ru/cpp/multimedia/
 description: "Создать аннотацию видео с указанием пути к медиафайлу. Использовать PdfContentEditor в Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

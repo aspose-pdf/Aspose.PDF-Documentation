@@ -1,11 +1,11 @@
 ---
-title: "Управление аннотациями PDF в C++"
+title: "Управление аннотациями PDF на C++"
 linktitle: "Класс PdfAnnotationEditor"
 type: docs
 weight: 40
 url: /ru/cpp/pdfannotationeditor-class/
 description: "Удаление, извлечение, «запечатывание» (flatten), редактирование аннотаций и передача аннотационных данных через XFDF с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -169,7 +169,7 @@ void ExtractAnnotations(String inputFile, String outputFile)
 
 Плоское преобразование аннотаций с включенным применением удаления конфиденциальной информации, отключенными событиями, скрытыми кнопками и обновленными внешними элементами.
 
-1. Настройка [Form::FlattenSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/flattensettings/) для удаления конфиденциальной информации, обработки событий, кнопок и внешнего вида.
+1. Настройте [Form::FlattenSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/form/flattensettings/) для удаления конфиденциальной информации, обработки событий, кнопок и внешнего вида.
 1. Создайте [PdfAnnotationEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfannotationeditor/).
 1. Привяжите вход PDF к [Facade::BindPdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/facade/bindpdf/).
 1. Примените настройки плоского преобразования с помощью [PdfAnnotationEditor::FlatteningAnnotations()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfannotationeditor/flatteningannotations/).

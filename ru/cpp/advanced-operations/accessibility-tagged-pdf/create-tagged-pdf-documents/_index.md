@@ -1,11 +1,11 @@
 ---
-title: "Создание тегированных PDF-документов в C++"
-linktitle: "Создание Tagged PDF"
+title: "Создание тегированных PDF-документов на C++"
+linktitle: "Создание тегированных PDF"
 type: docs
 weight: 10
 url: /ru/cpp/create-tagged-pdf/
 description: "Создание тегированных PDF-документов в C++ с заголовками, иллюстрациями, формами, оглавлением, автоматической тегизацией и проверкой PDF/UA."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,9 +20,9 @@ Abstract: "Узнайте, как создавать тегированный PD
 
 Построение документа с заголовком и абзацем в древовидной логической структуре.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Создание заголовка и абзаца с помощью [CreateHeaderElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [CreateParagraphElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте заголовок и абзац с помощью [CreateHeaderElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [CreateParagraphElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Установите их текст и прикрепите их к [get_RootElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с [AppendChild()](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/element/).
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -63,13 +63,13 @@ void CreateTaggedPdfDocumentSimple(System::String outputFile)
 
 Объедините фрагменты и выделенную цитату внутри абзаца.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте заголовок первого уровня и абзац.
 1. Установите шрифт абзаца и отступы.
 1. Создайте встроенные фрагменты и цитату с [CreateSpanElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [CreateQuoteElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Примените жирное и курсивное оформление к цитате с помощью [StructureTextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structuretextstate/).
-1. Добавьте встроенные элементы к абзацу, затем добавить заголовок и абзац к корневому элементу.
+1. Добавьте встроенные элементы к абзацу, затем добавьте заголовок и абзац к корневому элементу.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -135,11 +135,11 @@ void CreateTaggedPdfDocumentAdv(System::String outputFile)
 
 Определить метаданные документа и определить язык каждого многоязычного абзаца.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте заголовок первого уровня.
 1. Создайте абзацы, содержащие текст на английском, немецком, французском и испанском языках.
-1. Установите язык для каждого [StructureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/) и добавить его к корневому элементу.
+1. Установите язык для каждого [StructureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/) и добавьте его к корневому элементу.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -198,9 +198,9 @@ void SetLanguageAndTitle(System::String outputFile)
 
 Применить размер шрифта, цвет и стиль шрифта к тегированному абзацу.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Создайте абзац и добавить его в корневой элемент.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте абзац и добавьте его в корневой элемент.
 1. Установите для него [StructureTextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structuretextstate/) — 18-пунктовый красный курсив.
 1. Установите текст абзаца.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -241,12 +241,12 @@ void AddStyle(System::String outputFile)
 }
 ```
 
-## Позиционировать тегированный абзац
+## Позиционирование тегированного абзаца
 
 Настроить отступы абзаца и флаги макета с помощью PositionSettings.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте абзац, задайте его текст и добавьте его в корневой элемент.
 1. Создайте PositionSettings и настройте отступы, выравнивание и флаги разбиения на страницы.
 1. Примените параметры позиционирования с помощью AdjustPosition().
@@ -305,12 +305,12 @@ void AdjustPosition(System::String outputFile)
 
 Укажите существующий файл изображения. Предоставленные описания являются шаблонными; замените их описаниями вашего изображения.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установка заголовка и языка документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Задайте заголовок и язык документа с помощью [SetTitle()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Создайте [FigureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/figureelement/) с [CreateFigureElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте его в корневой элемент.
 1. Задайте альтернативный текст, заголовок и пользовательский тег.
 1. Загрузите изображение из imageFile с помощью SetImage().
-1. Настройте поля изображения и применить AdjustPosition().
+1. Настройте поля изображения и примените AdjustPosition().
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -354,14 +354,14 @@ void IllustrateStructureElements(System::String imageFile, System::String output
 }
 ```
 
-## Пометить поле формы для подписи
+## Пометка поля формы для подписи
 
 Связать поле подписи с элементом формы в структурном дереве.
 
 В данном примере создается поле для подписи, но документ не подписывается.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Добавьте страницу и создать [SignatureField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/) внутри прямоугольника.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Добавьте страницу и создайте [SignatureField](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/signaturefield/) внутри прямоугольника.
 1. Установите его частичное имя и альтернативное имя.
 1. Добавьте поле в форму документа.
 1. Создайте элемент структуры формы с [CreateFormElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и установите его альтернативный текст.
@@ -413,12 +413,12 @@ void CreatePdfWithTaggedFormField(System::String outputFile)
 
 Свяжите запись оглавления с заголовком в структуре документа.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
 1. Установите язык документа с помощью [SetLanguage()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Добавьте страницу с оглавлением и присвоить TocInfo.
-1. Создайте структурный элемент оглавления с [CreateTOCElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавить его в корень.
+1. Добавьте страницу с оглавлением и присвойте TocInfo.
+1. Создайте структурный элемент оглавления с [CreateTOCElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и добавьте его в корень.
 1. Добавьте страницу с содержанием и заголовок первого уровня.
-1. Создайте элемент оглавления с [CreateTOCIElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/), добавить запись заголовка на страницу оглавления и сослаться на заголовок с помощью AddRef().
+1. Создайте элемент оглавления с [CreateTOCIElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/), добавьте запись заголовка на страницу оглавления и сошлитесь на заголовок с помощью AddRef().
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -469,13 +469,13 @@ void CreatePdfWithTocPage(System::String outputFile)
 
 Связать заголовок оглавления с заголовком документа и включить подзаголовки как вложенные элементы списка.
 
-1. Создание [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получение [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
-1. Установите язык документа и создать страницу оглавления с видимым заголовком.
-1. Создайте элемент оглавления и связать заголовок страницы с заголовком с помощью LinkTocPageTitleToHeaderElement().
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и получите [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) с помощью [get_TaggedContent()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_taggedcontent/).
+1. Установите язык документа и создайте страницу оглавления с видимым заголовком.
+1. Создайте элемент оглавления и свяжите заголовок страницы с заголовком с помощью LinkTocPageTitleToHeaderElement().
 1. Добавьте первый заголовок и соответствующую ему запись оглавления.
 1. Создайте список подзаголовков с [CreateListElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/) и [CreateListLIElement()](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
-1. Добавьте каждый подзаголовок на страницу оглавления и связать его запись с помощью AddRef().
-1. Добавьте список к первой записи оглавления и добавить второй заголовок и запись оглавления.
+1. Добавьте каждый подзаголовок на страницу оглавления и свяжите его запись с помощью AddRef().
+1. Добавьте список к первой записи оглавления и добавьте второй заголовок и запись оглавления.
 1. Сохраните документ с [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -605,7 +605,7 @@ void ConvertToPdfUaWithAutomaticTagging(System::String inputFile, System::String
 }
 ```
 
-## Проверьте размеченный файл PDF на соответствие PDF/UA-1
+## Проверка размеченного PDF на соответствие PDF/UA-1
 
 Проверить входной документ и записать отчёт о проверке в файл журнала.
 
@@ -614,7 +614,7 @@ void ConvertToPdfUaWithAutomaticTagging(System::String inputFile, System::String
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Вызовите [Validate()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) с параметрами logFile и PdfFormat::PDF_UA_1.
 1. Выведите возвращённое логическое значение.
-1. Проверить отчёт о проверке на наличие сообщений о неудачах.
+1. Проверьте отчёт о проверке на наличие сообщений о неудачах.
 
 ```cpp
 

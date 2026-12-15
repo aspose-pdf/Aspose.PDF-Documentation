@@ -1,11 +1,11 @@
 ---
-title: "Работа с операторами PDF в C++"
+title: "Работа с операторами PDF на C++"
 linktitle: "Работа с операторами"
 type: docs
 weight: 80
 url: /ru/cpp/operators/
 description: "Используйте операторы PDF для добавления изображений, удаления выбранных графических инструкций и рисования переиспользуемых XForms с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -117,7 +117,7 @@ void RemoveGraphics(String inputFile, String outputFile)
 }
 ```
 
-## Нарисуйте переиспользуемый XForm на странице
+## Повторное использование XForm на странице
 
 XForm — это форм-объект, содержимый потока которого может быть нанесен более одного раза. В этом примере создается XForm, содержащий sample-cover.jpg, и он рисуется дважды на первой странице.
 

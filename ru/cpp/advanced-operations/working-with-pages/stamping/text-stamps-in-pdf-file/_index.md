@@ -1,11 +1,11 @@
 ---
 title: "Добавление текстовых штампов в PDF на C++"
-linktitle: "Водяные знаки текста"
+linktitle: "Текстовые штампы"
 type: docs
 weight: 110
 url: /ru/cpp/text-stamps-in-the-pdf-file/
 description: "Добавьте текстовый штамп на PDF-страницу и настройте его шрифт, цвет, позицию и поворот с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

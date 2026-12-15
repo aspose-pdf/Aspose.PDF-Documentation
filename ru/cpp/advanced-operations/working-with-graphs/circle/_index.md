@@ -1,11 +1,11 @@
 ---
-title: "Нарисуйте PDF круговые фигуры на C++"
-linktitle: "Добавление круга"
+title: "Рисование кругов в PDF на C++"
+linktitle: "Рисование кругов"
 type: docs
 weight: 20
 url: /ru/cpp/add-circle/
 description: "Добавьте контурный круг или заливной круг с текстом к PDF графику с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,14 +14,14 @@ AlternativeHeadline: "Нарисуйте и подпишите заливные 
 Abstract: "Узнайте, как создавать круговые фигуры на PDF графике с помощью Aspose.PDF for C++. В примерах задаются цвета контура и заливки, а также к заливному кругу присоединяется текстовая метка."
 ---
 
-## Нарисовать контур круга
+## Рисование контура круга
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 200 с зелёной рамкой.
 1. Создайте [Circle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/circle/) с центром в точке (100, 100) и радиусом 40.
-1. Установите цвет его контура как GreenYellow и добавить его в Shapes.
+1. Установите цвет его контура как GreenYellow и добавьте его в Shapes.
 1. Добавьте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) в абзацы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>
@@ -56,15 +56,15 @@ void AddCircle(String outputFile)
 }
 ```
 
-## Нарисовать закрашенный круг с текстом
+## Рисование круга с заливкой и текстом
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Создайте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) размером 400 на 200 с зелёной рамкой.
-1. Создайте [Circle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/circle/) и настроить его контур и заливку через [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/).
-1. Назначить [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/), содержащий Circle, в качестве фигуры.
+1. Создайте [Circle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/circle/) и настройте его контур и заливку через [GraphInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/graphinfo/).
+1. Назначьте [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/), содержащий Circle, в качестве фигуры.
 1. Добавьте круг в фигуры.
 1. Добавьте [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) в абзацы страницы.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>

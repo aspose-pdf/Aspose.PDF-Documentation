@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /ru/cpp/add-image-to-existing-pdf-file/
 description: "Создайте PDF-файлы, содержащие изображения, с использованием прямоугольника страницы, операторов рисования, сжатия Flate или альтернативного текста с Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -20,10 +20,10 @@ Abstract: "Изучите, как создавать PDF-страницы, со�
 
 В этих четырех примерах inputFile — это файл изображения, а результат — это только что созданный PDF.
 
-1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавить страницу.
+1. Создайте [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) и добавьте страницу.
 1. Определите [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) с координатами (20, 730, 120, 830).
 1. Вызовите [AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) на [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) с путем входного изображения и прямоугольником.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -43,7 +43,7 @@ void AddImage(String inputFile, String outputFile)
 }
 ```
 
-## Нарисуйте изображение с операторами PDF
+## Отрисовка изображения с помощью операторов PDF
 
 Матрица масштабирует изображение до ширины страницы и центрирует его вертикально. Высокое изображение может выходить за пределы границ страницы.
 
@@ -53,7 +53,7 @@ void AddImage(String inputFile, String outputFile)
 1. Вычислите высоту изображения, соответствующую ширине страницы, на основе соотношения аспекта пикселей [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/).
 1. Добавьте операторы [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) и [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) в содержимое страницы.
 1. Закройте поток изображения.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -102,7 +102,7 @@ void AddUsingOperators(String inputFile, String outputFile)
 1. Добавьте [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) и [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), масштабирующий изображение до 600 на 600 пунктов.
 1. Нарисуйте ресурс с именем с помощью [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) и восстановите графическое состояние с помощью [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/).
 1. Закройте поток изображения.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -145,7 +145,7 @@ void AddWithFlateCompression(String inputFile, String outputFile)
 1. Вызовите [AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) на [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) с прямоугольником, охватывающим страницу.
 1. Выберите первый ресурс [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) и вызовите [TrySetAlternativeText()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) с описанием и страницей.
 1. Выведите возвращаемый флаг успеха.
-1. Сохранение PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+1. Сохраните PDF с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>

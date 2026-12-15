@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ru/cpp/extract-images-from-pdf-file/
 description: "Сохраните встроенное изображение PDF, извлеките изображения, расположение которых находится в области, и прочитайте альтернативный текст изображения с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -56,9 +56,9 @@ void ExtractImage(String inputFile, String outputFile)
 
 Например, image_index.jpg становится image_1.jpg, image_2.jpg и т.д. Функция фильтрует размещения по их прямоугольникам и экспортирует полные встроенные изображения; она не обрезает пиксели изображения до области.
 
-1. Требуется имя выходного файла, содержащее литеральный текст индекса.
+1. Укажите имя выходного файла, содержащее литеральный текст индекса.
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Посетить страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Обработайте страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
 1. Создайте регион [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) от (0, 0) до (590, 590).
 1. Проверьте, содержатся ли оба нижний-левый и верхний-правый угловые элементы в регионе.
 1. Для каждого совпадающего [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/) сохраните его [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) в выходной поток с номером.
@@ -109,12 +109,12 @@ void ExtractFromRegion(String inputFile, String outputFile)
 }
 ```
 
-## Считайте альтернативный текст изображения
+## Чтение альтернативного текста изображения
 
 Параметр outputFile не используется: данная функция записывает в консоль. Она выводит только первый возвращенный альтернативный текст для каждого размещения. Используйте версию SDK, которая предоставляет GetAlternativeText().
 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Посетить страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
+1. Обработайте страницу 1 с помощью [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/).
 1. Проходите по обнаруженным [ImagePlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacement/) объектам.
 1. Вызовите [GetAlternativeText()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) для каждого [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) с страницей.
 1. Выведите первый возвращенный элемент или пустую строку, если ничего не возвращено.

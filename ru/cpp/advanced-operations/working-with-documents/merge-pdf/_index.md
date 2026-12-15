@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /ru/cpp/merge-pdf-documents/
 description: "Последовательное объединение файлов PDF, объединение выбранных диапазонов страниц, вставка или чередование страниц, а также добавление разделителей разделов и закладок с помощью Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -101,7 +101,7 @@ void MergeMultipleDocuments(const std::vector<System::String>& inputFiles, Strin
 
 Вспомогательная программа ограничивает каждый диапазон количеством страниц исходного документа и пропускает пустые диапазоны.
 
-1. Откройте оба входных PDF-документа и создать выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте оба входных PDF-документа и создайте выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Скопируйте страницы 1–2 из первого входного файла с помощью [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
 1. Скопируйте страницы 2–3 из второго входного файла.
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -203,7 +203,7 @@ void MergeInsertDocumentAtPosition(String inputFile1, String inputFile2, int ins
 
 ## Объединение чередующихся страниц
 
-1. Откройте оба входных PDF-документа и создать выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Откройте оба входных PDF-документа и создайте выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Выполните итерации до большего количества страниц.
 1. Скопируйте доступную страницу из первого входного документа, затем соответствующую страницу из второго с использованием [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
 1. Сохраните результат с помощью [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
@@ -246,7 +246,7 @@ void MergeAlternatingPages(String inputFile1, String inputFile2, String outputFi
 
 Этот пример создает новые закладки разделов; при этом явное копирование деревьев структуры исходных документов не выполняется.
 
-1. Проверьте входной список и создать выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Проверьте входной список и создайте выходной [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Добавьте страницу-разделитель с [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) для каждого входного элемента.
 1. Создайте закладку [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/), указывающую на разделитель с помощью [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/).
 1. Скопируйте входные страницы с помощью [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).

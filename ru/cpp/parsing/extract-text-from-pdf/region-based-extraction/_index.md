@@ -1,11 +1,11 @@
 ---
-title: "Извлечение текста на основе регионов на C++"
-linktitle: "Извлечение на основе регионов"
+title: "Извлечение текста из заданных областей PDF на C++"
+linktitle: "Извлечение текста из областей"
 type: docs
 weight: 20
 url: /ru/cpp/region-based-extraction/
 description: "Извлечение текста из прямоугольника страницы и проверка примера предоставленной геометрии абзаца с использованием Aspose.PDF for C++."
-lastmod: "2026-12-10"
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,7 +23,7 @@ Abstract: "Узнайте, как ограничить PDF извлечение 
 1. Откройте входной файл PDF как [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Создайте [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) и [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) с использованием указанного [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
 1. Включите LimitToPageBounds и назначьте параметры поиска.
-1. Выберите pageNumber и вызвать Accept() с абсорбером.
+1. Выберите pageNumber и вызовите Accept() с абсорбером.
 1. Запишите извлеченный текст в выходной файл.
 
 ```cpp
