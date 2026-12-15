@@ -20,7 +20,7 @@ Abstract: Aspose.PDF for C++를 사용해 선택한 페이지에서 사각형 �
 
 유효한 페이지 번호와 페이지 좌표 시스템 내의 사각형을 제공하세요.
 
-1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)에서 엽니다.
 1. 제공된 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/)를 사용하여 [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) 및 [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/)를 생성하세요.
 1. LimitToPageBounds를 활성화하고 검색 옵션을 지정하세요.
 1. pageNumber를 선택하고 흡수체를 사용하여 Accept()를 호출하세요.
