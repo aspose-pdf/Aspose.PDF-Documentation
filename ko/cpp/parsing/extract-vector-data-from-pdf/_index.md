@@ -4,24 +4,24 @@ linktitle: "PDF에서 벡터 데이터 추출"
 type: docs
 weight: 80
 url: /ko/cpp/extract-vector-data-from-pdf/
-description: "Aspose.PDF for C++를 사용하여 벡터 그래픽 속성 검사 및 페이지 또는 요소 그래픽을 SVG로 내보내기."
+description: "Aspose.PDF for C++를 사용해 벡터 그래픽 속성을 검사하고 페이지 또는 그래픽 요소를 SVG로 내보냅니다."
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: "C++에서 PDF 벡터 요소 검사 및 SVG 내보내기"
-Abstract: "GraphicsAbsorber를 사용하여 Aspose.PDF for C++에서 그래픽 요소의 경계, 위치, 연산자 수를 검사하는 방법을 학습하세요. 예제에서는 페이지 그래픽 또는 선택된 요소를 SVG로 내보내고 직렬화된 요소 콘텐츠를 결합하는 방법을 설명합니다."
+Abstract: "GraphicsAbsorber를 사용해 Aspose.PDF for C++에서 그래픽 요소의 경계, 위치, 연산자 수를 검사하는 방법을 알아보세요. 예제에서는 페이지 그래픽 또는 선택한 요소를 SVG로 내보내고, 직렬화된 요소 콘텐츠를 결합하는 방법을 설명합니다."
 ---
 
-Aspose.PDF for C++를 사용하여 벡터 그래픽 속성 검사 및 페이지 또는 요소 그래픽을 SVG로 내보내기.
+Aspose.PDF for C++를 사용하여 벡터 그래픽 속성을 검사하고 페이지 또는 요소 그래픽을 SVG로 내보냅니다.
 
 ## 그래픽 요소 검사
 
 문서 1쪽에서 감지된 그래픽의 경계, 위치 및 연산자 개수를 기록합니다.
 
-1. 입력 파일 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 형식으로 여세요.
-1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 생성하고 1쪽으로 이동하세요.
+1. 입력 PDF 파일을 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) 형식으로 엽니다.
+1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 생성하고 1쪽으로 이동합니다.
 1. 해당 [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) 컬렉션을 반복합니다.
 1. 사각형(Rectangle), 위치(Position), 연산자 개수를 읽으세요.
 1. 보고서를 출력 파일에 저장하세요.
@@ -68,13 +68,13 @@ void ExtractGraphicsElements(System::String inputFile, System::String outputFile
 
 ## 페이지 벡터 그래픽을 SVG로 저장합니다
 
-문서 1쪽에서 벡터 그래픽을 내보내려 시도합니다.
+문서 1쪽에서 벡터 그래픽을 내보내려고 시도합니다.
 
-이 예제는 메서드의 반환 값을 검사하지 않습니다. 출력을 사용하기 전에 내보내기 성공 여부를 확인하십시오.
+이 예제는 메서드의 반환값을 검사하지 않습니다. 출력을 사용하기 전에 내보내기가 성공했는지 확인하세요.
 
-1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 엽니다.
 1. 첫 번째 [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)를 선택하세요.
-1. [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)를 호출하여 출력 경로를 지정하세요.
+1. [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)를 호출해 출력 경로를 지정하세요.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -97,7 +97,7 @@ void SaveVectorGraphicsToSvg(System::String inputFile, System::String outputFile
 흡수된 각 그래픽 요소를 하위 경로 디렉터리의 파일로 내보냅니다.
 
 1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
-1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 사용하여 1페이지를 방문하세요.
+1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 사용하여 1페이지를 방문합니다.
 1. 하위 경로 출력 디렉터리를 생성하세요.
 1. [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) 컬렉션을 반복합니다.
 1. [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)를 고유한 하위 경로_N.svg 파일 이름과 함께 호출하세요.
@@ -135,16 +135,16 @@ void ExtractSubpathsToSvgs(System::String inputFile, System::String outputDir)
 
 ## 그래픽 요소를 하나의 SVG로 결합합니다
 
-흡수된 요소의 직렬화된 콘텐츠에서 SVG 문서를 빌드합니다.
+흡수된 요소의 직렬화된 콘텐츠로 SVG 문서를 빌드합니다.
 
-도우미는 누락된 SVG 태그를 확인하지만 문자열 기반 추출 도우미입니다. 래퍼 속성을 병합하지 않으며 네임스페이스 및 ID 충돌을 해결하지 않습니다.
+도우미는 누락된 SVG 태그를 확인하지만 문자열 기반으로 추출합니다. 래퍼 속성을 병합하지 않고, 네임스페이스 및 ID 충돌을 해결하지 않습니다.
 
 1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
 1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)로 페이지 1을 방문하세요.
 1. StringBuilder 내에 SVG 루트 요소를 생성하세요.
 1. 각 [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)를 [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)로 직렬화합니다.
-1. extractSvgContent()를 사용하여 외부 SVG 래퍼를 제거하세요.
-1. 내부 콘텐츠를 추가하고, SVG 루트를 닫은 후 출력 파일을 작성합니다.
+1. extractSvgContent()를 사용해 외부 SVG 래퍼를 제거하세요.
+1. 내부 콘텐츠를 추가하고, SVG 루트를 닫은 다음 출력 파일을 작성합니다.
 
 ```cpp
 #include <system/io/file.h>
@@ -213,13 +213,13 @@ String extractSvgContent(String svgData) {
 
 컬렉션 인덱스로 선택된 요소를 내보내며, 선택적으로 XForm 배치에서 수행합니다.
 
-요청된 요소가 존재하지 않을 경우 이 함수는 출력을 생성하지 않을 수 있습니다. 이러한 컬렉션 인덱스는 1부터 시작하는 페이지 인덱스와 무관합니다.
+요청한 요소가 존재하지 않으면 이 함수는 출력을 생성하지 않을 수 있습니다. 이 컬렉션 인덱스는 1부터 시작하는 페이지 인덱스와 무관합니다.
 
-1. 입력 파일 PDF을(를) [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
-1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 사용하여 1페이지를 방문하세요.
+1. 입력 파일 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 사용하여 1페이지로 이동하세요.
 1. 그래픽스 컬렉션에 둘 이상의 요소가 포함되어 있는지 확인하세요.
 1. 인덱스 1에 있는 요소를 선택하세요.
-1. 요소가 [XFormPlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/xformplacement/)인 경우, 중첩된 요소가 존재하면 인덱스 2의 요소를 내보냅니다.
+1. 요소가 [XFormPlacement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/xformplacement/)인 경우, 중첩된 요소가 있으면 인덱스 2의 요소를 내보냅니다.
 1. 그렇지 않으면, 선택한 [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)를 [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)로 내보냅니다.
 
 ```cpp
