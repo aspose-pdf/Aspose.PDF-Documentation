@@ -18,12 +18,12 @@ Aspose.PDF for C++ を使用して PDF からハイライトされたテキス�
 
 ## ハイライトされたテキストの抽出
 
-ページ1のハイライト注釈でマークされたテキストを読み取る。
+ページ1のハイライト注釈でマークされたテキストを読み取ります。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
-1. 最初のページの注釈を反復処理する。
-1. ハイライト注釈を選択し、[HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/). にキャストする。
-1. [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) を呼び出し、結果を出力してください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開きます。 として開いてください。
+1. 最初のページの注釈を反復処理します。
+1. ハイライト注釈を選択し、[HighlightAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) にキャストします。
+1. [GetMarkedText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/highlightannotation/) を呼び出し、結果を出力します。
 
 ```cpp
 #include <system/console.h>
@@ -54,7 +54,7 @@ void ExtractHighlightedText(String inputFile) {
 
 ページ1のスタンプアノテーションの標準外観からテキストを読み取ります。
 
-抽出可能なテキストを含む適切な標準外観が必要です。画像のみのスタンプに対してOCRは実行されません。
+抽出可能なテキストを含む適切な標準外観が必要です。画像のみのスタンプには OCRは実行されません。
 
 1. 入力の PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
 1. 最初のページのアノテーションを反復処理し、スタンプを選択してください。
@@ -95,14 +95,14 @@ void ExtractStampText(String inputFile) {
 
 ## 特別なテキストを含むページテキストの抽出
 
-選択したページからテキスト断片を抽出し、それらの結合テキストを保存します。
+選択したページからテキスト断片を抽出し、それらを結合して保存します。
 
 関数名は ExtractSuperSubText ですが、この例ではすべてのページテキストを抽出します。上付き文字や下付き文字のフィルタリングは行いません。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。 として開いてください。
 1. [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/). を作成してください。
-1. ページ番号を選択し、アブソーバーを使用して Accept() を呼び出してください。
-1. 抽出されたテキストを出力ファイルに書き込んでください。
+1. ページ番号を選択し、アブソーバーで Accept() を呼び出してください。
+1. 抽出したテキストをファイルに出力してください。
 
 ```cpp
 #include <system/console.h>
