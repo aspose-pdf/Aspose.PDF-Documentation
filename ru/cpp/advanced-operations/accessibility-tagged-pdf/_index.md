@@ -1,6 +1,6 @@
 ---
-title: "Доступность и тегированные PDF-документы на C++"
-linktitle: "Доступность и тегированные PDF"
+title: "Доступность и Tagged PDF-документы на C++"
+linktitle: "Доступность и Tagged PDF"
 type: docs
 weight: 180
 url: /ru/cpp/accessibility-tagged-pdf/
