@@ -1,6 +1,6 @@
 ---
-title: "Анализ тегированного содержимого PDF на C++"
-linktitle: "Анализ тегированного содержимого"
+title: "Анализ маркированного контента PDF на C++"
+linktitle: "Анализ маркированного контента"
 type: docs
 weight: 20
 url: /ru/cpp/extract-tagged-content-from-tagged-pdfs/
