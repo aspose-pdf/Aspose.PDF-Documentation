@@ -4,7 +4,7 @@ linktitle: 始める
 type: docs
 weight: 30
 url: /ja/cpp/get-started/
-description: C++ で PDF ドキュメントの作成を開始しましょう。Aspose.PDF を使用した例で、スタイル付きテキスト、画像配置、段落、およびテーブルの作成方法をご紹介します。
+description: C++ で PDF ドキュメントの作成を開始しましょう。Aspose.PDF を使った例で、スタイル付きテキスト、画像配置、段落、テーブルの作成方法をご紹介します。
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
