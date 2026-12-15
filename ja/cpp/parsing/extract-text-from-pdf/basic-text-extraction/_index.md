@@ -18,12 +18,12 @@ C++ 用に Aspose.PDF を使用して、すべてのページ、最初のペー�
 
 ## すべてのページからテキストの抽出
 
-ドキュメントのテキストを1つの出力ファイルに集める。
+ドキュメントのテキストを1つの出力ファイルに集めます。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開きます。 として開いてください。
 1. [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/). を作成してください。
 1. absorber を page collection の Accept() メソッドに渡してください。
-1. absorber の Text プロパティを読み取ってください。
+1. absorber の Text プロパティからテキストを読み取ってください。
 1. 抽出したテキストを出力ファイルに書き込んでください。
 
 ```cpp
