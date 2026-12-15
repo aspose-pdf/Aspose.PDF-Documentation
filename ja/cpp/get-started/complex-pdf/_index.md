@@ -16,7 +16,7 @@ Abstract: Aspose.PDF for C++ を使用して、画像、中央寄せの見出し
 
 ComplexExample 関数は、画像、見出し、説明文、および2列のテーブルを新しい PDF に組み合わせます。そのフェリーの見出しと出発時刻は、サンプル コンテンツです。
 
-C++ SDK の Aspose.PDF を設定し、Arial、Times New Roman、Helvetica を使用可能にします。画像ファイルのパスを imageFile として、書き込み可能な PDF のパスを outputFile として指定します。
+C++ SDK の Aspose.PDF を設定し、Arial、Times New Roman、Helvetica を使用できるようにします。画像ファイルのパスを imageFile に、書き込み可能な PDF のパスを outputFile に指定します。
 
 ## ドキュメントのコンテンツを構築します
 
@@ -29,8 +29,8 @@ C++ SDK の Aspose.PDF を設定し、Arial、Times New Roman、Helvetica を使
 1. テーブルとセルの枠線を [BorderInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/), で設定し、 [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), でパディングを追加し、デフォルトのセルフォントを [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/). で指定してください。
 1. ヘッダー行を [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/) で追加し、セルに「Departs City」と「Departs Island」を設定し、背景色をグレー、文字色を「WhiteSmoke」にしてください。
 1. データ行を [Rows](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) および [Cells](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/), で10行追加し、開始時間は06:00として、各セルごとに30分ずつ進めます。
-1. テーブルをページの [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションに追加してください。
-1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). を使用して PDF を保存してください。
+1. テーブルをページの [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションに追加します。
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). を使用して PDF を保存します。
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
