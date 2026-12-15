@@ -25,7 +25,7 @@ C++ での PDF ページ内の埋め込み画像リソースを JPEG として�
 1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
 1. ページ1を選択し、最初の [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) リソースを取得します。
 1. 書き込み可能な出力ストリームを開きます。
-1. JPEGエンコーディングで画像を保存してください。
+1. 画像をJPEG形式で保存します。
 1. ストリームを閉じます。
 
 ```cpp
