@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: PDF のベクター要素を検査し、C++ で SVG をエクスポートする
-Abstract: Aspose.PDF for C++ で GraphicsAbsorber を使用してグラフィック要素の範囲、位置、オペレーター数を検査する方法を学びます。これらの例では、ページグラフィックまたは選択された要素を SVG としてエクスポートし、シリアライズされた要素コンテンツを統合する方法を示しています。
+Abstract: Aspose.PDF for C++ で GraphicsAbsorber を使用してグラフィック要素の範囲、位置、オペレーター数を検査する方法を学びます。これらの例では、ページグラフィックまたは選択した要素を SVG としてエクスポートし、シリアライズされた要素コンテンツを統合する方法を示します。
 ---
 
 Aspose.PDF for C++ を使用してベクターグラフィックのプロパティを検査し、ページまたは要素のグラフィックを SVG としてエクスポートする。
@@ -24,7 +24,7 @@ Aspose.PDF for C++ を使用してベクターグラフィックのプロパテ�
 1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/) を作成し、1ページ目に移動してください。
 1. その [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) コレクションを順に処理する
 1. Rectangle（矩形）、Position（位置）、および演算子数を読み取ってください。
-1. レポートを出力ファイルに書き込んでください。
+1. レポートをファイルに出力してください。
 
 ```cpp
 #include <system/io/file.h>
@@ -70,9 +70,9 @@ void ExtractGraphicsElements(System::String inputFile, System::String outputFile
 
 1ページ目からベクトルグラフィックスをエクスポートしようと試みる
 
-この例では、メソッドの戻り値を検査していません。出力を使用する前に、エクスポートが成功したかどうかを確認してください。
+この例では、メソッドの戻り値を検査していません。出力を使用する前に、エクスポートが成功したか確認してください。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。 として開いてください。
 1. 最初の [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). を選択してください。
 1. 出力パスを指定して [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) を呼び出してください。
 
@@ -97,10 +97,10 @@ void SaveVectorGraphicsToSvg(System::String inputFile, System::String outputFile
 吸収された各グラフィック要素をサブパスディレクトリ内のファイルとしてエクスポートする
 
 1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
-1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/). でページ1を表示してください。
-1. サブパス出力ディレクトリを作成してください。
+1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/). ページ1を表示してください。
+1. サブパス出力ディレクトリを作成します。
 1. [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)コレクションを反復処理します。
-1. 一意のサブパス_N.svgファイル名で[SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)を呼び出してください。
+1. 一意のサブパス_N.svgファイル名で[SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)を呼び出します。
 
 ```cpp
 #include <system/io/directory.h>
@@ -140,7 +140,7 @@ void ExtractSubpathsToSvgs(System::String inputFile, System::String outputDir)
 ヘルパーは欠落しているSVGタグを確認しますが、文字列ベースの抽出用ヘルパーであり、ラッパー属性の統合や名前空間・IDの競合解決は行いません。
 
 1. 入力PDFを[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).として開いてください。
-1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/).でページ1に移動してください。
+1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)でページ1に移動してください。
 1. StringBuilder内にSVGルート要素を作成してください。
 1. 各[GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)を[SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/).で直列化する
 1. extractSvgContent()を使用して、外側のSVGラッパーを除外する
