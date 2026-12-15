@@ -1,6 +1,6 @@
 ---
-title: "Создание тегированных PDF-документов на C++"
-linktitle: "Создание тегированных PDF"
+title: "Создание маркированных PDF-документов на C++"
+linktitle: "Создание маркированных PDF"
 type: docs
 weight: 10
 url: /ru/cpp/create-tagged-pdf/
