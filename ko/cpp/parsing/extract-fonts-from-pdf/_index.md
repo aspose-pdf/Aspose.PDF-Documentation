@@ -11,20 +11,20 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: "C++에서 PDF 문서에 사용된 글꼴 이름 나열하기"
-Abstract: "Aspose.PDF for C++를 사용하여 PDF 문서의 글꼴 컬렉션을 가져오는 방법 배우기. GetAllFonts()와 FontName을 사용하여 포함된 글꼴 파일을 내보내지 않고 글꼴 이름을 나열하세요."
+Abstract: "Aspose.PDF for C++를 사용해 PDF 문서의 글꼴 컬렉션을 가져오는 방법을 배우세요. GetAllFonts()와 FontName을 사용해 포함된 글꼴 파일을 내보내지 않고 글꼴 이름을 나열하세요."
 ---
 
 Aspose.PDF for C++를 사용해 PDF 문서에 사용된 글꼴 이름 나열하기
 
 ## 문서 글꼴 이름 나열하기
 
-문서 글꼴 컬렉션을 검사하고 각 이름을 인쇄합니다.
+문서의 글꼴 컬렉션을 검사하고 각 글꼴 이름을 출력합니다.
 
 이 예제는 글꼴 이름을 나열하지만 포함된 글꼴 파일을 저장하지 않습니다.
 
-1. 입력 PDF을(를) [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
-1. 문서 글꼴 유틸리티를 통해 GetAllFonts()를 호출하세요.
-1. [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) 개체를 반복하며 FontName을 읽으세요.
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)에서 입력 PDF를 엽니다.
+1. 문서 글꼴 유틸리티에서 GetAllFonts()를 호출하세요.
+1. [Font](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/font/) 개체를 반복하면서 FontName을 읽으세요.
 1. 각 글꼴 이름을 인쇄합니다.
 
 ```cpp
