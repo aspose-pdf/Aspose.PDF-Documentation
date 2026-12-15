@@ -1,223 +1,195 @@
 ---
-title: Dapatkan, Perbarui dan Kembangkan Penanda
-linktitle: Dapatkan, Perbarui dan Kembangkan Penanda
+title: Dapatkan, perbarui, dan perluas bookmark PDF dalam C++
+linktitle: Dapatkan, Perbarui, dan Perluas sebuah Bookmark
 type: docs
 weight: 20
 url: /id/cpp/get-update-and-expand-bookmark/
-description: Aspose.PDF untuk pustaka C++ memungkinkan Anda mendapatkan? memperbarui dalam file PDF dengan kami.
-lastmod: "2022-01-31"
+description: Baca judul bookmark, gaya, dan nomor halaman, perbarui bookmark anak, serta perluas kerangka tingkat atas menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Periksa Target Kerangka PDF dan Perbarui Tampilan Bookmark dalam C++
+Abstract: Baca properti bookmark dan nomor halaman tujuannya menggunakan Aspose.PDF for C++. Contoh-contoh tersebut juga memperbarui bookmark anak pertama serta mengonfigurasi dokumen untuk menampilkan kerangka tingkat atas yang terbuka lebar.
 ---
 
-## Dapatkan Penanda
+Gunakan contoh-contoh ini untuk memeriksa properti kerangka atau mengubah bookmark yang sudah ada. Contoh pembaruan memerlukan entri tingkat atas pertama yang memiliki setidaknya satu anak.
 
-Koleksi [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) dari objek [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) berisi semua penanda dari file PDF. Artikel ini menjelaskan cara mendapatkan penanda dari sebuah file PDF, dan bagaimana mengetahui halaman mana penanda tertentu berada.
+Konfigurasikan Aspose.PDF for C++ dan buat direktori output sebelum menjalankan contoh-contoh yang menyimpan file. Cuplikan kode tetap mempertahankan include sumber, parameter fungsi, koordinat, dan pengaturan tindakan, dengan header runner proyek dihilangkan.
 
-Untuk mendapatkan penanda, lakukan loop melalui koleksi [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) dan dapatkan setiap penanda dalam OutlineItemCollection. The OutlineItemCollection menyediakan akses ke semua atribut penanda buku. Potongan kode berikut menunjukkan cara mendapatkan penanda buku dari file PDF.
+## Membaca penunjuk tingkat atas
+
+Cetak judul, tanda miring, tanda tebal, dan warna setiap penunjuk tingkat atas.
+
+1. Buka PDF masukan menggunakan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Lakukan iterasi pada indeks [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/) berbasis satu.
+1. Baca dan cetak properti judul dan gaya [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/).
 
 ```cpp
-void GettingBookmarks() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// Buka dokumen
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Loop melalui semua penanda buku
-
-for (auto outlineItem : pdfDocument->get_Outlines()) {
-
-
-Console::WriteLine(u"Judul :- " + outlineItem->get_Title());
-
-
-Console::WriteLine(u"Apakah Miring :- " + outlineItem->get_Italic());
-
-
-Console::WriteLine(u"Apakah Tebal :- " + outlineItem->get_Bold());
-
-
-Console::WriteLine(u"Warna :- {0}", outlineItem->get_Color());
-
-}
+void GetBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+    }
 }
 ```
 
-## Mendapatkan Nomor Halaman Penanda Buku
+## Membaca penanda halaman anak
 
-Setelah Anda menambahkan penanda buku, Anda dapat mengetahui halaman mana penanda buku tersebut dengan mendapatkan PageNumber tujuan yang terkait dengan objek Bookmark.
+Cetak properti penanda halaman tingkat atas dan properti yang sama untuk anak langsung mereka. Contoh ini tidak rekursif ke level yang lebih dalam.
 
-```cpp
-void GettingBookmarksPageNumber() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// Buat PdfBookmarkEditor
-
-auto bookmarkEditor = MakeObject<Aspose::Pdf::Facades::PdfBookmarkEditor>();
-
-// Buka file PDF
-
-bookmarkEditor->BindPdf(_dataDir + u"UpdateBookmarks.pdf");
-
-// Ekstrak penanda buku
-
-auto bookmarks = bookmarkEditor->ExtractBookmarks();
-
-for (auto bookmark : bookmarks) {
-
-
-String strLevelSeprator("");
-
-
-for (int i = 1; i < bookmark->get_Level(); i++) {
-
-
-
-strLevelSeprator += u"---- ";
-
-
-}
-
-
-Console::WriteLine(u"Judul :- " + strLevelSeprator + bookmark->get_Title());
-
-
-Console::WriteLine(u"Nomor Halaman :- " + strLevelSeprator + bookmark->get_PageNumber());
-
-
-Console::WriteLine(u"Tindakan Halaman :- " + strLevelSeprator + bookmark->get_Action());
-
-}
-}
-```
-## Memperbarui Penanda Buku dalam Dokumen PDF
-
-Untuk memperbarui penanda buku dalam berkas PDF, pertama, dapatkan penanda buku tertentu dari koleksi OutlineColletion objek Dokumen dengan menentukan indeks penanda buku. Setelah Anda mendapatkan penanda buku ke dalam objek [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection), Anda dapat memperbarui properti-propertinya dan kemudian menyimpan berkas PDF yang diperbarui menggunakan metode Save. Cuplikan kode berikut menunjukkan cara memperbarui penanda buku dalam dokumen PDF.
+1. Buka PDF masukan dengan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Iterasi melalui [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/). dokumen.
+1. Baca setiap [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) dan cetak judul serta gayanya.
+1. Enumerasi anak langsung item tersebut dan cetak propertinya.
 
 ```cpp
-void UpdateBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// Buka dokumen
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Dapatkan objek penanda buku
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-
-// Perbarui objek penanda buku
-
-pdfOutline->set_Title(u"Updated Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-// Tetapkan halaman target sebagai 2
-
-pdfOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Simpan keluaran
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+void GetChildBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+        int count = outlineItem->get_Count();
+        if (count > 0) {
+            std::cout << "Child Bookmarks" << std::endl;
+            for (int j = 1; j <= outlineItem->get_Count(); j++) {
+                auto childOutlineItem = outlineItem->idx_get(j);
+                std::cout << childOutlineItem->get_Title() << std::endl;
+                std::cout << childOutlineItem->get_Italic() << std::endl;
+                std::cout << childOutlineItem->get_Bold() << std::endl;
+                std::cout << childOutlineItem->get_Color().ToString() << std::endl;
+            }
+        }
+    }
 }
 ```
 
-## Memperbarui Penanda Buku Anak dalam Dokumen PDF
+## Membaca nomor halaman bookmark
 
-Untuk memperbarui penanda buku anak:
+Gunakan PdfBookmarkEditor untuk mengekstrak bookmark dan mencetak judul, halaman target, dan tindakan. Indentasi dibangun dari Setiap tingkatan bookmark.
 
-1. Ambil penanda buku anak yang ingin Anda perbarui dari file PDF dengan terlebih dahulu mendapatkan penanda buku induk dan kemudian penanda buku anak menggunakan nilai indeks yang sesuai.
-1. Simpan file PDF yang diperbarui menggunakan metode Save.
-
-{{% alert color="primary" %}}
-
-Dapatkan penanda buku dari koleksi OutlineCollection objek Dokumen dengan menentukan indeks penanda buku, dan kemudian dapatkan penanda buku anak dengan menentukan indeks dari penanda buku induk ini.
-
-{{% /alert %}}
-
-Cuplikan kode berikut menunjukkan kepada Anda cara memperbarui penanda buku anak dalam dokumen PDF.
+1. Buat [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) dan ikatkan input PDF.
+1. Panggil [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/).
+1. Baca setiap tingkatan [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/), judul, nomor halaman, dan tindakan lalu cetak.
+1. Tutup [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/).
 
 ```cpp
-void UpdateChildBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Facades/Bookmark.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfBookmarkEditor.h>
+#include <Aspose.PDF.Cpp/Page.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void GetBookmarkPageNumber(System::String inputFile)
+{
+    auto bookmarkEditor = MakeObject<PdfBookmarkEditor>();
 
-// Buka dokumen
+    bookmarkEditor->BindPdf(inputFile);
+    for (const auto& bookmark : bookmarkEditor->ExtractBookmarks()) {
+        String levelSeparator = u"";
+        for (int i = 0; i < bookmark->get_Level(); i++) {
+            levelSeparator += u"----";
+        }
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+        std::cout << levelSeparator << " Title: " << bookmark->get_Title() << std::endl;
+        std::cout << levelSeparator << " Page Number: " << bookmark->get_PageNumber() << std::endl;
+        std::cout << levelSeparator << " Page Action: " << bookmark->get_Action() << std::endl;
+    }
 
-// Dapatkan objek penanda buku
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// Dapatkan objek penanda buku anak
-
-auto childOutline = pdfOutline->idx_get(1);
-
-
-// Perbarui objek penanda buku
-
-childOutline->set_Title(u"Updated Outline");
-
-childOutline->set_Italic(true);
-
-childOutline->set_Bold(true);
-
-// Tetapkan halaman target sebagai 2
-
-childOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Simpan keluaran
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+    bookmarkEditor->Close();
 }
 ```
 
-## Penanda Buku yang Diperluas saat Melihat Dokumen
+## Memperbarui bookmark anak
 
-Penanda buku disimpan dalam koleksi [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) objek Dokumen, yang berada dalam koleksi [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection). Namun, kita mungkin memiliki kebutuhan untuk memperluas semua penanda buku saat melihat file PDF.
+Pilih anak pertama dari bookmark tingkat atas pertama, ubah namanya menjadi Updated Outline, dan aktifkan teks tebal dan miring. Input harus berisi hierarki tersebut.
 
-Untuk memenuhi kebutuhan ini, kita dapat mengatur status terbuka untuk setiap item garis besar/penanda buku sebagai Terbuka. Cuplikan kode berikut menunjukkan cara mengatur status terbuka untuk setiap penanda buku agar diperluas dalam dokumen PDF.
+1. Buka PDF input dengan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Dapatkan [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) pertama dari pohon kerangka dokumen.
+1. Pilih anak pertamanya menggunakan [idx_get()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/idx_get/).
+1. Atur judul anak, flag miring, dan flag tebal.
+1. Simpan hasil dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExpandedBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-auto doc = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+void UpdateBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto outline = document->get_Outlines()->idx_get(1);
+    auto childOutline = outline->idx_get(1);
+    childOutline->set_Title(u"Updated Outline");
+    childOutline->set_Italic(true);
+    childOutline->set_Bold(true);
 
-// atur mode tampilan halaman yaitu tampilkan thumbnail, layar penuh, tampilkan panel lampiran
-
-doc->set_PageMode(PageMode::UseOutlines);
-
-// cetak jumlah total Penanda Buku dalam file PDF
-
-Console::WriteLine(doc->get_Outlines()->get_Count());
-
-// telusuri setiap item Outline dalam koleksi outline file PDF
-
-for (int counter = 1; counter <= doc->get_Outlines()->get_Count(); counter++) {
-
-// atur status terbuka untuk item outline
-
-doc->get_Outlines()->idx_get(counter)->set_Open(true);
-
+    document->Save(outputFile);
 }
+```
 
-// simpan file PDF
+## Perluas bookmark tingkat atas
 
-doc->Save(_dataDir + u"Bookmarks_Expanded.pdf");
+Tetapkan mode halaman dokumen ke UseOutlines dan tandai setiap bookmark tingkat atas sebagai terbuka. Contoh ini tidak secara rekursif menetapkan properti Open pada setiap anak turunannya.
+
+1. Buka PDF masukan dengan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Tetapkan [Document::set_PageMode()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_pagemode/) ke UseOutlines.
+1. Iterasi melalui [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/). tingkat atas.
+1. Set [OutlineItemCollection::set_Open()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/set_open/) to true for each item.
+1. Save the result with [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExpandedBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->set_PageMode(PageMode::UseOutlines);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto item = document->get_Outlines()->idx_get(i);
+        item->set_Open(true);
+    }
+    document->Save(outputFile);
 }
 ```

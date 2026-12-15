@@ -1,141 +1,53 @@
 ---
-title: Bekerja dengan Artefak di C++
+title: Bekerja dengan artefak PDF dalam C++
 linktitle: Bekerja dengan Artefak
 type: docs
-weight: 110
+weight: 170
 url: /id/cpp/artifacts/
-description: Halaman ini menjelaskan cara bekerja dengan kelas Artifact menggunakan Aspose.PDF untuk C++. Cuplikan kode menunjukkan cara menambahkan gambar latar belakang ke halaman PDF dan cara mendapatkan setiap watermark pada halaman pertama dari file PDF.
-lastmod: "2021-11-22"
+description: Menambahkan, memeriksa, dan menghapus artefak PDF dalam C++, termasuk latar belakang, tanda air, kepala halaman, kaki halaman, dan penomoran Bates.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Mengelola Artefak Halaman PDF dalam C++
+Abstract: Pilih panduan tugas untuk menambahkan dan menghapus artefak PDF, membaca detail tanda air, serta menghitung subjenis artefak penomoran. Contoh-contoh menggunakan API artefak C++ asli.
 ---
 
-## Bagaimana cara mendapatkan Watermark di PDF?
+Artefak PDF mewakili elemen halaman seperti latar belakang hiasan, kepala dan kaki halaman berjalan, serta tanda air. Dalam PDF yang ditandai, artefak membedakan elemen-elemen ini dari konten dokumen yang bermakna.
 
-**Apa itu artefak dalam PDF?**
+## Pilih panduan
 
-Menurut referensi PDF / UA ISO, konten yang tidak penting atau tidak muncul di latar belakang tidak membawa informasi yang relevan, harus diberi label sebagai artefak sehingga teknologi bantu dapat mengabaikannya.
-Jika artefak tidak dapat diidentifikasi dalam program untuk dibuat, ini harus dilakukan secara manual menggunakan Aspose.PDF untuk C++.
+### Menambahkan artefak
 
-Kelas [Artifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact) berisi properti berikut:
+- [Tambahkan Latar Belakang](/pdf/id/cpp/add-backgrounds/)
+- [Tambahkan Tanda Air](/pdf/id/cpp/add-watermarks/)
+- [Tambahkan Penomoran Bates](/pdf/id/cpp/add-bates-numbering/)
+- [Tambahkan Kop dan Footer](/pdf/id/cpp/artifacts-header-footer/)
 
+### Periksa artifak
 
-- **Artifact.Type** – mendapatkan tipe artefak (mendukung nilai dari enumerasi Artifact.ArtifactType di mana nilai termasuk Background, Layout, Page, Pagination dan Undefined).
-- **Artifact.Subtype** – mendapatkan subtipe artefak (mendukung nilai dari enumerasi Artifact.ArtifactSubtype di mana nilai termasuk Latar Belakang, Footer, Header, Tidak Terdefinisi, Tanda Air).
+- [Hitung Artifak Pagination berdasarkan Subtipe](/pdf/id/cpp/counting-artifacts/)
+- [Ekstrak Detail Tanda Air](/pdf/id/cpp/extract-watermarks/)
 
-{{% alert color="primary" %}}
+### Menghapus artifak
 
-Harap dicatat bahwa tanda air yang dibuat dengan Adobe Acrobat memiliki tipe Pagination dan subtipe Tanda Air.
+- [Hapus Latar Belakang](/pdf/id/cpp/remove-backgrounds/)
+- [Hapus Tanda Air](/pdf/id/cpp/remove-watermarks/)
+- [Hapus Penomoran Bates](/pdf/id/cpp/remove-bates-numbering/)
+- [Hapus Header dan Footer](/pdf/id/cpp/remove-headers-footers/)
 
-{{% /alert %}}
+## Bekerja dengan Artifact API
 
-- **Artifact.Contents** – Mendapatkan koleksi operator internal artefak. Tipe yang didukung adalah System.Collections.ICollection.
-- **Artifact.Form** – Mendapatkan XForm artefak (jika XForm digunakan). Artefak tanda air, header, dan footer mengandung XForm yang menunjukkan semua isi artefak.
-- **Artifact.Image** – Mendapatkan gambar artefak (jika gambar ada, jika tidak null).
-- **Artifact.Text** – Mendapatkan teks artefak.
-- **Artifact.Rectangle** – Mendapatkan posisi artefak pada halaman.
-- **Artifact.Rotation** – Mendapatkan rotasi artefak (dalam derajat, nilai positif menunjukkan rotasi berlawanan arah jarum jam).
-- **Artifact.Opacity** – Mendapatkan opasitas artefak. Nilai yang mungkin berada dalam rentang 0...1, di mana 1 sepenuhnya buram.
+Gunakan [Page::get_Artifacts()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_artifacts/) untuk mengakses [ArtifactCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifactcollection/). Kelas dasar [Artifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/) menyediakan properti umum untuk [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/), [WatermarkArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/watermarkartifact/), [HeaderArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerartifact/), [FooterArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/footerartifact/), dan [BatesNArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/batesnartifact/).
 
-Sebagai contoh bekerja dengan artefak dalam file PDF, mari kita ambil watermark.
+| Tugas | Properti dan metode API |
+| --- | --- |
+| Mengklasifikasikan artefak | Periksa `get_Type()` dan `get_Subtype()`. |
+| Baca detail tanda air | Gunakan `get_Text()` dan `get_Rectangle()`. |
+| Konfigurasikan teks | Gunakan `get_TextState()` atau `SetTextAndState()`. |
+| Konfigurasi penempatan | Atur perataan dan margin artefak. |
+| Konfigurasi tampilan | Atur rotasi dan transparansi; gunakan `set_IsBackground(true)` untuk penempatan di belakang konten halaman. |
+| Tambah atau hapus artefak | Panggil `ArtifactCollection::Add()` atau `Delete()`. |
 
-Watermark yang dibuat dengan dukungan Adobe Acrobat disebut sebagai artefak (sebagaimana dijelaskan dalam 14.8.2.2 Present Content and PDF Specification Artifacts). Untuk bekerja dengan artefak, Aspose.PDF berisi 2 kelas:
-[Artifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact) dan [ArtifactCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact_collection).
-
-Untuk mendapatkan semua artefak pada halaman tertentu, kelas [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) memiliki properti Artifacts. Topik ini menunjukkan cara bekerja dengan artefak Watermark dalam file PDF.
-
-Cuplikan kode berikut menunjukkan cara mendapatkan setiap watermark pada halaman pertama file PDF dengan C++:
-
-```cpp
-using namespace System;
-using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Facades;
-void Artifacts::SetWatermark() {
-    String _dataDir("C:\\Samples\\");
-
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-    auto artifact = MakeObject<WatermarkArtifact>();
-    String text(u"WATERMARK");    
-    artifact->set_Text(text);
-    artifact->get_TextState()->set_ForegroundColor(Color::get_Blue());
-    artifact->get_TextState()->set_FontSize(72);
-    artifact->set_ArtifactHorizontalAlignment(HorizontalAlignment::Center);
-    artifact->set_ArtifactVerticalAlignment(VerticalAlignment::Center);
-    artifact->set_Rotation(45);
-    artifact->set_Opacity(0.5);
-    artifact->set_IsBackground(true);
-    document->get_Pages()->idx_get(1)->get_Artifacts()->Add(artifact);
-    document->Save(_dataDir + u"watermark.pdf");
-}
-```
-Background images dapat digunakan untuk menambahkan watermark atau desain eksklusif ke dokumen PDF. Aspose.PDF untuk C++ menggunakan kelas [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.background_artifact) untuk menambahkan gambar latar belakang ke objek halaman.
-
-Cuplikan kode berikut menunjukkan cara menambahkan gambar latar belakang ke halaman PDF dengan objek BackgroundArtifact:
-
-```cpp
-void Artifacts::SetBackground() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Buka dokumen
-    auto pdfDocument = MakeObject<Document>();
-
-    // Tambahkan objek MakeObject<page ke dokumen
-    auto page = pdfDocument->get_Pages()->Add();
-
-    // Buat objek Background Artifact
-    auto background = MakeObject<BackgroundArtifact>();
-
-    // Tentukan gambar untuk objek backgroundartifact
-    background->set_BackgroundImage(System::IO::File::OpenRead(_dataDir + u"background.png"));
-
-    // Tambahkan BackgroundArtifact ke koleksi artifacts pada halaman
-    page->get_Artifacts()->Add(background);
-
-    // Simpan PDF yang telah dimodifikasi
-    pdfDocument->Save(_dataDir + u"ImageAsBackground_out.pdf");
-}
-```
-
-### Contoh Pemrograman: Mendapatkan Tanda Air
-
-Cuplikan kode berikut menunjukkan cara mendapatkan setiap tanda air pada halaman pertama file PDF.
-
-```cpp
-void Artifacts::GettingWatermarks() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // Buka dokumen
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"watermark_new.pdf");
-    // Iterasi dan dapatkan sub-tipe, teks, dan lokasi artefak
-    for (auto artifact : pdfDocument->get_Pages()->idx_get(1)->get_Artifacts())
-    {
-        Console::WriteLine(u"{0} {1} {2}", artifact->get_Subtype(), 
-            artifact->get_Text(), artifact->get_Rectangle());
-    }
-
-}
-```
-
-### Contoh Pemrograman: Menghitung Artefak dari Jenis Tertentu
-
-Untuk menghitung jumlah total artefak dari jenis tertentu (misalnya, jumlah total tanda air), gunakan kode berikut:
-
-```cpp
-void Artifacts::CountingArtifacts() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Buka dokumen
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"watermark_new.pdf");
-    int count = 0;
-    for (auto artifact : pdfDocument->get_Pages()->idx_get(1)->get_Artifacts())
-    {
-        // Jika tipe artefak adalah tanda air, tingkatkan penghitung
-        if (artifact->get_Subtype() == Artifact::ArtifactSubtype::Watermark) count++;
-    }
-    Console::WriteLine(u"Page contains {0} watermarks", count);
-}
-```
+Sebagian besar contoh memproses halaman pertama. Penomoran Bates menggunakan kumpulan halaman dokumen; kedua contoh penambahan C++ juga menambahkan dua halaman kosong. Panduan penghapusan menyatakan klasifikasi artefak yang dihapusnya.

@@ -1,25 +1,23 @@
 ---
 title: Bekerja dengan Tabel dalam PDF menggunakan C++
-linktitle: Bekerja dengan Tabel
+linktitle: Mengerjakan Tabel
 type: docs
 weight: 50
 url: /id/cpp/working-with-tables/
-description: Bagian ini menjelaskan cara menambahkan dan mengekstrak tabel, cara memanipulasi dan mengintegrasikan tabel menggunakan pustaka C++.
-lastmod: "2021-11-11"
+description: Membuat, mengekstraksi, memperbarui, dan menghapus tabel PDF serta mengimpor data CSV dalam C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Membuat dan Mengelola Tabel PDF dalam C++
+Abstract: Gunakan API tabel C++ untuk membuat tabel PDF dan mengatur bagaimana tata letaknya di halaman. Temukan tabel dalam PDF yang sudah ada untuk mengekstraksi teksnya, memperbarui sel, atau menghapus tabel.
 ---
 
-Anda mungkin mendapatkan data tidak hanya dalam bentuk teks atau gambar, tetapi juga bisa berupa tabel dengan data yang tertanam dalam laporan atau spreadsheet yang telah disimpan sebagai file PDF.
+Gunakan Aspose.PDF for C++ untuk menambahkan tabel ke laporan PDF, mengonversi data CSV menjadi tabel PDF, atau memproses tabel dalam dokumen yang sudah ada.
 
-Dan tentu saja, Anda harus bekerja dengan tabel-tabel tersebut.
-
-**Aspose.PDF for C++** memungkinkan Anda untuk bekerja dengan tabel dalam file PDF secara canggih. Alat yang ideal ini membantu mengatasi kesederhanaan PDF dengan mengekstraksi tabel data sebenarnya. Dengan sumber pustaka C++, Anda dapat dengan mudah membuat atau menambahkan tabel ke PDF yang ada, mengekstrak tabel, mengintegrasikan tabel dengan sumber data, dan menghapus tabel dari PDF yang ada.
-
-Anda dapat melakukan hal berikut:
-
-- [Buat atau Tambahkan Tabel dalam Dokumen PDF yang Ada](/pdf/id/cpp/add-table-in-existing-pdf-document/) - buat tabel Anda dalam file pdf dengan menggabungkan kolom atau baris dengan mempertimbangkan batas, margin, dan padding.
-- [Extract a Table from existing PDF Document](/pdf/id/cpp/extract-table-from-existing-pdf-document/) - Anda dapat mengekstrak tabel dari file PDF atau mengekstrak batas tabel sebagai Gambar.
-- [Manipulate Tables in existing PDF](/pdf/id/cpp/manipulate-tables-in-existing-pdf/) - memanipulasi tabel dalam PDF Anda menggunakan TableAbsorber.
-- [Remove Tables from existing PDF](/pdf/id/cpp/remove-tables-from-existing-pdf/) - menghapus tabel atau beberapa tabel dari dokumen PDF.
+- [Menambahkan Tabel](/pdf/id/cpp/add-table-in-existing-pdf-document/) – buat tabel PDF dengan rentang sel, gambar, batas, padding, serta header pengulang.
+- [Mengekstraksi Tabel](/pdf/id/cpp/extract-table-from-existing-pdf-document/) – baca baris tabel, sel, dan segmen teks dari sebuah PDF yang sudah ada.
+- [Mengintegrasikan Tabel dengan Sumber Data](/pdf/id/cpp/integrate-table/) – baca kolom CSV terpilih dan tulis sebuah tabel ke dalam sebuah PDF.
+- [Memanipulasi Tabel](/pdf/id/cpp/manipulate-tables-in-existing-pdf/) – ubah teks sel atau ganti tabel terdeteksi pada halaman pertama sebuah PDF.
+- [Menghapus Tabel](/pdf/id/cpp/remove-tables-from-existing-pdf/) – hapus tabel terdeteksi pertama atau semua tabel terdeteksi dari sebuah halaman PDF terpilih.

@@ -1,49 +1,48 @@
 ---
 title: Dokumentasi
-linktitle: Aspose.PDF untuk C++
-second_title: Aspose.PDF untuk C++
+linktitle: Aspose.PDF for C++
+second_title: Aspose.PDF for C++
 type: docs
 weight: 30
 url: /id/cpp/
 is_root: true
-description: Pelajari cara menggunakan Aspose.PDF C++ untuk membuat aplikasi pemrosesan dokumen PDF di platform mana pun menggunakan C#, VB. Jelajahi tutorial, contoh kode, dan lainnya.
-lastmod: "2021-11-10"
+description: Membuat, mengedit, dan mengonversi dokumen PDF di aplikasi C++ dengan panduan dan contoh kode.
+lastmod: "2026-12-08"
+TechArticle: true
+AlternativeHeadline: Panduan C++ untuk membuat, mengedit, dan mengonversi dokumen PDF
+Abstract: Pelajari cara membuat, mengedit, dan mengonversi PDF menggunakan Aspose.PDF for C++. Panduan ini mencakup ekstraksi konten serta pengelolaan halaman, formulir, dan anotasi di aplikasi C++.
 ---
 
 {{% alert color="primary" %}}
 
-![Logo Aspose.PDF untuk C++](aspose_pdf-for-cpp.png)
+![Logo Aspose.PDF for C++](aspose_pdf-for-cpp.png)
 
-<h2>Selamat Datang di Bagian Dokumentasi Aspose.PDF untuk C++</h2>
+<h2>Dokumentasi Aspose.PDF for C++</h2>
 
-Aspose.PDF untuk C++ adalah pustaka C++ asli yang memungkinkan pengembang untuk membuat, membaca, dan memanipulasi dokumen PDF tanpa menggunakan Adobe Acrobat. Aspose.PDF untuk C++ memungkinkan pengembang untuk membuat formulir, menambah/mengedit teks, memanipulasi halaman PDF, menambahkan anotasi, menangani font khusus, dan banyak lagi. Here in the documentation section of Aspose.PDF for C++, you can explore all the features of the API along with the basic examples to demonstrate the implementation of those features in your C++ application.
+Aspose.PDF for C++ adalah pustaka C++ native untuk membuat, membaca, dan mengedit dokumen PDF tanpa Adobe Acrobat. API ini mendukung pembuatan formulir, penyuntingan teks, pengelolaan halaman dan anotasi, serta penggunaan font khusus. Panduan ini menyediakan contoh kode untuk mengintegrasikan operasi tersebut ke aplikasi C++.
 
 {{% /alert %}}
 
-<h2>Bab</h2>
+<h2>Panduan penggunaan</h2>
 
-- [Apa yang baru](/pdf/id/cpp/whatsnew/)
+- [Yang baru](/pdf/id/cpp/whatsnew/)
 - [Ikhtisar](/pdf/id/cpp/overview/)
-- [Memulai](/pdf/id/cpp/get-started/)
+- [Panduan awal](/pdf/id/cpp/get-started/)
 - [Operasi dasar](/pdf/id/cpp/basic-operations/)
 - [Mengonversi dokumen](/pdf/id/cpp/converting/)
-- [Memparsing dokumen PDF](/pdf/id/cpp/parsing/)
+- [Mengurai dokumen PDF](/pdf/id/cpp/parsing/)
 - [Operasi lanjutan](/pdf/id/cpp/advanced-operations/)
-- [Catatan Rilis](https://releases.aspose.com/pdf/cpp/release-notes/)
+- [Catatan rilis](https://releases.aspose.com/pdf/cpp/release-notes/)
 
-<h3>Sumber Daya Aspose.PDF untuk C++</h3>
+<h3>Sumber daya Aspose.PDF for C++</h3>
 
-Tautan berikut menawarkan beberapa sumber daya berguna yang mungkin Anda perlukan untuk menyelesaikan tugas Anda.
-
-- [Dokumentasi Daring Aspose.PDF untuk C++](/pdf/id/cpp/)
-- [Fitur Aspose.PDF untuk C++](/pdf/id/cpp/overview/)
-- [Catatan Rilis Aspose.PDF untuk C++](https://releases.aspose.com/pdf/cpp/release-notes/)
-- [Halaman Produk Aspose.PDF untuk C++](https://products.aspose.com/pdf/cpp/)
-
-- [Instal Paket NuGet Aspose.PDF untuk C++](https://www.nuget.org/packages/Aspose.PDF.CPP/)
-- [Unduh Aspose.PDF untuk C++](https://releases.aspose.com/pdf/cpp/)
-- [Panduan Referensi API Aspose.PDF untuk C++](https://reference.aspose.com/pdf/cpp)
-- [Unduh Contoh di Repository GitHub](https://github.com/aspose-pdf/Aspose.PDF-for-C)
-- [Forum Dukungan Gratis Aspose.PDF untuk C++](https://forum.aspose.com/c/pdf/10)
-- [Helpdesk Dukungan Berbayar Aspose.PDF untuk C++](https://helpdesk.aspose.com/)
-```
+- [Dokumentasi daring Aspose.PDF for C++](/pdf/id/cpp/)
+- [Fitur Aspose.PDF for C++](/pdf/id/cpp/overview/)
+- [Catatan rilis Aspose.PDF for C++](https://releases.aspose.com/pdf/cpp/release-notes/)
+- [Halaman produk Aspose.PDF for C++](https://products.aspose.com/pdf/cpp/)
+- [Menginstal paket NuGet Aspose.PDF for C++](https://www.nuget.org/packages/Aspose.PDF.CPP/)
+- [Unduh Aspose.PDF for C++](https://releases.aspose.com/pdf/cpp/)
+- [Referensi API Aspose.PDF for C++](https://reference.aspose.com/pdf/cpp)
+- [Contoh kode di GitHub](https://github.com/aspose-pdf/Aspose.PDF-for-C)
+- [Forum dukungan gratis Aspose.PDF for C++](https://forum.aspose.com/c/pdf/10)
+- [Layanan dukungan berbayar Aspose.PDF for C++](https://helpdesk.aspose.com/)

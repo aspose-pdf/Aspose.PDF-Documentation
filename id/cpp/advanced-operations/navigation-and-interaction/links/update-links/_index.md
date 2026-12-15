@@ -1,147 +1,152 @@
 ---
-title: Update Links in PDF
-linktitle: Update Links
+title: Perbarui tautan PDF di C++
+linktitle: Perbarui Tautan
 type: docs
 weight: 20
 url: /id/cpp/update-links/
-description: Memperbarui tautan dalam PDF secara programatis dengan Aspose.PDF untuk C++. Panduan ini tentang cara memperbarui tautan dalam file PDF.
-lastmod: "2022-01-31"
+description: Ubah warna tautan PDF, ubah warna teks di wilayah tautan, dan perbarui URI tujuan web menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Modifikasi Penampilan dan Target URI Tautan PDF di C++
+Abstract: Perbarui warna anotasi tautan, penampilan teks, dan tujuan web di halaman pertama menggunakan Aspose.PDF for C++. Contoh pengubahan warna teks memperluas persegi tautan dan mencari fragmen teks dalam wilayah yang dihasilkan.
 ---
 
-## Memperbarui Tautan dalam File PDF
+Contoh-contoh ini memodifikasi tautan yang ada di halaman 1. Gunakan PDF yang berisi anotasi tautan; pembaruan URI hanya berlaku untuk tautan dengan GoToURIAction.
 
-Seperti yang dibahas dalam Menambahkan Hyperlink dalam File PDF, kelas [LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) memungkinkan untuk menambahkan tautan dalam file PDF. Ada juga kelas serupa yang digunakan untuk mendapatkan tautan yang ada dari dalam file PDF. Gunakan ini jika Anda perlu memperbarui tautan yang ada. Untuk memperbarui tautan yang ada:
+Konfigurasikan Aspose.PDF for C++ dan buat direktori keluaran sebelum menjalankan contoh-contoh yang menyimpan file. Cuplikan kode tetap mempertahankan include sumber, parameter fungsi, koordinat, dan pengaturan tindakan, dengan header runner proyek dihilangkan.
 
-1. Muat file PDF.
-1. Pergi ke halaman tertentu dalam file PDF.
-1. Tentukan tujuan tautan menggunakan properti Destination dari objek [GoToAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_action).
-1. Halaman tujuan ditentukan menggunakan konstruktor [XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.x_y_z_explicit_destination).
+## Mengubah warna anotasi tautan
 
-### Mengatur Target Tautan ke Halaman di Dokumen yang Sama
+Atur setiap anotasi tautan pada halaman 1 menjadi merah. Meskipun bernama berkas tersebut, contoh ini hanya mengubah Warna; tidak mengubah lebar batas atau pengaturan garis putus-putus.
 
-Cuplikan kode berikut menunjukkan cara memperbarui tautan dalam file PDF dan mengatur targetnya ke halaman kedua dari dokumen.
-
-```cpp
-void SetLinkTargetToAPageInTheSameDocument()
-{
-    String _dataDir("C:\\Samples\\");
-    // Buat instance Dokumen
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // Tambahkan halaman ke koleksi halaman file PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // Modifikasi tautan: ubah tujuan tautan
-    auto goToAction = System::DynamicCast<Aspose::Pdf::Annotations::GoToAction>(link->get_Action());
-
-    // Tentukan tujuan untuk objek tautan
-    // Mewakili tujuan eksplisit yang menampilkan halaman dengan koordinat (kiri, atas) diposisikan di sudut kiri atas
-    // jendela dan isi halaman diperbesar oleh faktor zoom.
-    // Parameter pertama adalah nomor halaman tujuan.
-    // Yang kedua adalah koordinat kiri
-    // Yang ketiga adalah koordinat atas
-    // Argumen keempat adalah faktor zoom saat menampilkan halaman masing-masing. Menggunakan 2 berarti halaman akan ditampilkan dalam zoom 200%
-    goToAction->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(1, 1, 2, 2));
-
-    // Simpan dokumen dengan tautan yang diperbarui
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-### Setel Tujuan Tautan ke Alamat Web
-
-Untuk memperbarui hyperlink sehingga mengarah ke alamat web, buat objek [GoToURIAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_u_r_i_action) dan berikan ke properti Action dari LinkAnnotation. Cuplikan kode berikut menunjukkan cara memperbarui tautan dalam file PDF dan menetapkan targetnya ke alamat web.
+1. Buka PDF masukan dengan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Filter anotasi halaman 1 berdasarkan [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
+1. Konversikan objek yang cocok menjadi [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. Setel [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/set_color/) anotasi menjadi merah.
+1. Simpan hasil dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void SetLinkDestinationToWebAddress() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateBorder(System::String inputFile, System::String outputFile)
 {
-    // Muat file PDF
-    String _dataDir("C:\\Samples\\");
-    // Buat instance Dokumen
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            linkAnnotation->set_Color(Color::get_Red());
+        }
+    }
 
-    // Tambahkan halaman ke koleksi halaman file PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // Ubah tautan: ubah aksi tautan dan setel target sebagai alamat web
-    link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToURIAction>("www.aspose.com"));
-
-    // Simpan dokumen dengan tautan yang diperbarui
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### Tetapkan Target Tautan ke File PDF Lain
+## Mengubah warna teks di wilayah tautan
 
-Cuplikan kode berikut menunjukkan cara memperbarui tautan dalam file PDF dan menetapkan targetnya ke file PDF lain.
+Untuk setiap tautan halaman 1, perluas persegi panjangnya sebesar 2 satuan di setiap sisinya dan atur fragmen teks yang cocok menjadi merah. Kode ini memodifikasi persegi panjang anotasi secara langsung dan dapat menyertakan teks di sekitarnya.
 
-```cpp
-void SetLinkTargetToAnotherPDFFile()
-{
-    // Muat file PDF
-    String _dataDir("C:\\Samples\\");
-    // Buat instansi Dokumen
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // Tambahkan halaman ke koleksi halaman file PDF
-    auto page = document->get_Pages()->idx_get(1);
-    auto linkAnnot = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // Modifikasi tautan: ubah aksi tautan dan tetapkan target sebagai alamat web
-    auto goToR = System::DynamicCast<Aspose::Pdf::Annotations::GoToRemoteAction>(linkAnnot->get_Action());
-    // Baris selanjutnya memperbarui destinasi, tidak memperbarui file
-    goToR->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(2, 0, 0, 1.5));
-    // Baris selanjutnya memperbarui file
-    goToR->set_File(MakeObject<FileSpecification>(_dataDir + u"input.pdf"));
-
-    // Simpan dokumen dengan tautan yang diperbarui
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-
-### Perbarui Warna Teks LinkAnnotation
-
-Link anotasi tidak mengandung teks. Sebaliknya, teks ditempatkan dalam isi halaman di bawah anotasi. Oleh karena itu, untuk mengubah warna teks, gantilah warna teks halaman alih-alih mencoba mengubah warna anotasi. Cuplikan kode berikut menunjukkan cara memperbarui warna link anotasi dalam file PDF.
+1. Buka input PDF dengan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Dapatkan persegi panjang dari setiap anotasi Tautan melalui [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/).
+1. Perluas koordinatnya melalui properti [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/).
+1. Buat [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) dan batasi dengan [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/).
+1. Buka halaman 1 dan atur warna latar depan [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) setiap fragmen menjadi merah.
+1. Simpan hasilnya dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void UpdateLinkAnnotationTextColor() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Text;
+
+void LinkAnnotationUpdateTextColor(System::String inputFile, System::String outputFile)
 {
-    // Muat file PDF
-    String _dataDir("C:\\Samples\\");
-
-    // Buat instansi Dokumen
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // Tambahkan halaman ke koleksi halaman file PDF
-    auto page = document->get_Pages()->idx_get(1);
-
-    for (auto annotation : page->get_Annotations())
-    {
-        if (annotation->get_AnnotationType() == Aspose::Pdf::Annotations::AnnotationType::Link)
-        {
-            // Cari teks di bawah anotasi
-            auto ta = MakeObject<Aspose::Pdf::Text::TextFragmentAbsorber>();
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link) {
+            auto absorber = MakeObject<TextFragmentAbsorber>();
             auto rect = annotation->get_Rect();
-            rect->set_LLX(rect->get_LLX() - 10);
-            rect->set_LLY(rect->get_LLY() - 10);
-            rect->set_URX(rect->get_URX() + 10);
-            rect->set_URY(rect->get_URY() + 10);
-
-            ta->set_TextSearchOptions(MakeObject<Aspose::Pdf::Text::TextSearchOptions>(rect));
-            ta->Visit(page);
-            // Ubah warna teks.
-            for (auto tf : ta->get_TextFragments())
-            {
-                tf->get_TextState()->set_ForegroundColor(Color::get_Red());
+            rect->set_LLX(rect->get_LLX() - 2);
+            rect->set_LLY(rect->get_LLY() - 2);
+            rect->set_URX(rect->get_URX() + 2);
+            rect->set_URY(rect->get_URY() + 2);
+            absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(rect));
+            absorber->Visit(document->get_Pages()->idx_get(1));
+            for (const auto& textFragment : absorber->get_TextFragments()) {
+                textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
             }
         }
-
     }
-    // Simpan dokumen dengan link yang diperbarui
-    document->Save(_dataDir + u"UpdateLinkTextColor_out.pdf");
+
+    document->Save(outputFile);
+}
+```
+
+## Perbarui tujuan tautan web
+
+Ubah target GoToURIAction yang sudah ada di halaman 1 menjadi https://www.aspose.com. Jenis tindakan tautan lainnya dilewati.
+
+1. Buka PDF masukan dengan [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Filter objek [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) pada halaman 1.
+1. Periksa setiap tindakan untuk [GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/).
+1. Set [URI](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/set_uri/) ke URL pengganti.
+1. Simpan hasilnya dengan [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateWebDestination(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                action->set_URI(u"https://www.aspose.com");
+            }
+        }
+    }
+    document->Save(outputFile);
 }
 ```
