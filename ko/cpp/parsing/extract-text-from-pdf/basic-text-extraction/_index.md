@@ -20,9 +20,9 @@ Aspose.PDF for C++를 사용하여 모든 페이지, 첫 번째 페이지 또는
 
 문서 텍스트를 하나의 출력 파일로 수집합니다.
 
-1. 입력 PDF 파일을 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)에서 입력 PDF 파일을 엽니다.
 1. [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/)를 생성합니다.
-1. 흡수기(absorber)를 페이지 컬렉션의 Accept() 메서드에 전달하세요.
+1. 흡수기(absorber)를 페이지 컬렉션의 Accept() 메서드에 전달합니다.
 1. 흡수기의 Text 속성을 읽으세요.
 1. 추출한 텍스트를 출력 파일에 쓰세요.
 
