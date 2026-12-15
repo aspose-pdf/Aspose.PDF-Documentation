@@ -4,7 +4,7 @@ linktitle: 主要機能
 type: docs
 weight: 20
 url: /ja/cpp/key-features/
-description: PDF の作成、編集、抽出、変換、ナビゲーション、セキュリティ、最適化を Aspose.PDF for C++ で活用できます。
+description: Aspose.PDF for C++ で PDF の作成、編集、抽出、変換、ナビゲーション、セキュリティ、最適化を活用できます。
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
@@ -26,7 +26,7 @@ Aspose.PDF for C++ はネイティブの PDF 処理ライブラリです。こ�
 ## ナビゲーションおよびインタラクション
 
 - リンク、ブックマーク、目次を作成します。
-- 注釈と添付ファイルを追加および管理します。
+- 注釈と添付ファイルを追加・管理します。
 - インタラクティブな PDF フォームを操作します。
 - スタンプ、透かし、その他のページアーティファクトを適用します。
 
