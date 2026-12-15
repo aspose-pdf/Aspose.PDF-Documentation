@@ -1,57 +1,47 @@
 ---
-title: Mengonversi PDF/A ke format PDF
-linktitle: Mengonversi PDF/A ke format PDF
+title: Konversi PDF/A ke PDF standar dalam C++
+linktitle: Konversi PDF/A ke PDF
 type: docs
-weight: 110
+weight: 120
 url: /id/cpp/convert-pdfa-to-pdf/
-lastmod: "2021-11-19"
-description: Topik ini menunjukkan bagaimana Aspose.PDF memungkinkan untuk mengonversi file PDF/A ke dokumen PDF dengan pustaka C++.
+description: Hapus informasi kepatuhan PDF/A dan simpan dokumen PDF standar dalam C++ menggunakan Aspose.PDF.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Hapus Informasi Kepatuhan PDF/A dan Simpan PDF Reguler dalam C++
+Abstract: Pelajari cara membuka dokumen PDF/A yang sudah ada dan menghapus informasi kepatuhannya menggunakan Aspose.PDF for C++. Contoh ini menggunakan Document API untuk menyimpan hasil sebagai PDF reguler.
 ---
 
-## Mengonversi dokumen PDF/A ke PDF
+Gunakan Aspose.PDF for C++ untuk menghapus informasi kepatuhan PDF/A dari dokumen PDF/A yang sudah ada dan menyimpan hasil sebagai PDF reguler. Contoh berikut menggunakan Document API daripada opsi pemuatan khusus format tertentu.
 
-Mengonversi dokumen PDF/A ke PDF berarti menghapus pembatasan <abbr title="Portable Document Format Archive
-">PDF/A</abbr> dari dokumen asli. Kelas [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) memiliki metode 'RemovePdfaCompliance' untuk menghapus informasi kepatuhan PDF dari file input/sumber.
-Setelah [Save](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) file input.
+## Menghapus informasi kepatuhan PDF/A
 
-```cpp
-void ConvertPDFAtoPDF()
-{
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
+Buka dokumen PDF/A dan hapus informasi kepatuhan PDF/A-nya sebelum menyimpan.
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
+Operasi ini menghapus informasi kepatuhan PDF/A. Operasi ini tidak mengonversi dokumen ke standar PDF arsip lainnya.
 
-    // Remove PDF/A compliance information
-    document->RemovePdfaCompliance();
-
-    // Save updated document
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
-}
-```
-
-Dokumen ini juga menghapus jika Anda membuat perubahan apa pun di dalam dokumen (misalnya, menambahkan halaman). Dalam contoh berikut, dokumen keluaran kehilangan kepatuhan PDF/A setelah penambahan halaman.
+1. Buka file PDF/A input sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Panggil [RemovePdfaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfacompliance/).
+1. Simpan file output dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertPDFAtoPDFAdvanced()
+#include <Aspose.PDF.Cpp/Document.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    // Menambahkan halaman baru (kosong) menghapus informasi kepatuhan PDF/A.
-
-    document->get_Pages()->Add();
-    // Simpan dokumen yang diperbarui
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
+	void ConvertPDFAtoPDF(String path_infile, String path_outfile)
+	{
+		auto document = MakeObject<Document>(path_infile);
+		// Remove PDF/A compliance information
+		document->RemovePdfaCompliance();
+		// Save updated document
+		document->Save(path_outfile);
+	}
 }
 ```

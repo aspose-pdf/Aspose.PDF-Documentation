@@ -1,189 +1,143 @@
 ---
-title: Adicionar e Excluir um Marcador
-linktitle: Adicionar e Excluir um Marcador
+title: Adicionar e excluir bookmarks PDF em C++
+linktitle: Adicionar e Excluir um Bookmark
 type: docs
 weight: 10
 url: /pt/cpp/add-and-delete-bookmark/
-description: Este tópico explica como adicionar um marcador a um documento PDF com a biblioteca C++. Também é possível excluir todos ou determinados marcadores de um documento PDF.
-lastmod: "2022-01-31"
+description: Criar bookmarks e hierarquias de estrutura pai-filho e excluir um ou todos os bookmarks usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Construir e Remover Hierarquias de Bookmark PDF em C++
+Abstract: Utilizar OutlineItemCollection e OutlineCollection para adicionar e remover bookmarks PDF. Os exemplos criam um destino de página, constroem uma hierarquia pai-filho e removem bookmarks por título ou removem a árvore de estrutura completa.
 ---
 
-## Adicionar um Marcador a um Documento PDF
+Bookmarks PDF são entradas na árvore de estrutura de um documento. Esses exemplos adicionam um bookmark apontando para a página 1, constroem uma hierarquia pai-filho e removem entradas de estrutura.
 
-Os marcadores são mantidos na coleção [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection/) do objeto Documento, que está na coleção [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/).
+Configure o SDK do Aspose.PDF for C++ e crie o diretório de saída antes de executar exemplos que salvem um arquivo. Os trechos mantêm as inclusões de origem, os parâmetros de função, as coordenadas e as configurações de ação, com o cabeçalho do executador do projeto omitido.
 
-Para adicionar um marcador a um PDF:
+## Adicionar um marcador
 
-1. Abra um documento PDF usando o objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/).
-1. Crie um marcador e defina suas propriedades.
-1. Adicione a coleção [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) à coleção Outlines.
+Criar um marcador "Test Outline" em negrito e itálico apontando para a página 1.
 
-O trecho de código a seguir mostra como adicionar um marcador em um documento PDF.
+1. Abra o PDF de entrada com o [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie um [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) na árvore de estrutura do documento.
+1. Defina seu título, seu indicador de itálico e seu indicador de negrito.
+1. Atribua um [GoToAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotoaction/) apontando para a página 1.
+1. Adicione o item com [OutlineCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/add/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToAction.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void AddBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto pdfOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfOutline->set_Title(u"Test Outline");
+    pdfOutline->set_Italic(true);
+    pdfOutline->set_Bold(true);
+    pdfOutline->set_Action(MakeObject<GoToAction>(document->get_Pages()->idx_get(1)));
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"AddBookmark.pdf");
-
-
-// Crie um objeto de marcador
-
-auto pdfOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfOutline->set_Title(u"Test Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-
-// Defina o número da página de destino
-
-pdfOutline->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Adicione um marcador na coleção de contornos do documento.
-
-pdfDocument->get_Outlines()->Add(pdfOutline);
-
-
-// Salve o documento atualizado
-
-pdfDocument->Save(_dataDir + u"AddBookmark_out.pdf");
+    document->get_Outlines()->Add(pdfOutline);
+    document->Save(outputFile);
 }
 ```
 
-## Adicionar um Marcador Filho ao Documento PDF
+## Adicionar um marcador filho
 
-Os marcadores podem ser aninhados, indicando uma relação hierárquica com marcadores pai e filho. Este artigo explica como adicionar um marcador filho, ou seja, um marcador de segundo nível, a um PDF.
+Crie um esquema pai com um esquema filho aninhado, ambos em negrito e itálico. Este exemplo constrói a hierarquia sem atribuir um destino ou ação a nenhum dos itens.
 
-Para adicionar um marcador filho a um arquivo PDF, primeiro adicione um marcador pai:
-
-1. Abra um documento.
-2. Adicione um marcador à [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection/), definindo suas propriedades.
-3. Adicione a OutlineItemCollection à coleção [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/) do objeto Document.
-
-O marcador filho é criado da mesma forma que o marcador pai, explicado acima, mas é adicionado à coleção Outlines do marcador pai.
-
-Os seguintes trechos de código mostram como adicionar um marcador filho a um documento PDF.
+1. Abra o PDF de entrada com [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie objetos [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) pai e filho.
+1. Defina seus títulos e estilos de texto.
+1. Adicione o filho ao pai com [OutlineItemCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/add/).
+1. Adicione o pai ao documento [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddChildBookmark() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void AddChildBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto pdfOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfOutline->set_Title(u"Parent Outline");
+    pdfOutline->set_Italic(true);
+    pdfOutline->set_Bold(true);
 
-// Abra o documento
+    auto pdfChildOutline = MakeObject<OutlineItemCollection>(document->get_Outlines());
+    pdfChildOutline->set_Title(u"Child Outline");
+    pdfChildOutline->set_Italic(true);
+    pdfChildOutline->set_Bold(true);
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"AddChildBookmark.pdf");
-
-
-// Crie um objeto de marcador pai
-
-auto pdfOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfOutline->set_Title(u"Parent Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-
-// Crie um objeto de marcador filho
-
-auto pdfChildOutline = MakeObject<OutlineItemCollection>(pdfDocument->get_Outlines());
-
-pdfChildOutline->set_Title(u"Child Outline");
-
-pdfChildOutline->set_Italic(true);
-
-pdfChildOutline->set_Bold(true);
-
-
-// Adicione o marcador filho na coleção do marcador pai
-
-pdfOutline->Add(pdfChildOutline);
-
-// Adicione o marcador pai na coleção de contornos do documento.
-
-pdfDocument->get_Outlines()->Add(pdfOutline);
-
-
-// Salvar saída
-
-pdfDocument->Save(_dataDir + u"AddChildBookmark_out.pdf");
-}
-```
-## Excluir todos os Favoritos de um Documento PDF
-
-Todos os favoritos em um PDF são mantidos na coleção [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/). Este artigo explica como excluir todos os favoritos de um arquivo PDF.
-
-Para excluir todos os favoritos de um arquivo PDF:
-
-1. Chame o método Delete da coleção [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/).
-1. Salve o arquivo modificado usando o método Save do objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/).
-
-Os seguintes trechos de código mostram como excluir todos os favoritos de um documento PDF.
-
-```cpp
-void DeleteAllBookmarksFromPDFDocument() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// Abrir documento
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"DeleteAllBookmarks.pdf");
-
-
-// Excluir todos os favoritos
-
-pdfDocument->get_Outlines()->Delete();
-
-
-// Salvar arquivo atualizado
-
-pdfDocument->Save(_dataDir + u"DeleteAllBookmarks_out.pdf");
+    pdfOutline->Add(pdfChildOutline);
+    document->get_Outlines()->Add(pdfOutline);
+    document->Save(outputFile);
 }
 ```
 
-## Excluir um Favorito em Particular de um Documento PDF
+## Excluir um marcador pelo título
 
-[Excluir Todos os Anexos do documento PDF](https://docs.aspose.com/pdf/cpp/working-with-attachments/) mostrou como excluir todos os anexos de um arquivo PDF. Também é possível remover apenas anexos específicos.
+Excluir a entrada de estrutura chamada Estrutura Filha usando a sobrecarga baseada no título.
 
-Para excluir um marcador específico de um arquivo PDF:
-
-1. Passe o título do marcador como parâmetro para o método Delete da coleção [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/).
-1. Em seguida, salve o arquivo atualizado com o método Save do objeto Document.
-
-A classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) fornece a coleção [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection/). O método [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection#a04f36a1f4f7c4fde3189399eb046a98b) remove qualquer marcador com o título passado para o método.
-
-Os seguintes trechos de código mostram como excluir um marcador específico do documento PDF.
+1. Abra o PDF de entrada com [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenha o documento [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. Chame [OutlineCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/delete/) com Estrutura Filha.
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void DeleteParticularBookmarkPDFDocument() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void DeleteBookmark(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Outlines()->Delete(u"Child Outline");
+    document->Save(outputFile);
+}
+```
 
-// Abrir documento
+## Excluir todos os marcadores
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"DeleteParticularBookmark.pdf");
+Remova as entradas do contorno do documento com a sobrecarga de Delete() sem argumentos.
 
+1. Abra o PDF de entrada com [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Chame [OutlineCollection::Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/delete/) na coleção de contornos do documento.
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-// Excluir contorno específico por Título
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-pdfDocument->get_Outlines()->Delete(u"Child Outline");
+using namespace System;
+using namespace Aspose::Pdf;
 
-
-// Salvar arquivo atualizado
-
-pdfDocument->Save(_dataDir + u"DeleteParticularBookmark_out.pdf");
+void DeleteBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->get_Outlines()->Delete();
+    document->Save(outputFile);
 }
 ```

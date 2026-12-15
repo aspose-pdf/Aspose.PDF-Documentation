@@ -1,115 +1,122 @@
 ---
-title: Ekstrak Data AcroForm menggunakan C++
-linktitle: Ekstrak Data AcroForm
+title: Ekstrak data formulir PDF dalam C++
+linktitle: Ekstrak AcroForm
 type: docs
 weight: 30
 url: /id/cpp/extract-form/
-description: Bagian ini menjelaskan cara mengekstrak formulir dari dokumen PDF Anda dengan Aspose.PDF untuk C++.
-lastmod: "2021-12-01"
+description: Baca nilai bidang formulir PDF dan ekspor objek JSON nama-ke-nilai menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Baca Nilai AcroForm dan Ekspor Data Bidang ke JSON dalam C++
+Abstract: Pelajari cara mendaftar nama bidang dan mengambil nilai melalui fasad Form di Aspose.PDF for C++. Contoh JSON melakukan escape string, sementara titik masuk kedua menyerahkan implementasi tersebut ke implementasi yang sama.
 ---
 
-## Dapatkan Nilai dari semua Bidang Dokumen PDF
+Baca nilai bidang formulir PDF dan ekspor objek JSON nama-ke-nilai menggunakan Aspose.PDF for C++.
 
-Untuk mendapatkan nilai dari semua bidang dalam dokumen PDF, Anda perlu menavigasi melalui semua bidang formulir dan kemudian mendapatkan nilainya menggunakan properti Value. Dapatkan setiap bidang dari koleksi Formulir, dalam tipe bidang dasar yang disebut Field dan akses properti Value-nya.
+## Mencetak nama dan nilai field
 
-Cuplikan kode berikut menunjukkan cara mendapatkan nilai dari semua bidang dalam dokumen PDF.
+Parameter outputFile tidak digunakan; hasil dicetak ke konsol.
+
+1. Buat facade [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) untuk input PDF.
+1. Iterasi melalui FieldNames.
+1. Panggil [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) pada [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) untuk setiap nama dan cetak nilainya.
+1. Cetak jumlah field dan tutup facade.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Forms;
 
-void ExtractDataFromForm()
+void GetValuesFromAllFields(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + u"GetValuesFromAllFields.pdf");
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    for (const auto &name : form->get_FieldNames())
+        std::cout << name << ": " << form->GetField(name) << std::endl;
 
-    // Dapatkan nilai dari semua bidang
-    for(auto wa : document->get_Form())
+    std::cout << "Fields: " << form->get_FieldNames()->get_Length() << std::endl;
+    form->Close();
+}
+```
+
+## Mengekspor nilai field sebagai JSON
+
+Ini mengekspor nama dan nilai, bukan definisi field lengkap, geometri widget, atau pengaturan tampilan.
+
+1. Buat [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) facade untuk input PDF.
+1. Tentukan helper yang melakukan escape pada tanda petik, backslash, dan karakter kontrol.
+1. Iterasi melalui FieldNames dan ambil setiap nilainya menggunakan [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) pada [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Bangun objek JSON yang propertinya memetakan nama field ke nilai string.
+1. Tulis teks JSON ke outputFile dan tutup fasad.
+
+```cpp
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExtractFormFieldsToJson(String inputFile, String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    auto escape = [](const String &value) {
+        String result;
+        for (int i = 0; i < value.get_Length(); ++i)
+        {
+            char16_t c = value[i];
+            if (c == u'"' || c == u'\\')
+            {
+                result += u'\\';
+                result += c;
+            }
+            else if (c < 0x20)
+                result += String::Format(u"\\u{0:x4}", static_cast<int>(c));
+            else
+                result += c;
+        }
+        return result;
+    };
+    String json = u"{\n";
+    auto names = form->get_FieldNames();
+    for (int i = 0; i < names->get_Length(); ++i)
     {
-        auto formField = System::DynamicCast<Aspose::Pdf::Forms::Field>(wa);
-
-        Console::WriteLine(u"Nama Bidang : {0} ", formField->get_PartialName());
-        Console::WriteLine(u"Nilai : {0} ", formField->get_Value());
+        auto name = names->idx_get(i);
+        json += u"    \"" + escape(name) + u"\": \"" + escape(form->GetField(name)) + u"\"";
+        if (i + 1 < names->get_Length())
+            json += u",";
+        json += u"\n";
     }
-}
-```
-```
-
-## Mendapatkan Nilai dari Kolom Individu Dokumen PDF
-
-Properti Nilai kolom formulir memungkinkan Anda untuk mendapatkan nilai dari kolom tertentu. Untuk mendapatkan nilainya, dapatkan kolom formulir dari koleksi Formulir objek Dokumen. Contoh ini memilih sebuah [TextBoxField](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.text_box_field) dan mengambil nilainya menggunakan properti Nilai.
-
-Potongan kode berikut menunjukkan cara mendapatkan nilai dari kolom individu dalam dokumen PDF.
-
-```cpp
-void GetValueFromIndividualField(){
-
-    String _dataDir("C:\\Samples\\");
-
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + u"GetValueFromField.pdf");
-
-    // Dapatkan kolom
-    auto textBoxField = System::DynamicCast<TextBoxField>(document->get_Form()->idx_get(u"textbox1"));
-
-    // Dapatkan nilai kolom
-    Console::WriteLine(u"PartialName : {0} ", textBoxField->get_PartialName());
-    Console::WriteLine(u"Value : {0} ", textBoxField->get_Value());
+    json += u"}\n";
+    System::IO::File::WriteAllText(outputFile, json);
+    form->Close();
 }
 ```
 
-Untuk mendapatkan URL tombol submit, gunakan baris kode berikut.
+## Menggunakan titik masuk JSON delegasi
+
+Meskipun ada sufiks Doc, pembungkus ini tidak menggunakan API serialisasi JSON berbasis Dokumen yang terpisah.
+
+1. Jagalah deklarasi dan implementasi dari ExtractFormFieldsToJson() tetap tersedia.
+1. Panggil ExtractFormFieldsToJsonDoc() dengan jalur input PDF dan output JSON.
+1. Biarkan ia mendelegasikan ke pengekspor JSON sebelumnya.
 
 ```cpp
-void GetSubmitButtonURL()
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExtractFormFieldsToJsonDoc(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + u"GetValueFromField.pdf");
-    auto act = System::DynamicCast<Aspose::Pdf::Annotations::SubmitFormAction>(document->get_Form()->idx_get(1)->get_OnActivated());
-
-    if (act != nullptr)
-        Console::WriteLine(act->get_Url()->get_Name());
-}
-```
-
-## Mendapatkan Bidang Formulir dari Wilayah Tertentu dalam File PDF
-
-Terkadang, Anda mungkin tahu di mana dalam dokumen bidang formulir berada, tetapi tidak mengetahui namanya. Sebagai contoh, jika yang Anda miliki hanya skema formulir cetak. Dengan Aspose.PDF untuk C++, ini bukan masalah. Anda dapat menemukan bidang mana yang ada di wilayah tertentu dari file PDF. Untuk mendapatkan bidang formulir dari wilayah tertentu dari file PDF:
-
-1. Buka file PDF menggunakan objek Document.
-1. Buat objek persegi panjang untuk mendapatkan bidang di area tersebut
-1. Dapatkan formulir dari koleksi Forms dokumen.
-1. Tampilkan nama dan nilai Bidang
-
-Cuplikan kode berikut menunjukkan cara mendapatkan bidang formulir di wilayah persegi panjang tertentu dari file PDF.
-```
-
-```cpp
-void GetFormFieldsFromSpecificRegion()
-{
-    String _dataDir("C:\\Samples\\");
-
-    // Buka file pdf
-    auto document = MakeObject<Aspose::Pdf::Document>(_dataDir + u"GetFieldsFromRegion.pdf");
-
-    // Buat objek persegi untuk mendapatkan field di area tersebut
-    auto rectangle = MakeObject<Aspose::Pdf::Rectangle>(35, 30, 500, 500);
-
-    // Dapatkan field di area persegi panjang
-    auto fields = document->get_Form()->GetFieldsInRect(rectangle);
-
-    // Tampilkan nama dan nilai Field
-    for(auto field : fields)
-    {
-        // Tampilkan properti penempatan gambar untuk semua penempatan
-        Console::WriteLine(u"Nama Field: {0} - Nilai Field: {1}", field->get_FullName(), field->get_Value());
-    }
+    ExtractFormFieldsToJson(inputFile, outputFile);
 }
 ```

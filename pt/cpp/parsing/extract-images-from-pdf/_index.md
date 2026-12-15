@@ -1,43 +1,56 @@
 ---
-title: Extrair Imagens de PDF
-linktitle: Extrair Imagens de PDF
+title: Extrair imagens do PDF em C++
+linktitle: Extrair Imagens do PDF
 type: docs
 weight: 20
 url: /pt/cpp/extract-images-from-the-pdf-file/
-description: Como extrair uma parte da imagem de um PDF usando Aspose.PDF para C++.
-lastmod: "2021-06-05"
+description: Salvar um recurso de imagem embutido de uma página PDF como JPEG usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Salvar uma Imagem PDF Embutida como JPEG em C++
+Abstract: Aprenda como acessar o primeiro recurso de imagem na primeira página PDF com Aspose.PDF for C++. O exemplo salva essa XImage em um fluxo de saída usando codificação JPEG.
 ---
 
-Além disso, uma tarefa demandada ao trabalhar com documentos PDF é extrair imagens de um arquivo PDF. Por exemplo, você recebeu um email em PDF com muitas imagens ótimas que gostaria de extrair como arquivos separados.
+Salvar um recurso de imagem embutido de uma página PDF como JPEG usando Aspose.PDF for C++.
 
-A biblioteca Aspose.PDF permite que você extraia imagens do PDF com o seguinte trecho de código:
+## Extrair a primeira imagem da página 1
+
+Exporte uma imagem da coleção de recursos da primeira página.
+
+A entrada deve conter a página 1 e pelo menos um recurso de imagem nela. O exemplo não itera sobre todas as imagens.
+
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Selecione a página 1 e recupere seu primeiro recurso [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/).
+1. Abra um fluxo de saída gravável.
+1. Salve a imagem usando a codificação JPEG.
+1. Feche o fluxo.
 
 ```cpp
-void ExtractImage()
+#include <system/io/file.h>
+#include <drawing/imaging/image_format.h>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ExtractImage(System::String inputFile, System::String outputFile)
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Parsing\\");
-
-    // String para nome do arquivo
-    String infilename("sample-image.pdf");
-    String outfilename("extracted_image.jpeg");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Extrair uma imagem específica
+    auto document = MakeObject<Document>(inputFile);
     auto xImage = document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->idx_get(1);
 
-    auto outputImage = System::IO::File::OpenWrite(_dataDir + outfilename);
+    auto outputImage = System::IO::File::OpenWrite(outputFile);
 
-    // Salvar imagem de saída
     xImage->Save(outputImage, System::Drawing::Imaging::ImageFormat::get_Jpeg());
     outputImage->Close();
-
-    std::clog << __func__ << ": Finish" << std::endl;
 }
 ```

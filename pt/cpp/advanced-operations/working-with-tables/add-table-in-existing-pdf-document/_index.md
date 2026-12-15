@@ -1,566 +1,886 @@
 ---
-title: Criar ou Adicionar Tabela No PDF
-linktitle: Criar ou Adicionar Tabela
+title: Adicionar Tabelas ao PDF em C++
+linktitle: Adicionando Tabelas
 type: docs
 weight: 10
 url: /pt/cpp/add-table-in-existing-pdf-document/
-description: Aspose.PDF para C++ é uma biblioteca usada para criar, ler e editar Tabelas PDF. Usando esta biblioteca, você pode paginar uma tabela na página PDF usando C++.
-lastmod: "2021-11-11"
+description: Criar tabelas PDF com extensão de células, imagens, bordas, preenchimento e cabeçalhos repetidos em C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Criar e Formatar Tabelas PDF em C++
+Abstract: Construir tabelas com células formatadas, imagens e fragmentos LaTeX. Controlar o dimensionamento das colunas, quebras de página e linhas ou colunas repetidas.
 ---
 
-## Criando Tabela usando C++
+## Criando tabelas básicas
 
-Tabelas são importantes ao trabalhar com documentos PDF. Elas fornecem ótimas funcionalidades para exibir informações de maneira sistemática.
+### Criar uma tabela
 
-Tabelas em um documento PDF organizam dados em linhas e colunas de maneira sistemática. A API Aspose.PDF para C++ permite que você adicione tabelas a um documento PDF, e adicione linhas e colunas a ele em suas aplicações C++. A classe [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table/) é usada para adicionar uma tabela ao documento. Os seguintes passos podem ser seguidos para adicionar uma tabela a um documento PDF usando C++.
+O PDF gerado contém uma tabela de três colunas com dez linhas de texto de exemplo.
 
-### Adicionando Tabela em Documento PDF Existente
-
-Para adicionar uma tabela a um arquivo PDF existente com Aspose.PDF para C++, siga os seguintes passos:
-
-1. Carregue o arquivo de origem.
-1. Inicialize uma tabela e defina suas colunas e linhas.
-1. Defina a configuração da tabela (definimos as bordas).
-1. Preencha a tabela.
-1. Adicione a tabela a uma página.
-1. Salve o arquivo.
-
-Os trechos de código a seguir mostram como adicionar texto em um arquivo PDF existente.
-
->Headers
+1. Crie um [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), adicione uma página e crie um [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/).
+2. Use [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) para definir bordas cinza claro para a tabela e suas células.
+3. Adicione 10 linhas com três células de texto cada uma por meio de [`Rows`](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) e [`Cells`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/).
+4. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
 
 ```cpp
-#include <system/date_time.h>
-#include <system/io/file.h>
-#include <system/console.h>
-#include <data/data_table.h>
-#include <data/data_column_collection.h>
-#include <system/type_info.h>
-
+#include <Aspose.PDF.Cpp/Color.h>
 #include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
-#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
-#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
-#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
-#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
-#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
-#include <Aspose.PDF.Cpp/Generator/GraphInfo.h>
-#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
-#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
-#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
-#include <Aspose.PDF.Cpp/Generator/Image.h>
-#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
-
-#include <Aspose.PDF.Cpp/Text/TextFragment.h>
-
-#include <Aspose.PDF.Cpp/Color.h>
-
-#include <Aspose.PDF.Cpp/Table/Table.h>
-#include <Aspose.PDF.Cpp/Table/Row.h>
-#include <Aspose.PDF.Cpp/Table/Rows.h>
 #include <Aspose.PDF.Cpp/Table/Cell.h>
 #include <Aspose.PDF.Cpp/Table/Cells.h>
-```
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
->Sample
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
 
-void AddingTableInExistingPDFDocument() {
-    
-    String _dataDir("C:\\Samples\\");
-    
-    // Carregar documento PDF de origem
-    auto document = MakeObject<Document>(_dataDir + u"AddTable.pdf");
-    
-    // Inicializa uma nova instância da Tabela
+void CreateTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    
-    // Definir a cor da borda da tabela como CinzaClaro
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-    // Definir a borda para células da tabela
-    table->set_DefaultCellBorder (MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-
-    // Criar um loop para adicionar 10 linhas
-    for (int row_count = 1; row_count < 10; row_count++)
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    for (int rowCount = 0; rowCount < 10; rowCount++)
     {
-        // Adicionar linha à tabela
         auto row = table->get_Rows()->Add();
-        // Adicionar células à tabela
-        row->get_Cells()->Add(String::Format(u"Coluna ({0}, 1)", row_count));
-        row->get_Cells()->Add(String::Format(u"Coluna ({0}, 2)", row_count));
-        row->get_Cells()->Add(String::Format(u"Coluna ({0}, 3)", row_count));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-
-    // Adicionar objeto tabela à primeira página do documento de entrada
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    
-    // Salvar documento atualizado contendo o objeto tabela
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-### ColSpan e RowSpan em Tabelas
+### Adicionar uma imagem a uma célula de tabela
 
-Aspose.PDF para C++ apresenta uma propriedade [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) para mesclar as colunas em uma tabela e a propriedade [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) para mesclar as linhas.
+Uma tabela de duas colunas exibe o caminho do arquivo de origem ao lado de uma prévia da imagem de 50 por 50 pontos.
 
-Usamos a propriedade [ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1) ou [RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a) no objeto [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell) que cria a célula da tabela. Após aplicar as propriedades necessárias, a célula criada pode ser adicionada à tabela.
+1. Crie uma tabela de duas colunas [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) e adicione uma linha.
+2. Coloque o caminho da imagem de entrada na primeira célula como um [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+3. Carregue o arquivo em um [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/),, defina sua largura e altura como 50 pontos e adicione-o aos parágrafos da segunda célula.
+4. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
 
 ```cpp
-void AddTable_RowColSpan()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
 
-    // Carregar documento PDF de origem
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add();
-
-    // Inicializa uma nova instância da Tabela
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // Define a cor da borda da tabela como CinzaClaro
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Color::get_Black()));
-        // Define a borda para células da tabela
-    table->set_DefaultCellBorder(
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, .5f, 
-            Color::get_Black()));
-    
+    table->set_ColumnWidths(u"200 100");
 
-    // Adicionar 1ª linha à tabela
+    auto row = table->get_Rows()->Add();
+    row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(inputFile));
+    auto image = MakeObject<Image>();
+    image->set_File(inputFile);
+    image->set_FixWidth(50);
+    image->set_FixHeight(50);
+    row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+
+}
+```
+
+### Adicionar imagens SVG a uma tabela
+
+Crie um catálogo SVG em um PDF, atribuindo a cada arquivo sua própria linha com um caminho e uma prévia.
+
+1. Passe o diretório contendo os três arquivos SVG nomeados como o caminho de entrada.
+2. Crie uma tabela de duas colunas [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) e adicione uma linha para cada arquivo.
+3. Adicione o caminho do arquivo à primeira célula e um [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) com o tipo de arquivo `Svg` e dimensões fixas à segunda célula.
+4. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <system/io/path.h>
+#include <vector>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddSvgImage(String inputFile, String outputFile)
+{
+    std::vector<String> imageFiles;
+    for (const auto &name : {u"genetic-algorithm-svgrepo-com.svg", u"genetic-research-svgrepo-com.svg",
+                             u"gene-structure-svgrepo-com.svg"})
+        imageFiles.push_back(System::IO::Path::Combine(inputFile, name));
+
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(u"200 100");
+    for (const auto &imageFile : imageFiles)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(imageFile));
+        auto image = MakeObject<Image>();
+        image->set_FileType(ImageFileType::Svg);
+        image->set_File(imageFile);
+        image->set_FixWidth(50);
+        image->set_FixHeight(50);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### Estender linhas e colunas
+
+Uma célula abrange duas colunas e outra abrange duas linhas, demonstrando ambas as formas de mesclar células.
+
+1. Crie uma [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) com cinco linhas e um layout de quatro colunas.
+2. Use [`Cell::set_ColSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_colspan/) para estender duas colunas na segunda linha.
+3. Use [`Cell::set_RowSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_rowspan/) para estender a quarta e quinta linhas e pular a coluna ocupada ao preencher a quinta linha.
+4. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRowspanOrColspan(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+
     auto row1 = table->get_Rows()->Add();
     for (int cellCount = 1; cellCount < 5; cellCount++)
     {
-        // Adicionar células à tabela
-        row1->get_Cells()->Add(String::Format(u"Teste 1 {0}", cellCount));
+        row1->get_Cells()->Add(String(u"Test 1") + String::Format(u"{0}", cellCount));
     }
 
-    // Adicionar 2ª linha à tabela
     auto row2 = table->get_Rows()->Add();
-    row2->get_Cells()->Add(u"Teste 2 1");
-    auto cell = row2->get_Cells()->Add(u"Teste 2 2");
+    row2->get_Cells()->Add(u"Test 2 1");
+    auto cell = row2->get_Cells()->Add(u"Test 2 2");
     cell->set_ColSpan(2);
-    row2->get_Cells()->Add(u"Teste 2 4");
+    row2->get_Cells()->Add(u"Test 2 4");
 
-    // Adicionar 3ª linha à tabela
     auto row3 = table->get_Rows()->Add();
-    row3->get_Cells()->Add(u"Teste 3 1");
-    row3->get_Cells()->Add(u"Teste 3 2");
-    row3->get_Cells()->Add(u"Teste 3 3");
-    row3->get_Cells()->Add(u"Teste 3 4");
+    row3->get_Cells()->Add(u"Test 3 1");
+    row3->get_Cells()->Add(u"Test 3 2");
+    row3->get_Cells()->Add(u"Test 3 3");
+    row3->get_Cells()->Add(u"Test 3 4");
 
-    // Adicionar 4ª linha à tabela
     auto row4 = table->get_Rows()->Add();
-    row4->get_Cells()->Add(u"Teste 4 1");
-    cell = row4->get_Cells()->Add(u"Teste 4 2");
+    row4->get_Cells()->Add(u"Test 4 1");
+    cell = row4->get_Cells()->Add(u"Test 4 2");
     cell->set_RowSpan(2);
-    row4->get_Cells()->Add(u"Teste 4 3");
-    row4->get_Cells()->Add(u"Teste 4 4");
+    row4->get_Cells()->Add(u"Test 4 3");
+    row4->get_Cells()->Add(u"Test 4 4");
 
-
-    // Adicionar 5ª linha à tabela
     auto row5 = table->get_Rows()->Add();
-    row5->get_Cells()->Add(u"Teste 5 1");
-    row5->get_Cells()->Add(u"Teste 5 3");
-    row5->get_Cells()->Add(u"Teste 5 4");
+    row5->get_Cells()->Add(u"Test 5 1");
+    row5->get_Cells()->Add(u"Test 5 3");
+    row5->get_Cells()->Add(u"Test 5 4");
 
-    // Adicionar objeto tabela à primeira página do documento de entrada
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-
-    // Salvar documento atualizado contendo o objeto tabela
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-O resultado do código de execução abaixo é a tabela representada na imagem a seguir:
+### Aplicar bordas a tabelas e células
 
-![Demonstração de ColSpan e RowSpan](colspan_rowspan.png)
+Uma borda externa mais espessa enquadra a grade de células, e uma célula exibe seu texto com a quebra de linha desativada.
 
-## Trabalhando com Bordas, Margens e Espaçamento Interno
-
-Note que ele também suporta a função de definir a borda, margens e espaçamento interno das células para tabelas, primeiro vamos entender o conceito de bordas, margens e espaçamento interno, que são apresentados no diagrama abaixo:
-
-![Bordas, margens e espaçamento interno](set-border-style-margins-and-padding-of-table_1.png)
-
-Verifique o desenho em detalhe. Ele mostra que as bordas da tabela, linhas e células se sobrepõem. Usando Aspose.PDF para C++ a tabela pode ter margens e as células podem ser indentadas. Para definir as margens das células, devemos definir o espaçamento interno das células.
-
-## Bordas
-
-Para definir as bordas dos objetos Table, [Row](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.row) e [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell), use as propriedades Table.Border, Row.Border e Cell.Border. Bordas de células também podem ser definidas usando a propriedade DefaultCellBorder da classe [Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) ou da classe Row. Todas as propriedades relacionadas a bordas discutidas acima são atribuídas a uma instância da classe Row, que é criada chamando seu construtor. A classe Row possui muitas sobrecargas que aceitam quase todos os parâmetros necessários para personalizar a borda.
-
-## Margens ou Espaçamento Interno
-
-O espaçamento interno da célula pode ser gerenciado usando a propriedade [DefaultCellPadding](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#ac64196de6dfed7550c3278892ed9dbe0) da classe Table. Todas as propriedades relacionadas ao espaçamento são atribuídas a uma instância da classe [MarginInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.margin_info/) que recebe informações sobre os parâmetros `Left`, `Right`, `Top` e `Bottom` para criar margens personalizadas.
-
-![Margem e Borda na Tabela PDF](margin-border.png)
+1. Crie uma tabela de três colunas [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) e adicione-a à página.
+2. Use [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) para definir uma borda externa de 1 ponto e uma borda de célula padrão de 0,1 ponto.
+3. Defina o preenchimento padrão da célula com [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), preencher duas linhas e desabilitar a quebra de palavra na terceira [`Cell`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/). da primeira linha.
+4. Salve o [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) no PDF de saída.
 
 ```cpp
-void AddTable_MergingPadding() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Instanciar o objeto Document chamando seu construtor vazio
+void AddBorders(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // Instanciar um objeto de tabela
-    auto tab1 = MakeObject<Table>();
-    // Adicionar a tabela na coleção de parágrafos da seção desejada
-    page->get_Paragraphs()->Add(tab1);
-    // Definir larguras das colunas da tabela
-    tab1->set_ColumnWidths (u"50 50 50");
-    // Definir borda padrão da célula usando o objeto BorderInfo
-    tab1->set_DefaultCellBorder (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 0.1F));
-    // Definir borda da tabela usando outro objeto BorderInfo personalizado
-    tab1->set_Border (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // Criar objeto MarginInfo e definir suas margens esquerda, inferior, direita e superior
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top (5.0f);
-    margin->set_Left (5.0f);
-    margin->set_Right (5.0f);
-    margin->set_Bottom (5.0f);
-
-    // Definir o espaçamento interno padrão da célula para o objeto MarginInfo
-    tab1->set_DefaultCellPadding (margin);
-    // Criar linhas na tabela e depois células nas linhas
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add();
-
-    auto mytext = MakeObject<Aspose::Pdf::Text::TextFragment>(u"col3 com grande string de texto");
-        
-    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(mytext);
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
     row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
-    
 
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // Salvar o Pdf
-    document->Save(_dataDir + u"MarginsOrPadding_out.pdf");
+    document->Save(outputFile);
 }
 ```
-Para criar uma tabela com canto arredondado, use a classe [BorderInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info) valor [RoundedBorderRadius](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info#a6a2bed69dd034fba9ce439dcbe1fd3de) e defina o estilo de canto da tabela como arredondado.
+
+## Layout e dimensionamento de tabela
+
+### Definir margens da tabela e preenchimento das células
+
+As margens da tabela controlam o espaço ao redor da tabela, enquanto o preenchimento das células define o espaço entre as bordas das células e seus conteúdos.
+
+1. Crie uma [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) de três colunas com bordas externas e de célula.
+2. Use [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/) para definir separadamente a margem externa da tabela e o preenchimento padrão das células.
+3. Preencha duas linhas, desative a quebra de linha na terceira célula da primeira linha e salve o PDF.
 
 ```cpp
-void AddTable_RoundedBorderRadius()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddMarginsOrPadding(String inputFile, String outputFile)
 {
-    // O caminho para o diretório de documentos.
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 10, 5, 15));
+    table->set_Margin(MakeObject<MarginInfo>(3, 3, 3, 3));
 
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
+    auto row1 = table->get_Rows()->Add();
+    row1->get_Cells()->Add(u"col1");
+    row1->get_Cells()->Add(u"col2");
+    row1->get_Cells()->Add();
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
+    row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
 
-    auto graph = MakeObject<GraphInfo>();
-    graph->set_Color(Color::get_Red());
-    // Crie um objeto BorderInfo em branco
-    auto bInfo = MakeObject<BorderInfo>(BorderSide::All, graph);
-
-    // Defina a borda como uma borda arredondada onde o raio do arredondamento é 15
-    bInfo->set_RoundedBorderRadius(15);
-    // Defina o estilo de canto da tabela como Redondo.
-    tab1->set_CornerStyle (Aspose::Pdf::BorderCornerStyle::Round);
-    // Defina as informações da borda da tabela
-    tab1->set_Border(bInfo);
+    auto row2 = table->get_Rows()->Add();
+    row2->get_Cells()->Add(u"item1");
+    row2->get_Cells()->Add(u"item2");
+    row2->get_Cells()->Add(u"item3");
+    document->Save(outputFile);
 }
 ```
 
-### Propriedade AutoFitToWindow na enumeração ColumnAdjustmentType
+### Ajustar colunas à largura disponível
+
+O dimensionamento automático da coluna ajusta a tabela de três colunas à largura disponível da página.
+
+1. Adicione uma [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) de três colunas a uma página e especifique as larguras iniciais das colunas.
+2. Defina o modo [`ColumnAdjustment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/columnadjustment/) como `AutoFitToWindow`.
+3. Defina bordas e preenchimento, preencha duas linhas e salve o PDF.
 
 ```cpp
-void AddTable_AutoFitToWindow() {
-    
-    // O caminho para o diretório de documentos.
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // Instanciar o objeto Pdf chamando seu construtor vazio
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AutoFit(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToWindow);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // Criar a seção no objeto Pdf
-    auto sec1 = document->get_Pages()->Add();
-
-    // Instanciar um objeto de tabela
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
-    // Adicionar a tabela na coleção de parágrafos da seção desejada
-    sec1->get_Paragraphs()->Add(tab1);
-
-    // Definir larguras das colunas da tabela
-    tab1->set_ColumnWidths (u"50 50 50");
-    tab1->set_ColumnAdjustment (ColumnAdjustment::AutoFitToWindow);
-
-    // Definir borda padrão da célula usando o objeto BorderInfo
-    tab1->set_DefaultCellBorder(MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 0.1F));
-
-    // Definir borda da tabela usando outro objeto BorderInfo personalizado
-    tab1->set_Border (MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // Criar objeto MarginInfo e definir suas margens esquerda, inferior, direita e superior
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top(5.0f);
-    margin->set_Left(5.0f);
-    margin->set_Right(5.0f);
-    margin->set_Bottom(5.0f);
-
-    // Definir o preenchimento padrão da célula para o objeto MarginInfo
-    tab1->set_DefaultCellPadding(margin);
-
-    // Criar linhas na tabela e depois células nas linhas
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add(u"col3");
-
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // Salvar documento atualizado contendo objeto de tabela
-    document->Save(_dataDir + u"AutoFitToWindow_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### Obter Largura da Tabela
+### Combinar cabeçalhos mesclados com colunas repetidas
 
-Existem tarefas nas quais você precisa obter dinamicamente a largura da tabela.
-A classe [Aspose.PDF.Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) tem um método [GetWidth] para este propósito (https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#a3361cc8d4af87eec2e3da616c474ac1c). Por exemplo, você não definiu explicitamente a largura das colunas da tabela, e não definiu [ColumnAdjustment] (https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#afc01382935026dd569c96d77d09dc3a4) para AutoFitToContent. Neste caso, você pode obter a próxima largura da tabela.
+Células de cabeçalho coloridas abrangem várias colunas em uma tabela larga cujas duas primeiras colunas se repetem ao ser dividida.
 
-```cpp
-void GetTableWidth() {
-    // Crie um novo documento
-    auto document = MakeObject<Document>();
-    
-    // Adicionar página no documento
-    auto page = document->get_Pages()->Add();
-
-    // Inicializar nova tabela
-    auto table = MakeObject<Table>();
-    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
-    
-    // Adicionar linha na tabela
-    auto row = table->get_Rows()->Add();
-
-    // Adicionar célula na tabela
-    auto cell = row->get_Cells()->Add(u"Texto Célula 1");
-    cell = row->get_Cells()->Add(u"Texto Célula 2");
-    // Obter largura da tabela
-    Console::WriteLine(table->GetWidth());
-}
-```
-
-## Adicionar Imagem SVG à Célula da Tabela
-
-Aspose.PDF para C++ permite adicionar células de tabela a um arquivo PDF. Quando você cria uma tabela, pode adicionar texto ou imagens às células. Além disso, a API também oferece um recurso para converter arquivos SVG para PDF. Usando uma combinação dessas funções, é possível carregar uma imagem SVG e adicioná-la a uma célula da tabela.
-
-O trecho de código a seguir mostra os passos para instanciar uma tabela e adicionar uma imagem SVG a uma célula da tabela.
+1. Adicione um [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) à página, configure a divisão vertical e defina as duas primeiras colunas para se repetirem.
+2. Defina um [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) padrão para as células e crie um cabeçalho com células coloridas que abranjam duas ou três colunas.
+3. Adicione três linhas com 17 células cada e salve o PDF.
 
 ```cpp
-void InsertSVGObject() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddTableHideBorders(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Instanciar objeto Document
     auto document = MakeObject<Document>();
-    // Criar uma instância de imagem
-    auto img = MakeObject<Aspose::Pdf::Image>();
-
-    // Definir tipo de imagem como SVG
-    img->set_FileType(Aspose::Pdf::ImageFileType::Svg);
-    // Caminho para o arquivo fonte
-    img->set_File (_dataDir + u"SVGToPDF.svg");
-    // Definir largura para instância de imagem
-    img->set_FixWidth (50);
-    // Definir altura para instância de imagem
-    img->set_FixHeight(50);
-    // Criar instância de tabela
-    auto table = MakeObject<Aspose::Pdf::Table>();
-    // Definir largura para células da tabela
-    table->set_ColumnWidths (u"100 100");
-    // Criar objeto de linha e adicioná-lo à instância de tabela
-    auto row = table->get_Rows()->Add();
-    // Criar objeto de célula e adicioná-lo à instância de linha
-    auto cell = row->get_Cells()->Add();
-    // Adicionar fragmento de texto à coleção de parágrafos do objeto de célula
-    cell->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"First cell"));
-    // Adicionar outra célula ao objeto de linha
-    cell = row->get_Cells()->Add();
-    // Adicionar imagem SVG à coleção de parágrafos da instância de célula recentemente adicionada
-    cell->get_Paragraphs()->Add(img);
-    // Criar objeto de página e adicioná-lo à coleção de páginas da instância de documento
     auto page = document->get_Pages()->Add();
-    // Adicionar tabela à coleção de parágrafos do objeto de página
-    page->get_Paragraphs()->Add(table);    
-    // Salvar arquivo PDF
-    document->Save(_dataDir + u"AddSVGObject_out.pdf");
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All));
+    table->set_RepeatingColumnsCount(2);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    auto cell = row->get_Cells()->Add(u"header 1");
+    cell->set_ColSpan(2);
+    cell->set_BackgroundColor(Color::get_LightGray());
+    row->get_Cells()->Add(u"header 3");
+    auto cell2 = row->get_Cells()->Add(u"header 4");
+    cell2->set_ColSpan(2);
+    cell2->set_BackgroundColor(Color::get_LightBlue());
+    row->get_Cells()->Add(u"header 6");
+    auto cell3 = row->get_Cells()->Add(u"header 7");
+    cell3->set_ColSpan(2);
+    cell3->set_BackgroundColor(Color::get_LightGreen());
+    auto cell4 = row->get_Cells()->Add(u"header 9");
+    cell4->set_ColSpan(3);
+    cell4->set_BackgroundColor(Color::get_LightCoral());
+    for (int i = 12; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 0; rowCounter < 3; rowCounter++)
+    {
+        auto row1 = table->get_Rows()->Add();
+        for (int i = 1; i < 18; i++)
+        {
+            row1->get_Cells()->Add(String(u"col ") + String::Format(u"{0}", rowCounter) + String(u", ") +
+                                   String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
 }
 ```
 
-## Usando Tags HTML dentro de Tabela
+### Arredondar os cantos de uma mesa
 
-Para algumas tarefas, você precisará importar o conteúdo do banco de dados com algumas tags HTML e, em seguida, importar o conteúdo em um objeto Tabela. Ao importar conteúdo, as tags HTML devem ser exibidas dentro do documento PDF.
+Um raio de 15 pontos arredonda os cantos externos da tabela PDF.
 
-No trecho de código a seguir, você pode definir a cor da borda da tabela e definir a borda para as células da tabela. Depois, você criará um loop para adicionar 10 linhas. Adicione o objeto tabela à primeira página do documento de entrada e salve o documento atualizado.
+1. Crie uma [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) e configure uma [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) com um raio de canto de 15 pontos.
+2. Defina o estilo do canto da tabela como `Round` e atribua a borda.
+3. Adicione 10 linhas com três células cada, anexe a tabela à página e salve o PDF.
 
 ```cpp
-void AddHTMLFragmentToTableCell() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");    
-    // Inicializa uma nova instância da Tabela
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CreateTableWithRoundCorner(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // Define a cor da borda da tabela como LightGray
-    table->set_Border(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // define a borda para as células da tabela
-    table->set_DefaultCellBorder(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // cria um loop para adicionar 10 linhas       
-    for (int row_count = 1; row_count < 10; row_count++) {
-        SmartPtr<Cell> cell;
-        // adiciona linha à tabela
+    auto borderInfo = MakeObject<BorderInfo>(BorderSide::All);
+    borderInfo->set_RoundedBorderRadius(15);
+    table->set_CornerStyle(BorderCornerStyle::Round);
+    table->set_Border(borderInfo);
+    for (int rowCount = 0; rowCount < 10; rowCount++)
+    {
         auto row = table->get_Rows()->Add();
-        // adiciona células à tabela
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Coluna <strong>({0}, 1)</strong>", row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Coluna <span style='color:red'>({0}, 2)</span>",row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Coluna <span style='text-decoration: underline'>([0}, 3)</span>", row_count)));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-    // Adiciona objeto tabela à primeira página do documento de entrada
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    // Salva o documento atualizado contendo o objeto tabela
-    document->Save(_dataDir + u"AddHTMLObject_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-## Inserir uma Quebra de Página entre as linhas da tabela
+## Adicionar conteúdo formatado às células
 
-Normalmente, ao criar uma tabela dentro de um PDF, a tabela se estende para as páginas subsequentes quando atinge a margem inferior da tabela. Mas podemos ter um requisito para forçar a inserção de uma quebra de página quando um certo número de linhas for adicionado à tabela. O exemplo de código a seguir mostra os passos para inserir uma quebra de página ao adicionar 10 linhas a uma tabela.
+### Adicionar fragmentos LaTeX às células
 
-O exemplo de código a seguir mostra os passos para inserir uma quebra de página quando 10 linhas são adicionadas à tabela.
+Fragmentos LaTeX são renderizados dentro das células da tabela gerada PDF.
+
+1. Crie um [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) com bordas externas e de célula em cinza claro.
+2. Adicione nove linhas e insira um [`TeXFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) em cada uma das três células para renderizar texto formatado.
+3. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
 
 ```cpp
-void InsertPageBreak() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // Instanciar objeto Document
-    auto document = MakeObject<Document>();
-    
-    // Adicionar página à coleção de páginas do arquivo PDF
-    auto page = document->get_Pages()->Add();
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Criar instância de tabela
-    auto tab = MakeObject<Table>();
-
-    // Definir estilo de borda para a tabela
-    tab->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // Definir estilo de borda padrão para a tabela com cor de borda como Vermelho
-    tab->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // Especificar largura das colunas da tabela
-    tab->set_ColumnWidths(u"100 100");
-
-    // Criar um loop para adicionar 200 linhas à tabela
-    for (int counter = 0; counter <= 200; counter++) {
-        auto row = MakeObject<Row>();
-        tab->get_Rows()->Add(row);
-        auto cell1 = MakeObject<Cell>();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Célula {0}, 0", counter)));
-        row->get_Cells()->Add(cell1);
-
-        auto cell2 = new Cell();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Célula {0}, 1", counter)));
-        row->get_Cells()->Add(cell2);
-        // Quando 10 linhas são adicionadas, renderizar nova linha em nova página
-        if (counter % 10 == 0 && counter != 0)
-            row->set_IsInNewPage(true);
-    }
-    // Adicionar tabela à coleção de parágrafos do arquivo PDF
-    page->get_Paragraphs()->Add(tab);
-
-    // Salvar o documento PDF
-    document->Save(_dataDir + u"InsertPageBreak_out.pdf");
+void AddLatexFragments(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto table = MakeObject<Table>();
+	table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	for (int rowCount = 1; rowCount < 10; rowCount++)
+	{
+		auto row = table->get_Rows()->Add();
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\mathbf{(") + String::Format(u"{0}", rowCount) + String(u", 1)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(
+			MakeObject<TeXFragment>(String(u"Column \\tiny{(") +String::Format(u"{0}", rowCount) + String(u", 2)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\underline{(") + String::Format(u"{0}", rowCount) + String(u", 3)}$")));
+	}
+	page->get_Paragraphs()->Add(table);
+	document->Save(outputFile);
 }
 ```
 
-## Renderizar uma Tabela em Nova Página
+## Controle de paginação da tabela
 
-Por padrão, os parágrafos são adicionados à coleção de Parágrafos de um objeto Page. No entanto, é possível renderizar uma tabela em uma nova página em vez de diretamente após o objeto de nível de parágrafo previamente adicionado na página.
+### Iniciar as linhas selecionadas da tabela em uma nova página
 
-### Exemplo: Como Renderizar uma Tabela em Nova Página usando C++
+As linhas selecionadas na tabela de duas colunas começam em uma nova página.
 
-Para renderizar a tabela em uma nova página, use a propriedade [IsInNewPage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph#a614946048d22afb9dce4cd42346c7561) na classe [BaseParagraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph).
-O trecho de código a seguir mostra como.
+1. Crie um [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) de duas colunas com bordas vermelhas.
+2. Preencha 201 linhas e chame [`Row::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/set_isinnewpage/) nos índices de linha 10, 20, e assim por diante até 200.
+3. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
 
 ```cpp
-void RenderTableOnNewPage()
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void InsertPageBreak(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>();
-    auto pageInfo = document->get_PageInfo();
-    auto marginInfo = pageInfo->get_Margin();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_ColumnWidths(u"100 100");
+    for (int counter = 0; counter < 201; counter++)
+    {
+        auto row = MakeObject<Row>();
+        table->get_Rows()->Add(row);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 0")));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 1")));
+        if (counter % 10 == 0 && counter != 0)
+        {
+            row->set_IsInNewPage(true);
+        }
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
 
-    marginInfo->set_Left (37);
-    marginInfo->set_Right (37);
-    marginInfo->set_Top (37);
-    marginInfo->set_Bottom (37);
+### Iniciar uma segunda tabela em uma nova página
 
-    pageInfo->set_IsLandscape(true);
+No PDF, a segunda tabela começa em uma nova página.
 
-    auto table = MakeObject<Aspose::Pdf::Table>();
+1. Defina as configurações padrão da página [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) para paisagem com margens de 37 pontos e adicione uma página.
+2. Adicione um [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) de duas colunas com 120 linhas de altura fixa e, em seguida, crie uma segunda tabela com 10 linhas.
+3. Chame [`BaseParagraph::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/set_isinnewpage/) na segunda tabela, adicione-a à mesma coleção de parágrafos e salve o PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddTableOnNewPage(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    document->get_PageInfo()->get_Margin()->set_Left(37);
+    document->get_PageInfo()->get_Margin()->set_Right(37);
+    document->get_PageInfo()->get_Margin()->set_Top(37);
+    document->get_PageInfo()->get_Margin()->set_Bottom(37);
+    document->get_PageInfo()->set_IsLandscape(true);
+
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
     table->set_ColumnWidths(u"50 100");
-    // Página adicionada.
-    auto curPage = document->get_Pages()->Add();
-    for (int i = 1; i <= 120; i++)
+    for (int i = 1; i < 121; i++)
     {
         auto row = table->get_Rows()->Add();
         row->set_FixedRowHeight(15);
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Conteúdo 1"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"HHHHH"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 1"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 2"));
     }
-    auto paragraphs = curPage->get_Paragraphs();
-    paragraphs->Add(table);
+    page->get_Paragraphs()->Add(table);
 
-    //-------------------------------------
-
-    auto document = MakeObject<Document>();
-    auto table1 = MakeObject<Aspose::Pdf::Table>();
+    auto table1 = MakeObject<Table>();
     table1->set_ColumnWidths(u"100 100");
-
-    String _dataDir("C:\\Samples\\");
-
-    for (int i = 1; i <= 10; i++)
+    for (int i = 1; i < 11; i++)
     {
         auto row = table1->get_Rows()->Add();
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAAAAAA"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAGGGGGG"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 3"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 4"));
     }
-    
-    table1->set_IsInNewPage (true);
-    // Eu quero manter a tabela 1 na próxima página, por favor...
-    paragraphs->Add(table1);
-    
-    document->Save(_dataDir + u"IsNewPageProperty_Test_out.pdf");
+    table1->set_IsInNewPage(true);
+    page->get_Paragraphs()->Add(table1);
+    document->Save(outputFile);
 }
 ```
+
+### Repetir linhas de cabeçalho em várias páginas
+
+As duas primeiras linhas servem como cabeçalhos e se repetem em cada página de continuação.
+
+1. Defina o modo de quebra [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) como `Vertical` e configure suas duas primeiras linhas para se repetirem.
+2. Use [`TextState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) para estilizar as linhas repetidas com Times New Roman vermelho de 12 pontos. Certifique-se de que a fonte esteja disponível no ambiente de execução.
+3. Adicione duas linhas de cabeçalho com cores de fundo diferentes e, em seguida, adicione 100 linhas de dados.
+4. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddRepeatingRows(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_RepeatingRowsCount(2);
+    auto textState = MakeObject<TextState>();
+    textState->set_FontSize(12);
+    textState->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    textState->set_ForegroundColor(Color::get_Red());
+    table->set_RepeatingRowsStyle(textState);
+    table->set_ColumnWidths(u"100 100 100");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1, Color::get_Black()));
+
+    auto headerRow1 = table->get_Rows()->Add();
+    headerRow1->get_Cells()->Add(u"Header 1-1");
+    headerRow1->get_Cells()->Add(u"Header 1-2");
+    headerRow1->get_Cells()->Add(u"Header 1-3");
+    for (auto cell : headerRow1->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    auto headerRow2 = table->get_Rows()->Add();
+    headerRow2->get_Cells()->Add(u"Header 2-1");
+    headerRow2->get_Cells()->Add(u"Header 2-2");
+    headerRow2->get_Cells()->Add(u"Header 2-3");
+    for (auto cell : headerRow2->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightBlue());
+    }
+    for (int i = 1; i < 101; i++)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-1"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-2"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-3"));
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### Repetir colunas quando uma tabela for dividida horizontalmente
+
+Quando a tabela larga se divide em seções em uma página A5 paisagem, as colunas configuradas se repetem.
+
+1. Adicione uma página A5 em paisagem e crie um [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) com o modo de quebra `VerticalInSamePage`.
+2. Use `AutoFitToContent` e defina as cinco primeiras colunas para serem repetidas.
+3. Preencha 17 colunas em uma linha de cabeçalho e cinco linhas de dados, sombreie as colunas repetidas e salve o PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/PageSize.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRepeatingColumns(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    page->SetPageSize(PageSize::get_A5()->get_Height(), PageSize::get_A5()->get_Width());
+    auto border = MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray());
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::VerticalInSamePage);
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
+    table->set_RepeatingColumnsCount(5);
+    table->set_Border(border);
+    table->set_DefaultCellBorder(border);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    for (int i = 1; i < 6; i++)
+    {
+        auto cell = row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    for (int i = 6; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 1; rowCounter < 6; rowCounter++)
+    {
+        row = table->get_Rows()->Add();
+        for (int i = 1; i < 6; i++)
+        {
+            auto cell = row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) +
+                                              String(u",") + String::Format(u"{0}", i));
+            cell->set_BackgroundColor(Color::get_LightGray());
+        }
+        for (int i = 6; i < 18; i++)
+        {
+            row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) + String(u",") +
+                                  String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
+}
+```
+
+### Girar texto dentro das células da tabela
+
+Quatro células adjacentes exibem texto centralizado em 0, 90, 180 e 270 graus.
+
+1. Crie uma [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) com borda e adicione uma [`Row`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/) com altura mínima de 200 pontos.
+2. Adicione quatro células e centralize uma [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) em cada uma.
+3. Defina a rotação do [`TextFragmentState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/) como 0, 90, 180 e 270 graus, respectivamente.
+4. Adicione a tabela à coleção [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) da página e salve o PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RotatedTextTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    auto row = table->get_Rows()->Add();
+    row->set_MinRowHeight(200);
+    for (int cellCount = 0; cellCount < 4; cellCount++)
+    {
+        auto cell = row->get_Cells()->Add();
+        auto textFragment =
+            MakeObject<TextFragment>(String(u"Cell 1 ") + String::Format(u"{0}", (cellCount - 1)));
+        textFragment->get_TextState()->set_Rotation(90 * cellCount);
+        textFragment->set_HorizontalAlignment(HorizontalAlignment::Center);
+        cell->get_Paragraphs()->Add(textFragment);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+## Tópicos relacionados da tabela
+
+- [Trabalhando com Tabelas](/pdf/pt/cpp/working-with-tables/)
+- [Extraindo Tabelas](/pdf/pt/cpp/extract-table-from-existing-pdf-document/)
+- [Integrando Tabelas com Fontes de Dados](/pdf/pt/cpp/integrate-table/)
+- [Manipulação de Tabelas](/pdf/pt/cpp/manipulate-tables-in-existing-pdf/)
+- [Removendo Tabelas](/pdf/pt/cpp/remove-tables-from-existing-pdf/)

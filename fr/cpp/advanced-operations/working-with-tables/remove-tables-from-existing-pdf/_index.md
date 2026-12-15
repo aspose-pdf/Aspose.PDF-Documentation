@@ -1,96 +1,94 @@
 ---
-title: Supprimer les tableaux d'un PDF existant
-linktitle: Supprimer les tableaux
+title: Supprimer les tableaux des documents PDF existants en C++
+linktitle: Suppression des tableaux
 type: docs
 weight: 50
 url: /fr/cpp/remove-tables-from-existing-pdf/
-description: Cette section décrit comment supprimer un tableau d'un document PDF.
-lastmod: "2021-11-11"
+description: Supprimer le premier tableau détecté ou tous les tableaux détectés à partir d’une page PDF sélectionnée en C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Supprimer les tableaux PDF détectés à l’aide de TableAbsorber en C++
+Abstract: Rechercher les tableaux sur une page PDF sélectionnée et supprimer un tableau détecté ou tous les tableaux détectés. Les deux exemples traitent la première page.
 ---
 
-Aspose.PDF pour C++ vous permet d'insérer et de créer un tableau à l'intérieur d'un document PDF pendant sa création à partir de zéro, ou vous pouvez également ajouter l'objet tableau dans un document PDF existant. Mais vous pouvez avoir besoin de [manipuler les tableaux dans un PDF existant](https://docs.aspose.com/pdf/cpp/manipulate-tables-in-existing-pdf/) où vous pouvez mettre à jour le contenu des cellules de tableau existantes. De plus, vous pouvez être confronté à une exigence de suppression des objets tableau des documents PDF existants.
+## Supprimer le premier tableau d’une page
 
-Pour supprimer les tableaux, nous devons utiliser la classe [TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table) pour identifier les tableaux dans le PDF existant, puis appeler la méthode 'Remove'.
+Après avoir détecté les tableaux sur la page 1, le code supprime le premier et enregistre le PDF modifié.
 
-## Supprimer un tableau d'un document PDF
-
-Nous avons ajouté une nouvelle fonction, c'est-à-dire. [Remove](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.table_absorber#ace39006d8f44c9cb776ee26281a1cbb3) à la classe existante TableAbsorber afin de supprimer une table du document PDF. Une fois que l'absorbeur trouve avec succès les tables sur la page, il devient capable de les supprimer. Veuillez vérifier l'extrait de code suivant montrant comment supprimer une table d'un document PDF :
-
->En-têtes :
+1. Ouvrez le PDF d'entrée comme un [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) et sélectionnez la page 1.
+2. Appelez [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) pour trouver les tableaux sur cette page.
+3. Appelez [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) avec le premier tableau détecté et enregistrez le PDF.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
 #include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
-```
+#include <system/collections/list.h>
+#include <stdexcept>
 
->Exemples :
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-void RemoveTable() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Charger le document PDF source
-    auto document = MakeObject<Document>(_dataDir + u"Table_input.pdf");
-
-    // Créer un objet TableAbsorber pour trouver les tables
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // Visiter la première page avec l'absorbeur
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // Obtenir la première table sur la page
-    auto table = absorber->get_TableList()->idx_get(0);
-
-    // Supprimer la table
-    absorber->Remove(table);
-
-    // Enregistrer le PDF
-    document->Save(_dataDir + u"Table_out.pdf");
+void RemoveOneTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    absorber->Remove(absorber->get_TableList()->idx_get(0));
+    document->Save(outputFile);
 }
 ```
-## Supprimer plusieurs tableaux d'un document PDF
 
-Certaines tâches seront associées au travail avec plusieurs tableaux dans un document pdf. Et vous aurez besoin de supprimer plusieurs tableaux de celui-ci. Pour supprimer plusieurs tableaux d'un document PDF, utilisez l'extrait de code suivant :
+## Supprimer tous les tableaux détectés d'une page
+
+Pour vider la page 1 des tableaux détectés, le code supprime chacun d'eux et enregistre le PDF mis à jour.
+
+1. Ouvrez l’PDF d’entrée en tant que [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) et sélectionner la page 1.
+2. Appelez [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) pour trouver les tableaux sur cette page.
+3. Copiez les objets [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) détectés dans un vecteur avant de les supprimer.
+4. Appelez [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) pour chaque tableau copié et enregistrer l’PDF.
 
 ```cpp
-void RemoveMultipleTables() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <system/collections/list.h>
+#include <vector>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Charger le document PDF existant
-    auto document = MakeObject<Document>(_dataDir + u"Table_input2.pdf");
-
-    // Créer un objet TableAbsorber pour trouver les tableaux
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // Visiter la première page avec l'absorbeur
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // Obtenir une copie de la collection de tableaux
-    auto tables = absorber->get_TableList();
-
-
-    // Boucler à travers la copie de la collection et supprimer les tableaux
-    for(auto table : tables)
-    absorber->Remove(table);
-
-    // Enregistrer le document
-    document->Save(_dataDir + u"Table2_out.pdf");
+void RemoveAllTables(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    std::vector<SharedPtr<AbsorbedTable>> tables;
+    for (auto table : absorber->get_TableList())
+        tables.push_back(table);
+    for (auto table : tables)
+        absorber->Remove(table);
+    document->Save(outputFile);
 }
 ```
 
-{{% alert color="primary" %}}
+## Sujets connexes sur les tableaux
 
-Veuillez prendre en compte que la suppression ou le remplacement d'un tableau modifie la collection TableList. {{% /alert %}}
-
-Par conséquent, en cas de suppression/remplacement des tables dans une boucle, la copie de la collection TableList est essentielle.
-
+- [Utilisation des tableaux](/pdf/fr/cpp/working-with-tables/)
+- [Ajout de tables](/pdf/fr/cpp/add-table-in-existing-pdf-document/)
+- [Extraction de tables](/pdf/fr/cpp/extract-table-from-existing-pdf-document/)
+- [Intégration de tables avec des sources de données](/pdf/fr/cpp/integrate-table/)
+- [Manipulation de tables](/pdf/fr/cpp/manipulate-tables-in-existing-pdf/)

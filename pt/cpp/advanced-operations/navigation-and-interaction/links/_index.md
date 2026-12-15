@@ -1,16 +1,21 @@
 ---
-title: Trabalhando com Links em PDF programaticamente
+title: Trabalhar com PDF em C++
 linktitle: Links
 type: docs
 weight: 10
 url: /pt/cpp/links/
-description: Este guia é sobre como adicionar um link de página interna em PDF ou inserir um hyperlink de site externo em PDF na linguagem C++.
-lastmod: "2022-01-31"
+description: Criar, extrair e atualizar links de página em PDF, destinos web, links remotos PDF e ações de inicialização usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Gerenciar Anotações de Link e Destinos PDF em C++
+Abstract: Utilize as classes LinkAnnotation e action em Aspose.PDF for C++ para conectar páginas PDF e recursos externos. Os guias abordam a criação de links, leitura de sua geometria e destinos URI, além da atualização de cores de links e destinos web.
 ---
 
-- [Criar Links](/pdf/pt/cpp/create-links/) - aprenda de forma simples a criar links em seu arquivo PDF usando C++.
-- [Atualizar Links](/pdf/pt/cpp/update-links/) - tente definir o alvo para PDF, tente definir o destino do link para endereço web, tente definir o alvo do link para outro arquivo PDF, atualize a cor do texto do link.
-- [Extrair Links](/pdf/pt/cpp/extract-links) - extraia links do arquivo PDF usando a classe AnnotationSelector.
+Uma anotação de link define uma região interativa na página e uma ação associada. Os exemplos nesta seção criam links na primeira página ou inspecionam e atualizam links já presentes nela.
+
+- [Criar Links](/pdf/pt/cpp/create-links/) - Adicionar links internos, remotos PDF, URI e links de lançamento de arquivos.
+- [Atualizar Links](/pdf/pt/cpp/update-links/) - Alterar cor da anotação, recolorir texto nas regiões de links e atualizar destinos da web.
+- [Extrair Links](/pdf/pt/cpp/extract-links/) - Ler índices de página de links, retângulos e URIs de destinos da web.

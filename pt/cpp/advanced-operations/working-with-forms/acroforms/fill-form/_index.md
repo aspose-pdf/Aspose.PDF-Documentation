@@ -1,43 +1,47 @@
 ---
-title: Preencher AcroForm
+title: Preencher campos de formulário PDF em C++
 linktitle: Preencher AcroForm
 type: docs
 weight: 20
 url: /pt/cpp/fill-form/
-description: Esta seção explica como preencher um campo de formulário em um documento PDF com Aspose.PDF para C++.
-lastmod: "2021-12-01"
+description: Preencher campos nomeados selecionados em um formulário PDF existente usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Preencher campos AcroForm nomeados com C++
+Abstract: Saiba como corresponder nomes de campos existentes e atribuir valores com a fachada de formulário em Aspose.PDF for C++. O exemplo preenche quatro campos selecionados e salva o PDF atualizado.
 ---
 
-Documentos PDF são os melhores, e realmente o tipo de arquivo preferido, para criar Formulários.
+## Preencher campos nomeados selecionados
 
-Este tópico explica como preencher formulários PDF usando Aspose.PDF para C++.
+Apenas os nomes de campo correspondentes são preenchidos. O exemplo não inspeciona o resultado booleano de FillField().
 
-Aspose.PDF para C++ permite que você preencha um campo de formulário, obtenha o campo da coleção de Formulários do objeto Document.
-
-Vamos ver o seguinte exemplo de como resolver esta tarefa:
+1. Crie uma fachada [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) para o PDF de entrada.
+1. Preparar os nomes e valores fornecidos para Nome, Sobrenome, Cidade e País.
+1. Iterar por FieldNames e corresponder aos quatro nomes-alvo.
+1. Chame [FillField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) em [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) para os campos correspondentes.
+1. Salve a fachada em outputFile e fechá-la.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 
-void FillAcroform()
+void FillForm(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + u"FillFormField.pdf");
-
-    // Obter um campo
-    auto textBoxField = System::DynamicCast<Aspose::Pdf::Forms::TextBoxField>(document->get_Form()->idx_get(u"textbox1"));
-
-    // Modificar valor do campo
-    textBoxField->set_Value(u"Valor a ser preenchido no campo");
-
-    // Salvar documento atualizado
-    document->Save(_dataDir + u"FillFormField_out.pdf");
-
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    const String names[] = {u"First Name", u"Last Name", u"City", u"Country"};
+    const String values[] = {u"Alexander_New", u"Greenfield_New", u"Yellowtown_New", u"Redland_New"};
+    for (const auto &fieldName : form->get_FieldNames())
+        for (int i = 0; i < 4; ++i)
+            if (fieldName == names[i])
+                form->FillField(fieldName, values[i]);
+    form->Save(outputFile);
+    form->Close();
 }
 ```

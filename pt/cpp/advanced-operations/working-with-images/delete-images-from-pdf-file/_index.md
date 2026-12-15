@@ -1,35 +1,51 @@
 ---
-title: Excluir Imagens de Arquivo PDF usando C++
+title: Excluir imagens do PDF em C++
 linktitle: Excluir Imagens
 type: docs
 weight: 20
 url: /pt/cpp/delete-images-from-pdf-file/
-description: Esta seção explica como excluir Imagens de Arquivo PDF usando Aspose.PDF para C++.
-lastmod: "2021-12-18"
+description: Excluir o primeiro recurso de imagem da primeira página PDF usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Remover um Recurso de Imagem Embutido de um PDF em C++
+Abstract: Saiba como excluir um recurso de imagem de uma página PDF com Aspose.PDF for C++. O exemplo remove a primeira imagem da primeira página e salva o documento modificado.
 ---
 
-Para excluir uma imagem de um arquivo PDF:
+Excluir o primeiro recurso de imagem da primeira página PDF usando Aspose.PDF for C++.
 
-1. Crie um objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) e abra o arquivo PDF de entrada.
-1. Obtenha a Página que contém a imagem da [coleção de Páginas](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) do objeto Document.
-1. As imagens estão na coleção Images, encontrada na coleção de Recursos da página.
-1. Exclua uma imagem com o método Delete da coleção Images.
-1. Salve a saída usando o método Save do objeto Document.
+## Excluir o primeiro recurso de imagem
 
-O trecho de código a seguir mostra como excluir uma imagem de um arquivo PDF.
+O PDF deve conter a página 1 e pelo menos um recurso de imagem nessa página. Este exemplo não itera por todas as páginas ou imagens.
+
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Selecione a página 1 e recuperar seu [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/).
+1. Chame [Delete(1)](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) na coleção de imagens.
+1. Salve o PDF com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void WorkingWithImages::DeleteImagesFromPDFFile()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+#include <system/io/file.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void DeleteImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + u"DeleteImages.pdf");
-
-    // Excluir uma imagem específica
+    auto document = MakeObject<Document>(inputFile);
     document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->Delete(1);
-
-    // Salvar arquivo PDF atualizado
-    document->Save(_dataDir + u"DeleteImages_out.pdf");
+    document->Save(outputFile);
 }
 ```

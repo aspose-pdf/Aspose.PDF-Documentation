@@ -1,133 +1,135 @@
 ---
-title: Adicionar Carimbos de Imagem em PDF Programaticamente
-linktitle: Carimbos de Imagem em Arquivo PDF
+title: Adicionar carimbos de imagem ao PDF em C++
+linktitle: Carimbos de Imagem
 type: docs
-weight: 10
+weight: 100
 url: /pt/cpp/image-stamps-in-pdf-page/
-description: Adicione o Carimbo de Imagem no seu documento PDF usando a classe ImageStamp com a biblioteca Aspose.PDF para C++.
-lastmod: "2021-12-08"
+description: Adicionar carimbos de imagem com configurações de posição, tamanho, rotação, opacidade ou qualidade e adicionar uma imagem de fundo em uma caixa flutuante usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Posicionar e Estilizar Carimbos de Imagem do PDF em C++
+Abstract: Saiba como configurar a posição, dimensões, rotação, opacidade e qualidade dos carimbos de imagem com Aspose.PDF for C++. Os exemplos também adicionam uma imagem de fundo por meio de uma caixa flutuante.
 ---
 
-## Adicionar Carimbo de Imagem em Arquivo PDF
+Adicionar carimbos de imagem com configurações de posição, tamanho, rotação, opacidade ou qualidade e adicionar uma imagem de fundo em uma caixa flutuante usando Aspose.PDF for C++.
 
-Você pode usar a classe ImageStamp para adicionar um carimbo de imagem a um arquivo PDF. A classe ImageStamp fornece as propriedades necessárias para criar um carimbo baseado em imagem, como altura, largura, opacidade, entre outros.
+## Adicionar uma estampa de imagem posicionada
 
-Para adicionar um carimbo de imagem:
-
-1. Crie um objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) e um objeto ImageStamp usando as propriedades necessárias.
-1. Chame o método [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) da classe [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) para adicionar o carimbo ao PDF.
-
-O seguinte trecho de código mostra como adicionar um carimbo de imagem no arquivo PDF.
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie um [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) a partir de imageFile.
+1. Defina o modo de plano de fundo, posição, dimensões, rotação e opacidade.
+1. Chame [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) na página 1.
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStamp(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Background(true);
+    imageStamp->set_XIndent(100);
+    imageStamp->set_YIndent(100);
+    imageStamp->set_Height(300);
+    imageStamp->set_Width(300);
+    imageStamp->set_Rotate(Rotation::on270);
+    imageStamp->set_Opacity(0.5);
+
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Definir qualidade do carimbo de imagem
+
+A configuração de baixa qualidade pode afetar a aparência da imagem. Revise a saída salva.
+
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie um [ImageStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf/imagestamp/) a partir de imageFile.
+1. Defina qualidade como 10.
+1. Chame [AddStamp()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addstamp/) na página 1.
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImageStamp.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddImageStampWithQualityControl(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto imageStamp = MakeObject<ImageStamp>(imageFile);
+    imageStamp->set_Quality(10);
+    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
+    document->Save(outputFile);
+}
+```
+
+## Adicionar uma imagem de fundo em caixa flutuante
+
+Isso adiciona uma caixa flutuante baseada em parágrafo em vez de chamar AddStamp().
+
+1. Abra o PDF de entrada como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Selecione a página 1 e criar uma [FloatingBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/floatingbox/) de tamanho 200 por 100.
+1. Configure posição, alinhamento, texto e borda.
+1. Crie um [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) e atribua-o como BackgroundImage.
+1. Defina a cor de fundo e adicione a caixa aos parágrafos da página.
+1. Salve o resultado com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/FloatingBox.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void AddImageStampToPDFFile()
-{    
-    String _dataDir("C:\\Samples\\");
+void AddImageAsBackgroundInFloatingBox(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-    // String para o nome do arquivo de entrada
-    String inputFileName("AddImageStamp.pdf");
+    auto page = document->get_Pages()->idx_get(1);
+    auto box = MakeObject<FloatingBox>(200.0f, 100.0f);
+    box->set_Left(40);
+    box->set_Top(80);
+    box->set_HorizontalAlignment(HorizontalAlignment::Center);
+    box->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Text in Floating Box"));
+    box->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    String outputFileName("AddImageStamp_out.pdf");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Criar carimbo de imagem
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-    imageStamp->set_Background(true);
-    imageStamp->set_XIndent(100);
-    imageStamp->set_YIndent(100);
-    imageStamp->set_Height(48);
-    imageStamp->set_Width(225);
-    imageStamp->set_Rotate(Rotation::on270);
-    imageStamp->set_Opacity(0.5);
-   
-    // Adicionar carimbo a uma página específica    
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);
-
-    // Salvar documento de saída
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Controlar a Qualidade da Imagem ao Adicionar Carimbo
-
-Ao adicionar uma imagem como um objeto de carimbo, você pode controlar a qualidade da imagem. A propriedade Quality da classe [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) é usada para este propósito. Ela indica a qualidade da imagem em porcentagem (valores válidos são 0..100).
-
-```cpp
-void ControlImageQualityWhenAddingStamp() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // String para o nome do arquivo de entrada
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("ControlImageQuality_out.pdf");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Criar carimbo de imagem
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    imageStamp->set_Quality(10);
-    document->get_Pages()->idx_get(1)->AddStamp(imageStamp);    
-    document->Save(_dataDir + u"ControlImageQuality_out.pdf");
-}
-```
-
-## Carimbo de Imagem como Fundo em Caixa Flutuante
-
-A API Aspose.PDF permite adicionar carimbo de imagem como fundo em uma caixa flutuante. A propriedade BackgroundImage da classe FloatingBox pode ser usada para definir a imagem de fundo para uma caixa flutuante, como mostrado no exemplo de código a seguir.
-
-```cpp
-void ImageStampAsBackgroundInFloatingBox() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // String para nome do arquivo de entrada
-    String inputFileName("AddImageStamp.pdf");
-    String outputFileName("AddImageStampAsBackgroundInFloatingBox_out.pdf");
-
-    // Instanciar objeto Document
-    auto document = MakeObject<Document>();
-
-    // Adicionar página ao documento PDF
-    auto page = document->get_Pages()->Add();
-
-    // Criar objeto FloatingBox
-    auto aBox = MakeObject<FloatingBox>(200, 100);
-
-    // Definir posição à esquerda para FloatingBox
-    aBox->set_Left(40);
-    // Definir posição superior para FloatingBox
-    aBox->set_Top(80);
-    // Definir o alinhamento horizontal para FloatingBox
-    aBox->set_HorizontalAlignment(HorizontalAlignment::Center);
-    
-    // Adicionar fragmento de texto à coleção de parágrafos de FloatingBox
-    aBox->get_Paragraphs()->Add(MakeObject<TextFragment>(u"main text"));
-
-    // Definir borda para FloatingBox
-    aBox->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-
-    // Adicionar imagem de fundo
     auto image = MakeObject<Image>();
-    image->set_File(_dataDir + u"aspose-logo.png");
-    aBox->set_BackgroundImage(image);
+    image->set_File(imageFile);
+    box->set_BackgroundImage(image);
+    box->set_BackgroundColor(Color::get_Yellow());
+    page->get_Paragraphs()->Add(box);
 
-    // Definir cor de fundo para FloatingBox
-    aBox->set_BackgroundColor(Color::get_Yellow());
-
-    // Adicionar FloatingBox à coleção de parágrafos do objeto página
-    page->get_Paragraphs()->Add(aBox);
-    // Salvar o documento PDF
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```

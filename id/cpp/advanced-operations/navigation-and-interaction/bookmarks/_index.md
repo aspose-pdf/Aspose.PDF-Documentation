@@ -1,18 +1,20 @@
 ---
-title: Working with Bookmarks in PDF using C++
-linktitle: Bookmarks
+title: Bekerja dengan PDF bookmark di C++
+linktitle: Bookmark
 type: docs
 weight: 30
 url: /id/cpp/bookmarks/
-description: Bagian ini menjelaskan cara menambah, menghapus, dan mendapatkan bookmark dengan Aspose.PDF untuk C++.
-lastmod: "2022-01-31"
+description: Menambah, menghapus, memeriksa, memperbarui, serta memperluas PDF bookmark dan membaca nomor halamannya menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Mengatur Navigasi PDF dengan Bookmark di C++
+Abstract: Mengelola entri kerangka dokumen menggunakan Aspose.PDF for C++. Panduan ini mencakup hierarki orang tua-anak, gaya bookmark dan target halaman, penghapusan, pembaruan, serta tampilan terbuka.
 ---
 
-Penanda buku PDF adalah alat yang berguna dan penting ketika membaca file PDF. Mereka memungkinkan pengguna untuk dengan cepat melompat ke tempat lain dalam dokumen PDF, menavigasi melalui halaman, dan dengan cepat melihat isi PDF, seperti daftar isi.  
-Dalam bagian ini Anda akan belajar cara:
+Bookmark membentuk pohon kerangka dokumen. Satu entri kerangka dapat menetapkan tujuan halaman atau tindakan, dan item orang tua dapat berisi bookmark anak.
 
-- [Menambah dan Menghapus Bookmark](/pdf/id/cpp/add-and-delete-bookmark/)
-- [Mendapatkan, Memperbarui dan Memperluas Bookmark](/pdf/id/cpp/get-update-and-expand-bookmark/)
+- [Menambahkan dan Menghapus Bookmark](/pdf/id/cpp/add-and-delete-bookmark/) - Membuat entri bookmark dan hierarki atau menghapus bookmark yang sudah ada.
+- [Mendapatkan, Memperbarui, dan Memperluas Bookmark](/pdf/id/cpp/get-update-and-expand-bookmark/) - Memeriksa properti bookmark dan target halaman, memperbarui anak, serta memperluas entri tingkat atas.

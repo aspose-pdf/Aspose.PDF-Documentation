@@ -1,16 +1,21 @@
 ---
-title: Navigasi dan Interaksi dalam PDF
+title: PDF navigasi dan interaksi dalam C++
 linktitle: Navigasi dan interaksi
 type: docs
-weight: 90
+weight: 120
 url: /id/cpp/navigation-and-interaction/
-description: Bagian ini menjelaskan fitur kerja dengan tautan, tindakan, dan penanda halaman.
-lastmod: "2022-01-25"
+description: Buat serta kelola tautan, bookmark, aksi, dan kontrol navigasi PDF menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Bangun Navigasi PDF dengan Tautan, Kerangka Dokumen, dan Aksi dalam C++
+Abstract: Jelajahi navigasi PDF dan perilaku interaktif bersama Aspose.PDF for C++. Panduan ini mencakup aksi dokumen dan halaman, hirarki bookmark, serta pembuatan, ekstraksi, dan pembaruan tautan.
 ---
 
-- [Tautan](/pdf/id/cpp/links/) - Anda dapat dengan mudah membuat, memperbarui, dan mengekstrak tautan dengan C++.
-- [Tindakan](/pdf/id/cpp/actions/) - dimungkinkan untuk menambahkan dan mendapatkan, membuat tautan ke file PDF. Juga, dalam artikel ini, Anda akan belajar cara menghapus Tindakan Buka Dokumen dari File PDF dan cara Menentukan Halaman PDF saat Melihat Dokumen.
-- [Penanda Halaman](/pdf/id/cpp/bookmarks/) - publikasi besar biasanya menyertakan kerangka penanda halaman yang dapat dengan mudah dilihat dan dipilih di Panel Penanda Halaman, memungkinkan Anda mengklik penanda halaman untuk melompat ke halaman atau bab yang diwakilinya. Panel Penanda Halaman adalah elemen yang sadar konten, dan terlihat di bilah samping hanya jika dokumen PDF yang dibuka berisi struktur penanda halaman.
+Gunakan tautan untuk menghubungkan halaman dan sumber daya eksternal, bookmark untuk mengatur navigasi dokumen, serta aksi untuk melekatkan perilaku pada kejadian dokumen dan kontrol formulir. Eksekusi aksi bergantung pada penilik PDF; menghasilkan file tidak menjalankan aksi-aksi yang disematkan di dalamnya.
+
+- [Tautan](/pdf/id/cpp/links/) - Membuat, memeriksa, dan memperbarui tautan halaman dan tujuan eksternal.
+- [Aksi](/pdf/id/cpp/actions/) - Mengonfigurasi peristiwa dokumen dan halaman, tombol navigasi, serta kontrol cetak, sembunyikan, dan kirim.
+- [Markah](/pdf/id/cpp/bookmarks/) - Menambahkan, membaca, memperbarui, memperluas, dan menghapus entri kerangka dokumen.

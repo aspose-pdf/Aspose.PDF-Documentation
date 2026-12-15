@@ -1,69 +1,47 @@
 ---
-title: Convert PDF document
-linktitle: Convert PDF document
+title: Mengonversi PDF dan format file lainnya di C++
+linktitle: Mengonversi dokumen PDF
 type: docs
-weight: 60
+weight: 70
 url: /id/cpp/converting/
-lastmod: "2021-11-19"
-description: Bagian ini berisi deskripsi tentang semua opsi yang memungkinkan untuk mengkonversi dokumen PDF pada C++ menggunakan pustaka Aspose.PDF.
+description: Mengonversi file menjadi PDF, mengekspor PDF ke dokumen dan gambar, serta bekerja dengan standar PDF menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Mengimpor dan Mengekspor Dokumen PDF di C++
+Abstract: Pilih panduan untuk membuat PDF dari gambar dan file lainnya, atau mengekspor PDF ke Word, spreadsheet, HTML, presentasi, dan gambar. Jelajahi informasi konversi, validasi, dan penghapusan informasi kepatuhan PDF/A, PDF/E, dan PDF/X.
 ---
 
-**Aspose.PDF for C++** library memberikan Anda kemampuan untuk mengkonversi dokumen PDF ke berbagai format, serta mengkonversi dari format lain ke PDF.
+Gunakan Aspose.PDF for C++ untuk membuat dokumen PDF dari file gambar, teks, markup, dan deskripsi halaman. Bagian ini mencakup konversi yang didemonstrasikan melalui contoh C++ yang disediakan dan penghapusan informasi kepatuhan PDF/A dari dokumen yang sudah ada.
 
-Pustaka **Aspose.PDF for C++** kami memungkinkan Anda untuk dengan sukses, cepat, dan mudah mengkonversi dokumen PDF Anda ke format yang paling populer dan sebaliknya.
+Panduan di bawah ini juga mencakup ekspor PDF ke dokumen yang dapat diedit, konten web, dan gambar, serta konversi dan validasi standar PDF.
 
-## Cara menggunakan Aspose.PDF untuk mengkonversi
+## Mengonversi format lain ke PDF
 
-Aspose.PDF mendukung jumlah format dokumen populer terbesar, baik untuk memuat maupun menyimpan.
+- [Konversi Gambar ke PDF](/pdf/id/cpp/convert-images-format-to-pdf/) — Konversikan gambar BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM, dan SVG menjadi PDF menggunakan C++ dengan Aspose.PDF.
+- [Konversi format file lain ke PDF](/pdf/id/cpp/convert-other-files-to-pdf/) — Konversikan teks, LaTeX, Markdown, PostScript, XPS, dan XML dengan stylesheet XSL-FO menjadi PDF menggunakan Aspose.PDF for C++.
+- [Konversi PDF/A ke PDF](/pdf/id/cpp/convert-pdfa-to-pdf/) — Hapus informasi kepatuhan PDF/A dan simpan dokumen PDF standar menggunakan C++ dengan Aspose.PDF.
 
-Perhatikan bahwa bagian saat ini hanya menjelaskan konversi yang populer. Untuk daftar lengkap format yang didukung, lihat [Supported Aspose.PDF File Formats](https://docs.aspose.com/pdf/cpp/supported-file-formats/).
 
-Jelajahi bagian tentang mengkonversi dokumen dengan cuplikan kode.
+## Mengonversi PDF ke format lain
 
-Dokumen Word sefleksibel dan dapat diedit. Mengonversi PDF ke Word secara manual adalah tugas yang sangat memakan waktu. Artikel ini akan menunjukkan kepada Anda cara mengonversi PDF ke Word secara programatis dalam C++.
+- [Konversi PDF ke Word](/pdf/id/cpp/convert-pdf-to-word/) – Ekspor PDF ke DOC atau DOCX serta atur pengenalan teks, akhir baris, pengenalan poin daftar, dan resolusi gambar.
+- [Konversi PDF ke Spreadsheet](/pdf/id/cpp/convert-pdf-to-excel/) – Ekspor PDF ke XLSX, XLSM, CSV, ODS, atau SpreadsheetML serta atur opsi lembar kerja dan kolom.
+- [Konversi PDF ke HTML](/pdf/id/cpp/convert-pdf-to-html/) – Ekspor PDF ke HTML serta atur folder gambar, pemecahan halaman, grafik SVG, gambar latar belakang, markup body, teks, dan layer.
+- [Konversi PDF ke Gambar](/pdf/id/cpp/convert-pdf-to-images/) – Render halaman PDF sebagai BMP, GIF, JPEG, PNG, atau TIFF multipage serta ekspor file SVG.
+- [Konversi PDF ke PowerPoint](/pdf/id/cpp/convert-pdf-to-powerpoint/) – Ekspor PDF ke PPTX dengan pengaturan bawaan, slide berbasis gambar, atau resolusi gambar yang telah dikonfigurasi.
+- [Konversi PDF ke Format Lainnya](/pdf/id/cpp/convert-pdf-to-other-formats/) – Ekspor PDF ke EPUB, TeX, teks, XPS, XML, Markdown, dan MobiXML.
 
-- [Convert PDF to Microsoft Word](/pdf/id/cpp/convert-pdf-to-word/) - Anda dapat mengonversi dokumen PDF Anda ke format Word dengan C++
+## Format input tambahan
 
-Format angka diperlukan tidak hanya untuk membuat data dalam tabel lebih mudah dibaca, tetapi juga untuk membuat tabel lebih mudah digunakan. Tentu saja, jika Anda perlu mengonversi data tersebut dari dokumen PDF ke format Excel gunakan perpustakaan Aspose.PDF kami.
+- [Konversi Gambar Tambahan ke PDF](/pdf/id/cpp/convert-additional-images-to-pdf/) - Buat PDF dari file GIF dan CDR, atau rasterisasi EMF melalui PNG sebelum menempatkannya di halaman PDF.
+- [Konversi OFD, EPS, dan PCL ke PDF](/pdf/id/cpp/convert-additional-files-to-pdf/) - Muat file OFD, EPS, dan PCL dengan opsi khusus format, lalu simpan sebagai PDF.
 
-- [Convert PDF to Microsoft Excel](/pdf/id/cpp/convert-pdf-to-excel/) - bagian ini menjelaskan cara mengonversi dokumen PDF ke XLSX, ODS, CSV dan SpreadSheetML
+## Standar PDF
 
-Format PowerPoint digunakan untuk membuat berbagai presentasi. File PPT berisi sejumlah besar slide atau halaman yang memuat berbagai informasi.
-
-- [Convert PDF to Microsoft PowerPoint](/pdf/id/cpp/convert-pdf-to-powerpoint/) - di sini kita berbicara tentang mengonversi PDF ke PowerPoint dengan melacak proses konversi
-
-HyperText Markup Language adalah bahasa deskripsi dokumen hypertext, bahasa standar untuk membuat halaman web. Dengan Aspose.PDF untuk C++ Anda dapat dengan mudah mengkonversi dokumen HTML.
-
-- [Mengonversi file PDF ke format HTML](/pdf/id/cpp/convert-pdf-to-html/) - konversikan dokumen PDF Anda ke file HTML sebagai halaman terpisah atau sebagai satu halaman
-
-Ada banyak format gambar yang perlu dikonversi ke PDF untuk berbagai tujuan. Aspose.PDF memungkinkan format gambar yang paling populer dan sebaliknya.
-
-- [Mengonversi format Gambar ke file PDF](/pdf/id/cpp/convert-images-format-to-pdf/) - konversikan berbagai format gambar ke file PDF
-- [Mengonversi PDF ke berbagai format Gambar](/pdf/id/cpp/convert-pdf-to-images-format/) - konversikan halaman PDF sebagai gambar dalam format JPEG, PNG dan format lainnya
-
-Bagian ini mencakup format seperti: EPUB, Markdown, PCL, XPS, LATex/TeX, Teks, dan PostScript.
-
-- [Mengonversi format file lain ke PDF](/pdf/id/cpp/convert-other-files-to-pdf/) - topik ini menjelaskan konversi dengan berbagai format seperti EPUB, XPS, Postscript, teks dan lainnya
-- [Convert PDF file to other formats](/pdf/id/cpp/convert-pdf-to-other-files/) - topik ini menjelaskan cara untuk konversi dokumen PDF ke berbagai format
-
-PDF/A adalah versi PDF yang dirancang untuk pengarsipan jangka panjang dari dokumen elektronik. Sejujurnya, secara eksternal, sangat sulit untuk menentukan apakah itu PDF atau PDF/A. Untuk memeriksa file ini, validator digunakan. Periksa artikel berikut untuk konversi PDF ke PDF/A yang berkualitas dan sebaliknya.
-
-- [Convert PDF to PDF/A formats](/pdf/id/cpp/convert-pdf-to-pdfa/) - pustaka C++ oleh Aspose.PDF memiliki cara mudah untuk mengonversi PDF ke PDF/A
-- [Convert PDF/A to PDF format](/pdf/id/cpp/convert-pdfa-to-pdf/) - konversi PDF/A ke format PDF dengan C++ yang mudah, cepat, dan berkualitas tinggi
-
-## Coba mengonversi file PDF secara online
-
-Anda juga dapat memeriksa kualitas konversi Aspose.PDF dan melihat hasilnya di Internet menggunakan aplikasi konverter Aspose.PDF.
-
-{{% alert color="success" %}}
-**Coba mengonversi file PDF secara online**
-
-Anda dapat mencoba fungsi konversi dengan menggunakan Aspose PDF APPS kami:
-
-```
-[![Aspose PDF APP](app.png)](https://products.aspose.app/pdf/conversion)
-{{% /alert %}}
-```
+- [Konversi PDF ke PDF/A](/pdf/id/cpp/convert-pdf-to-pdfa/) - Ubah PDF menjadi PDF/A-1b, PDF/A-3a, atau PDF/A-4 dengan pencatatan log, substitusi font, lampiran, dan penandatanganan otomatis.
+- [Konversi PDF ke PDF/E](/pdf/id/cpp/convert-pdf-to-pdfe/) - Ubah PDF menjadi PDF/E-1 dan validasi dokumen sesuai standar PDF/E-1.
+- [Konversi PDF menjadi PDF/X](/pdf/id/cpp/convert-pdf-to-pdfx/) - Konversikan PDF menjadi PDF/X-4 menggunakan opsi konversi, output intent, dan profil ICC opsional.
+- [Konversi PDF/UA menjadi PDF](/pdf/id/cpp/convert-pdfua-to-pdf/) - Hapus informasi kepatuhan PDF/UA dari dokumen yang sudah ada dan simpan hasilnya.

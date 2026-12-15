@@ -1,140 +1,53 @@
 ---
-title: Travailler avec des Artifacts en C++
-linktitle: Travailler avec des Artifacts
+title: Travailler avec des artefacts PDF en C++
+linktitle: Travail avec les artefacts
 type: docs
-weight: 110
+weight: 170
 url: /fr/cpp/artifacts/
-description: Cette page décrit comment travailler avec la classe Artifact en utilisant Aspose.PDF pour C++. Les extraits de code montrent comment ajouter une image d'arrière-plan aux pages PDF et comment obtenir chaque filigrane sur la première page d'un fichier PDF.
-lastmod: "2021-11-22"
+description: Ajouter, inspecter et supprimer des artefacts PDF en C++, notamment les arrière-plans, les filigranes, les en-têtes, les pieds de page et la numérotation Bates.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Gérer les artefacts de page PDF en C++
+Abstract: Choisir les guides de tâches pour l’ajout et la suppression d’artefacts PDF, la lecture des détails des filigranes et le comptage des sous-types d’artefacts de pagination. Les exemples utilisent les API native C++ pour les artefacts.
 ---
 
-## Comment obtenir un filigrane dans un PDF ?
+Les artefacts PDF représentent des éléments de page tels que les arrière-plans décoratifs, les en-têtes et pieds de page courants, ainsi que les filigranes. Dans un PDF structuré, les artefacts permettent de distinguer ces éléments du contenu significatif du document.
 
-**Qu'est-ce qu'un artifact dans un PDF ?**
+## Choisir un guide
 
-Selon la référence PDF / UA ISO, le contenu qui n'est pas important ou qui n'apparaît pas en arrière-plan ne porte pas d'informations pertinentes, doit être marqué comme un artifact pour que les technologies d'assistance puissent l'ignorer.
-Si les artifacts ne peuvent pas être identifiés dans le programme de création, cela doit être fait manuellement en utilisant Aspose.PDF pour C++.
+### Ajouter des artefacts
 
-La classe [Artifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact) contient les propriétés suivantes :
+- [Ajouter des fonds](/pdf/fr/cpp/add-backgrounds/)
+- [Ajouter des filigranes](/pdf/fr/cpp/add-watermarks/)
+- [Ajouter une numérotation de pages](/pdf/fr/cpp/add-bates-numbering/)
+- [Ajouter des en-têtes et pieds de page](/pdf/fr/cpp/artifacts-header-footer/)
 
-- **Artifact.Type** – obtient le type d'artifact (prend en charge les valeurs de l'énumération Artifact.ArtifactType où les valeurs incluent Background, Layout, Page, Pagination et Undefined).
-- **Artifact.Subtype** – obtient le sous-type d'artéfact (prend en charge les valeurs de l'énumération Artifact.ArtifactSubtype où les valeurs incluent Arrière-plan, Pied de page, En-tête, Indéfini, Filigrane).
+### Inspection des artefacts
 
-{{% alert color="primary" %}}
+- [Compter les artefacts paginés par sous-type](/pdf/fr/cpp/counting-artifacts/)
+- [Extraire les détails du filigrane](/pdf/fr/cpp/extract-watermarks/)
 
-Veuillez noter que les filigranes créés avec Adobe Acrobat ont le type Pagination et le sous-type Filigrane.
+### Suppression des artefacts
 
-{{% /alert %}}
+- [Supprimer les fonds](/pdf/fr/cpp/remove-backgrounds/)
+- [Supprimer les filigranes](/pdf/fr/cpp/remove-watermarks/)
+- [Supprimer la numérotation BATES](/pdf/fr/cpp/remove-bates-numbering/)
+- [Supprimer les en-têtes et les pieds de page](/pdf/fr/cpp/remove-headers-footers/)
 
-- **Artifact.Contents** – Obtient une collection d'opérateurs internes de l'artéfact. Son type pris en charge est System.Collections.ICollection.
-- **Artifact.Form** – Obtient le XForm d'un artéfact (si XForm est utilisé). Les artéfacts de filigrane, d'en-tête et de pied de page contiennent XForm qui montre tous les contenus de l'artéfact.
-- **Artifact.Image** – Obtient l'image d'un artéfact (si une image est présente, sinon null).
-- **Artifact.Text** – Obtient le texte d'un artéfact.
-- **Artifact.Rectangle** – Obtient la position d'un artéfact sur la page.
-- **Artifact.Rotation** – Obtient la rotation d'un artéfact (en degrés, une valeur positive indique une rotation dans le sens inverse des aiguilles d'une montre).
-- **Artifact.Opacity** – Obtient l'opacité d'un artéfact. Les valeurs possibles sont dans la plage 0...1, où 1 est complètement opaque.
+## Travailler avec l’API d’artefacts
 
-Pour un exemple de travail avec des artefacts dans un fichier PDF, prenons un filigrane.
+Utiliser [Page::get_Artifacts()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_artifacts/) pour accéder à un [ArtifactCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifactcollection/). La classe de base [Artifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/artifact/) fournit des propriétés communes pour [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/backgroundartifact/), [WatermarkArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/watermarkartifact/), [HeaderArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerartifact/), [FooterArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/footerartifact/), et [BatesNArtifact](https://reference.aspose.com/pdf/cpp/aspose.pdf/batesnartifact/).
 
-Un filigrane créé avec le support d'Adobe Acrobat est appelé un artefact (comme décrit dans 14.8.2.2 Présentation du contenu et artefacts de la spécification PDF). Pour travailler avec des artefacts, Aspose.PDF contient 2 classes :
-[Artifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact) et [ArtifactCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.artifact_collection).
+| Tâche | Propriétés et méthodes de l’API |
+| --- | --- |
+| Classer un artifact | Inspecter `get_Type()` et `get_Subtype()`. |
+| Lire les détails du filigrane | Utiliser `get_Text()` et `get_Rectangle()`. |
+| Configurer le texte | Utiliser `get_TextState()` ou `SetTextAndState()`. |
+| Configurer l'emplacement | Définir l'alignement et les marges de l'objet. |
+| Configurer l'apparence | Définir la rotation et l'opacité ; utiliser `set_IsBackground(true)` pour le placement derrière le contenu de la page. |
+| Ajouter ou supprimer un objet | Appeler `ArtifactCollection::Add()` ou `Delete()`. |
 
-Afin d'obtenir tous les artefacts sur une page particulière, la classe [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) a la propriété Artifacts. Ce sujet montre comment travailler avec un artefact de filigrane dans des fichiers PDF.
-
-Le fragment de code suivant montre comment obtenir chaque filigrane sur la première page d'un fichier PDF avec C++ :
-
-```cpp
-using namespace System;
-using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Facades;
-void Artifacts::SetWatermark() {
-    String _dataDir("C:\\Samples\\");
-
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-    auto artifact = MakeObject<WatermarkArtifact>();
-    String text(u"WATERMARK");    
-    artifact->set_Text(text);
-    artifact->get_TextState()->set_ForegroundColor(Color::get_Blue());
-    artifact->get_TextState()->set_FontSize(72);
-    artifact->set_ArtifactHorizontalAlignment(HorizontalAlignment::Center);
-    artifact->set_ArtifactVerticalAlignment(VerticalAlignment::Center);
-    artifact->set_Rotation(45);
-    artifact->set_Opacity(0.5);
-    artifact->set_IsBackground(true);
-    document->get_Pages()->idx_get(1)->get_Artifacts()->Add(artifact);
-    document->Save(_dataDir + u"watermark.pdf");
-}
-```
-Les images d'arrière-plan peuvent être utilisées pour ajouter des filigranes ou des designs exclusifs aux documents PDF. Aspose.PDF pour C++ utilise la classe [BackgroundArtifact](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.background_artifact) pour ajouter une image d'arrière-plan à l'objet page.
-
-Le prochain extrait de code vous montre comment ajouter une image d'arrière-plan aux pages PDF avec l'objet BackgroundArtifact :
-
-```cpp
-void Artifacts::SetBackground() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Ouvrir le document
-    auto pdfDocument = MakeObject<Document>();
-
-    // Ajouter un MakeObject<page à l'objet document
-    auto page = pdfDocument->get_Pages()->Add();
-
-    // Créer un objet Background Artifact
-    auto background = MakeObject<BackgroundArtifact>();
-
-    // Spécifier l'image pour l'objet backgroundartifact
-    background->set_BackgroundImage(System::IO::File::OpenRead(_dataDir + u"background.png"));
-
-    // Ajouter BackgroundArtifact à la collection d'artefacts de la page
-    page->get_Artifacts()->Add(background);
-
-    // Enregistrer le PDF modifié
-    pdfDocument->Save(_dataDir + u"ImageAsBackground_out.pdf");
-}
-```
-
-### Exemples de programmation : Obtenir des filigranes
-
-L'extrait de code suivant montre comment obtenir chaque filigrane sur la première page d'un fichier PDF.
-
-```cpp
-void Artifacts::GettingWatermarks() {
-    
-    String _dataDir("C:\\Samples\\");
-
-    // Ouvrir le document
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"watermark_new.pdf");
-    // Itérer et obtenir le sous-type, le texte et l'emplacement de l'artéfact
-    for (auto artifact : pdfDocument->get_Pages()->idx_get(1)->get_Artifacts())
-    {
-        Console::WriteLine(u"{0} {1} {2}", artifact->get_Subtype(), 
-            artifact->get_Text(), artifact->get_Rectangle());
-    }
-
-}
-```
-
-### Exemples de programmation : Compter les artéfacts d'un type particulier
-
-Pour calculer le nombre total d'artéfacts d'un type particulier (par exemple, le nombre total de filigranes), utilisez le code suivant :
-
-```cpp
-void Artifacts::CountingArtifacts() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Ouvrir le document
-    auto pdfDocument = MakeObject<Document>(_dataDir + u"watermark_new.pdf");
-    int count = 0;
-    for (auto artifact : pdfDocument->get_Pages()->idx_get(1)->get_Artifacts())
-    {
-        // Si le type d'artéfact est filigrane, augmenter le compteur
-        if (artifact->get_Subtype() == Artifact::ArtifactSubtype::Watermark) count++;
-    }
-    Console::WriteLine(u"La page contient {0} filigranes", count);
-}
-```
+La plupart des exemples traitent la première page. La numérotation BATES utilise la collection de pages du document ; les deux exemples d’addition en C++ ajoutent également deux pages vides. Les guides de suppression indiquent les classifications d’artefacts qu’ils suppriment.

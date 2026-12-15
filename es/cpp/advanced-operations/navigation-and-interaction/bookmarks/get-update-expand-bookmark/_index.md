@@ -1,225 +1,195 @@
 ---
-title: Obtener, Actualizar y Expandir un Marcador
+title: Obtener, actualizar y expandir marcadores de PDF en C++
 linktitle: Obtener, Actualizar y Expandir un Marcador
 type: docs
 weight: 20
 url: /es/cpp/get-update-and-expand-bookmark/
-description: La biblioteca Aspose.PDF para C++ le permite obtener y actualizar en un archivo PDF con nuestro.
-lastmod: "2022-01-31"
+description: Leer los títulos, estilos y números de página de los marcadores, actualizar un marcador hijo y expandir los esquemas de nivel superior usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Inspeccionar los objetivos de esquema de PDF y actualizar la visualización de marcadores en C++
+Abstract: Lea las propiedades de los marcadores y los números de página de destino con Aspose.PDF for C++. Los ejemplos también actualizan el primer marcador hijo y configuran el documento para mostrar los esquemas de nivel superior expandidos.
 ---
 
-## Obtener Marcadores
+Utilice estos ejemplos para inspeccionar las propiedades del esquema o cambiar los marcadores existentes. El ejemplo de actualización requiere una primera entrada de nivel superior con al menos un hijo.
 
-La colección [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) del objeto [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) contiene todos los marcadores de un archivo PDF. Este artículo explica cómo obtener marcadores de un archivo PDF y cómo obtener en qué página se encuentra un marcador en particular.
+Configure el SDK de Aspose.PDF for C++ y cree el directorio de salida antes de ejecutar los ejemplos que guardan un archivo. Los fragmentos conservan las inclusiones de origen, los parámetros de función, las coordenadas y la configuración de acciones, omitiendo el encabezado del ejecutor del proyecto.
 
-Para obtener los marcadores, recorra la colección [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection) y obtenga cada marcador en la OutlineItemCollection. El OutlineItemCollection proporciona acceso a todos los atributos del marcador. El siguiente fragmento de código muestra cómo obtener marcadores del archivo PDF.
+## Leer los marcadores de nivel superior
+
+Imprime el título, la bandera de cursiva, la bandera de negrita y el color de cada marcador de nivel superior.
+
+1. Abra el PDF de entrada con [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Itera sobre los índices [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/) basados en uno.
+1. Lea e imprime el título y las propiedades de estilo del [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/).
 
 ```cpp
-void GettingBookmarks() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// Abrir documento
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Recorrer todos los marcadores
-
-for (auto outlineItem : pdfDocument->get_Outlines()) {
-
-
-Console::WriteLine(u"Título :- " + outlineItem->get_Title());
-
-
-Console::WriteLine(u"Es Cursiva :- " + outlineItem->get_Italic());
-
-
-Console::WriteLine(u"Es Negrita :- " + outlineItem->get_Bold());
-
-
-Console::WriteLine(u"Color :- {0}", outlineItem->get_Color());
-
-}
+void GetBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+    }
 }
 ```
 
-## Obtener el Número de Página de un Marcador
+## Leer marcadores secundarios
 
-Una vez que hayas agregado un marcador, puedes averiguar en qué página está obteniendo el PageNumber de destino asociado con el objeto Bookmark.
+Imprimir propiedades de marcadores de nivel superior y las mismas propiedades para sus hijos inmediatos. El ejemplo no recursiona en niveles más profundos.
 
-```cpp
-void GettingBookmarksPageNumber() {
-
-
-String _dataDir("C:\\Samples\\Bookmarks\\");
-
-// Crear PdfBookmarkEditor
-
-auto bookmarkEditor = MakeObject<Aspose::Pdf::Facades::PdfBookmarkEditor>();
-
-// Abrir archivo PDF
-
-bookmarkEditor->BindPdf(_dataDir + u"UpdateBookmarks.pdf");
-
-// Extraer marcadores
-
-auto bookmarks = bookmarkEditor->ExtractBookmarks();
-
-for (auto bookmark : bookmarks) {
-
-
-String strLevelSeprator("");
-
-
-for (int i = 1; i < bookmark->get_Level(); i++) {
-
-
-
-strLevelSeprator += u"---- ";
-
-
-}
-
-
-Console::WriteLine(u"Título :- " + strLevelSeprator + bookmark->get_Title());
-
-
-Console::WriteLine(u"Número de Página :- " + strLevelSeprator + bookmark->get_PageNumber());
-
-
-Console::WriteLine(u"Acción de Página :- " + strLevelSeprator + bookmark->get_Action());
-
-}
-}
-```
-## Actualizar Marcadores en un Documento PDF
-
-Para actualizar un marcador en un archivo PDF, primero obtén el marcador específico de la colección OutlineColletion del objeto Document especificando el índice del marcador. Una vez que hayas recuperado el marcador en el objeto [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection), puedes actualizar sus propiedades y luego guardar el archivo PDF actualizado utilizando el método Save. Los siguientes fragmentos de código muestran cómo actualizar marcadores en un documento PDF.
+1. Abra el PDF de entrada con [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Iterar sobre el documento [Outlines](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_outlines/).
+1. Lea cada [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) e imprima su título y estilo.
+1. Enumere los hijos inmediatos del elemento e imprima sus propiedades.
 
 ```cpp
-void UpdateBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+using namespace System;
+using namespace Aspose::Pdf;
 
-// Abrir documento
-
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// Obtener un objeto de marcador
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// Actualizar el objeto de marcador
-
-pdfOutline->set_Title(u"Updated Outline");
-
-pdfOutline->set_Italic(true);
-
-pdfOutline->set_Bold(true);
-
-// Establecer la página de destino como 2
-
-pdfOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-// Guardar salida
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+void GetChildBookmarks(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto outlineItem = document->get_Outlines()->idx_get(i);
+        std::cout << outlineItem->get_Title() << std::endl;
+        std::cout << outlineItem->get_Italic() << std::endl;
+        std::cout << outlineItem->get_Bold() << std::endl;
+        std::cout << outlineItem->get_Color().ToString() << std::endl;
+        int count = outlineItem->get_Count();
+        if (count > 0) {
+            std::cout << "Child Bookmarks" << std::endl;
+            for (int j = 1; j <= outlineItem->get_Count(); j++) {
+                auto childOutlineItem = outlineItem->idx_get(j);
+                std::cout << childOutlineItem->get_Title() << std::endl;
+                std::cout << childOutlineItem->get_Italic() << std::endl;
+                std::cout << childOutlineItem->get_Bold() << std::endl;
+                std::cout << childOutlineItem->get_Color().ToString() << std::endl;
+            }
+        }
+    }
 }
 ```
 
-## Actualizar Marcadores Hijos en un Documento PDF
+## Leer los números de página de los marcadores
 
-Para actualizar un marcador hijo:
+Utilice PdfBookmarkEditor para extraer los marcadores e imprimir el título, la página de destino y la acción. La sangría se construye a partir del Nivel de cada marcador.
 
-1. Recupere el marcador hijo que desea actualizar del archivo PDF obteniendo primero el marcador principal y luego el marcador hijo utilizando valores de índice apropiados.
-1. Guarde el archivo PDF actualizado utilizando el método Save.
-
-{{% alert color="primary" %}}
-
-Obtenga un marcador de la colección OutlineCollection del objeto Document especificando el índice del marcador, y luego obtenga el marcador hijo especificando el índice de este marcador principal.
-
-{{% /alert %}}
-
-El siguiente fragmento de código le muestra cómo actualizar marcadores hijos en un documento PDF.
+1. Cree un [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/) y enlace la entrada PDF.
+1. Llame a [ExtractBookmarks()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/extractbookmarks/).
+1. Lea cada nivel, título, número de página y acción de [Bookmark](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/bookmark/) y imprímalos.
+1. Cierre el [PdfBookmarkEditor](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdfbookmarkeditor/).
 
 ```cpp
-void UpdateChildBookmarksInPDFDocument() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/Facades/Bookmark.h>
+#include <Aspose.PDF.Cpp/Facades/Bookmarks.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfBookmarkEditor.h>
+#include <Aspose.PDF.Cpp/Page.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Facades;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void GetBookmarkPageNumber(System::String inputFile)
+{
+    auto bookmarkEditor = MakeObject<PdfBookmarkEditor>();
 
-// Abrir documento
+    bookmarkEditor->BindPdf(inputFile);
+    for (const auto& bookmark : bookmarkEditor->ExtractBookmarks()) {
+        String levelSeparator = u"";
+        for (int i = 0; i < bookmark->get_Level(); i++) {
+            levelSeparator += u"----";
+        }
 
-auto pdfDocument = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
+        std::cout << levelSeparator << " Title: " << bookmark->get_Title() << std::endl;
+        std::cout << levelSeparator << " Page Number: " << bookmark->get_PageNumber() << std::endl;
+        std::cout << levelSeparator << " Page Action: " << bookmark->get_Action() << std::endl;
+    }
 
-// Obtener un objeto de marcador
-
-auto pdfOutline = pdfDocument->get_Outlines()->idx_get(1);
-
-// Obtener objeto de marcador hijo
-
-auto childOutline = pdfOutline->idx_get(1);
-
-
-// Actualizar el objeto de marcador
-
-childOutline->set_Title(u"Updated Outline");
-
-childOutline->set_Italic(true);
-
-childOutline->set_Bold(true);
-
-// Establecer la página de destino como 2
-
-childOutline->set_Destination(MakeObject<Aspose::Pdf::Annotations::GoToAction>(pdfDocument->get_Pages()->idx_get(2)));
-
-
-// Guardar salida
-
-pdfDocument->Save(_dataDir + u"Bookmarkupdated_output.pdf");
+    bookmarkEditor->Close();
 }
 ```
 
-## Marcadores ampliados al ver el documento
+## Actualizar un marcador hijo
 
-Los marcadores se mantienen en la colección [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_item_collection) del objeto Document, que a su vez está en la colección [OutlineCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.outline_collection). Sin embargo, podemos tener el requisito de que todos los marcadores estén expandidos al ver el archivo PDF.
+Seleccione el primer hijo del primer marcador de nivel superior, renómbrelo Updated Outline y habilite texto en negrita y cursiva. La entrada debe contener esa jerarquía.
 
-Para cumplir con este requisito, podemos establecer el estado abierto para cada elemento de esquema/marcador como Abierto. El siguiente fragmento de código muestra cómo establecer el estado abierto para cada marcador como expandido en un documento PDF.
+1. Abra la entrada PDF con [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Obtenga el primer [OutlineItemCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/) del árbol del esquema del documento.
+1. Seleccione su primer hijo usando [idx_get()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/idx_get/).
+1. Establezca el título del hijo, la bandera en cursiva y la bandera en negrita.
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ExpandedBookmarks() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
 
-String _dataDir("C:\\Samples\\Bookmarks\\");
+void UpdateBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto outline = document->get_Outlines()->idx_get(1);
+    auto childOutline = outline->idx_get(1);
+    childOutline->set_Title(u"Updated Outline");
+    childOutline->set_Italic(true);
+    childOutline->set_Bold(true);
 
-
-auto doc = MakeObject<Document>(_dataDir + u"UpdateBookmarks.pdf");
-
-// establecer el modo de vista de página, es decir, mostrar miniaturas, pantalla completa, mostrar panel de adjuntos
-
-doc->set_PageMode(PageMode::UseOutlines);
-
-// imprimir el conteo total de marcadores en el archivo PDF
-
-Console::WriteLine(doc->get_Outlines()->get_Count());
-
-// recorrer cada elemento de esquema en la colección de esquemas del archivo PDF
-
-for (int counter = 1; counter <= doc->get_Outlines()->get_Count(); counter++) {
-
-
-// establecer estado abierto para el elemento de esquema
-
-
-doc->get_Outlines()->idx_get(counter)->set_Open(true);
-
+    document->Save(outputFile);
 }
+```
 
-// guardar el archivo PDF
+## Expandir marcadores de nivel superior
 
-doc->Save(_dataDir + u"Bookmarks_Expanded.pdf");
+Establezca el modo de página del documento a UseOutlines y marque cada marcador de nivel superior como abierto. El ejemplo no establece recursivamente Open en cada descendiente.
+
+1. Abra la entrada PDF con [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Establezca [Document::set_PageMode()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/set_pagemode/) a UseOutlines.
+1. Itere sobre el [OutlineCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlinecollection/). de nivel superior.
+1. Establezca [OutlineItemCollection::set_Open()](https://reference.aspose.com/pdf/cpp/aspose.pdf/outlineitemcollection/set_open/) en true para cada elemento.
+1. Guarde el resultado con [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/DOM/PageMode.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineCollection.h>
+#include <Aspose.PDF.Cpp/Outlines/OutlineItemCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExpandedBookmarks(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    document->set_PageMode(PageMode::UseOutlines);
+    for (int i = 1; i <= document->get_Outlines()->get_Count(); i++) {
+        auto item = document->get_Outlines()->idx_get(i);
+        item->set_Open(true);
+    }
+    document->Save(outputFile);
 }
 ```
