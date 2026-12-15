@@ -11,10 +11,10 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Aspose.PDF for C++ 도움 받기
-Abstract: Aspose.PDF 지원 포럼 또는 유료 지원 채널을 사용하여 도움을 받으세요. 이슈를 보고할 때는 최소한의 예제, 입력 파일, 예상 결과 및 환경 세부 정보를 포함하세요.
+Abstract: Aspose.PDF 지원 포럼 또는 유료 지원 채널을 통해 도움을 받으세요. 이슈를 보고할 때는 최소한의 예제, 입력 파일, 예상 결과, 그리고 환경 세부 정보를 포함하세요.
 ---
 
-제품 관련 문의, 문제 및 기능 요청은 [Aspose.PDF 지원 포럼](https://forum.aspose.com/c/pdf/10)를 사용하세요. [유료 지원 헬프데스크](https://helpdesk.aspose.com/)는 별도의 지원 채널을 제공합니다.
+제품 관련 문의, 문제 및 기능 요청은 [Aspose.PDF 지원 포럼](https://forum.aspose.com/c/pdf/10)을 사용하세요. [유료 지원 헬프데스크](https://helpdesk.aspose.com/)는 별도의 지원 채널을 제공합니다.
 
 ## 문제를 보고하기 전에
 
@@ -27,8 +27,8 @@ Abstract: Aspose.PDF 지원 포럼 또는 유료 지원 채널을 사용하여 �
 다음 정보를 제공하세요:
 
 - Aspose.PDF for C++ 버전.
-- 운영 체제, 아키텍처, 컴파일러 및 빌드 구성입니다.
-- 최소 소스 코드 및 필요한 입력 파일.
+- 운영 체제, 아키텍처, 컴파일러, 빌드 구성.
+- 최소한의 소스 코드와 필요한 입력 파일.
 - 예상 동작 및 실제 출력 또는 오류.
 - 문제를 재현하기 위해 필요한 단계.
 
