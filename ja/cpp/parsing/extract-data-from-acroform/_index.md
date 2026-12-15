@@ -18,11 +18,11 @@ C++ 用の Aspose.PDF を使用して、PDF のフォームフィールドを読
 
 ## フィールド名と値を読み取ります
 
-各フォームフィールドの部分名と値を出力します。
+各フォームフィールドの部分名と値を表示します。
 
 1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開きます。 PDF を開きます。
 1. ドキュメントのフォームフィールドを取得します。
-1. フィールドを反復処理し、PartialName と Value を読み取ってください。
+1. フィールドを反復処理し、PartialName と Value を読み取ります。
 1. 各名前と値を表示します。
 
 ```cpp
