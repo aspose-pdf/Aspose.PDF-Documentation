@@ -4,7 +4,7 @@ linktitle: AcroForm からデータを抽出する
 type: docs
 weight: 50
 url: /ja/cpp/extract-data-from-acroform/
-description: PDF のフォームフィールドを読み取り、XML、FDF、XFDF、または JSON スタイルのファイルへ値をエクスポートする（Aspose.PDF for C++ を使用）。
+description: PDF のフォームフィールドを読み取り、Aspose.PDF for C++ を使用して値を XML、FDF、XFDF、または JSON スタイルのファイルにエクスポートする。
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
@@ -20,10 +20,10 @@ C++ 用の Aspose.PDF を使用して、PDF のフォームフィールドを読
 
 各フォームフィールドの部分名と値を出力します。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。 PDF を開いてください。
-1. ドキュメントのフォームフィールドを取得してください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開きます。 PDF を開きます。
+1. ドキュメントのフォームフィールドを取得します。
 1. フィールドを反復処理し、PartialName と Value を読み取ってください。
-1. 各名前と値を表示してください。
+1. 各名前と値を表示します。
 
 ```cpp
 #include <system/console.h>
