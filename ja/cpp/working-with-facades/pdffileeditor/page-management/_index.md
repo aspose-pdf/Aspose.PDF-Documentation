@@ -18,7 +18,7 @@ Abstract: 選択したPDFページの追加、挿入、抽出、および削除�
 
 ## 共通のページ管理操作
 
-- [ PDF](/pdf/ja/cpp/append-pages-to-pdf/) へのページ追加 - サンプルファイルから inputFile へページ1を追加します。
-- [ページの削除（PDF](/pdf/ja/cpp/delete-pages-from-pdf/)）- ページ2とページ4を削除します。
-- [ページの抽出（PDF](/pdf/ja/cpp/extract-pages-from-pdf/)）- ページを順番に1、4、3で抽出します。
-- [ページの挿入（PDF](/pdf/ja/cpp/insert-pages-into-pdf/)）- 入力ドキュメントのページ2の後に、sampleFileからページ1とページ2を挿入します。
+- [PDF へのページ追加](/pdf/ja/cpp/append-pages-to-pdf/) - サンプルファイルから inputFile へページ 1 を追加します。
+- [PDF からページを削除](/pdf/ja/cpp/delete-pages-from-pdf/) - ページ 2 とページ 4 を削除します。
+- [PDF からページを抽出](/pdf/ja/cpp/extract-pages-from-pdf/) - ページを順番に 1、4、3 で抽出します。
+- [PDF へのページ挿入](/pdf/ja/cpp/insert-pages-into-pdf/) - 入力ドキュメントのページ 2 の後に、sampleFile からページ 1 と 2 を挿入します。

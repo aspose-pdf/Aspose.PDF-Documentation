@@ -4,7 +4,7 @@ linktitle: "PDFのバージョンを取得する"
 type: docs
 weight: 20
 url: /ja/cpp/get-pdf-version/
-description: "Aspose.PDF内のPdfFileInfoフェードを使用してC++でPDFのバージョンを取得する。"
+description: "Aspose.PDF内のPdfFileInfoファサードを使用してC++でPDFのバージョンを取得する。"
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"

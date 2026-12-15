@@ -1,17 +1,9 @@
 ---
-title: "サンプルをPDFにC++で追加"
-linktitle: "サンプルをPDFに追加"
-type: docs
-weight: 40
-url: /ja/cpp/add-stamp/
-description: "サンプルをPDFに、Aspose.PDF内のPdfFileStampファサードを用いたC++で追加"
-lastmod: "2026-12-08"
-sitemap:
-    changefreq: "monthly"
-    priority: 0.7
-TechArticle: true
-AlternativeHeadline: "サンプルをPDFにPdfFileStampファサードを用いて追加"
-Abstract: "画像をサンプルにバインドし、PdfFileStampで適用する。"
+title: "スタンプをPDFにC++で追加"
+linktitle: "スタンプをPDFに追加"
+description: "スタンプをPDFに、Aspose.PDF内のPdfFileStampファサードを用いたC++で追加"
+AlternativeHeadline: "スタンプをPDFにPdfFileStampファサードを用いて追加"
+Abstract: "画像をスタンプにバインドし、PdfFileStampで適用する。"
 ---
 
 本タスクには [PdfFileStamp](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilestamp/) を使用してください。以下の例では、元の C++ コードおよび API リファレンスの手順をそのまま保持しています。

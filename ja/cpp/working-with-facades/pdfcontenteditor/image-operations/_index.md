@@ -10,8 +10,8 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "PdfContentEditor フасade を使用した画像操作"
-Abstract: "PDF から画像を削除するか、既存の画像を置き換えます。ガイドでは PdfContentEditor フасade を使用し、各タスクに対応する C++ の例を含みます。"
+AlternativeHeadline: "PdfContentEditor ファサードを使用した画像操作"
+Abstract: "PDF から画像を削除するか、既存の画像を置き換えます。ガイドでは PdfContentEditor ファサードを使用し、各タスクに対応する C++ の例を含みます。"
 ---
 
 PDF から画像を削除するか、既存の画像を置き換えます。
