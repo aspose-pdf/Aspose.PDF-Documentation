@@ -32,14 +32,14 @@ SoftwareApplication: go-cpp
 - [概要](/pdf/ja/go-cpp/overview/)
 - [はじめに](/pdf/ja/go-cpp/get-started/)
 - [基本操作](/pdf/ja/go-cpp/basic-operations/)
-- [リリースノート](https://releases.aspose.com/pdf/gocpp/)
+- [リリースノート](https://releases.aspose.com/pdf/go-cpp/)
 
 ## Aspose.PDF for Go リソース
 
 以下は、タスクを実行するために必要になる可能性のある便利なリソースへのリンクです。
 
 - [Aspose.PDF for Go の機能](/pdf/ja/go-cpp/key-features/)
-- [Aspose.PDF for Go リリースノート](https://releases.aspose.com/pdf/gocpp/)
+- [Aspose.PDF for Go リリースノート](https://releases.aspose.com/pdf/go-cpp/)
 - [Aspose.PDF for Go のダウンロード](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [Aspose.PDF for Go 製品ページ](https://products.aspose.com/pdf/go-cpp/)
 - [Aspose.PDF for Go API リファレンスガイド](https://reference.aspose.com/pdf/go-cpp/)

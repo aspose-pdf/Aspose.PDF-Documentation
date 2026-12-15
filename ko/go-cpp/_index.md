@@ -32,14 +32,14 @@ SoftwareApplication: go-cpp
 - [개요](/pdf/ko/go-cpp/overview/)
 - [시작하기](/pdf/ko/go-cpp/get-started/)
 - [기본 작업](/pdf/ko/go-cpp/basic-operations/)
-- [릴리스 노트](https://releases.aspose.com/pdf/gocpp/)
+- [릴리스 노트](https://releases.aspose.com/pdf/go-cpp/)
 
 ## Aspose.PDF for Go 리소스
 
 다음은 작업을 수행하는 데 필요할 수 있는 유용한 리소스에 대한 링크입니다.
 
 - [Aspose.PDF for Go 기능](/pdf/ko/go-cpp/key-features/)
-- [Aspose.PDF for Go 릴리즈 노트](https://releases.aspose.com/pdf/gocpp/)
+- [Aspose.PDF for Go 릴리즈 노트](https://releases.aspose.com/pdf/go-cpp/)
 - [Aspose.PDF for Go 다운로드](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [Aspose.PDF for Go 제품 페이지](https://products.aspose.com/pdf/go-cpp/)
 - [Aspose.PDF for Go API 참조 가이드](https://reference.aspose.com/pdf/go-cpp/)

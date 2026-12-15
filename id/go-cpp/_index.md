@@ -32,14 +32,14 @@ SoftwareApplication: go-cpp
 - [Gambaran Umum](/pdf/id/go-cpp/overview/)
 - [Mulai](/pdf/id/go-cpp/get-started/)
 - [Operasi dasar](/pdf/id/go-cpp/basic-operations/)
-- [Catatan Rilis](https://releases.aspose.com/pdf/gocpp/)
+- [Catatan Rilis](https://releases.aspose.com/pdf/go-cpp/)
 
 ## Sumber Daya Aspose.PDF untuk Go
 
 Berikut adalah tautan ke beberapa sumber daya berguna yang mungkin Anda perlukan untuk menyelesaikan tugas Anda.
 
 - [Fitur Aspose.PDF untuk Go](/pdf/id/go-cpp/key-features/)
-- [Aspose.PDF for Go Catatan Rilis](https://releases.aspose.com/pdf/gocpp/)
+- [Aspose.PDF for Go Catatan Rilis](https://releases.aspose.com/pdf/go-cpp/)
 - [Unduh Aspose.PDF for Go](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [Aspose.PDF for Go Halaman Produk](https://products.aspose.com/pdf/go-cpp/)
 - [Aspose.PPDF for Go Panduan Referensi API](https://reference.aspose.com/pdf/go-cpp/)

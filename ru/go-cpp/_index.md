@@ -32,14 +32,14 @@ SoftwareApplication: go-cpp
 - [Обзор](/pdf/ru/go-cpp/overview/)
 - [Начать](/pdf/ru/go-cpp/get-started/)
 - [Базовые операции](/pdf/ru/go-cpp/basic-operations/)
-- [Примечания к выпуску](https://releases.aspose.com/pdf/gocpp/)
+- [Примечания к выпуску](https://releases.aspose.com/pdf/go-cpp/)
 
 ## Ресурсы Aspose.PDF for Go
 
 Ниже приведены ссылки на некоторые полезные ресурсы, которые могут потребоваться вам для выполнения задач.
 
 - [Функции Aspose.PDF for Go](/pdf/ru/go-cpp/key-features/)
-- [Примечания к выпуску Aspose.PDF for Go](https://releases.aspose.com/pdf/gocpp/)
+- [Примечания к выпуску Aspose.PDF for Go](https://releases.aspose.com/pdf/go-cpp/)
 - [Скачать Aspose.PDF for Go](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [Страница продукта Aspose.PDF for Go](https://products.aspose.com/pdf/go-cpp/)
 - [Справочное руководство API Aspose.PDF for Go](https://reference.aspose.com/pdf/go-cpp/)

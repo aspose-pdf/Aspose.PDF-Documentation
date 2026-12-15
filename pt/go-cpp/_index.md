@@ -32,14 +32,14 @@ O **Aspose.PDF for Go via C++** é um toolkit poderoso que permite que os desenv
 - [Visão geral](/pdf/pt/go-cpp/overview/)
 - [Iniciar](/pdf/pt/go-cpp/get-started/)
 - [Operações básicas](/pdf/pt/go-cpp/basic-operations/)
-- [Notas de lançamento](https://releases.aspose.com/pdf/gocpp/)
+- [Notas de lançamento](https://releases.aspose.com/pdf/go-cpp/)
 
 ## Recursos do Aspose.PDF for Go
 
 A seguir estão os links para alguns recursos úteis que você pode precisar para concluir suas tarefas.
 
 - [Recursos do Aspose.PDF for Go](/pdf/pt/go-cpp/key-features/)
-- [Notas de Lançamento do Aspose.PDF for Go](https://releases.aspose.com/pdf/gocpp/)
+- [Notas de Lançamento do Aspose.PDF for Go](https://releases.aspose.com/pdf/go-cpp/)
 - [Baixar Aspose.PDF for Go](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [Aspose.PDF for Go Página do Produto](https://products.aspose.com/pdf/go-cpp/)
 - [Guia de Referência da API do Aspose.PDF for Go](https://reference.aspose.com/pdf/go-cpp/)
