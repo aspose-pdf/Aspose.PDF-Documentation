@@ -4,14 +4,14 @@ linktitle: PDF からの画像抽出
 type: docs
 weight: 20
 url: /ja/cpp/extract-images-from-the-pdf-file/
-description: PDF ページ内の埋め込み画像リソースを JPEG として保存する（Aspose.PDF for C++ 使用）
+description: PDF ページ内の埋め込み画像リソースを JPEG として保存する（Aspose.PDF for C++ を使用）
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: C++ での PDF 画像の埋め込みリソースを JPEG として保存する
-Abstract: PDF ページの最初の画像リソースに Aspose.PDF for C++ を使用してアクセスする方法を学習します。この例では、その XImage を JPEG エンコーディングを使用して出力ストリームに保存します。
+Abstract: Aspose.PDF for C++ を使用して PDF ページの最初の画像リソースにアクセスする方法を学習します。この例では、その XImage を JPEG エンコーディングで出力ストリームに保存します。
 ---
 
 C++ での PDF ページ内の埋め込み画像リソースを JPEG として保存する（Aspose.PDF 使用）
@@ -23,10 +23,10 @@ C++ での PDF ページ内の埋め込み画像リソースを JPEG として�
 入力にはページ1と、それに少なくとも1つの画像リソースが含まれている必要があります。この例では、すべての画像を反復処理していません。
 
 1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
-1. ページ1を選択し、その最初の [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) リソースを取得してください。
-1. 書き込み可能な出力ストリームを開いてください。
-1. JPEGエンコーディングを使用して画像を保存してください。
-1. ストリームを閉じてください。
+1. ページ1を選択し、最初の [XImage](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximage/) リソースを取得します。
+1. 書き込み可能な出力ストリームを開きます。
+1. JPEGエンコーディングで画像を保存してください。
+1. ストリームを閉じます。
 
 ```cpp
 #include <system/io/file.h>
