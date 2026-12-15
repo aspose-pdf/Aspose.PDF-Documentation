@@ -14,9 +14,9 @@ AlternativeHeadline: Aspose.PDF for C++에 라이선스 적용
 Abstract: 문서 처리 전에 문서화된 평가 제한사항으로 라이브러리를 평가하거나 라이선스를 적용합니다. 예제에서는 명시적인 파일 경로 또는 읽을 수 있는 스트림에서 라이선스를 로드하는 방법을 보여줍니다.
 ---
 
-Aspose.PDF for C++는 구매 전에 평가할 수 있습니다. 평가 문서에는 워터마크가 적용된 출력물 및 컬렉션당 처리 항목 수가 4개로 제한됨이 설명되어 있습니다.
+Aspose.PDF for C++는 구매 전에 평가할 수 있습니다. 평가 문서에는 워터마크가 적용된 출력물과 컬렉션당 처리 항목 수가 4개로 제한된다고 설명되어 있습니다.
 
-이러한 제한 없이 평가를 수행해야 할 경우 [임시 라이선스](https://purchase.aspose.com/temporary-license/)를 요청하세요. 상용 라이선스에 대해서는 [가격 및 구매 옵션](https://purchase.aspose.com/pricing/pdf/cpp/)를 참조하세요.
+이러한 제한 없이 평가를 수행하려면 [임시 라이선스](https://purchase.aspose.com/temporary-license/)를 요청하세요. 상용 라이선스에 대해서는 [가격 및 구매 옵션](https://purchase.aspose.com/pricing/pdf/cpp/)을 참조하세요.
 
 ## 파일에서 라이선스 적용
 
@@ -53,4 +53,4 @@ void ApplyLicenseFromStream(System::String licenseFile)
 }
 ```
 
-작업 디렉터리 탐색에 의존하지 않도록 명시적 경로 사용. 구매용 또는 임시 라이선스 모두 동일한 초기화 방식 사용
+작업 디렉터리 탐색에 의존하지 않도록 명시적 경로를 사용. 구매용 또는 임시 라이선스 모두 동일한 초기화 방식 사용
