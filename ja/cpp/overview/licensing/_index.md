@@ -4,7 +4,7 @@ linktitle: ライセンスと制限
 type: docs
 weight: 50
 url: /ja/cpp/licensing/
-description: Aspose.PDF for C++ を評価し、評価制限について理解した上で、ファイルまたはストリームからライセンスを適用する方法について説明します。
+description: Aspose.PDF for C++ を評価し、評価制限を理解した上で、ファイルまたはストリームにライセンスを適用する方法を説明します。
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
@@ -16,7 +16,7 @@ Abstract: 文書の処理を行う前に、文書化された試用制限の範�
 
 Aspose.PDF for C++ は、購入前に評価が可能です。評価ドキュメントには、ウォーターマーク付き出力や1つのコレクションあたり4件の処理制限について説明されています。
 
-制限なく評価する必要がある場合は、[一時ライセンス](https://purchase.aspose.com/temporary-license/)を申請してください。商用ライセンスについては、[価格と購入オプション](https://purchase.aspose.com/pricing/pdf/cpp/)を参照してください。
+制限なく評価する必要がある場合は、[一時ライセンス](https://purchase.aspose.com/temporary-license/)を申請してください。 商用ライセンスについては、[価格と購入オプション](https://purchase.aspose.com/pricing/pdf/cpp/)を参照してください。
 
 ## ファイルからライセンスの適用
 
@@ -36,7 +36,7 @@ void ApplyLicense(System::String licenseFile)
 
 ## ストリームからライセンスの適用
 
-ライセンスファイルを読み取り可能なストリームとして開き、それをSetLicense()に渡します。
+ライセンスファイルを読み取り可能なストリームとして開き、SetLicense()に渡します。
 
 ```cpp
 #include <Aspose.PDF.Cpp/License.h>
