@@ -4,17 +4,17 @@ linktitle: システム要件
 type: docs
 weight: 30
 url: /ja/cpp/system-requirements/
-description: Aspose.PDF for C++ の使用に必要な C++ 開発ツール、パッケージの互換性、実行時依存関係、およびフォントを確認してください。
+description: Aspose.PDF for C++ を使用するために必要な C++ 開発ツール、パッケージの互換性、実行時依存関係、およびフォントを確認してください。
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: 互換性のある C++ PDF 開発環境を準備する
-Abstract: 互換性のあるコンパイラ、SDK パッケージ、および実行時構成を備えたネイティブ C++ プロジェクトを準備します。デプロイメントアーキテクチャを一致させ、必要なフォントおよび入力リソースを利用可能にします。
+Abstract: 互換性のあるコンパイラ、SDK パッケージ、および実行時構成を備えたネイティブ C++ プロジェクトを準備します。デプロイメントアーキテクチャを一致させ、必要なフォントと入力リソースを利用可能にします。
 ---
 
-Aspose.PDF for C++ には、ネイティブ C++ 開発環境および互換性のある SDK 配布が必要です。インストールするパッケージバージョンの要件を確認してください。
+Aspose.PDF for C++ には、ネイティブ C++ 開発環境および互換性のある SDK 配布が必要です。インストールするパッケージのバージョン要件を確認してください。
 
 ## 開発環境
 
