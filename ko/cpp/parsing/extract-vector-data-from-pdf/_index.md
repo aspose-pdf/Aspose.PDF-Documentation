@@ -70,10 +70,10 @@ void ExtractGraphicsElements(System::String inputFile, System::String outputFile
 
 문서 1쪽에서 벡터 그래픽을 내보내려고 시도합니다.
 
-이 예제는 메서드의 반환값을 검사하지 않습니다. 출력을 사용하기 전에 내보내기가 성공했는지 확인하세요.
+이 예제는 메서드의 반환값을 확인하지 않습니다. 출력을 사용하기 전에 내보내기가 성공했는지 확인하세요.
 
 1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 엽니다.
-1. 첫 번째 [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)를 선택하세요.
+1. 첫 번째 [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)를 선택합니다.
 1. [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)를 호출해 출력 경로를 지정하세요.
 
 ```cpp
@@ -96,7 +96,7 @@ void SaveVectorGraphicsToSvg(System::String inputFile, System::String outputFile
 
 흡수된 각 그래픽 요소를 하위 경로 디렉터리의 파일로 내보냅니다.
 
-1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 엽니다.
 1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 사용하여 1페이지를 방문합니다.
 1. 하위 경로 출력 디렉터리를 생성하세요.
 1. [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/) 컬렉션을 반복합니다.
@@ -139,7 +139,7 @@ void ExtractSubpathsToSvgs(System::String inputFile, System::String outputDir)
 
 도우미는 누락된 SVG 태그를 확인하지만 문자열 기반으로 추출합니다. 래퍼 속성을 병합하지 않고, 네임스페이스 및 ID 충돌을 해결하지 않습니다.
 
-1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 엽니다.
 1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)로 페이지 1을 방문하세요.
 1. StringBuilder 내에 SVG 루트 요소를 생성하세요.
 1. 각 [GraphicElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)를 [SaveToSvg()](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicelement/)로 직렬화합니다.
@@ -215,7 +215,7 @@ String extractSvgContent(String svgData) {
 
 요청한 요소가 존재하지 않으면 이 함수는 출력을 생성하지 않을 수 있습니다. 이 컬렉션 인덱스는 1부터 시작하는 페이지 인덱스와 무관합니다.
 
-1. 입력 파일 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 입력 PDF 파일을 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 엽니다.
 1. [GraphicsAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.vector/graphicsabsorber/)를 사용하여 1페이지로 이동하세요.
 1. 그래픽스 컬렉션에 둘 이상의 요소가 포함되어 있는지 확인하세요.
 1. 인덱스 1에 있는 요소를 선택하세요.
