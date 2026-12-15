@@ -11,7 +11,7 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: C++ で PDF のフォームフィールド値を読み取り、エクスポートする
-Abstract: AcroForm のフィールド名と値を Aspose.PDF for C++ を使用して読み取る方法について学びます。この例では、フォームデータを XML、FDF、および XFDF にエクスポートし、フィールド値を JSON スタイルのファイルに書き込みます。
+Abstract: Aspose.PDF for C++ を使用して AcroForm のフィールド名と値を読み取る方法を学びます。この例では、フォームデータを XML、FDF、および XFDF にエクスポートし、フィールド値を JSON スタイルのファイルに書き込みます。
 ---
 
 C++ 用の Aspose.PDF を使用して、PDF のフォームフィールドを読み取り、XML、FDF、XFDF、または JSON スタイルのファイルへ値をエクスポートする。
@@ -20,10 +20,10 @@ C++ 用の Aspose.PDF を使用して、PDF のフォームフィールドを読
 
 各フォームフィールドの部分名と値を出力します。
 
-1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。 PDF を開いてください。
 1. ドキュメントのフォームフィールドを取得してください。
 1. フィールドを反復処理し、PartialName と Value を読み取ってください。
-1. 各名前と値を出力してください。
+1. 各名前と値を表示してください。
 
 ```cpp
 #include <system/console.h>
@@ -48,12 +48,12 @@ void ExtractFormFields(System::String inputFile)
 
 ## フォーム データを XML にエクスポートする
 
-フォーム データを XML 出力ストリームに書き込む。
+フォーム データを XML 出力ストリームに書き込みます。
 
-1. 入力ファイルから [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) ファサードを作成してください。
-1. 書き込み可能な出力ストリームを開いてください。
-1. ストリームを渡して [ExportXml()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) を呼び出してください。
-1. 出力ストリームを閉じてください。
+1. 入力ファイルから [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) ファサードを作成します。
+1. 書き込み可能な出力ストリームを開きます。
+1. ストリームを渡して [ExportXml()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) を呼び出します。
+1. 出力ストリームを閉じます。
 
 ```cpp
 #include <system/io/file.h>
@@ -78,10 +78,10 @@ void ExtractFormFieldsToXML(System::String inputFile, System::String outputFile)
 
 フォームデータを FDF 出力ストリームへ書き込む。
 
-1. 入力ファイルから [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) ファサードを作成してください。
-1. 書き込み可能な出力ストリームを開いてください。
-1. ストリームで [ExportFdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) を呼び出してください。
-1. 出力ストリームを閉じてください。
+1. 入力ファイルから [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) ファサードを作成します。
+1. 書き込み可能な出力ストリームを開きます。
+1. ストリームで [ExportFdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) を呼び出します。
+1. 出力ストリームを閉じます。
 
 ```cpp
 #include <system/io/file.h>
@@ -106,10 +106,10 @@ void ExtractFormExportFDF(System::String inputFile, System::String outputFile)
 
 フォームデータを XFDF 出力ストリームに書き込みます。
 
-1. 入力ファイルから[Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)ファサードを作成してください。
-1. 書き込み可能な出力ストリームを開いてください。
-1. ストリームを使って[ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)を呼び出してください。
-1. 出力ストリームを閉じてください。
+1. 入力ファイルから[Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)ファサードを作成します。
+1. 書き込み可能な出力ストリームを開きます。
+1. ストリームを使って[ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)を呼び出します。
+1. 出力ストリームを閉じます。
 
 ```cpp
 #include <system/io/file.h>
@@ -134,13 +134,13 @@ void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
 
 入力 PDF の隣に、フィールド名を値にマッピングするオブジェクトを構築して書き込みます。
 
-このヘルパーはバックスラッシュと引用符のみをエスケープします。改行などの制御文字を含む値については、追加のJSONエスケープが必要です。この例では、派生されたJSON出力パスを上書きします。
+このヘルパーはバックスラッシュと引用符のみをエスケープします。改行などの制御文字を含む値には、追加のJSONエスケープが必要です。この例では、派生されたJSON出力パスを上書きします。
 
-1. 入力ファイルから [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) ファサードを作成してください。
+1. 入力ファイルから [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) ファサードを作成します。
 1. フィールド名を読み取り、[GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/). を使って各値を取得してください。
-1. 渡されたヘルパーを使用してバックスラッシュと引用符をエスケープします。
+1. 渡されたヘルパーを使ってバックスラッシュと引用符をエスケープします。
 1. StringBuilder を使ってオブジェクトのテキストを構築します。
-1. テキストを inputFile + ".json" に保存してください。
+1. テキストを inputFile + ".json" に保存します。
 
 ```cpp
 #include <system/io/file.h>
