@@ -4,7 +4,7 @@ linktitle: 領域ベースの抽出
 type: docs
 weight: 20
 url: /ja/cpp/region-based-extraction/
-description: ページの矩形からテキストを抽出し、Aspose.PDF for C++ を使用した提供された段落ジオメトリ例を検査します。
+description: ページの矩形からテキストを抽出し、Aspose.PDF for C++ を使用した提供された段落ジオメトリの例を検査します。
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
@@ -16,14 +16,14 @@ Abstract: Aspose.PDF for C++ を使用して、選択したページ上の矩形
 
 ## 矩形からテキストの抽出
 
-抽出を選択されたページの指定領域に限定する。
+抽出を選択したページの指定領域に限定する。
 
 ページ座標系で有効なページ番号と矩形を指定する。
 
 1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
 1. 提供された [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/). を使用して [TextAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textabsorber/) と [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) を作成してください。
-1. LimitToPageBounds を有効にし、検索オプションを割り当てる。
-1. pageNumber を選択し、absorber と共に Accept() を呼び出してください。
+1. LimitToPageBounds を有効にし、検索オプションを割り当てます。
+1. pageNumber を選択し、absorber に設定して Accept() を呼び出してください。
 1. 抽出したテキストを出力ファイルに書き込んでください。
 
 ```cpp
