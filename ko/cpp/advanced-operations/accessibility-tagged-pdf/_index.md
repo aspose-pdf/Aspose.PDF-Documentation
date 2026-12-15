@@ -14,7 +14,7 @@ AlternativeHeadline: "C++에서 접근성을 위한 태그된 PDF 빌드 및 검
 Abstract: "Aspose.PDF for C++를 통해 논리 구조 및 접근성 워크플로우를 탐색합니다. 해당 가이드는 태그된 문서 생성, 구조 속성, 표, 콘텐츠 검사 및 PDF/UA-1 유효성 검사를 다룹니다."
 ---
 
-Tagged PDF 문서는 논리 구조 트리를 통해 콘텐츠를 기술합니다. 제목,段落, 그림, 양식 필드 및 표는 보조 기술에 콘텐츠及其组织에 대한 정보를 제공합니다. Aspose.PDF for C++는 이 구조를 생성하고 검사하며, 문서를 PDF/UA-1에 대해 유효성 검사하는 API를 제공합니다.
+Tagged PDF 문서는 논리 구조 트리를 통해 콘텐츠를 기술합니다. 제목, 단락, 그림, 양식 필드 및 표는 보조 기술에 콘텐츠와 그 구성을 설명하는 정보를 제공합니다. Aspose.PDF for C++는 이 구조를 생성하고 검사하며, 문서를 PDF/UA-1에 대해 유효성 검사하는 API를 제공합니다.
 
 - [Tagged PDF 생성](/pdf/ko/cpp/create-tagged-pdf/) — C++에서 제목, 그림, 양식, 목차, 자동 태깅 및 PDF/UA 유효성 검사를 활용한 태그형 PDF 생성
 - [태그된 콘텐츠 추출](/pdf/ko/cpp/extract-tagged-content-from-tagged-pdfs/) — C++에서 태그된 PDF 콘텐츠 접근, 구조 루트 및 자식 요소 검사, 접근성 메타데이터 업데이트
