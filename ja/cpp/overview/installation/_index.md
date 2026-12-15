@@ -10,7 +10,7 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: "ネイティブC++ PDF SDKのインストールと参照"
+AlternativeHeadline: "ネイティブC++ PDF SDKのインストールと参照."
 Abstract: "Visual StudioプロジェクトにAspose.PDF for C++をNuGet経由で追加するか、ダウンロードしたSDK配布物を使用します。パッケージを復元し、プロジェクトを設定したうえで、小さなPDFのサンプルでセットアップを検証してください。"
 ---
 
@@ -20,8 +20,8 @@ C++ プロジェクトに Aspose.PDF を追加する際は、ネイティブの 
 
 ## NuGet を使用してインストールする
 
-1. Visual Studio で C++ プロジェクトを開いてください。
-1. ツール > NuGet パッケージ マネージャー > パッケージ マネージャー コンソール を選択してください。
+1. Visual Studio で C++ プロジェクトを開きます。
+1. ツール > NuGet パッケージ マネージャー > パッケージ マネージャー コンソール を選択します。
 1. 次のコマンドを実行します：
 
 ```powershell
@@ -41,17 +41,17 @@ Install-Package Aspose.PDF.Cpp
 Update-Package Aspose.PDF.Cpp
 ```
 
-アプリケーションのPDFワークフローを更新後に再構築および検証する。
+更新後、アプリケーションのPDFワークフローを再構築し、検証します。
 
 ## ディストリビューションからインストール
 
-[Aspose リリース](https://releases.aspose.com/pdf/cpp/) から適切な SDK をダウンロードしてください。そのディストリビューションに同梱されている説明書に従って、インクルードパス、ライブラリパス、および実行時のデプロイを設定してください。
+[Aspose リリース](https://releases.aspose.com/pdf/cpp/) から適切な SDK をダウンロードします。そのディストリビューションに同梱されている説明書に従って、インクルードパス、ライブラリパス、および実行時のデプロイを設定してください。
 
-デプロイ前に [システム要件](/pdf/ja/cpp/system-requirements/) および [Licensing](/pdf/ja/cpp/licensing/) を確認してください。
+デプロイ前に [システム要件](/pdf/ja/cpp/system-requirements/) と [Licensing](/pdf/ja/cpp/licensing/) を確認してください。
 
 # Linux への Aspose.PDF for C++ のインストール
 
-Aspose.PDF for C++ SDK をプロジェクトと共にインストールし、CMake を使用してその共有ライブラリをリンクし、セットアップを検証するために PDF を生成します。以下の例は Linux x86-64 を対象としています。
+Aspose.PDF for C++ SDK をプロジェクトと共にインストールし、CMake を使用して共有ライブラリをリンクし、セットアップを検証するために PDF を生成します。以下の例は Linux x86-64 を対象としています。
 
 ## 1. ビルドツールおよびフォントのインストール
 
@@ -65,7 +65,7 @@ clang++ --version
 cmake --version
 ```
 
-本 x86-64 例において、`uname -m` は `x86_64` を報告する必要があります。使用予定の SDK バージョンのシステム要件およびリリースノートを確認してください。特に、別のアーキテクチャ上でビルドする場合尤为重要です。[Aspose.PDF C++システム要件](https://docs.aspose.com/pdf/ja/cpp/system-requirements/)
+本 x86-64 例では、`uname -m` は `x86_64` を報告する必要があります。使用予定の SDK バージョンのシステム要件とリリースノートを確認してください。特に、別のアーキテクチャ上でビルドする場合尤为重要です。[Aspose.PDF C++システム要件](https://docs.aspose.com/pdf/ja/cpp/system-requirements/)
 
 サンプルを実行するマシンに Microsoft コアフォントパッケージをインストールします。Ubuntu および Debian では、このパッケージの名前は `ttf-mscorefonts-installer` です。このパッケージは、このサンプルが最初に試行する Times New Roman と、ベンダーのリリース例で使用される Arial を提供します。
 
@@ -74,13 +74,13 @@ sudo apt install ttf-mscorefonts-installer
 sudo fc-cache -f -v
 ```
 
-時間 New Roman が利用できない場合、このサンプルは DejaVu Serif にフォールバックします。
+Times New Roman が利用できない場合、このサンプルは DejaVu Serif にフォールバックします。
 
 ## 2. Linux SDK をプロジェクトに追加する
 
 選択したリリース用の Aspose.PDF for C++ Linux ZIP アーカイブをダウンロードします。[Aspose.PDF（C++ダウンロード用）](https://releases.aspose.com/pdf/cpp/)
 
-プロジェクトディレクトリを作成し、ZIP アーカイブ内の `include/` および `lib/` フォルダーをそのディレクトリに展開します。両フォルダー内のディレクトリ構造はそのまま維持してください。
+プロジェクトディレクトリを作成し、ZIP アーカイブ内の `include/` と `lib/` フォルダーをそのディレクトリに展開します。両フォルダー内のディレクトリ構造はそのまま維持してください。
 
 ## 3. CMakeプロジェクトとサンプルの作成
 
@@ -166,9 +166,9 @@ CMakeは、Releaseビルドの実行可能ファイルを`dist/`に配置しま�
 
 ## トラブルシューティング
 
-- **ビルド中にヘッダーファイルまたはライブラリが見つかりません。** 展開されたディレクトリ構造を確認し、プロジェクトのCMakeファイル内にある`target_include_directories`および`target_link_libraries`のファイル名と比較してください。
+- **ビルド中にヘッダーファイルまたはライブラリが見つかりません。** 展開されたディレクトリ構造を確認し、プロジェクトのCMakeファイル内の`target_include_directories`および`target_link_libraries`のファイル名と比較してください。
 - **実行時に共有ライブラリが見つかりません。** `ldd ./dist/aspose-pdf-example`を実行し、未解決のエントリがないか確認してください。ローカルビルドの場合、展開したライブラリを`lib/`に保持してください。実行可能ファイルを他の場所にデプロイする場合は、必要な共有ライブラリをデプロイし、ターゲットシステム上でローダーがそれらを検索できるように設定してください。
-- **サンプルがフォントが見つからないと報告しています。** `fc-list : family | sort -u`を実行し、Times New RomanまたはDejaVu Serifがサンプルを実行しているアカウントに対して利用可能であることを確認してください。
+- **サンプルがフォントが見つからないと報告しています。** `fc-list: family | sort -u`を実行し、Times New RomanまたはDejaVu Serifがサンプルを実行しているアカウントに対して利用可能であることを確認してください。
 
 # macOSにAspose.PDF for C++のインストール
 
@@ -187,13 +187,13 @@ uname -m
 
 ネイティブ Apple Silicon ビルドには `arm64` を、Intel ビルドには `x86_64` を使用してください。Apple Silicon では、`arm64` 向けにビルドするためにネイティブの Terminal セッションでコマンドを実行してください。お使いの SDK リリースの要件を確認してください。[Aspose.PDF C++システム要件](https://docs.aspose.com/pdf/ja/cpp/system-requirements/) · [Aspose Apple Silicon サポート](https://releases.aspose.com/pdf/cpp/release-notes/2023/aspose-pdf-for-cpp-23-8-release-notes/)
 
-サンプルでは Times New Roman を使用し、フォールバックとして Arial を使用します。Font Book を使用して、サンプルを実行するアカウントに対して、これらのフォントのいずれかを少なくとも 1 つ利用可能にしてください。
+サンプルでは Times New Roman を使用し、フォールバックとして Arial を使用します。Font Book を使用して、サンプルを実行するアカウントで、これらのフォントのいずれかを少なくとも 1 つ利用可能にしてください。
 
 ## 2. macOS SDK のダウンロードと展開
 
 選択したバージョンに対応する、**macOS** とラベル付けされた ZIP アーカイブをダウンロードしてください。[Aspose.PDF（C++ダウンロード用）](https://releases.aspose.com/pdf/cpp/)
 
-プロジェクトディレクトリを作成します。アーカイブを展開し、その `include/` ディレクトリおよび `lib/` ディレクトリをプロジェクトディレクトリ内に配置し、それぞれの内容を保持してください。プロジェクトディレクトリから、共有ライブラリおよびそのサポートアーキテクチャを一覧表示します。
+プロジェクトディレクトリを作成します。アーカイブを展開し、その `include/` ディレクトリおよび `lib/` ディレクトリをプロジェクトディレクトリ内に配置し、それぞれの内容を保持してください。プロジェクトディレクトリから、共有ライブラリとサポートアーキテクチャを一覧表示します。
 
 ```sh
 find lib -name '*.dylib' -exec file {} \;
@@ -237,7 +237,7 @@ set_target_properties(aspose-pdf-example PROPERTIES
 )
 ```
 
-`src/`ディレクトリを作成し、このファイルを`src/main.cpp`という名前で保存してください。
+`src/`ディレクトリを作成し、このファイルを`src/main.cpp`として保存してください。
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
