@@ -4,33 +4,33 @@ linktitle: 복잡한 PDF 생성
 type: docs
 weight: 30
 url: /ko/cpp/complex-pdf-example/
-description: Aspose.PDF for C++를 사용하여 이미지, 스타일이 적용된 제목 및 문단, 두 컬럼 표가 포함된 PDF 구축.
+description: Aspose.PDF for C++를 사용해 이미지, 스타일이 적용된 제목과 문단, 두 컬럼 표가 포함된 PDF를 구축.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: C++ PDF에서 이미지, 스타일이 적용된 텍스트 및 표 결합
-Abstract: Aspose.PDF for C++를 사용하여 이미지, 중앙 정렬된 제목, 설명 텍스트 및 서식이 적용된 시간표를 포함하는 PDF 생성. 예제에서는 표 테두리, 셀 패딩, 헤더 색상, 열 개의 샘플 출발 시간을 구성합니다.
+Abstract: Aspose.PDF for C++를 사용해 이미지, 중앙 정렬된 제목, 설명 텍스트, 서식이 적용된 시간표를 포함한 PDF를 생성합니다. 예제에서는 표 테두리, 셀 패딩, 헤더 색상, 열 개의 샘플 출발 시간을 구성합니다.
 ---
 
-ComplexExample 함수는 이미지, 제목, 설명 텍스트 및 두 컬럼 표를 새로운 PDF에 결합합니다. 해당 함수의 배차 제목 및 출발 시간은 샘플 콘텐츠입니다.
+ComplexExample 함수는 이미지, 제목, 설명 텍스트 및 2개 열 표를 새 PDF에 결합합니다. 해당 함수의 배차 제목 및 출발 시간은 샘플 콘텐츠입니다.
 
-Aspose.PDF for C++ SDK 설정 및 Arial, Times New Roman, Helvetica를 사용 가능하도록 구성합니다. imageFile로 이미지 경로를, outputFile로 쓰기 가능한 PDF 경로를 지정합니다.
+Aspose.PDF for C++ SDK를 설정하고 Arial, Times New Roman, Helvetica를 사용할 수 있도록 구성합니다. imageFile로 이미지 경로를, outputFile로 쓰기 가능한 PDF 경로를 지정합니다.
 
 ## 문서 콘텐츠 구축
 
-1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 생성하고 [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/)를 포함한 페이지를 추가하세요.
-1. [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/)를 사용하여 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/)(20, 730, 120, 830)로 imageFile을 추가하세요.
-1. Arial 폰트 크기 24pt, 중앙 정렬, 위치(130, 720)로 제목 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)를 생성하세요.
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)를 생성하고 [PageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/)를 포함한 페이지를 추가합니다.
+1. [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/)를 사용해 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) (20, 730, 120, 830)에 imageFile을 추가하세요.
+1. Arial 폰트 크기 24pt, 중앙 정렬, 위치(130, 720)로 제목 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)을 생성하세요.
 1. 페이지 [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 제목을 추가하세요.
 1. Times New Roman 폰트 크기 14pt, 왼쪽 정렬로 설명 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)를 생성한 후 페이지에 추가하세요.
-1. 너비가 각각 200단위인 두 컬럼으로 구성된 [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)를 생성하세요.
+1. 너비가 각각 200 단위인 두 컬럼으로 구성된 [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)을 생성하세요.
 1. 표 및 셀 테두리를 [BorderInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/)로 설정하고, 패딩을 [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/)로 설정하며, 기본 셀 폰트를 [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/)로 설정하세요.
-1. [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/)를 통해 테이블에 머리글 행을 추가하고, ‘Departs City’ 및 ‘Departs Island’ 셀을 포함시킨 후 회색 배경과 흰회색(WhiteSmoke) 텍스트를 적용하세요.
-1. [Rows](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) 및 [Cells](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/)를 통해 데이터 행 10개를 추가하되, 06:00부터 시작하여 각 셀 다음에 30분씩 증가시킵니다.
+1. [Rows::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/add/)를 통해 테이블에 머리글 행을 추가하고, ‘Departs City’ 및 ‘Departs Island’ 셀을 포함한 뒤 회색 배경과 흰색(WhiteSmoke) 텍스트를 적용하세요.
+1. [Rows](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) 및 [Cells](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/)를 사용해 데이터 행 10개를 추가하되, 06:00부터 시작해 각 셀을 30분씩 증가시킵니다.
 1. [Paragraphs](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) 컬렉션에 해당 테이블을 페이지에 추가하세요.
-1. PDF를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)(으)로 저장하세요.
+1. PDF를 [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/)로 저장합니다.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
