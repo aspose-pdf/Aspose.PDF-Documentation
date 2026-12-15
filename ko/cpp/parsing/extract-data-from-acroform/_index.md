@@ -11,16 +11,16 @@ sitemap:
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: C++로 PDF 양식 필드 값을 읽고 내보내기
-Abstract: Aspose.PDF for C++를 사용해 AcroForm 필드 이름과 값을 읽는 방법 배우기. 예제에서는 양식 데이터를 XML, FDF 및 XFDF로 내보내고 필드 값을 JSON 스타일 파일에 씁니다.
+Abstract: Aspose.PDF for C++를 사용해 AcroForm 필드 이름과 값을 읽는 방법을 배우기. 예제에서는 양식 데이터를 XML, FDF 및 XFDF로 내보내고 필드 값을 JSON 스타일 파일에 씁니다.
 ---
 
 PDF 양식 필드를 읽고 XML, FDF, XFDF 또는 Aspose.PDF for C++를 사용해 JSON 스타일 파일로 값 내보내기
 
 ## 필드 이름과 값 읽기
 
-각 양식 필드의 부분 이름과 값을 인쇄합니다.
+각 양식 필드의 부분 이름과 값을 출력합니다.
 
-1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 여세요.
+1. 입력 PDF를 [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)로 엽니다.
 1. 문서 양식 필드를 가져오세요.
 1. 필드를 반복하면서 PartialName과 Value를 읽으세요.
 1. 각 이름과 값을 인쇄합니다.
@@ -50,9 +50,9 @@ void ExtractFormFields(System::String inputFile)
 
 양식 데이터를 XML 출력 스트림에 작성합니다.
 
-1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) facade를 생성하세요.
+1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) facade를 생성합니다.
 1. 쓰기 가능한 출력 스트림을 여세요.
-1. 스트림으로 [ExportXml()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
+1. 스트림에서 [ExportXml()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
 1. 출력 스트림을 닫으세요.
 
 ```cpp
@@ -78,9 +78,9 @@ void ExtractFormFieldsToXML(System::String inputFile, System::String outputFile)
 
 양식 데이터를 FDF 출력 스트림에 기록합니다.
 
-1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 파사드를 생성하세요.
+1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 파사드를 생성합니다.
 1. 쓰기 가능한 출력 스트림을 여세요.
-1. 스트림으로 [ExportFdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
+1. 스트림에서 [ExportFdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출합니다.
 1. 출력 스트림을 닫으세요.
 
 ```cpp
@@ -106,9 +106,9 @@ void ExtractFormExportFDF(System::String inputFile, System::String outputFile)
 
 양식 데이터를 XFDF 출력 스트림에 기록합니다.
 
-1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 페이스드를 생성하세요.
+1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 페이스를 생성합니다.
 1. 쓰기 가능한 출력 스트림을 여세요.
-1. 스트림을 사용하여 [ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
+1. 스트림에서 [ExportXfdf()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 호출하세요.
 1. 출력 스트림을 닫으세요.
 
 ```cpp
@@ -132,15 +132,15 @@ void ExtractFormExportXFDF(System::String inputFile, System::String outputFile)
 
 ## 필드 값을 JSON 스타일 파일로 내보냅니다
 
-필드 이름을 값에 매핑하는 객체를 구축하여 입력 PDF 옆에 기록합니다.
+필드 이름을 값에 매핑하는 객체를 구축하고, 입력 PDF 옆에 기록합니다.
 
-도우미는 역슬래시 및 따옴표만 이스케이프합니다. 줄바꿈과 같은 제어 문자를 포함하는 값은 추가적인 JSON 이스케이프가 필요합니다. 예제는 파생된 JSON 출력 경로를 덮어씁니다.
+도우미는 역슬래시 및 따옴표만 이스케이프합니다. 줄바꿈과 같은 제어 문자를 포함하는 값은 추가 JSON 이스케이프가 필요합니다. 예제는 생성된 JSON 출력 경로를 덮어씁니다.
 
 1. 입력 파일에서 [Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) 파사드를 생성하세요.
-1. 필드 이름을 읽고 [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용하여 각 값을 검색합니다.
-1. 제공된 헬퍼를 사용하여 역슬래시와 따옴표를 이스케이프 처리합니다.
-1. StringBuilder을 사용하여 객체 텍스트를 빌드합니다.
-1. 텍스트를 inputFile + .json 파일로 저장하세요.
+1. 필드 이름을 읽고 [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/)를 사용해 각 값을 가져옵니다.
+1. 제공된 헬퍼를 사용해 역슬래시와 따옴표를 이스케이프 처리합니다.
+1. StringBuilder를 사용하여 객체 텍스트를 빌드합니다.
+1. 텍스트를 inputFile.json 파일로 저장하세요.
 
 ```cpp
 #include <system/io/file.h>
