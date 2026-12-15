@@ -1,11 +1,11 @@
 ---
-title: PDF 内のテキストを Python に置き換える
+title: Python で PDF 内のテキストを置き換える
 linktitle: PDF 内のテキストを置換
 type: docs
 weight: 40
 url: /ja/python-net/replace-text-in-pdf/
-description: ページ間のテキストの置換、ページ領域への変更の制限、正規表現の使用、テキストの削除など、PDF ファイル内のテキストを Python に置き換える方法を学びます。
-lastmod: "2026-06-09"
+description: Python で PDF 内のテキストを置き換える方法を説明します。全ページや指定範囲での置換、正規表現を使った検索、テキストの削除を扱います。
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -13,14 +13,14 @@ aliases:
     - /python-net/replace-text-in-a-pdf-document/
 TechArticle: true
 AlternativeHeadline: Python を使用して PDF ファイル内のテキストを置換および削除する
-Abstract: この記事では、PDF ドキュメント内のテキストを .NET 経由で Python 用 Aspose.PDF に置き換える方法を説明します。全ページにわたるテキスト置換、ページ領域置換、正規表現マッチング、フォント置換、テキストレイアウト調整、表示または非表示テキストの削除について説明します。
+Abstract: この記事では、Aspose.PDF for Python via .NET を使用して PDF ドキュメント内のテキストを置き換える方法を説明します。全ページにわたるテキスト置換、ページ領域置換、正規表現マッチング、フォント置換、テキストレイアウト調整、表示または非表示テキストの削除について説明します。
 ---
 
-このページでは、.NET 経由で Aspose.PDF for Python を使用して **PDF 内のテキストを Python に置き換える** 方法を説明します。
+このページでは、.NET 経由で Aspose.PDF for Python を使用して **Python で PDF 内のテキストを置き換える** 方法を説明します。
 
 これらの例は、テキスト値の更新、不要なコンテンツの削除、特定のページ領域のテキストの置換、複数の PDF ページにわたるテキスト置換ルールの適用が必要な場合に使用します。
 
-## PDF 内のテキストを Python に置き換える
+## Python で PDF 内のテキストを置き換える {#pdf-内のテキストを-python-に置き換える}
 
 ### PDF ドキュメントのすべてのページのテキストを置換
 

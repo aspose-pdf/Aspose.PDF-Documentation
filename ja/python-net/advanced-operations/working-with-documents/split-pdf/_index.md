@@ -1,11 +1,11 @@
 ---
-title: Python で PDF ファイルを分割する方法
-linktitle: PDF ファイルの分割
+title: Python で PDF をページ範囲で分割
+linktitle: PDF のページ範囲での分割
 type: docs
 weight: 60
 url: /ja/python-net/split-pdf-document/
-description: Python で PDF ファイルを個々のページ、等しい部分、固定サイズのグループ、カスタムページ範囲、奇数ページまたは偶数ページに分割する方法を学びます。
-lastmod: "2026-06-09"
+description: Python で PDF を指定したページ範囲や一定のページ数で分割する方法を説明します。奇数ページと偶数ページを分けて保存する例も紹介します。
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,9 +14,7 @@ AlternativeHeadline: Python を使用して PDF をページとページ範囲�
 Abstract: この記事では、.NET 経由で Python 用 Aspose.PDF を使用して PDF ファイルを分割する方法を説明します。PDF を個々のページ、2 つの等しい部分、固定サイズのページグループ、カスタムページ範囲、名前付きページグループ、固定ファイル名、奇数ページまたは偶数ページファイルに分割する方法について説明します。
 ---
 
-このページでは、.NET 経由で Aspose.PDF for Python を使用して **Python で PDF ファイルを分割**する方法を説明します。
-
-これらの例は、大きな PDF を、配布、レビュー、または下流処理のために、単一ページのファイル、等しい部分、固定サイズのグループ、カスタムページ範囲、奇数ページセットと偶数ページセットに分割する必要がある場合に使用します。
+Aspose.PDF for Python via .NET を使用して、指定したページ範囲ごとに PDF を保存します。一定のページ数で分けたり、奇数ページと偶数ページを別々のファイルにまとめたりすることもできます。各ページを個別のファイルに保存するには、[PDF を 1 ページずつ分割する方法](/pdf/ja/python-net/split-pdf/)を参照してください。
 
 ## PDF を分割するオンライン例
 
@@ -46,6 +44,49 @@ def split_documents(infile, outdir):
         with ap.Document() as new_document:
             new_document.pages.add(document.pages[page_num])
             new_document.save(path.join(outdir, f"Page_{page_num}.pdf"))
+```
+
+## PDF をカスタムページ範囲で分割
+
+Aspose.PDF for Python を使用して、カスタム定義のページ範囲に基づいて PDF ドキュメントを複数のファイルに分割します。
+
+1. PDF ドキュメントをロードします。
+1. ページの総数を決定します。
+1. (開始ページ、終了ページ) 範囲を表すタプルのリストを作成します。
+1. 定義した範囲を繰り返し処理します。
+1. スタートページを検証してください。
+1. 終了ページを調整してください。
+1. 有効範囲を検証してください。
+1. 範囲ごとに新しい文書を作成します。
+1. ページを新しい文書にコピーします。
+1. 分割された各文書を保存します。
+
+```python
+import sys
+import aspose.pdf as ap
+from os import path
+
+
+def split_documents_by_page_ranges(infile, outdir):
+    document = ap.Document(infile)
+    total_pages = len(document.pages)
+    # Define ranges as (start_page, end_page). Use None to indicate last page.
+    ranges = [(1, 3), (4, 6), (7, None)]
+
+    for index, (start_page, end_page) in enumerate(ranges, start=1):
+        if start_page > total_pages:
+            continue
+
+        effective_end = total_pages if end_page is None else min(end_page, total_pages)
+        if start_page > effective_end:
+            continue
+
+        with ap.Document() as range_document:
+            for page_num in range(start_page, effective_end + 1):
+                range_document.pages.add(document.pages[page_num])
+            range_document.save(
+                path.join(outdir, f"Range_{index}_{start_page}_to_{effective_end}.pdf")
+            )
 ```
 
 ## PDF を 2 つの等しい部分に分割する
@@ -120,49 +161,6 @@ def split_documents_every_n_pages(infile, outdir, pages_per_part=3):
             )
 
         part_index += 1
-```
-
-## PDF をカスタムページ範囲で分割
-
-Aspose.PDF for Python を使用して、カスタム定義のページ範囲に基づいて PDF ドキュメントを複数のファイルに分割します。
-
-1. PDF ドキュメントをロードします。
-1. ページの総数を決定します。
-1. (開始ページ、終了ページ) 範囲を表すタプルのリストを作成します。
-1. 定義した範囲を繰り返し処理します。
-1. スタートページを検証してください。
-1. 終了ページを調整してください。
-1. 有効範囲を検証してください。
-1. 範囲ごとに新しい文書を作成します。
-1. ページを新しい文書にコピーします。
-1. 分割された各文書を保存します。
-
-```python
-import sys
-import aspose.pdf as ap
-from os import path
-
-
-def split_documents_by_page_ranges(infile, outdir):
-    document = ap.Document(infile)
-    total_pages = len(document.pages)
-    # Define ranges as (start_page, end_page). Use None to indicate last page.
-    ranges = [(1, 3), (4, 6), (7, None)]
-
-    for index, (start_page, end_page) in enumerate(ranges, start=1):
-        if start_page > total_pages:
-            continue
-
-        effective_end = total_pages if end_page is None else min(end_page, total_pages)
-        if start_page > effective_end:
-            continue
-
-        with ap.Document() as range_document:
-            for page_num in range(start_page, effective_end + 1):
-                range_document.pages.add(document.pages[page_num])
-            range_document.save(
-                path.join(outdir, f"Range_{index}_{start_page}_to_{effective_end}.pdf")
-            )
 ```
 
 ## PDF を最初のページと残りのページに分割
