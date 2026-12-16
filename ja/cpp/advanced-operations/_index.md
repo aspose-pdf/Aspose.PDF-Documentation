@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /ja/cpp/advanced-operations/
 description: C++ で文書管理、PDF の比較、アクセシビリティ、タグ付き PDF、そして請求書 XML 添付を探索します。
-lastmod: "2026-12-08"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,5 +22,6 @@ Abstract: 高度な PDF の処理を Aspose.PDF for C++ を使用して調べま
 - [フォームの操作](/pdf/ja/cpp/working-with-forms/) — フィールドを作成および入力し、フォーム データを交換し、送信アクションを設定し、XFA フォームを変換します。
 - [アクセシビリティとタグ付けされた PDF](/pdf/ja/cpp/accessibility-tagged-pdf/) — 構造要素を作成および検査し、タグ付きテーブルを構成し、PDF/UA-1 ドキュメントを検証します。
 - [比較 PDF ドキュメント](/pdf/ja/cpp/compare-pdf-documents/) — ページまたは全体のファイルを比較し、マーク付き PDF レポートまたは PNG 差分画像をエクスポートします。
+- [PDF の添付ファイルの操作](/pdf/ja/cpp/attachments/) — 埋め込みファイルの追加、抽出、削除、ファイル添付注釈の読み取り、そして PDF ポートフォリオの作成。
 - [ZUGFeRD を使用](/pdf/ja/cpp/working-with-zugferd/) — 請求書 XML を PDF に埋め込み、ドキュメントを PDF/A-3A に変換します。
 - [ローコード PDF 処理](/pdf/ja/cpp/lowcode-pdf-processing/) - PDFの変換、結合、リニアライズ、暗号化、署名、テキスト抽出、フォームの平坦化、および表の追加。
