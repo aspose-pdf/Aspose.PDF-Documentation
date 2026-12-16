@@ -1,10 +1,10 @@
 ---
-title: "Primeiros passos com a criação de PDF em C++"
+title: Primeiros passos com a criação de PDF em C++
 linktitle: "Primeiros passos"
 type: docs
 weight: 30
 url: /pt/cpp/get-started/
-Comece a criar documentos PDF em C++ com exemplos de texto estilizado, posicionamento de imagens, parágrafos e tabelas usando Aspose.PDF."
+description: Comece a criar documentos PDF em C++ com exemplos de texto estilizado, posicionamento de imagens, parágrafos e tabelas usando Aspose.PDF.
 lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
