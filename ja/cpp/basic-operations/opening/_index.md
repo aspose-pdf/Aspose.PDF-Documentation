@@ -1,88 +1,135 @@
 ---
-title: C++を使用してPDFドキュメントを開く
-linktitle: 開く
+title: PDFドキュメントをプログラムで開く
+linktitle: PDFを開く
 type: docs
 weight: 20
 url: /ja/cpp/open-pdf-document/
-description: 次のAspose.PDFのコードスニペットを使用して、PDFドキュメントを開くためのC++ライブラリを使用します。
-lastmod: "2021-06-05"
+description: パス、ストリーム、またはメモリからC++でPDFファイルを開き、パスワードで保護されたドキュメントを読み込む。
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++でのパス、ストリーム、およびメモリからのPDFファイルの読み込み
+Abstract: Aspose.PDF for C++を使用して、ファイルパス、ファイルストリーム、またはメモリからPDFドキュメントを開く方法を学びます。これらの例では、パスワードで保護されたファイルの読み込みおよびドキュメントのページ数の取得も行います。
 ---
 
-## 既存のPDFドキュメントを開く
+## ファイルからPDFを開く
 
-ドキュメントを開く方法はいくつかあります。最も簡単なのは、ファイル名を指定することです。
+1. 入力ファイルのパスを[Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/).に渡してください。
+1. [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/).でページ数を読み取ってください。
+1. ページ数を印刷してください。
 
 ```cpp
-void OpenDocument()
-{
-    String fileName("C:\\Samples\\sample.pdf");
-    auto document = MakeObject<Document>(fileName);
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Exceptions/InvalidPasswordException.h>
 
+using namespace System;
+
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void OpenDocument(String path_infile)
+{
+    auto document = MakeObject<Document>(path_infile);
     int countPages = document->get_Pages()->get_Count();
-
-    std::cout << "Pages " << countPages << std::endl;
+    std::cout << "Number of Pages :" << countPages << std::endl;
 }
 ```
 
-## ストリームから既存のPDFドキュメントを開く
+## ファイル ストリームから PDF を開く
+
+1. [System::IO::File::OpenRead()](https://reference.aspose.com/pdf/cpp/system.io/file/openread/). で読み取り可能なストリームを開いてください。
+1. ストリームを [Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/). に渡してください。
+1. [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/). でページ数を読み取ってください。
+1. ページ数を印刷してください。
 
 ```cpp
-void OpenDocumentStream()
-{
-    String fileName("C:\\Samples\\sample.pdf");
-    System::SharedPtr<System::IO::MemoryStream> stream;
-    auto document = MakeObject<Document>(System::IO::File::OpenRead(fileName));
+#include <system/io/file.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Exceptions/InvalidPasswordException.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+//Open existing PDF document from stream
+void OpenDocumentStream(String path_infile)
+{
+    auto document = MakeObject<Document>(System::IO::File::OpenRead(path_infile));
     int countPages = document->get_Pages()->get_Count();
-
-    std::cout << "Pages " << countPages << std::endl;
+    std::cout << "Number of Pages :" << countPages << std::endl;
 }
 ```
 
-## 暗号化されたPDFドキュメントを開く
+## メモリから PDF を開く
+
+1. 入力 PDF をバイト配列に読み込んでください。
+1. バイト配列から [System::IO::MemoryStream](https://reference.aspose.com/pdf/cpp/system.io/memorystream/) を作成してください。
+1. メモリストリームを [Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/). に渡してください。
+1. [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/). を使用してページ数を読み取ってください。
+1. ページ数を印刷してください。
 
 ```cpp
-void BasicOperations::OpenDocumentWithPassword()
-{
-    String fileName("C:\\Samples\\sample-pswd.pdf");
-    String password("Aspose2020");
-    try
-    {
-        auto document = MakeObject<Document>(fileName, password);
-        int countPages = document->get_Pages()->get_Count();
-
-        std::cout << "ページ数 " << countPages << std::endl;
-    }
-    catch (InvalidPasswordException e)
-    {
-        std::cerr << e.what();
-    }
-}
-```
-
-## メモリバッファからPDFドキュメントを開く
-
-```cpp
+#include <system/io/file.h>
 #include <system/io/memory_stream.h>
-#include <system/buffer.h>
 
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 
-// ...
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-void OpenDocumentMemory(const uint8_t *buffer, int size) {
-
-    auto arr = MakeArray<uint8_t>(size);
-    Buffer::BlockCopy(buffer, 0, arr->data_ptr(), 0, size);
-
-    auto document = MakeObject<Document>(MakeObject<System::IO::MemoryStream>(arr));
+void OpenDocumentMemory(String path_infile)
+{
+    auto bytes = System::IO::File::ReadAllBytes(path_infile);
+    auto document = MakeObject<Document>(MakeObject<System::IO::MemoryStream>(bytes));
 
     int countPages = document->get_Pages()->get_Count();
+    std::cout << "Pages " << countPages << std::endl;
+}
+```
 
-    std::cout << "ページ数 " << countPages << std::endl;
+## パスワードで保護された PDF を開く
+
+1. 入力ファイルのパスとパスワードを [Document constructor](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/document/). に渡してください。
+1. [PageCollection::get_Count()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/get_count/). を使用してページ数を読み取ってください。
+1. ページ数を印刷してください。
+1. パスワードが正しくない場合、[InvalidPasswordException](https://reference.aspose.com/pdf/cpp/aspose.pdf/) をキャッチする。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Exceptions/InvalidPasswordException.h>
+
+using namespace System;
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+// Open encrypted PDF document
+void OpenDocumentWithPassword(String path_infile)
+{
+	const String OWNER_PASSWORD (u"ownerpassword");
+
+    auto document = MakeObject<Document>(path_infile, OWNER_PASSWORD);
+    int countPages = document->get_Pages()->get_Count();
+
+    std::cout << "Pages " << countPages << std::endl;
+
 }
 ```

@@ -1,36 +1,28 @@
 ---
-title: C++でPDFページを操作する
+title: C++ で PDF ページを操作する
 linktitle: ページの操作
 type: docs
 weight: 20
 url: /ja/cpp/working-with-pages/
-description: ページの追加、ヘッダーとフッターの追加、透かしの追加についてこのセクションで知ることができます。Aspose.PDF for C++はこのトピックに関するすべての詳細を説明します。
-lastmod: "2021-12-03"
+description: PDF ページを追加、削除、抽出、移動、サイズ変更、切り抜き、回転、スタンプし、Aspose.PDF for C++ を使用してヘッダーとフッターを設定します。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF ページを整理、サイズ変更、回転、スタンプする
+Abstract: Aspose.PDF for C++ を使用したページレベルの PDF 操作を探索し、ページの追加、削除、抽出、移動などを行います。ガイドではページプロパティ、サイズ、切り抜き、回転、スタンプ、ヘッダー、フッターもカバーしています。
 ---
 
-**Aspose.PDF for C++**を使用すると、PDFドキュメント内のページに対してさまざまな操作を行うことができます。
-PDFドキュメントにページを挿入したり、PDFファイルの末尾にページを追加したりすることができます。
+C++ 用の Aspose.PDF を使用して、PDF ページを追加、削除、抽出、移動、サイズ変更、切り抜き、回転、スタンプし、ヘッダーとフッターを設定します。
 
-このセクションでは、Acrobat Readerを使用せずにPDFにページを追加する方法を示します。
-また、Aspose.PDF for C++ライブラリを使用すると、ページを回転させたり、削除したり、ページサイズを変更したり、さらに多くの操作が可能になります。
-
-PDFのヘッダーとフッターにテキストや画像を追加することができ、C++を使用してドキュメント内で異なるヘッダーを選択することができます。
-
-透かしを追加し、ページに番号を付け、PDFのページに背景を追加します。 Aspose.PDF for C++ を使用すると、これらのタスクをすべて解決できます。
-
-以下のことを行うことができます：
-
-- [ページを追加する](/pdf/ja/cpp/add-pages/) - PDFファイルの希望の場所または末尾にページを追加し、ドキュメントからページを削除します。
-- [ページを移動する](/pdf/ja/cpp/move-pages/) - あるドキュメントから別のドキュメントにページを移動します。
-- [ページを削除する](/pdf/ja/cpp/delete-pages/) - PageCollection コレクションを使用してPDFファイルからページを削除します。
-- [ページサイズを変更する](/pdf/ja/cpp/change-page-size) - Aspose.PDFライブラリを使用してコードスニペットでPDFページサイズを変更できます。
-- [ページを回転する](/pdf/ja/cpp/rotate-pages/) - 既存のPDFファイル内のページの向きを変更できます。
-- [ヘッダーおよび/またはフッターを追加する](/pdf/ja/cpp/add-headers-and-footers-of-pdf-file/) - PDFファイルのヘッダーおよびフッターにテキストや画像を追加します。
-- [ページをトリミングする](/pdf/ja/cpp/crop-pages/) - 異なるページプロパティを使用してPDFドキュメント内のページをプログラムでトリミングできます。
-
-- [透かしを追加する](/pdf/ja/cpp/add-watermarks/) - Artifact Class を使用してPDFファイルに透かしを追加します。- [PDFファイルにページ番号を追加する](/pdf/ja/cpp/add-page-number/) - PageNumberStampクラスを使用して、PDFファイルにページ番号を追加できます。
-- [背景を追加する](/pdf/ja/cpp/add-backgrounds/) - 背景画像を使用して透かしを追加できます。
-- [スタンピング](/pdf/ja/cpp/stamping/) - ImageStampクラスを使用してPDFファイルに画像スタンプを追加し、TextStampクラスを使用してテキストを追加できます。
+- [ページの追加](/pdf/ja/cpp/add-pages/) — 空白ページの追加、特定の位置へのページ挿入、または Aspose.PDF を使用した C++ 向け PDF からのページコピー。
+- [ヘッダーとフッターの追加](/pdf/ja/cpp/add-headers-and-footers-of-pdf-file/) — Aspose.PDF を使用した C++ 向け PDF のヘッダーおよびフッターへのテキスト、画像、HTML、LaTeX、表、およびページ番号プレースホルダーの追加。
+- [ページサイズの変更](/pdf/ja/cpp/change-page-size/) — Aspose.PDF を使用した C++ 向け PDF のページ寸法の読み取り、回転あり／なしの矩形比較、およびページサイズの設定。
+- [ページのトリミング](/pdf/ja/cpp/crop-pages/) — Aspose.PDF を使用した C++ 向け PDF のページボックスの変更、または最初に検出された画像配置に合わせた第1ページのトリミング。
+- [ページの削除](/pdf/ja/cpp/delete-pages/) — Aspose.PDF を使用した C++ 向け PDF ドキュメントからの1ページまたは選択したページセットの削除。
+- [ページの抽出](/pdf/ja/cpp/extract-pages/) — Aspose.PDF を使用した C++ 向け PDF の選択されたページを新しいドキュメントにコピーし、入力ファイルを保持する機能。
+- [ページプロパティの取得と設定](/pdf/ja/cpp/get-and-set-page-properties/) — ページ数、ページボックス、回転、色情報を検証し、Aspose.PDF を使用して C++ でドキュメントを保存する前に生成されたドキュメントのページ数を計算します。
+- [ページの移動](/pdf/ja/cpp/move-pages/) — C++ 用の Aspose.PDF を使用して、ページを新しい PDF に移動するか、またはページを元のドキュメントの末尾に移動します。
+- [ページの回転](/pdf/ja/cpp/rotate-pages/) — C++ 用の Aspose.PDF を使用して、すべての PDF ページの回転を90度に設定します。
+- [ステamping（スタンプ処理）](/pdf/ja/cpp/stamping/) — 画像、テキスト、ページ番号、および PDF ページのスタンプを追加します。

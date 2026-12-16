@@ -1,65 +1,85 @@
 ---
-title: PDF ページをプログラムでクロップ C++
-linktitle: ページをクロップ
+title: C++ で PDF ページをトリミング
+linktitle: ページをトリミング
 type: docs
-weight: 80
+weight: 40
 url: /ja/cpp/crop-pages/
-description: Aspose.PDF for C++を使用して、幅、高さ、裁ち切り、クロップ、トリムボックスなどのページプロパティを取得できます。
-lastmod: "2021-12-09"
+description: PDF ページボックスを変更するか、Aspose.PDF for C++ を使用して最初のページを最初に検出された画像配置にトリミングします。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF ページボックスを設定し、画像の境界に合わせてトリミング
+Abstract: PDF ページボックスを Aspose.PDF for C++ を使用して指定された矩形に変更する方法を学びます。別の例では、最初のページを最初に検出された画像配置の境界にトリミングします。
 ---
 
-## ページプロパティを取得する
+C++ 用の Aspose.PDF を使用して、PDF ページボックスを変更するか、最初のページを最初に検出された画像配置にトリミングします。
 
-PDF ファイルの各ページには、幅、高さ、裁ち切り、クロップ、トリムボックスなどのプロパティがあります。Aspose.PDFを使用すると、これらのプロパティにアクセスできます。
+## ページボックスを矩形に設定します
 
-- **メディアボックス**: メディアボックスは最大のページボックスです。これは、PostScriptやPDFに印刷されたときに選択されたページサイズ（例：A4、A5、USレターなど）に対応します。言い換えると、メディアボックスはPDFドキュメントが表示または印刷されるメディアの物理サイズを決定します。
-- **裁ち切りボックス**: ドキュメントに裁ち切りがある場合、PDFにも裁ち切りボックスがあります。 Bleedは、ページの端を越えて広がる色（またはアートワーク）の量です。これは、ドキュメントが印刷されてサイズに合わせてカットされたとき（「トリミング」）、インクがページの端まで届くようにするために使用されます。ページがミストリムされている場合でも - トリムマークからわずかにずれて切られた場合でも - ページに白い端が表示されることはありません。
-- **Trim box**: トリムボックスは、印刷およびトリミング後のドキュメントの最終サイズを示します。
-- **Art box**: アートボックスは、ドキュメント内のページの実際の内容の周りに描かれたボックスです。このページボックスは、他のアプリケーションでPDFドキュメントをインポートするときに使用されます。
-- **Crop box**: クロップボックスは、Adobe AcrobatでPDFドキュメントが表示される「ページ」サイズです。通常のビューでは、Adobe Acrobatでクロップボックスの内容のみが表示されます。これらのプロパティの詳細な説明については、Adobe.Pdf仕様、特に10.10.1ページ境界を参照してください。
-- **Page.Rect**: MediaBoxとDropBoxの交差点（一般に見える長方形）。 以下の図はこれらのプロパティを示しています。  
-詳細については、[このページ](http://www.enfocus.com/manuals/ReferenceGuide/PP/10/enUS/en-us/concept/c_aa1095731.html)をご覧ください。
+この例では MediaBox を変更しません。ページボックスの変更は、表示領域または出力領域に影響し、ボックスの外側のコンテンツを削除することはありません。
 
-以下のスニペットはページをトリミングする方法を示しています:
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. 指定された座標を使用して [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) を作成してください。
+1. 最初の [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). に CropBox、TrimBox、ArtBox、BleedBox を設定してください。
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). を使用して結果を保存してください。
 
 ```cpp
-void CropPagesPDF()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPage(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("crop_page.pdf");
-    String outputFileName("crop_page_out.pdf");
+    auto document = MakeObject<Document>(inputFile);
 
-    // Open source document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_CropBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_TrimBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_ArtBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_BleedBox());
-    Console::WriteLine(document->get_Pages()->idx_get(1)->get_MediaBox());
-
-    // Create new Box Rectagle
-    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520);
+    auto newBox = MakeObject<Rectangle>(200, 220, 2170, 1520, true);
     document->get_Pages()->idx_get(1)->set_CropBox(newBox);
     document->get_Pages()->idx_get(1)->set_TrimBox(newBox);
-    document->get_Pages()->idx_get(1)->set_ArtBox (newBox);
-    document->get_Pages()->idx_get(1)->set_BleedBox (newBox);
-
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
+    document->get_Pages()->idx_get(1)->set_ArtBox(newBox);
+    document->get_Pages()->idx_get(1)->set_BleedBox(newBox);
+    document->Save(outputFile);
 }
 ```
-In this example we used a sample file [here](crop_page.pdf). Initially our page looks like shown on the Figure 1.  
-![Figure 1. Cropped Page](crop_page.png)
 
-この例では、サンプルファイル[こちら](crop_page.pdf)を使用しました。最初にページは図1のように表示されます。  
-![図1. 切り取られたページ](crop_page.png)
+## 最初の画像配置にクロップ
 
-After the change, the page will look like Figure 2.  
-![Figure 2. Cropped Page](crop_page2.png)
+これは最初の画像配置にのみクロップし、すべてのテキスト、画像、その他のコンテンツのバウンディングボックスを計算しません。
 
-変更後、ページは図2のように表示されます。  
-![図2. 切り取られたページ](crop_page2.png)
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. [ImagePlacementAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf/imageplacementabsorber/) を作成し、ページ1を処理します。
+1. 画像配置が存在する場合、その矩形を最初の [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) CropBox に割り当てます。
+1. それ以外の場合は、画像が見つからなかったことを表示します。
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で結果を保存してください。
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/ImagePlacement.h>
+#include <Aspose.PDF.Cpp/ImagePlacementAbsorber.h>
+#include <Aspose.PDF.Cpp/ImagePlacementCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CropPageByContent(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    auto absorber = MakeObject<ImagePlacementAbsorber>();
+    document->get_Pages()->idx_get(1)->Accept(absorber);
+    if (absorber->get_ImagePlacements()->get_Count() > 0) {
+        document->get_Pages()->idx_get(1)->set_CropBox(absorber->get_ImagePlacements()->idx_get(1)->get_Rectangle());
+    } else {
+        std::cout << "No images found on the first page" << std::endl;
+    }
+    document->Save(outputFile);
+}
+```
