@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ar/cpp/get-started/
 description: ابدأ إنشاء مستندات PDF بلغة C++ مع أمثلة للنص المنسق، وضع الصور، الفقرات، والجداول باستخدام Aspose.PDF.
-lastmod: "2026-12-03"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -26,6 +26,7 @@ Abstract: تعلم سير عمل إنشاء المستندات الأساسي ف
 
 - [مثال Hello World](/pdf/ar/cpp/hello-world-example/) - إنشاء PDF بنص موضعّ ومُنسّق.
 - [إنشاء ملف PDF معقّد](/pdf/ar/cpp/complex-pdf-example/) - دمج صورة، عنوان، فقرة، وجدول منسق.
+- [ملفات PDF في Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/) - تحويل، معالجة، وعرض ملفات PDF في تطبيقات Qt.
 
 ## متابعة معالجة PDF
 

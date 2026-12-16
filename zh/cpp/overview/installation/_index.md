@@ -12,8 +12,6 @@ sitemap:
 TechArticle: true
 AlternativeHeadline: 安装并引用本机 C++ PDF SDK
 Abstract: 通过 NuGet 将 Aspose.PDF for C++ 添加到 Visual Studio 项目，或使用下载的 SDK 分发版。恢复包，配置项目，并使用小的 PDF 示例验证设置。
-aliases:
-    - "/zh/cpp/work-with-pdf-documents-in-qt/"
 ---
 
 ## 在 Windows 上安装 Aspose.PDF for C++

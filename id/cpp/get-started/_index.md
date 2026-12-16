@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /id/cpp/get-started/
 description: Mulai membuat dokumen PDF di C++ dengan contoh pemformatan teks, penempatan gambar, paragraf, dan tabel menggunakan Aspose.PDF.
-lastmod: "2026-12-08"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -26,6 +26,7 @@ Pilih jalur keluaran PDF yang dapat ditulis. Contoh Hello World menggunakan Time
 
 - [Contoh Hello World](/pdf/id/cpp/hello-world-example/) – buat PDF dengan teks berposisi dan bermatan gaya.
 - [Membuat PDF yang kompleks](/pdf/id/cpp/complex-pdf-example/) – gabungkan sebuah gambar, sebuah judul, sebuah paragraf, dan sebuah tabel yang telah diformat.
+- [Mengolah PDF di Qt](/pdf/id/cpp/work-with-pdf-documents-in-qt/) - mengonversi, memproses, dan menampilkan file PDF dalam aplikasi Qt.
 
 ## Lanjutkan dengan pemrosesan PDF
 
