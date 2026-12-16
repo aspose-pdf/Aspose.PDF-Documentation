@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /ar/cpp/advanced-operations/
 description: استكشف إدارة المستندات، مقارنة ملفات PDF، إمكانية الوصول، ملفات PDF الموسومة، ومرفقات XML للفواتير في C++.
-lastmod: "2026-12-03"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,5 +22,6 @@ Abstract: استكشف معالجة PDF المتقدمة باستخدام Aspose
 - [العمل مع النماذج](/pdf/ar/cpp/working-with-forms/) — إنشاء وتعبئة الحقول، تبادل بيانات النموذج، تكوين إجراءات الإرسال، وتحويل نماذج XFA.
 - [إمكانية الوصول و PDF الموسوم](/pdf/ar/cpp/accessibility-tagged-pdf/) — إنشاء وتفقد عناصر الهيكل، تكوين الجداول الموسومة، والتحقق من صحة مستندات PDF/UA-1.
 - [مقارنة مستندات PDF](/pdf/ar/cpp/compare-pdf-documents/) — قارن الصفحات أو الملفات الكاملة وصدر تقارير PDF المعلّمة أو صور اختلاف PNG.
+- [العمل مع مرفقات PDF](/pdf/ar/cpp/attachments/) — إضافة، استخراج، وإزالة الملفات المضمنة، قراءة تعليقات المرفقات، وإنشاء حزم PDF.
 - [العمل مع ZUGFeRD](/pdf/ar/cpp/working-with-zugferd/) — دمج XML الفاتورة في ملف PDF وتحويل المستند إلى PDF/A-3A.
 - [معالجة PDF باستخدام LowCode](/pdf/ar/cpp/lowcode-pdf-processing/) - تحويل، دمج، تنظيم خطي، تشفير، وتوقيع ملفات PDF، استخراج النص، تسطير النماذج، وإضافة جداول.
