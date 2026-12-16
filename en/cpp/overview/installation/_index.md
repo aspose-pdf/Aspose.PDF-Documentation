@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /cpp/installation/
 description: Install or update the Aspose.PDF.Cpp NuGet package and prepare a C++ project for PDF processing.
-lastmod: "2026-12-07"
+lastmod: "2026-12-10"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
