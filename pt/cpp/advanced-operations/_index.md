@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /pt/cpp/advanced-operations/
 description: Explore o gerenciamento de documentos, comparação de PDF, acessibilidade, PDFs marcados e anexos de XML de fatura em C++.
-lastmod: "2026-12-08"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,5 +22,6 @@ Esta seção abrange recursos de processamento de PDF além da criação básica
 - [Trabalhando com Formulários](/pdf/pt/cpp/working-with-forms/) — criar e preencher campos, trocar dados de formulários, configurar ações de envio e converter formulários XFA.
 - [Acessibilidade e PDF marcados](/pdf/pt/cpp/accessibility-tagged-pdf/) — criar e inspecionar elementos de estrutura, configurar tabelas marcadas e validar documentos PDF/UA-1.
 - [Comparar documentos PDF](/pdf/pt/cpp/compare-pdf-documents/) — comparar páginas ou arquivos inteiros e exportar relatórios PDF marcados ou imagens PNG de diferença.
+- [Trabalhar com anexos em PDFs](/pdf/pt/cpp/attachments/) — adicionar, extrair e remover arquivos incorporados, ler anotações de anexos e criar portfólios PDF.
 - [Trabalhar com ZUGFeRD](/pdf/pt/cpp/working-with-zugferd/) — incorporar XML de fatura em um PDF e converter o documento para PDF/A-3A.
 - [ Processamento de LowCode PDF ](/pdf/pt/cpp/lowcode-pdf-processing/) - converter, mesclar, linearizar, criptografar e assinar PDFs, extrair texto, aplainar formulários e adicionar tabelas.

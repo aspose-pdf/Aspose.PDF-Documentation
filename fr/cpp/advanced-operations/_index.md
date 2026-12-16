@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /fr/cpp/advanced-operations/
 description: Explorez la gestion de documents, la comparaison de PDF, l'accessibilité, les PDF balisés et les pièces jointes XML de factures en C++.
-lastmod: "2026-12-07"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,5 +22,6 @@ Cette section couvre les fonctionnalités de traitement de PDF allant au-delà d
 - [Travail avec les formulaires](/pdf/fr/cpp/working-with-forms/) — créer et remplir des champs, échanger des données de formulaire, configurer des actions de soumission et convertir des formulaires XFA.
 - [Accessibilité et PDF balisés](/pdf/fr/cpp/accessibility-tagged-pdf/) — créer et inspecter des éléments de structure, configurer des tableaux balisés et valider des documents PDF/UA-1.
 - [Comparaison de documents PDF](/pdf/fr/cpp/compare-pdf-documents/) — comparer des pages ou des fichiers complets et exporter des rapports PDF annotés ou des images de différences au format PNG.
+- [Gérer les pièces jointes des PDF](/pdf/fr/cpp/attachments/) — ajouter, extraire et supprimer des fichiers incorporés, lire les annotations des pièces jointes et créer des porte-documents PDF.
 - [Travail avec ZUGFeRD](/pdf/fr/cpp/working-with-zugferd/) — intégrer le XML d’une facture dans un PDF et convertir le document en PDF/A-3A.
 - [ Traitement des PDF PDF à faible code ](/pdf/fr/cpp/lowcode-pdf-processing/) – convertir, fusionner, linéariser, chiffrer et signer des PDF, extraire du texte, platiner des formulaires et ajouter des tableaux.

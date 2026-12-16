@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /zh/cpp/advanced-operations/
 description: 在 C++ 中探索文档管理、PDF 比较、可访问性、标记 PDF 和发票 XML 附件。
-lastmod: "2026-12-03"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,5 +22,6 @@ Abstract: 使用 Aspose.PDF for C++ 探索高级 PDF 处理，包括文档和页
 - [使用表单](/pdf/zh/cpp/working-with-forms/) — 创建和填写字段、交换表单数据、配置提交操作，并转换 XFA 表单。
 - [可访问性。Tagged PDF](/pdf/zh/cpp/accessibility-tagged-pdf/) — 创建和检查结构元素、配置标记表格，并验证 PDF/UA-1 文档。
 - [比较 PDF](/pdf/zh/cpp/compare-pdf-documents/) — 比较页面或整个文件，并导出标记的 PDF 报告或 PNG 差异图像。
+- [管理 PDF 附件](/pdf/zh/cpp/attachments/) — 添加、提取并移除嵌入文件，读取附件注释，并创建 PDF 文件包。
 - [使用 ZUGFeRD](/pdf/zh/cpp/working-with-zugferd/) — 在 PDF 中嵌入发票 XML 并将文档转换为 PDF/A-3A。
 - [低代码 PDF 处理 ](/pdf/zh/cpp/lowcode-pdf-processing/) - 转换、合并、线性化、加密和签署 PDF，提取文本，扁平化表单，并添加表格。
