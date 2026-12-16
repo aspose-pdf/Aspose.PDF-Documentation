@@ -1,47 +1,34 @@
 ---
-title: Comenzar con C++
+title: Comienza con la creación de PDF en C++
 linktitle: Comenzar
 type: docs
 weight: 30
 url: /es/cpp/get-started/
-description: Esta sección describe los principios básicos de trabajo y uso de la API DOM. También demuestra ejemplos simples y complejos para crear un documento PDF usando C++.
-is_node: true
-lastmod: "2021-11-01"
+description: Empieza a crear documentos PDF en C++ con ejemplos de texto con estilo, imágenes, párrafos y tablas usando Aspose.PDF.
+lastmod: "2026-12-07"
 sitemap:
     changefreq: "monthly"
-    priority: 0.6
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Crea tus primeros documentos PDF en C++
+Abstract: >
+    Aprende el flujo de trabajo básico para crear documentos con Aspose.PDF for C++. Comienza con un fragmento de texto estilizado: ¡Hola, mundo!, y luego construye un documento que contenga una imagen, un texto descriptivo y una tabla formateada.
 ---
 
-Investigue las características y requisitos más básicos de la biblioteca Aspose.PDF para C++ en esta sección de Comenzar.
+Crea un PDF mediante la construcción de un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/),, agregando páginas y contenido, y guardando el resultado. Los ejemplos de esta sección presentan dos formas de añadir texto: insertar un fragmento con TextBuilder y añadir contenido a la colección Paragraphs de la página.
 
-Para obtener más información sobre Aspose.PDF, seleccione la sección apropiada:
+## Antes de comenzar
 
-[Por qué Aspose.PDF](/pdf/es/cpp/why-aspose-pdf/) – describe las razones por las que podría ser mejor usar productos Aspose en lugar de otros productos, por ejemplo, Microsoft Office Automation o Open XML SDK
+Configure su proyecto en C++ con Aspose.PDF para encabezados y bibliotecas del SDK de C++. Los ejemplos utilizan los tipos del sistema proporcionados por el SDK.
 
-[Instalación](/pdf/es/cpp/installation/) – proporciona información sobre cómo instalar Aspose.PDF
+Elija una ruta de salida para un PDF editable. El ejemplo "Hello World" utiliza Times New Roman; el ejemplo complejo utiliza Arial, Times New Roman y Helvetica. Haga que estas fuentes estén disponibles en el entorno de ejecución. Para el ejemplo complejo, proporcione también un archivo de imagen legible.
 
-[Requisitos del sistema](/pdf/es/cpp/system-requirements/) – proporciona información sobre los requisitos del sistema y del entorno de desarrollo
+## Comience con estos tutoriales
 
-[Hola Mundo](/pdf/es/cpp/hello-world-example/) – proporciona información sobre cómo crear un documento PDF simple usando C++ y Aspose.PDF
+- [Hello World Example](/pdf/es/cpp/hello-world-example/) - cree un PDF con texto posicionado y con estilo.
+- [Crear un PDF complejo](/pdf/es/cpp/complex-pdf-example/) - combina una imagen, un encabezado, un párrafo y una tabla formateada.
 
-[How to Run the Examples](/pdf/es/cpp/how-to-run-other-examples/) – describe cómo descargar y ejecutar los ejemplos y cuáles deben ser los requisitos de software
+## Continuar con el procesamiento PDF
 
-[Complex PDF](/pdf/es/cpp/complex-pdf-example/) – describe cómo crear un documento más complejo con la biblioteca C++
-
-[Supported Document Formats](/pdf/es/cpp/supported-file-formats/) – proporciona información sobre los formatos compatibles
-
-[Supported Features](/pdf/es/cpp/key-features/) – proporciona información sobre qué características son compatibles al cargar o guardar un documento en varios formatos
-
-[Licensing and Subscription](/pdf/es/cpp/licensing/) – proporciona información sobre cómo aplicar una licencia y usar múltiples productos de Aspose
-
-[Technical Support](/pdf/es/cpp/technical-support/) – Esta página da recomendaciones para resolver sus tareas de manera rápida y de calidad
-
-[Work with PDF Documents in Qt](/pdf/es/cpp/work-with-pdf-documents-in-qt/) – proporciona información sobre el marco de desarrollo de aplicaciones multiplataforma Qt
-
-[Basics of Aspose.PDF DOM API](/pdf/es/cpp/basics-of-dom-api/) – esta sección mostrará las características de trabajar con DOM, la forma de presentación de documentos estructurados como modelo orientado a objetos
-### Aprende más sobre
-
-- [Conceptos básicos de la API DOM](/pdf/es/cpp/basics-of-dom-api/)
-- [Ejemplo "Hola, Mundo" en C++](/pdf/es/cpp/hello-world-example/)
-- [PDF Complejo](/pdf/es/cpp/complex-pdf-example/)
-- [Cómo ejecutar otros ejemplos](/pdf/es/cpp/how-to-run-other-examples/)
+- [Trabajar con Documentos](/pdf/es/cpp/working-with-documents/) - crear, formatear, validar, combinar, optimizar y dividir archivos PDF.
+- [Convertir documentos e imágenes a PDF](/pdf/es/cpp/converting/) - cargar otros formatos de archivo y guardarlos en formato PDF.

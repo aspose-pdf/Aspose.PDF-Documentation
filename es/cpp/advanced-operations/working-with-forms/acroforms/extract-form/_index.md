@@ -1,114 +1,122 @@
 ---
-title: Extraer Datos de AcroForm usando C++
-linktitle: Extraer Datos AcroForm
+title: Extraer datos de formulario PDF en C++
+linktitle: Extraer AcroForm
 type: docs
 weight: 30
 url: /es/cpp/extract-form/
-description: Esta sección explica cómo extraer formularios de su documento PDF con Aspose.PDF para C++.
-lastmod: "2021-12-01"
+description: Leer los valores de los campos de formulario PDF y exportar un objeto JSON de nombre‑valor usando Aspose.PDF for C++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Leer los valores de AcroForm y exportar los datos del campo a JSON en C++
+Abstract: Aprenda cómo enumerar los nombres de los campos y recuperar los valores a través de la fachada Form en Aspose.PDF for C++. El ejemplo JSON escapa cadenas, mientras que un segundo punto de entrada delega en esa misma implementación.
 ---
 
-## Obtener Valores de todos los Campos del Documento PDF
+Lea los valores de los campos de formulario PDF y exporte un objeto JSON de nombre a valor usando Aspose.PDF for C++.
 
-Para obtener valores de todos los campos en un documento PDF, necesita navegar a través de todos los campos del formulario y luego obtener el valor usando la propiedad Value. Obtenga cada campo de la colección Form, en el tipo de campo base llamado Field y acceda a su propiedad Value.
+## Imprimir los nombres de los campos y sus valores
 
-Los siguientes fragmentos de código muestran cómo obtener los valores de todos los campos de un documento PDF.
+El parámetro outputFile no se usa; los resultados se imprimen en la consola.
+
+1. Cree una [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) fachada para la entrada PDF.
+1. Itera a través de FieldNames.
+1. Llame a [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) en [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) para cada nombre e imprime el valor.
+1. Imprima el recuento de campos y cierra la fachada.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
-using namespace Aspose::Pdf::Forms;
 
-void ExtractDataFromForm()
+void GetValuesFromAllFields(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + u"GetValuesFromAllFields.pdf");
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    for (const auto &name : form->get_FieldNames())
+        std::cout << name << ": " << form->GetField(name) << std::endl;
 
-    // Obtener valores de todos los campos
-    for(auto wa : document->get_Form())
+    std::cout << "Fields: " << form->get_FieldNames()->get_Length() << std::endl;
+    form->Close();
+}
+```
+
+## Exportar valores de campo como JSON
+
+Esto exporta nombres y valores, no definiciones de campo completas, geometría de widgets ni configuraciones de apariencia.
+
+1. Cree una fachada [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) para el PDF de entrada.
+1. Defina la función auxiliar que escapa comillas, barras invertidas y caracteres de control.
+1. Iterar a través de FieldNames y recuperar cada valor con [GetField()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/) en [Aspose::Pdf::Facades::Form](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/form/).
+1. Construir un objeto JSON cuyas propiedades asignen nombres de campo a valores de cadena.
+1. Escriba el texto JSON en outputFile y cerrar la fachada.
+
+```cpp
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExtractFormFieldsToJson(String inputFile, String outputFile)
+{
+    auto form = MakeObject<Aspose::Pdf::Facades::Form>(inputFile);
+    auto escape = [](const String &value) {
+        String result;
+        for (int i = 0; i < value.get_Length(); ++i)
+        {
+            char16_t c = value[i];
+            if (c == u'"' || c == u'\\')
+            {
+                result += u'\\';
+                result += c;
+            }
+            else if (c < 0x20)
+                result += String::Format(u"\\u{0:x4}", static_cast<int>(c));
+            else
+                result += c;
+        }
+        return result;
+    };
+    String json = u"{\n";
+    auto names = form->get_FieldNames();
+    for (int i = 0; i < names->get_Length(); ++i)
     {
-        auto formField = System::DynamicCast<Aspose::Pdf::Forms::Field>(wa);
-
-        Console::WriteLine(u"Nombre del Campo : {0} ", formField->get_PartialName());
-        Console::WriteLine(u"Valor : {0} ", formField->get_Value());
+        auto name = names->idx_get(i);
+        json += u"    \"" + escape(name) + u"\": \"" + escape(form->GetField(name)) + u"\"";
+        if (i + 1 < names->get_Length())
+            json += u",";
+        json += u"\n";
     }
+    json += u"}\n";
+    System::IO::File::WriteAllText(outputFile, json);
+    form->Close();
 }
 ```
 
-## Obtener el Valor de un Campo Individual de un Documento PDF
+## Utilizar el punto de entrada JSON delegante
 
-La propiedad Value del campo de formulario te permite obtener el valor de un campo en particular. Para obtener el valor, obtén el campo de formulario de la colección Form del objeto Document. Este ejemplo selecciona un [TextBoxField](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.forms.text_box_field) y recupera su valor usando la propiedad Value.
+A pesar del sufijo Doc, este envoltorio no utiliza una API de serialización JSON basada en Document separada.
 
-El siguiente fragmento de código muestra cómo obtener los valores de los campos individuales en un documento PDF.
-
-```cpp
-void GetValueFromIndividualField(){
-
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + u"GetValueFromField.pdf");
-
-    // Obtener un campo
-    auto textBoxField = System::DynamicCast<TextBoxField>(document->get_Form()->idx_get(u"textbox1"));
-
-    // Obtener valor del campo
-    Console::WriteLine(u"PartialName : {0} ", textBoxField->get_PartialName());
-    Console::WriteLine(u"Value : {0} ", textBoxField->get_Value());
-}
-```
-
-Para obtener la URL del botón de envío, usa las siguientes líneas de código.
+1. Mantenga la declaración y la implementación de ExtractFormFieldsToJson() disponibles.
+1. Llame a ExtractFormFieldsToJsonDoc() con la entrada PDF y las rutas JSON de salida.
+1. Permita que delegue al exportador JSON anterior.
 
 ```cpp
-void GetSubmitButtonURL()
+#include <Aspose.PDF.Cpp/Facades/Form.h>
+#include <system/io/file.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ExtractFormFieldsToJsonDoc(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + u"GetValueFromField.pdf");
-    auto act = System::DynamicCast<Aspose::Pdf::Annotations::SubmitFormAction>(document->get_Form()->idx_get(1)->get_OnActivated());
-
-    if (act != nullptr)
-        Console::WriteLine(act->get_Url()->get_Name());
-}
-```
-
-## Obtener campos de formulario de una región específica del archivo PDF
-
-A veces, puedes saber dónde está un campo de formulario en un documento, pero no tener su nombre. Por ejemplo, si todo lo que tienes para guiarte es un esquema de un formulario impreso. Con Aspose.PDF para C++, esto no es un problema. Puedes averiguar qué campos están en una región determinada de un archivo PDF. Para obtener campos de formulario de una región específica de un archivo PDF:
-
-1. Abre el archivo PDF usando el objeto Document.
-1. Crea un objeto rectángulo para obtener campos en esa área.
-1. Obtén el formulario de la colección de formularios del documento.
-1. Muestra nombres y valores de los campos.
-
-El siguiente fragmento de código muestra cómo obtener campos de formulario en una región rectangular específica de un archivo PDF.
-
-
-```cpp
-void GetFormFieldsFromSpecificRegion()
-{
-    String _dataDir("C:\\Samples\\");
-
-    // Abrir archivo pdf
-    auto document = MakeObject<Aspose::Pdf::Document>(_dataDir + u"GetFieldsFromRegion.pdf");
-
-    // Crear objeto rectángulo para obtener campos en esa área
-    auto rectangle = MakeObject<Aspose::Pdf::Rectangle>(35, 30, 500, 500);
-
-    // Obtener campos en el área rectangular
-    auto fields = document->get_Form()->GetFieldsInRect(rectangle);
-
-    // Mostrar nombres de campos y valores
-    for(auto field : fields)
-    {
-        // Mostrar propiedades de ubicación de imagen para todas las ubicaciones
-        Console::WriteLine(u"Nombre del campo: {0} - Valor del campo: {1}", field->get_FullName(), field->get_Value());
-    }
+    ExtractFormFieldsToJson(inputFile, outputFile);
 }
 ```

@@ -1,35 +1,51 @@
 ---
-title: Hapus Gambar dari File PDF menggunakan C++
+title: Hapus gambar dari PDF dalam C++
 linktitle: Hapus Gambar
 type: docs
 weight: 20
 url: /id/cpp/delete-images-from-pdf-file/
-description: Bagian ini menjelaskan cara menghapus Gambar dari File PDF menggunakan Aspose.PDF untuk C++.
-lastmod: "2021-12-18"
+description: Hapus sumber daya gambar pertama dari halaman PDF pertama menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
+sitemap:
+    changefreq: "monthly"
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Hapus Sumber Daya Gambar Tertanam dari PDF dalam C++
+Abstract: Pelajari cara menghapus sumber daya gambar dari halaman PDF menggunakan Aspose.PDF for C++. Contoh ini menghapus gambar pertama dari halaman pertama dan menyimpan dokumen yang telah dimodifikasi.
 ---
 
-Untuk menghapus gambar dari file PDF:
+Hapus sumber daya gambar pertama dari halaman PDF pertama menggunakan Aspose.PDF for C++.
 
-1. Buat objek [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) dan buka file PDF input.
-1. Dapatkan Halaman yang memegang gambar dari koleksi [Pages collection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) objek Document.
-1. Gambar-gambar dipegang dalam koleksi Images, yang ditemukan di koleksi Resources halaman.
-1. Hapus gambar dengan metode Delete dari koleksi Images.
-1. Simpan outputnya menggunakan metode Save dari objek Document.
+## Menghapus sumber daya gambar pertama
 
-Cuplikan kode berikut menunjukkan cara menghapus gambar dari file PDF.
+PDF harus berisi halaman 1 dan setidaknya satu sumber daya gambar di halaman tersebut. Contoh ini tidak melakukan iterasi melalui setiap halaman atau gambar.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Pilih halaman 1 dan ambil [XImageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/).-nya.
+1. Panggil [Delete(1)](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/) pada koleksi gambar.
+1. Simpan PDF dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void WorkingWithImages::DeleteImagesFromPDFFile()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImage.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+
+#include <system/io/file.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void DeleteImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + u"DeleteImages.pdf");
-
-    // Hapus gambar tertentu
+    auto document = MakeObject<Document>(inputFile);
     document->get_Pages()->idx_get(1)->get_Resources()->get_Images()->Delete(1);
-
-    // Simpan file PDF yang diperbarui
-    document->Save(_dataDir + u"DeleteImages_out.pdf");
+    document->Save(outputFile);
 }
 ```

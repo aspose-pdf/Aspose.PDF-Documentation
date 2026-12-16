@@ -1,47 +1,50 @@
 ---
 title: Documentación
-linktitle: Aspose.PDF para C++
-second_title: Aspose.PDF para C++
+linktitle: Aspose.PDF for C++
+second_title: Aspose.PDF for C++
 type: docs
 weight: 30
 url: /es/cpp/
 is_root: true
-description: Aprende a usar Aspose.PDF C++ para crear aplicaciones para el procesamiento de documentos PDF en cualquier plataforma usando C#, VB. Explora tutoriales, código de ejemplo y más.
-lastmod: "2021-11-10"
+description: Aprenda a crear, editar y convertir documentos PDF en aplicaciones C++ con guías y ejemplos de código.
+lastmod: "2026-12-07"
+TechArticle: true
+AlternativeHeadline: Guías de C++ para crear, editar y convertir documentos PDF
+Abstract: La documentación reúne guías y ejemplos para crear, editar y convertir archivos PDF con Aspose.PDF for C++. También explica cómo extraer contenido y gestionar páginas, formularios y anotaciones en aplicaciones C++.
 ---
 
 {{% alert color="primary" %}}
 
-![Aspose.PDF for C++ Logo](aspose_pdf-for-cpp.png)
+![Logotipo de Aspose.PDF for C++](aspose_pdf-for-cpp.png)
 
-<h2>Bienvenido a la Sección de Documentación de Aspose.PDF para C++</h2>
+<h2>Documentación de Aspose.PDF for C++</h2>
 
-Aspose.PDF para C++ es una biblioteca nativa de C++ que permite a los desarrolladores crear, leer y manipular documentos PDF sin usar Adobe Acrobat. Aspose.PDF para C++ permite a los desarrolladores crear formularios, agregar/editar texto, manipular páginas PDF, agregar anotaciones, manejar fuentes personalizadas y mucho más. Aquí en la sección de documentación de Aspose.PDF para C++, puedes explorar todas las características de la API junto con los ejemplos básicos para demostrar la implementación de esas características en tu aplicación C++.
+Aspose.PDF for C++ es una biblioteca nativa para crear, leer y modificar documentos PDF sin Adobe Acrobat. Con la API puede crear formularios, añadir y editar texto, gestionar páginas y anotaciones, y utilizar fuentes personalizadas. Las guías incluyen ejemplos de código para integrar estas operaciones en aplicaciones C++.
 
 {{% /alert %}}
 
-<h2>Capítulos</h2>
+<h2>Guías de uso</h2>
 
-- [Qué hay de nuevo](/pdf/es/cpp/whatsnew/)
-- [Visión general](/pdf/es/cpp/overview/)
-- [Comenzar](/pdf/es/cpp/get-started/)
+- [Novedades](/pdf/es/cpp/whatsnew/)
+- [Información general](/pdf/es/cpp/overview/)
+- [Primeros pasos](/pdf/es/cpp/get-started/)
 - [Operaciones básicas](/pdf/es/cpp/basic-operations/)
-- [Convirtiendo documentos](/pdf/es/cpp/converting/)
-- [Analizando documentos PDF](/pdf/es/cpp/parsing/)
+- [Conversión de documentos](/pdf/es/cpp/converting/)
+- [Análisis de documentos PDF](/pdf/es/cpp/parsing/)
 - [Operaciones avanzadas](/pdf/es/cpp/advanced-operations/)
 - [Notas de la versión](https://releases.aspose.com/pdf/cpp/release-notes/)
 
-<h3> Recursos de Aspose.PDF para C++</h3>
+<h3>Recursos de Aspose.PDF for C++</h3>
 
-Los siguientes enlaces ofrecen algunos recursos útiles que podrías necesitar para llevar a cabo tus tareas.
+Los siguientes enlaces ofrecen algunos recursos útiles que es posible que necesite para realizar sus tareas.
 
-- [Documentación en línea de Aspose.PDF para C++](/pdf/es/cpp/)
-- [Características de Aspose.PDF para C++](/pdf/es/cpp/overview/)
-- [Notas de la versión de Aspose.PDF para C++](https://releases.aspose.com/pdf/cpp/release-notes/)
-- [Página del producto Aspose.PDF para C++](https://products.aspose.com/pdf/cpp/)
-
-- [Instalar el paquete NuGet de Aspose.PDF para C++](https://www.nuget.org/packages/Aspose.PDF.CPP/)- [Descargar Aspose.PDF para C++](https://releases.aspose.com/pdf/cpp/)
-- [Guía de referencia de API de Aspose.PDF para C++](https://reference.aspose.com/pdf/cpp)
+- [Documentación en línea de Aspose.PDF for C++](/pdf/es/cpp/)
+- [Características de Aspose.PDF for C++](/pdf/es/cpp/overview/)
+- [Notas de la versión de Aspose.PDF for C++](https://releases.aspose.com/pdf/cpp/release-notes/)
+- [Página del producto Aspose.PDF for C++](https://products.aspose.com/pdf/cpp/)
+- [Instalar el paquete NuGet de Aspose.PDF for C++](https://www.nuget.org/packages/Aspose.PDF.CPP/)
+- [Descargar Aspose.PDF for C++](https://releases.aspose.com/pdf/cpp/)
+- [Referencia de la API de Aspose.PDF for C++](https://reference.aspose.com/pdf/cpp)
 - [Descargar ejemplos en el repositorio de GitHub](https://github.com/aspose-pdf/Aspose.PDF-for-C)
-- [Foro de soporte gratuito de Aspose.PDF para C++](https://forum.aspose.com/c/pdf/10)
-- [Servicio de ayuda de soporte pago de Aspose.PDF para C++](https://helpdesk.aspose.com/)
+- [Aspose.PDF for C++ Foro de soporte gratuito](https://forum.aspose.com/c/pdf/10)
+- [Aspose.PDF for C++ Centro de soporte pagado](https://helpdesk.aspose.com/)

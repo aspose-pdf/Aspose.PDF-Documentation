@@ -1,25 +1,18 @@
 ---
-title: Trabalhando com Formulários usando C++
-linktitle: Trabalhando com Formulários
+title: Trabalhe com formas PDF em C++
+linktitle: Trabalhando com Formas
 type: docs
-weight: 50
+weight: 60
 url: /pt/cpp/working-with-forms/
-description: Esta seção explica como trabalhar com AcroForms e XFA Forms em seus documentos PDF com Aspose.PDF para C++.
-lastmod: "2021-11-30"
+description: Crie, preencha, extraia, modifique e troque dados de formas PDF, configure controles de envio e converta formas XFA utilizando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Criar, Preencher e Trocar Dados de Formas PDF em C++
+Abstract: Aprenda a trabalhar com AcroForms e converter formas XFA utilizando Aspose.PDF for C++. Os exemplos cobrem criação de campos, valores, aparência, troca de dados, ações de envio e operações com Form XObject de página.
 ---
 
-AcroForms são arquivos PDF que contêm campos de formulário. Os dados podem ser inseridos nesses campos pelos usuários finais ou pelo autor do formulário. Internamente, os AcroForms são anotações ou campos aplicados a um documento PDF.
-
-Aspose.PDF para C++ permite que você trabalhe eficientemente com formulários em documentos PDF.
-
-**Posso criar um formulário PDF preenchível do zero?**  
-Sim, você pode simplesmente criar um PDF em branco, adicionar os rótulos e campos que deseja e depois salvá-lo.  
-Posso criar um formulário PDF preenchível a partir de um documento existente? Quais são os campos do formulário? Como extrair formulário do arquivo PDF?
-
-Você encontrará respostas para essas perguntas e muitas outras aprendendo a próxima seção da documentação.
-
-- [AcroForms](/pdf/pt/cpp/acroforms/) - criar formulário, preencher campo de formulário, extrair dados do formulário, modificar campos em seu PDF com a biblioteca C++.
-- [Formulários XFA](/pdf/pt/cpp/xfa-forms/) - preencher campos XFA, converter XFA, obter propriedades dos campos XFA.
+- [AcroForms](/pdf/pt/cpp/acroforms/) — Criar e gerenciar campos interativos, trocar valores e configurar controles de envio.
+- [XFA Forms](/pdf/pt/cpp/xfa-forms/) — Converter formulários XFA em AcroForms padrão, com verificação opcional de sinalizador de renderização.

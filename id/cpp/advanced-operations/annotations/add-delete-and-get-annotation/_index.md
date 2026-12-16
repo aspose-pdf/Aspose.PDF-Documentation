@@ -1,28 +1,25 @@
 ---
-title:  Add, Delete dan Dapatkan Anotasi menggunakan Aspose.PDF untuk C++
+title: Menambah, menghapus, dan mendapatkan PDF annotation di C++
+linktitle: Menambah, Menghapus, dan Mendapatkan Annotation
 type: docs
-linktitle: Add, Delete dan Dapatkan Anotasi
 weight: 20
 url: /id/cpp/add-delete-and-get-annotation/
-description: Dengan Aspose.PDF untuk C++ Anda dapat menambah, menghapus, dan mendapatkan anotasi dari file PDF Anda. Periksa semua daftar anotasi untuk menyelesaikan tugas Anda.
-lastmod: "2021-11-24"
+description: Menambah, memeriksa, dan menghapus PDF annotation dalam alur kerja teks, markup, interaktif, bentuk, media, keamanan, dan tanda air menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Membuat, Memeriksa, dan Menghapus PDF Annotation di C++
+Abstract: Jelajahi alur kerja annotation yang tersedia di Aspose.PDF for C++. Panduan ini mencakup markup teks, catatan tinjauan, tautan dan tombol, bentuk, multimedia, redaksi, serta tanda air, lengkap dengan contoh untuk membuat, memeriksa, dan menghapus annotation.
 ---
 
-**Apa itu anotasi dalam dokumen PDF?**
+Gunakan panduan berikut untuk bekerja dengan PDF annotation di C++. Setiap panduan menguraikan contoh C++ yang disediakan dan mencantumkan langkah-langkah yang terhubung ke Referensi API yang relevan.
 
-Ini adalah objek tambahan yang Anda tambahkan ke file Anda untuk memperluas konten teks, membuat suntingan, komentar untuk pengguna lain. Juga dimungkinkan untuk membuat teks dalam dokumen lebih mudah dibaca, menyorotnya, menggarisbawahinya atau menambahkan teks baru sepenuhnya.
-
-Kami telah menggabungkan berbagai jenis anotasi yang tersedia untuk pustaka Aspose.PDF untuk C++ ke dalam kelompok:
-
-- [Anotasi Teks PDF](/pdf/id/cpp/text-annotation/)
-- [Anotasi Sorotan PDF](/pdf/id/cpp/highlights-annotation/)
-- [Anotasi Gambar PDF](/pdf/id/cpp/figures-annotation/)
-
-- [Anotasi Multimedia](/pdf/id/cpp/multimedia-annotation/)
-```
-- [Ekstra Anotasi](/pdf/id/cpp/extra-annotations/)
-- [Anotasi Lengket](/pdf/id/cpp/sticky-annotations/)
-```
+- [Anotasi Teks](/pdf/id/cpp/text-based-annotations/) - membuat, memeriksa, dan menghapus anotasi teks bebas, penyorot, penggaris-bawahan ganda, garis bawah bergelombang, dan garis bawah biasa dalam file PDF.
+- [Anotasi Markup](/pdf/id/cpp/markup-annotations/) - menambah, memeriksa, dan menghapus catatan tempel, penanda tanda centang, dan anotasi penggantian berkelompok dalam file PDF.
+- [Anotasi Interaktif](/pdf/id/cpp/interactive-annotations/) - menambah, memeriksa, dan menghapus tautan interaktif pada PDF serta membuat anotasi garis, tombol navigasi, dan tombol cetak.
+- [Anotasi Bentuk](/pdf/id/cpp/shape-annotations/) - menambah, memeriksa, dan menghapus anotasi persegi, lingkaran, poligon, poliline, serta garis dalam dokumen PDF.
+- [Anotasi Media](/pdf/id/cpp/media-annotations/) - membuat dan memeriksa anotasi suara, layar, media kaya, dan 3D pada PDF serta menghapus anotasi media kaya.
+- [Anotasi Keamanan](/pdf/id/cpp/security-annotations/) - menandai area teks dan gambar untuk penyuntingan dan menerapkan anotasi penyuntingan yang sudah ada dalam file PDF.
+- [Anotasi cap air](/pdf/id/cpp/watermark-annotations/) — tambahkan anotasi cap air berupa teks, periksa persegi panjangnya, dan hapus anotasi cap air dari halaman PDF.

@@ -1,96 +1,94 @@
 ---
-title: Hapus Tabel dari PDF yang Ada
-linktitle: Hapus Tabel
+title: Hapus Tabel dari Dokumen PDF yang Sudah Ada di C++
+linktitle: Menghapus Tabel
 type: docs
 weight: 50
 url: /id/cpp/remove-tables-from-existing-pdf/
-description: Bagian ini menjelaskan cara menghapus Tabel dari dokumen PDF.
-lastmod: "2021-11-11"
+description: Hapus tabel pertama yang terdeteksi atau semua tabel yang terdeteksi dari halaman PDF yang dipilih di C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Hapus Tabel PDF yang Terdeteksi dengan TableAbsorber di C++
+Abstract: Temukan tabel pada halaman PDF yang dipilih dan hapus satu atau semua tabel yang terdeteksi. Kedua contoh tersebut memproses halaman pertama.
 ---
 
-Aspose.PDF for C++ memungkinkan Anda untuk menyisipkan dan membuat Tabel di dalam dokumen PDF saat sedang dibuat dari awal atau Anda juga dapat menambahkan objek tabel dalam dokumen PDF yang ada. Tetapi Anda mungkin memiliki kebutuhan untuk [Memanipulasi Tabel di PDF yang Ada](https://docs.aspose.com/pdf/cpp/manipulate-tables-in-existing-pdf/) di mana Anda dapat memperbarui konten dalam sel tabel yang ada. Juga, Anda mungkin menemui kebutuhan untuk menghapus objek tabel dari dokumen PDF yang ada.
+## Menghapus tabel pertama dari sebuah halaman
 
-Untuk menghapus tabel, kita perlu menggunakan kelas [TableAbsorber](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.absorbed_table) untuk mendapatkan tabel di PDF yang ada dan kemudian memanggil metode 'Remove'.
+Setelah mendeteksi tabel di halaman 1, kode menghapus tabel pertama dan menyimpan PDF yang telah dimodifikasi.
 
-## Hapus Tabel dari dokumen PDF
-
-Kami telah menambahkan fungsi baru yaitu.
-``` [Remove](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text.table_absorber#ace39006d8f44c9cb776ee26281a1cbb3) ke Kelas TableAbsorber yang ada untuk menghapus tabel dari dokumen PDF. Setelah absorber berhasil menemukan tabel pada halaman, ia menjadi mampu untuk menghapusnya. Silakan periksa potongan kode berikut yang menunjukkan cara menghapus tabel dari dokumen PDF:
-
->Headers:
+1. Buka PDF masukan sebagai [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan pilih halaman 1.
+2. Panggil [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) untuk menemukan tabel-tabel di halaman tersebut.
+3. Panggil [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) dengan tabel pertama yang terdeteksi dan simpan PDF.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
 #include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
-```
+#include <system/collections/list.h>
+#include <stdexcept>
 
->Samples:
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-void RemoveTable() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Memuat dokumen PDF sumber
-    auto document = MakeObject<Document>(_dataDir + u"Table_input.pdf");
-
-    // Membuat objek TableAbsorber untuk menemukan tabel
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // Mengunjungi halaman pertama dengan absorber
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // Mendapatkan tabel pertama pada halaman
-    auto table = absorber->get_TableList()->idx_get(0);
-
-    // Menghapus tabel
-    absorber->Remove(table);
-
-    // Menyimpan PDF
-    document->Save(_dataDir + u"Table_out.pdf");
+void RemoveOneTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    if (absorber->get_TableList()->get_Count() == 0)
+        throw std::runtime_error("No tables found");
+    absorber->Remove(absorber->get_TableList()->idx_get(0));
+    document->Save(outputFile);
 }
 ```
-## Hapus Beberapa Tabel dari Dokumen PDF
 
-Beberapa tugas akan berhubungan dengan bekerja dengan beberapa tabel dalam satu dokumen pdf. Dan Anda akan perlu menghapus beberapa tabel dari situ. Untuk menghapus beberapa tabel dari dokumen PDF, gunakan potongan kode berikut:
+## Menghapus semua tabel yang terdeteksi dari sebuah halaman
+
+Untuk membersihkan halaman 1 dari tabel yang terdeteksi, kode menghapus masing-masing tabel dan menyimpan PDF yang telah diperbarui.
+
+1. Buka PDF masukan sebagai [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan pilih halaman 1.
+2. Panggil [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/) untuk menemukan tabel-tabel di halaman tersebut.
+3. Salin objek [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) yang terdeteksi ke dalam vektor sebelum menghapusnya.
+4. Panggil [`TableAbsorber::Remove()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/remove/) untuk setiap tabel yang disalin dan simpan PDF.
 
 ```cpp
-void RemoveMultipleTables() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/AbsorbedTable.h>
+#include <Aspose.PDF.Cpp/Text/TableAbsorber/TableAbsorber.h>
+#include <system/collections/list.h>
+#include <vector>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Muat dokumen PDF yang ada
-    auto document = MakeObject<Document>(_dataDir + u"Table_input2.pdf");
-
-    // Buat objek TableAbsorber untuk menemukan tabel
-    auto absorber = MakeObject<Aspose::Pdf::Text::TableAbsorber>();
-
-    // Kunjungi halaman pertama dengan absorber
-    absorber->Visit(document->get_Pages()->idx_get(1));
-
-    // Dapatkan salinan koleksi tabel
-    auto tables = absorber->get_TableList();
-
-
-    // Loop melalui salinan koleksi dan menghapus tabel
-    for(auto table : tables)
-    absorber->Remove(table);
-
-    // Simpan dokumen
-    document->Save(_dataDir + u"Table2_out.pdf");
+void RemoveAllTables(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    auto absorber = MakeObject<TableAbsorber>();
+    absorber->Visit(page);
+    std::vector<SharedPtr<AbsorbedTable>> tables;
+    for (auto table : absorber->get_TableList())
+        tables.push_back(table);
+    for (auto table : tables)
+        absorber->Remove(table);
+    document->Save(outputFile);
 }
 ```
 
-{{% alert color="primary" %}}
+## Topik terkait tabel
 
-Harap diperhatikan bahwa menghapus atau mengganti tabel mengubah koleksi TableList. Therefore, in case removing/replacing tables in a loop the copying of TableList collection is essential.
-
-{{% /alert %}}
+- [Bekerja dengan Tabel](/pdf/id/cpp/working-with-tables/)
+- [Menambahkan Tabel](/pdf/id/cpp/add-table-in-existing-pdf-document/)
+- [Mengekstrak Tabel](/pdf/id/cpp/extract-table-from-existing-pdf-document/)
+- [Mengintegrasikan Tabel dengan Sumber Data](/pdf/id/cpp/integrate-table/)
+- [Memanipulasi Tabel](/pdf/id/cpp/manipulate-tables-in-existing-pdf/)

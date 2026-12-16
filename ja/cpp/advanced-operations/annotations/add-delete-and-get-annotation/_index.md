@@ -1,28 +1,25 @@
 ---
-title: Add, Delete and Get Annotation using Aspose.PDF for C++
+title: C++ での PDF アノテーションの追加、削除、および取得
+linktitle: アノテーションの追加、削除、および取得
 type: docs
-linktitle: Add, Delete and Get Annotation
 weight: 20
 url: /ja/cpp/add-delete-and-get-annotation/
-description: Aspose.PDF for C++ を使用して、PDF ファイルに注釈を追加、削除、および取得できます。タスクを解決するために、すべての注釈リストを確認してください。
-lastmod: "2021-11-24"
+description: Aspose.PDF for C++ を使用して、テキスト、マークアップ、インタラクティブ、形状、メディア、セキュリティ、および透かしのワークフロー全体で PDF アノテーションを追加、検査、および削除する。
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ での PDF アノテーションの作成、検査、および削除
+Abstract: Aspose.PDF for C++ で利用可能なアノテーションワークフローを探索します。各ガイドでは、テキストマークアップ、レビュー注釈、リンクとボタン、形状、マルチメディア、機密情報の抹消（リダクション）、透かしについて取り上げ、アノテーションの作成、検査、削除のための例を提供します。
 ---
 
-**PDF ドキュメントにおける注釈とは何ですか？**
+以下のガイドを使用して、C++ での PDF アノテーションの操作を行います。各ガイドでは、提供されている C++ の例について説明し、関連する API リファレンスへのリンク付きの手順を含みます。
 
-これらは、ファイルに追加してテキストの内容を拡張したり、他のユーザー向けに編集やコメントを行ったりする追加オブジェクトです。また、ドキュメント内のテキストをより読みやすくするために、強調表示したり、下線を引いたり、まったく新しいテキストを追加したりすることも可能です。
-
-Aspose.PDF for C++ ライブラリで利用可能なさまざまな種類の注釈をグループに分けました：
-
-- [PDF テキスト注釈](/pdf/ja/cpp/text-annotation/)
-- [PDF ハイライト注釈](/pdf/ja/cpp/highlights-annotation/)
-- [PDF 図形注釈](/pdf/ja/cpp/figures-annotation/)
-
-- [マルチメディア注釈](/pdf/ja/cpp/multimedia-annotation/)
-```
-- [追加注釈](/pdf/ja/cpp/extra-annotations/)
-- [スティッキー注釈](/pdf/ja/cpp/sticky-annotations/)
-```
+- [Text annotations](/pdf/ja/cpp/text-based-annotations/) - フリーテキスト、ハイライト、取り消し線、波線、下線の注釈を作成、検査、削除します（PDF ファイル内）。
+- [Markup annotations](/pdf/ja/cpp/markup-annotations/) - 付箋、キャレットマーカー、グループ置換注釈を追加、検査、削除します（PDF ファイル内）。
+- [Interactive annotations](/pdf/ja/cpp/interactive-annotations/) - PDF リンクを追加、検査、削除し、線注釈、ナビゲーションボタン、印刷ボタンを作成します。
+- [Shape annotations](/pdf/ja/cpp/shape-annotations/) - 四角形、円形、多角形、ポリライン、直線の注釈を追加、検査、削除します（PDF 文書内）。
+- [Media annotations](/pdf/ja/cpp/media-annotations/) - PDF のサウンド、スクリーン、リッチメディア、3D 注釈を作成および検査し、リッチメディア注釈を削除します。
+- [Security annotations](/pdf/ja/cpp/security-annotations/) - テキストと画像領域をマスク対象としてマークし、PDF ファイル内の既存のマスク注釈を適用します。
+- [透かし注釈](/pdf/ja/cpp/watermark-annotations/) — テキスト透かし注釈を追加し、その矩形を検査し、PDF のページから透かし注釈を削除します。

@@ -1,113 +1,154 @@
 ---
-title: Dapatkan dan Atur Properti Halaman
+title: Memeriksa properti halaman PDF di C++
+linktitle: Mendapatkan dan Mengatur Properti Halaman
 type: docs
-weight: 20
+weight: 70
 url: /id/cpp/get-and-set-page-properties/
-description: Anda dapat mendapatkan dan mengatur properti halaman dari file PDF Anda menggunakan pustaka C++.
-lastmod: "2021-12-09"
+description: Memeriksa jumlah halaman, kotak halaman, rotasi, dan jenis warna, serta menghitung jumlah halaman dokumen yang dihasilkan sebelum menyimpannya menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Membaca Kotak Halaman, Rotasi, Jumlah Halaman, dan Warna PDF di C++
+Abstract: Pelajari cara memeriksa kotak halaman, rotasi, jumlah halaman, dan jenis warna menggunakan Aspose.PDF for C++. Contoh-contoh tersebut juga menghitung jumlah halaman dokumen yang dihasilkan sebelum menyimpannya.
 ---
 
-**Aspose.PDF untuk C++** memungkinkan Anda membaca dan mengatur properti halaman dalam file PDF di aplikasi C++ Anda. Bagian ini menunjukkan cara mendapatkan jumlah halaman dalam file PDF, mendapatkan informasi tentang properti halaman PDF seperti warna dan mengatur properti halaman, mendapatkan halaman tertentu dari file PDF dan lain-lain.
+Memeriksa jumlah halaman, kotak halaman, rotasi, dan jenis warna, serta menghitung jumlah halaman dokumen yang dihasilkan sebelum menyimpannya dengan Aspose.PDF for C++.
 
-## Dapatkan Jumlah Halaman dalam File PDF
+## Periksa kotak halaman dan rotasi
 
-Saat bekerja dengan dokumen, Anda sering ingin mengetahui berapa banyak halaman yang mereka miliki. Dengan Aspose.PDF ini hanya membutuhkan tidak lebih dari dua baris kode.
+Contoh ini menggunakan binding terstruktur C++17. Untuk perubahan pada properti halaman, lihat panduan ukuran halaman, pemotongan, dan rotasi di bagian ini.
 
-Untuk mendapatkan jumlah halaman dalam file PDF:
-
-1. Buka file PDF menggunakan kelas [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-1. Gunakan properti Count dari koleksi [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) (dari objek Document) untuk mendapatkan jumlah total halaman dalam dokumen.
-
-Cuplikan kode berikut menunjukkan cara mendapatkan jumlah halaman dari file PDF.
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Pilih [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/). pertama.
+1. Baca ArtBox, BleedBox, CropBox, MediaBox, TrimBox, dan Rect.
+1. Cetak ukuran [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) dan koordinat masing-masing.
+1. Cetak nomor halaman dan rotasi.
 
 ```cpp
-void GetNumberOfPages() {
-    // Buka dokumen
-    String _dataDir("C:\\Samples\\");
-    String srcFileName("GetNumberofPages.pdf");
+#include <iostream>
+#include <utility>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
 
-    auto srcDocument = MakeObject<Document>(_dataDir + srcFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Dapatkan jumlah halaman
-    std::cout << "Jumlah Halaman : " << srcDocument->get_Pages()->get_Count() << std::endl;
+void GetPageProperties(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto page = document->get_Pages()->idx_get(1);
+    const std::pair<const char*, SharedPtr<Rectangle>> boxes[] = {
+        {"ArtBox", page->get_ArtBox()},
+        {"BleedBox", page->get_BleedBox()},
+        {"CropBox", page->get_CropBox()},
+        {"MediaBox", page->get_MediaBox()},
+        {"TrimBox", page->get_TrimBox()},
+        {"Rect", page->get_Rect()},
+    };
+    for (const auto& [name, box] : boxes) {
+        std::cout << name << " : Height=" << box->get_Height()
+        << ",Width=" << box->get_Width()
+        << ",LLX=" << box->get_LLX() << ",LLY=" << box->get_LLY()
+        << ",URX=" << box->get_URX() << ",URY=" << box->get_URY() << std::endl;
+    }
+    std::cout << "Page Number : " << page->get_Number() << std::endl;
+    std::cout << "Rotate : " << static_cast<int>(page->get_Rotate()) << std::endl;
 }
 ```
 
-### Dapatkan jumlah halaman tanpa menyimpan dokumen
+## Membaca jumlah halaman
 
-Terkadang kita membuat file PDF secara langsung dan selama pembuatan file PDF, kita mungkin menemui kebutuhan (membuat Daftar Isi dll.) untuk mendapatkan jumlah halaman file PDF tanpa menyimpan file tersebut ke sistem atau aliran. So untuk memenuhi persyaratan ini, sebuah metode [ProcessParagraphs](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#a1773e7b6a887eaddd602073e29939a6f) telah diperkenalkan dalam kelas Document. Silakan lihat cuplikan kode berikut yang menunjukkan langkah-langkah untuk mendapatkan jumlah halaman tanpa menyimpan dokumen.
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Baca Jumlah dari [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Cetak jumlah halaman.
 
 ```cpp
-void GetPageCountWithoutSavingTheDocument() {
-    // Buat instance Document
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void GetPageCount(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    std::cout << "Page Count: " << document->get_Pages()->get_Count() << std::endl;
+}
+```
+
+## Hitung jumlah halaman sebelum menyimpan
+
+Ini membuat dokumen di memori dan tidak memerlukan PDF masukan atau menyimpan file keluaran.
+
+1. Buat [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan tambahkan satu halaman.
+1. Tambahkan 300 [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) paragraf.
+1. Panggil [ProcessParagraphs()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/processparagraphs/) untuk meletakkan konten yang dihasilkan.
+1. Baca dan cetak jumlah [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+
+```cpp
+#include <iostream>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void GetPageCountWithoutSaving()
+{
     auto document = MakeObject<Document>();
 
-    // Tambahkan halaman ke koleksi halaman file PDF
     auto page = document->get_Pages()->Add();
-    // Buat instance loop
-    for (int i = 0; i < 300; i++)
-        // Tambahkan TextFragment ke koleksi `paragraphs` dari objek halaman
-        page->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Pengujian jumlah halaman"));
-    // Proses paragraf dalam file PDF untuk mendapatkan jumlah halaman yang akurat
+    for (int i = 0; i < 300; i++) {
+        page->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Pages count test"));
+    }
     document->ProcessParagraphs();
-    // Cetak jumlah halaman dalam dokumen
-    std::cout << "Jumlah halaman dalam dokumen = " << document->get_Pages()->get_Count();
+    std::cout << "Number of pages in document = " << document->get_Pages()->get_Count() << std::endl;
 }
 ```
 
-## Dapatkan Properti Halaman
-### Mengakses Properti Halaman
+## Periksa jenis warna halaman
 
-Kelas [Page](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page) menyediakan semua properti terkait dengan halaman PDF tertentu. Semua halaman dari file PDF terkandung dalam koleksi [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) dari objek [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document).
-
-Dari situ, dimungkinkan untuk mengakses objek Page individu menggunakan indeks mereka, atau melakukan iterasi melalui koleksi, menggunakan loop foreach, untuk mendapatkan semua halaman. Setelah halaman individu diakses, kita dapat memperoleh propertinya. Potongan kode berikut menunjukkan cara mendapatkan properti halaman.
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Iterasi melalui setiap [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Baca ColorType dan bandingkan dengan enumerasi [ColorType](https://reference.aspose.com/pdf/cpp/aspose.pdf/colortype/).
+1. Cetak klasifikasi untuk setiap halaman.
 
 ```cpp
-void AccessingPageProperties() {
+#include <iostream>
+#include <Aspose.PDF.Cpp/ColorType.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    String _dataDir("C:\\Samples\\");
-    String pdfDocument("GetProperties.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Membuka dokumen
-    auto document = MakeObject<Document>(_dataDir + pdfDocument);
-
-    // Mendapatkan halaman tertentu
-    auto pdfPage = document->get_Pages()->idx_get(1);
-    // Mendapatkan properti halaman
-    Console::WriteLine(u"ArtBox : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_ArtBox()->get_Height(), pdfPage->get_ArtBox()->get_Width(),
-        pdfPage->get_ArtBox()->get_LLX(), pdfPage->get_ArtBox()->get_LLY(),
-        pdfPage->get_ArtBox()->get_URX(), pdfPage->get_ArtBox()->get_URY());
-
-    Console::WriteLine(u"->get_BleedBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_BleedBox()->get_Height(), pdfPage->get_BleedBox()->get_Width(),
-        pdfPage->get_BleedBox()->get_LLX(), pdfPage->get_BleedBox()->get_LLY(),
-        pdfPage->get_BleedBox()->get_URX(), pdfPage->get_BleedBox()->get_URY());
-
-    Console::WriteLine(u"get_CropBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_CropBox()->get_Height(), pdfPage->get_CropBox()->get_Width(),
-        pdfPage->get_CropBox()->get_LLX(), pdfPage->get_CropBox()->get_LLY(),
-        pdfPage->get_CropBox()->get_URX(), pdfPage->get_CropBox()->get_URY());
-
-    Console::WriteLine(u"get_MediaBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_MediaBox()->get_Height(), pdfPage->get_MediaBox()->get_Width(),
-        pdfPage->get_MediaBox()->get_LLX(), pdfPage->get_MediaBox()->get_LLY(),
-        pdfPage->get_MediaBox()->get_URX(), pdfPage->get_MediaBox()->get_URY());
-
-    Console::WriteLine(u"get_TrimBox() : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_TrimBox()->get_Height(), pdfPage->get_TrimBox()->get_Width(),
-        pdfPage->get_TrimBox()->get_LLX(), pdfPage->get_TrimBox()->get_LLY(),
-        pdfPage->get_TrimBox()->get_URX(), pdfPage->get_TrimBox()->get_URY());
-
-    Console::WriteLine(u"Rect : Height={0},Width={1},LLX={2},LLY={3},URX={4},URY={5}",
-        pdfPage->get_Rect()->get_Height(), pdfPage->get_Rect()->get_Width(),
-        pdfPage->get_Rect()->get_LLX(), pdfPage->get_Rect()->get_LLY(),
-        pdfPage->get_Rect()->get_URX(), pdfPage->get_Rect()->get_URY());
-
-    Console::WriteLine(u"Page Number : {0}", pdfPage->get_Number());
-    Console::WriteLine(u"Rotate : {0}", pdfPage->get_Rotate());
+void GetPageColorType(System::String inputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (int pageNumber = 1; pageNumber <= document->get_Pages()->get_Count(); ++pageNumber) {
+        auto colorType = document->get_Pages()->idx_get(pageNumber)->get_ColorType();
+        const char* description = "undefined";
+        switch (colorType) {
+            case ColorType::BlackAndWhite: description = "Black and white"; break;
+            case ColorType::Grayscale: description = "Gray Scale"; break;
+            case ColorType::Rgb: description = "RGB"; break;
+            case ColorType::Undefined: break;
+        }
+        std::cout << "Page # " << pageNumber << " is " << description << "." << std::endl;
+    }
 }
 ```

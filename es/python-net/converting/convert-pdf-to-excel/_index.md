@@ -4,7 +4,7 @@ linktitle: Convertir PDF a Excel
 type: docs
 weight: 20
 url: /es/python-net/convert-pdf-to-excel/
-lastmod: "2026-06-05"
+lastmod: "2026-12-15"
 description: Aprenda cómo convertir PDF a Excel en Python, incluyendo XLS, XLSX, CSV, ODS, salida de una sola hoja de cálculo y manejo de columnas con Aspose.PDF.
 sitemap:
     changefreq: "monthly"
@@ -18,9 +18,20 @@ Abstract: Este artículo muestra cómo convertir archivos PDF a formatos de hoja
 
 **Aspose.PDF for Python via .NET** soporta la conversión de archivos PDF a Excel y otros formatos de hoja de cálculo desde código Python.
 
-Utilice esta página cuando necesite convertir un PDF a XLS, XLSX, CSV u ODS para extracción de tablas, reutilización de informes, ordenación, filtrado o análisis posterior. Durante la conversión de PDF a Excel, las páginas individuales del PDF pueden renderizarse como hojas de cálculo de Excel.
+## Convertir PDF a XLSX en Python
 
-El primer ejemplo convierte un archivo PDF al formato XML de Spreadsheet 2003. Las secciones posteriores muestran XLSX, XLSM, CSV, ODS y salida de una sola hoja de cálculo.
+Coloque `input.pdf` en el directorio de trabajo y ejecute el ejemplo para generar `output.xlsx`.
+
+Use [`ExcelSaveOptions`](https://reference.aspose.com/pdf/python-net/aspose.pdf/excelsaveoptions/) para seleccionar el formato XLSX.
+
+```python
+import aspose.pdf as ap
+
+document = ap.Document("input.pdf")
+save_options = ap.ExcelSaveOptions()
+save_options.format = ap.ExcelSaveOptions.ExcelFormat.XLSX
+document.save("output.xlsx", save_options)
+```
 
 {{% alert color="success" %}}
 **Intenta convertir PDF a Excel en línea**
@@ -30,13 +41,7 @@ Aspose.PDF le presenta una aplicación en línea ["PDF a XLSX"](https://products
 [![Conversión de PDF a Excel con la App de Aspose.PDF](pdf_to_xlsx.png)](https://products.aspose.app/pdf/conversion/pdf-to-xlsx)
 {{% /alert %}}
 
-El siguiente fragmento de código muestra el proceso para convertir un archivo PDF a formato XLS o XLSX con Aspose.PDF for Python via .NET.
-
-Pasos: Convertir un archivo PDF al formato Excel (XML Spreadsheet 2003)
-
-1. Cargar el documento PDF.
-1. Configurar opciones de guardado de Excel usando [ExcelSaveOptions](https://reference.aspose.com/pdf/python-net/aspose.pdf/excelsaveoptions/).
-1. Guarda el archivo convertido.
+## Convertir PDF a XML de Spreadsheet 2003
 
 ```python
 from os import path
@@ -47,28 +52,6 @@ def convert_pdf_to_excel_spread_sheet2003(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
     save_options.format = ap.ExcelSaveOptions.ExcelFormat.XML_SPREAD_SHEET2003
-    document.save(outfile, save_options)
-
-    print(infile + " converted into " + outfile)
-```
-
-## Convertir PDF a XLSX en Python
-
-Pasos: Convertir un archivo PDF al formato XLSX (Excel 2007+)
-
-1. Cargar el documento PDF.
-1. Configurar opciones de guardado de Excel usando [ExcelSaveOptions](https://reference.aspose.com/pdf/python-net/aspose.pdf/excelsaveoptions/).
-1. Guarda el archivo convertido.
-
-```python
-from os import path
-import aspose.pdf as ap
-import sys
-
-def convert_pdf_to_excel_2007(infile, outfile):
-    document = ap.Document(infile)
-    save_options = ap.ExcelSaveOptions()
-    save_options.format = ap.ExcelSaveOptions.ExcelFormat.XLSX
     document.save(outfile, save_options)
 
     print(infile + " converted into " + outfile)

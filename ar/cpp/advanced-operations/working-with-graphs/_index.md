@@ -4,6 +4,8 @@ linktitle: العمل مع الرسوم البيانية
 type: docs
 weight: 70
 url: /ar/cpp/working-with-graphs/
+aliases: 
+    - "/ar/cpp/graphs/"
 description: ارسم أقواسًا، دوائر، منحنيات، خطوطًا، مستطيلات، وإهليلجات في ملفات PDF باستخدام Aspose.PDF for C++، وتفحص مثال فحص الحدود المرفق.
 lastmod: "2026-12-03"
 sitemap:
@@ -21,4 +23,3 @@ Abstract: تعلم كيفية إنشاء رسومات PDF باستخدام حا�
 - [إضافة مستطيل](/pdf/ar/cpp/add-rectangle/) — أنشئ مستطيلات مملوءة، ألوان ألفا، تعبئات متدرجة، وأمثلة على تكديس الرسوم باستخدام Aspose.PDF for C++.
 - [إضافة إهليلج](/pdf/ar/cpp/add-ellipse/) — أنشئ قطعًا إهليلجية ذات حدود ومملوءة مع تسمية نصية باستخدام Aspose.PDF for C++.
 - [تحقق من حدود الشكل](/pdf/ar/cpp/checking-shape-bounds/) — راجع المثال المعطل المرفق للتحقق مما إذا كان الشكل يناسب داخل رسم PDF باستخدام Aspose.PDF for C++.
-

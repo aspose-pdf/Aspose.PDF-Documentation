@@ -1,277 +1,282 @@
 ---
-title: Converter arquivo PDF para formato HTML
-linktitle: Converter arquivo PDF para formato HTML
+title: Converter PDF para HTML em C++
+linktitle: Converter PDF para HTML
 type: docs
-weight: 50
+weight: 30
 url: /pt/cpp/convert-pdf-to-html/
-lastmod: "2021-11-19"
-description: Este tópico mostra como o Aspose.PDF permite converter arquivo PDF para formato HTML com a biblioteca C++.
+description: Exportar PDFs para HTML e configurar pastas de imagens, divisão de páginas, gráficos SVG, imagens de fundo, marcação do corpo, texto e camadas.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Exportar PDF para HTML usando C++
+Abstract: Configurar HtmlSaveOptions para divisão de páginas, diretórios de recursos, gráficos SVG comprimidos e fundos PNG de página. Variantes adicionais exportam marcação apenas do corpo, texto transparente e conteúdo marcado como camadas.
 ---
 
-**Aspose.PDF para C++** oferece muitos recursos para converter vários formatos de arquivo em documentos PDF e converter arquivos PDF em vários formatos de saída. Este artigo discute como converter um arquivo PDF em <abbr title="HyperText Markup Language">HTML</abbr>. Aspose.PDF para C++ fornece a capacidade de converter arquivos HTML em formato PDF usando a abordagem InLineHtml. Recebemos muitos pedidos de funcionalidade que converte um arquivo PDF em formato HTML e fornecemos esse recurso. Por favor, note que este recurso também suporta XHTML 1.0.
+Exportar PDFs para HTML e configurar pastas de imagens, divisão de páginas, gráficos SVG, imagens de fundo, marcação do corpo, texto e camadas.
 
-**Aspose.PDF para C++** suporta os recursos para converter um arquivo PDF em HTML. As principais tarefas que você pode realizar com a biblioteca Aspose.PDF estão listadas:
+Configure o SDK do Aspose.PDF for C++ antes de executar essas funções. Passe um arquivo de entrada existente e um caminho de destino gravável; crie primeiro os diretórios de saída necessários. Cada função é um exemplo independente, e suas opções não se propagam para outros exemplos.
 
-- converter PDF para HTML;
-- dividir Saída para HTML de Múltiplas Páginas;
-- especificar Pasta para Armazenar Arquivos SVG;
-- comprimir Imagens SVG Durante a Conversão;
-- especificar a Pasta de Imagens;
-- criar Arquivos Subsequentes apenas com Conteúdo do Corpo;
-- renderização de Texto transparente;
-- renderização de camadas de documentos PDF.
+## Converter PDF com as opções padrão do HTML
 
-Aspose.PDF para C++ fornece um código de duas linhas para transformar um arquivo PDF de origem em HTML. A `enumeração SaveFormat` contém o valor Html que permite salvar o arquivo de origem em HTML. O trecho de código a seguir mostra o processo de conversão de um arquivo PDF em HTML.
+Criar HtmlSaveOptions e salvar o documento com suas configurações padrão de exportação HTML.
+
+1. Abra o PDF de entrada como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), passando o caminho de saída e as opções.
 
 ```cpp
-void ConvertPDFtoHTML()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String para nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToHTML.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    try {
-    // Salvar a saída em formato HTML
-    document->Save(outfilename, SaveFormat::Html);
-    }
-    catch (Exception ex) {
-    std::cerr << ex->get_Message() << std::endl;
-    }
-    std::clog << __func__ << ": Finish" << std::endl;
-}
-```
-{{% alert color="success" %}}
-**Tente converter PDF para HTML online**
-
-Aspose.PDF para C++ apresenta a você a aplicação online gratuita ["PDF to HTML"](https://products.aspose.app/pdf/conversion/pdf-to-html), onde você pode tentar investigar a funcionalidade e a qualidade com que funciona.
-
-[![Conversão Aspose.PDF de PDF para HTML com Aplicativo Gratuito](pdf_to_html.png)](https://products.aspose.app/pdf/conversion/pdf-to-html)
-{{% /alert %}}
-
-## Dividindo a Saída em HTML de Múltiplas Páginas
-
-Ao converter um arquivo PDF grande com várias páginas para o formato HTML, a saída aparece como uma única página HTML. Isso pode acabar ficando muito longo. Para controlar o tamanho da página, é possível dividir a saída em várias páginas durante a conversão de PDF para HTML. Tente usar o seguinte trecho de código.
-
-```cpp
-void ConvertPDFtoHTML_SplittingOutputToMultiPageHTML()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // String para nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToHTML.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto HTML Save Option
-    auto htmlOptions = MakeObject<HtmlSaveOptions>();
-    // Especificar para dividir a saída em várias páginas
-    htmlOptions->set_SplitIntoPages(true);
-
-    try {
-    // Salvar a saída no formato HTML
-    document->Save(_dataDir + outfilename, htmlOptions);
-    }
-    catch (Exception ex) {
-    std::cerr << ex->get_Message() << std::endl;
-    }
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToHtml(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		document->Save(outputFile, options);
+	}
 }
 ```
 
-## Especificar Pasta para Armazenar Arquivos SVG
+## Escolha uma pasta de imagens
 
-Durante a conversão de PDF para HTML, é possível especificar a pasta onde as imagens SVG devem ser salvas. Use a [`HtmlSaveOption class`](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.html_save_options) [`SpecialFolderForSvgImages property`](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.html_save_options#ac1bb3905c599118fb3db67fd67a5a06f) para especificar um diretório especial de imagens SVG. Esta propriedade obtém ou define o caminho para o diretório no qual as imagens SVG devem ser salvas quando encontradas durante a conversão. Se o parâmetro estiver vazio ou nulo, então quaisquer arquivos SVG são salvos junto com outros arquivos de imagem.
+Defina SpecialFolderForAllImages como um diretório html_images ao lado do arquivo de saída.
+
+1. Abra o PDF de entrada como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `SpecialFolderForAllImages` para o diretório relativo à saída descrito acima em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), passando o caminho de saída e as opções.
 
 ```cpp
-void ConvertPDFtoHTML_SpecifyFolderForStoringSVGfiles()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String para nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("SaveSVGFiles_out.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de Opção de Salvamento em HTML
-    auto htmlOptions = MakeObject<HtmlSaveOptions>();
-
-    // Especificar a pasta onde as imagens SVG são salvas durante a conversão de PDF para HTML
-    htmlOptions->SpecialFolderForSvgImages = (_dataDir + String("\\svg\\"));
-
-    // Salvar a saída no formato HTML
-    document->Save(_dataDir + outfilename, htmlOptions);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToHtmlExternalImages(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->SpecialFolderForAllImages = System::IO::Path::Combine(System::IO::Path::GetDirectoryName(outputFile), u"html_images");
+		document->Save(outputFile, options);
+	}
 }
 ```
 
-## Comprimindo Imagens SVG Durante a Conversão
+## Escolha uma pasta de SVG
 
-Para comprimir imagens SVG durante a conversão de PDF para HTML, tente usar o seguinte código:
+Defina SpecialFolderForSvgImages como um diretório html_svg ao lado do arquivo de saída.
+
+1. Abra o PDF de entrada como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `SpecialFolderForSvgImages` para o diretório relativo à saída descrito acima em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/),, passando o caminho de saída e as opções.
 
 ```cpp
-void ConvertPDFtoHTML_CompressingSVGimages()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para o nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String para o nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToHTML.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de Opção de Salvar HTML
-    auto htmlOptions = MakeObject<HtmlSaveOptions>();
-
-    // Especificar a pasta onde as imagens SVG são salvas durante a conversão de PDF para HTML
-    htmlOptions->SpecialFolderForSvgImages = (_dataDir + String("\\svg\\"));
-
-    // Salvar a saída no formato HTML
-    document->Save(_dataDir + outfilename, htmlOptions);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToHtmlExternalSvg(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->SpecialFolderForSvgImages = System::IO::Path::Combine(System::IO::Path::GetDirectoryName(outputFile), u"html_svg");
+		document->Save(outputFile, options);
+	}
 }
 ```
 
-## Especificando a Pasta de Imagens
+## Compactar gráficos SVG
 
-Também podemos especificar a pasta em que as imagens serão salvas durante a conversão de PDF para HTML:
+Defina SpecialFolderForSvgImages como html_svg_compressed ao lado do arquivo de saída e habilite CompressSvgGraphicsIfAny.
+
+1. Abra o PDF de entrada como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `CompressSvgGraphicsIfAny` como `true` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `SpecialFolderForSvgImages` para o diretório relativo à saída descrito acima em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/),, passando o caminho de saída e as opções.
 
 ```cpp
-void ConvertPDFtoHTML_SpecifyFolderForStoringAllImages()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+#include <system/io/path.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Iniciar" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String para nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("PDFToHTML.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de Opção de Salvamento em HTML
-    auto htmlOptions = MakeObject<HtmlSaveOptions>();
-
-    // Especificar a pasta onde todas as imagens são salvas durante a conversão de PDF para HTML
-    htmlOptions->SpecialFolderForAllImages = (_dataDir + String("\\images\\"));
-
-    // Salvar a saída em formato HTML
-    document->Save(_dataDir + outfilename, htmlOptions);
-    std::clog << __func__ << ": Terminar" << std::endl;
+	void ConvertPdfToHtmlCompressedSvg(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->SpecialFolderForSvgImages = System::IO::Path::Combine(System::IO::Path::GetDirectoryName(outputFile), u"html_svg_compressed");
+		options->set_CompressSvgGraphicsIfAny(true);
+		document->Save(outputFile, options);
+	}
 }
 ```
 
-## Criar Arquivos Subsequentes Apenas com Conteúdo do Corpo
+## Dividir a saída HTML por página
 
-Recentemente, fomos solicitados a introduzir um recurso onde arquivos PDF são convertidos para HTML e o usuário pode obter apenas o conteúdo da tag `<body>` para cada página. Isso produziria um arquivo com CSS, detalhes de `<html>`, `<head>` e todas as páginas em outros arquivos apenas com conteúdos `<body>`.
+Habilite SplitIntoPages para produzir saída HTML específica por página.
 
-Para atender a esse requisito, uma nova propriedade, HtmlMarkupGenerationMode, foi introduzida na classe [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.html_save_options).
-
-Com o seguinte trecho de código simples, você pode dividir o HTML de saída em páginas. Nas páginas de saída, todos os objetos HTML devem ir exatamente onde estão agora (processamento e saída de fontes, criação e saída de CSS, criação e saída de imagens), exceto que o HTML de saída conterá conteúdos atualmente colocados dentro das tags (agora as tags “body” serão omitidas). No entanto, ao usar essa abordagem, o link para o CSS é de responsabilidade do seu código, porque coisas como serão retiradas. Para esse fim, você pode ler o CSS via File.ReadAllText() e enviá-lo via AJAX para uma página web onde será aplicado por jQuery.
-
-```cpp
-void ConvertPDFtoHTML_CreateSubsequentFilesWithBodyContentsOnly()
-{
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
-
-    // String para nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("CreateSubsequentFiles_out.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de Opção de Salvamento HTML
-    auto htmlOptions = MakeObject<HtmlSaveOptions>();
-
-    htmlOptions->HtmlMarkupGenerationMode = HtmlSaveOptions::HtmlMarkupGenerationModes::WriteOnlyBodyContent;
-    htmlOptions->set_SplitIntoPages(true);
-
-    // Salvar a saída em formato HTML
-    document->Save(_dataDir + outfilename, htmlOptions);
-    std::clog << __func__ << ": Finish" << std::endl;
-}
-```
-## Renderização de Texto Transparente
-
-Caso o arquivo PDF de origem/entrada contenha textos transparentes sombreados por imagens de primeiro plano, pode haver problemas de renderização de texto. Portanto, para atender a esses cenários, as propriedades [SaveShadowedTextsAsTransparentTexts](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.html_save_options#a6269cf414eb8c252f0ba64a0baf2f9ef) e SaveTransparentTexts podem ser usadas.
+1. Abra o PDF de entrada como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `SplitIntoPages` como `true` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), passando o caminho de saída e as opções.
 
 ```cpp
-void ConvertPDFtoHTML_TransparentTextRendering()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Start" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String para nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("TransparentTextRendering_out.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de Opção de Salvar HTML
-    auto htmlOptions = MakeObject<HtmlSaveOptions>();
-
-    htmlOptions->HtmlMarkupGenerationMode = HtmlSaveOptions::HtmlMarkupGenerationModes::WriteOnlyBodyContent;
-    htmlOptions->SaveShadowedTextsAsTransparentTexts = true;
-    htmlOptions->SaveTransparentTexts = true;
-
-    // Salvar a saída no formato HTML
-    document->Save(_dataDir + outfilename, htmlOptions);
-    std::clog << __func__ << ": Finish" << std::endl;
+	void ConvertPdfToHtmlSplitPages(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->set_SplitIntoPages(true);
+		document->Save(outputFile, options);
+	}
 }
 ```
 
-## Renderização de camadas de documentos PDF
+## Usar fundos de página PNG para imagens rasterizadas
 
-Podemos renderizar camadas de documentos PDF em elementos de tipo de camada separada durante a conversão de PDF para HTML:
+Defina RasterImagesSavingMode como AsEmbeddedPartsOfPngPageBackground.
+
+1. Abra o PDF de entrada como [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Create [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `RasterImagesSavingMode` como `HtmlSaveOptions::RasterImagesSavingModes::AsEmbeddedPartsOfPngPageBackground` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/),, passando o caminho de saída e as opções.
 
 ```cpp
-void ConvertPDFtoHTML_DocumentLayersRendering()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+
+namespace ConvertingExamples
 {
-    std::clog << __func__ << ": Iniciar" << std::endl;
-    // String para nome do caminho
-    String _dataDir("C:\\Samples\\Conversion\\");
+	using namespace System;
+	using namespace Aspose::Pdf;
 
-    // String para nome do arquivo
-    String infilename("sample.pdf");
-    String outfilename("LayersRendering_out.html");
-
-    // Abrir documento
-    auto document = MakeObject<Document>(_dataDir + infilename);
-
-    // Instanciar objeto de opção de salvamento em HTML
-    auto htmlOptions = MakeObject<HtmlSaveOptions>();
-
-    // Especificar para renderizar camadas de documentos PDF separadamente no HTML de saída
-    htmlOptions->set_ConvertMarkedContentToLayers(true);
-
-    // Salvar a saída no formato HTML
-    document->Save(_dataDir + outfilename, htmlOptions);
-    std::clog << __func__ << ": Terminar" << std::endl;
+	void ConvertPdfToHtmlPngBackground(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->RasterImagesSavingMode = HtmlSaveOptions::RasterImagesSavingModes::AsEmbeddedPartsOfPngPageBackground;
+		document->Save(outputFile, options);
+	}
 }
 ```
+
+## Exportar apenas o conteúdo do corpo
+
+Defina HtmlMarkupGenerationMode como WriteOnlyBodyContent e habilite SplitIntoPages.
+
+1. Abra o [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). de entrada do PDF.
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `SplitIntoPages` como `true` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `HtmlMarkupGenerationMode` como `HtmlSaveOptions::HtmlMarkupGenerationModes::WriteOnlyBodyContent` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), passando o caminho de saída e as opções.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToHtmlBodyContent(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->HtmlMarkupGenerationMode = HtmlSaveOptions::HtmlMarkupGenerationModes::WriteOnlyBodyContent;
+		options->set_SplitIntoPages(true);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## Preservar texto transparente
+
+Habilite SaveTransparentTexts e SaveShadowedTextsAsTransparentTexts.
+
+1. Abra o [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). de entrada PDF.
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `SaveTransparentTexts` como `true` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `SaveShadowedTextsAsTransparentTexts` como `true` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/), passando o caminho de saída e as opções.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToHtmlTransparentText(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->SaveTransparentTexts = true;
+		options->SaveShadowedTextsAsTransparentTexts = true;
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## Converter conteúdo marcado em camadas
+
+Habilitar ConvertMarkedContentToLayers para exportação em HTML.
+
+1. Abra o [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). do PDF.
+1. Crie [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Defina `ConvertMarkedContentToLayers` para `true` em [HtmlSaveOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlsaveoptions/).
+1. Salve o resultado com [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/),, passando o caminho de saída e as opções.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/HtmlSaveOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPdfToHtmlLayers(String inputFile, String outputFile)
+	{
+		auto document = MakeObject<Document>(inputFile);
+		auto options = MakeObject<HtmlSaveOptions>();
+		options->set_ConvertMarkedContentToLayers(true);
+		document->Save(outputFile, options);
+	}
+}
+```
+
+## Guias de conversão relacionados
+
+- [PDF Conversão](/pdf/pt/cpp/converting/)

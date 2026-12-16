@@ -1,37 +1,69 @@
 ---
-title: Hapus Halaman PDF secara programatis
-linktitle: Hapus Halaman PDF
+title: Hapus halaman PDF dalam C++
+linktitle: Hapus Halaman
 type: docs
-weight: 30
+weight: 50
 url: /id/cpp/delete-pages/
-description: Anda dapat menghapus halaman dari file PDF Anda menggunakan pustaka C++.
-lastmod: "2021-12-09"
+description: Hapus satu halaman atau sekumpulan halaman yang dipilih dari dokumen PDF menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Hapus Satu Halaman atau Beberapa Halaman dari PDF dalam C++
+Abstract: Pelajari cara menghapus satu halaman PDF atau sekumpulan halaman yang dipilih menggunakan Aspose.PDF for C++. Simpan dokumen yang telah dimodifikasi setelah menghapus halaman-halaman yang ditentukan.
 ---
 
-Anda dapat menghapus halaman dari file PDF menggunakan Aspose.PDF untuk C++. Untuk menghapus halaman tertentu dari koleksi [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection).
+Hapus satu halaman atau sekumpulan halaman yang dipilih dari dokumen PDF menggunakan Aspose.PDF for C++.
 
-## Hapus Halaman dari File PDF
+## Menghapus satu halaman
 
-1. Panggil metode [Delete](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a02bb7a96e66ef6e10bcf4930b299b3b7) dan tentukan indeks halaman
-1. Panggil metode Save untuk menyimpan file PDF yang telah diperbarui
-Cuplikan kode berikut menunjukkan cara menghapus halaman tertentu dari file PDF menggunakan C++.
+PDF input harus berisi halaman 2.
+
+1. Buka PDF input sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Panggil [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) pada [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) untuk halaman 2.
+1. Simpan hasil dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void DeletePDFPages() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("DeleteParticularPage.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
 
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // Hapus halaman tertentu
+void DeletePage(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
     document->get_Pages()->Delete(2);
-
-    // Simpan PDF yang diperbarui
-    document->Save(_dataDir + inputFileName);
+    document->Save(outputFile);
 }
 ```
+
+## Menghapus beberapa halaman
+
+Input PDF harus berisi setidaknya empat halaman.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Buat larik yang berisi nomor halaman 2, 3, dan 4.
+1. Kirimkan larik tersebut ke [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/delete/) pada [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Simpan hasilnya dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <system/array.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void DeleteBunchPages(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Delete(MakeArray<int32_t>({2, 3, 4}));
+    document->Save(outputFile);
+}
 ```

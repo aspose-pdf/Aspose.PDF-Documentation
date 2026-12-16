@@ -1,148 +1,178 @@
 ---
-title: PDFにデジタル署名をする方法
-linktitle: PDFにデジタル署名
+title: "C++ で PDF ファイルにデジタル署名を行う"
+linktitle: "PDF のデジタル署名"
 type: docs
-weight: 10
+weight: 20
 url: /ja/cpp/digitally-sign-pdf-file/
-description: C++を使用してPDFドキュメントにデジタル署名をします。C++を使用してデジタル署名されたPDFを確認または検証します。
-lastmod: "2021-12-15"
+description: "PDF ファイルを PKCS#7 署名または分離署名で署名し、Aspose.PDF for C++ を使用してタイムスタンプサーバーを構成する."
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++ で PDF のデジタル署名とタイムスタンプを適用する"
+Abstract: "PFX 認証情報と Aspose.PDF for C++ を使用して最初の PDF ページに署名する方法を学びます。例には、PKCS#7、分離 SHA-256 署名、ECDSA サンプル、およびタイムスタンプ設定が含まれます。"
 ---
 
-## デジタル署名でPDFに署名する
+## PKCS#7 で署名する
 
-PDFドキュメントに署名してその内容を確認したり、Aspose.PDFでドキュメントを承認したりできます。
-
-Aspose.PDF for C++は、SignatureFieldクラスを使用してPDFファイルにデジタル署名をする機能をサポートしています。PKCS12証明書を使用してPDFファイルを認証することもできます。これは[Adobe Acrobatでの署名とセキュリティの追加](https://www.adobepress.com/articles/article.asp?p=1272495&seqNum=6)に似ています。
-
-PDFに署名するには、[PdfFileSignature](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_file_signature)クラスを使用します。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。
+1. 文書用の [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) ファサードを作成してください。
+1. サンプルパスワード 12345 を使用して PFX ファイルから [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) を読み込んでください。
+1. 表示可能な署名矩形を指定してページ 1 に [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) を呼び出してください。
+1. 署名された PDF を [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/) で保存してください。
 
 ```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
 using namespace Aspose::Pdf::Facades;
 
-void SecuringAndSigning::SignDocument() {
+namespace SecuringAndSigningExamples {
 
-// パス名の文字列。
+	void SignDocument(System::String inputFile, System::String outputFile, System::String pfxFile)
+	{
+			auto document = MakeObject<Document>(inputFile);
+			auto signature = MakeObject<PdfFileSignature>(document);
 
-String _dataDir("C:\\Samples\\");
+			auto pkcs = MakeObject<PKCS7>(pfxFile, u"12345");
+			signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+			signature->Save(outputFile);
+	}
 
-
-String inFile = _dataDir + u"DigitallySign.pdf";
-
-String outFile = _dataDir + u"DigitallySign_out.pdf";
-
-
-auto document = MakeObject<Document>(inFile);
-
-
-auto signature = MakeObject<PdfFileSignature>(document);
-
-
-auto pkcs = MakeObject<Aspose::Pdf::Forms::PKCS7>(_dataDir + u"test.pfx", u"Pa$$w0rd2020"); // PKCS7/PKCS7Detachedを使用
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// オブジェクト
-
-System::Drawing::Rectangle rect(300, 100, 400, 200);
-
-signature->Sign(1, true, rect, pkcs);
-
-// 出力PDFファイルを保存
-
-signature->Save(outFile);
-}
+} // namespace SecuringAndSigningExamples
 ```
 
-## デジタル署名にタイムスタンプを追加する
+## SHA-256分離署名で署名する
 
-### タイムスタンプ付きでPDFにデジタル署名する方法
-
-Aspose.PDF for C++は、タイムスタンプサーバーまたはWebサービスを使用してPDFにデジタル署名することをサポートしています。
-
-タイムスタンプは、ドキュメントに署名した日時を示すために使用されます。信頼性のあるタイムスタンプは、PDFの内容が特定の時点で存在しており、それ以降変更されていないことを証明します。
-
-デジタル署名またはドキュメントに信頼できるタイムスタンプを追加するには、[TimestampSettings](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.timestamp_settings)クラスを使用します。
-
-以下のコードスニペットは、タイムスタンプを取得してPDFドキュメントに追加する方法を示しています。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。
+1. 文書のための [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) ファサードを作成してください。
+1. [DigestHashAlgorithm](https://reference.aspose.com/pdf/cpp/aspose.pdf/digesthashalgorithm/)::Sha256 を使用して、PFXパスとパスワードから [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) を作成してください。
+1. 指定された可視矩形で、1ページ目に [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) を呼び出してください。
+1. 署名済み PDF を [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/) で保存してください。
 
 ```cpp
-void SecuringAndSigning::SignWithTimeStampServer() {
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7Detached.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
 
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
 
-// パス名の文字列。
+namespace SecuringAndSigningExamples {
 
-String _dataDir("C:\\Samples\\");
+void SignDocumentPkcs7Detached(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
 
-auto document = MakeObject<Document>(_dataDir + u"SimpleResume.pdf");
-
-auto signature = MakeObject<PdfFileSignature>(document);
-
-
-auto pkcs = MakeObject<Aspose::Pdf::Forms::PKCS7>(_dataDir + u"test.pfx", u"Pa$$w0rd2020");
-
-
-auto timestampSettings = MakeObject<TimestampSettings>(u"https://freetsa.org/tsr", String::Empty); // ユーザー名/パスワードは省略可能
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-pkcs->set_TimestampSettings(timestampSettings);
-
-
-System::Drawing::Rectangle rect(100, 100, 200, 100);
-
-// 3つの署名タイプのいずれかを作成
-
-signature->Sign(1, u"Signature Reason", u"Contact", u"Location", true, rect, pkcs);
-
-// 出力PDFファイルを保存
-
-signature->Save(_dataDir + u"DigitallySignWithTimeStamp_out.pdf");
+        auto pkcs = MakeObject<PKCS7Detached>(pfxFile, password, DigestHashAlgorithm::Sha256);
+        signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+        signature->Save(outputFile);
+    }
 }
+
+} // namespace SecuringAndSigning
+```
+
+## ECDSA 署名サンプル
+
+提供されたREADMEによると、SDK 26.7.0 は、この例を実行する際にアルゴリズム 1.2.840.10045.2.1 を拒否しました。ソースの呼び出しは保持されています；このワークフローを使用する前に、SDK でのサポートを確認してください。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。
+1. 文書用の [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) ファサードを作成してください。
+1. 提供された ECDSA PFX を SHA-256 を使用して [PKCS7Detached](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7detached/) に読み込んでください。
+1. ページ 1 に対して [Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/) を呼び出してください。
+1. 署名済みの PDF を [PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/) として保存してください。
+
+```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7Detached.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
+
+namespace SecuringAndSigning {
+
+// Port of SecuringAndSigningExamples.signEcdsa.
+void SignEcdsa(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
+
+        auto pkcs = MakeObject<PKCS7Detached>(pfxFile, password, DigestHashAlgorithm::Sha256);
+        signature->Sign(1, true, System::Drawing::Rectangle(300, 100, 400, 200), pkcs);
+        signature->Save(outputFile);
+    }
+}
+
+} // namespace SecuringAndSigning
+```
+
+## タイムスタンプサーバーを使用して署名します
+
+この例を実行すると https://freetsa.org/tsr. に接続します。ネットワークアクセスと到達可能なタイムスタンプサービスが必要です。ドキュメント生成時のチェックでは、そのサービスには接続しません。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開いてください。
+1. 文書用の [PdfFileSignature](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/) ファサードを作成してください。
+1. PFX のパスとパスワードを使用して [PKCS7](https://reference.aspose.com/pdf/cpp/aspose.pdf.forms/pkcs7/) 署名を作成してください。
+1. サンプルサーバーのURLとSHA-256を使用して[TimestampSettings](https://reference.aspose.com/pdf/cpp/aspose.pdf/timestampsettings/)を割り当てます。
+1. ページ1に対して、指定された理由、連絡先、場所、および矩形を使用して[Sign()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/sign/)を呼び出してください。
+1. 署名済みPDFを[PdfFileSignature::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf.facades/pdffilesignature/save/)で保存してください。
+
+```cpp
+#include <system/exceptions.h>
+#include <drawing/rectangle.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Facades/PdfFileSignature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/PKCS7.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/Signature.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Forms/TimestampSettings.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Security/DigestHashAlgorithm.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Forms;
+using namespace Aspose::Pdf::Facades;
+
+namespace SecuringAndSigningExamples {
+
+void SignWithTimeStampServer(System::String inputFile, System::String outputFile, System::String pfxFile, System::String password)
+{
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto signature = MakeObject<PdfFileSignature>(document);
+
+        auto pkcs = MakeObject<PKCS7>(pfxFile, password);
+        pkcs->set_TimestampSettings(MakeObject<TimestampSettings>(u"https://freetsa.org/tsr", u"", DigestHashAlgorithm::Sha256));
+        signature->Sign(1, u"Signature Reason", u"Contact", u"Location", true,
+        System::Drawing::Rectangle(100, 100, 200, 100), pkcs);
+        signature->Save(outputFile);
+    }
+}
+
+} // namespace SecuringAndSigning
 ```

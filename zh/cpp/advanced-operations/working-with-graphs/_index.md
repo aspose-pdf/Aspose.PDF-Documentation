@@ -3,7 +3,7 @@ title: 在 C++ 中使用 PDF 图形
 linktitle: 使用图形
 type: docs
 weight: 70
-url: /zh/cpp/graphs/
+url: /zh/cpp/working-with-graphs/
 description: 使用 Aspose.PDF for C++ 在 PDF 文件中绘制弧线、圆形、曲线、直线、矩形和椭圆，并检查提供的边界检查示例。
 lastmod: "2026-12-03"
 sitemap:
@@ -13,7 +13,7 @@ TechArticle: true
 AlternativeHeadline: 在 C++ 中创建矢量形状和样式化的 PDF 绘图
 Abstract: 了解如何使用 Aspose.PDF for C++ 中的 Graph 容器和形状对象构建 PDF 绘图。指南涵盖描边、填充、文本标签、透明度、渐变、图形堆叠以及已禁用边界检查的示例。
 aliases:
-    - "/zh/cpp/working-with-graphs/"
+    - "/zh/cpp/graphs/"
 ---
 
 - [添加弧形](/pdf/zh/cpp/add-arc/) — 绘制彩色弧线并在 PDF 图形中使用 Aspose.PDF for C++ 构建填充弧线示例。

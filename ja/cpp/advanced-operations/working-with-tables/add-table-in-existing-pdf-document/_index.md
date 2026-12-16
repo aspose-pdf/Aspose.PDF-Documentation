@@ -1,564 +1,886 @@
 ---
-title: PDFにテーブルを作成または追加する
-linktitle: テーブルを作成または追加する
+title: C++ で PDF にテーブルを追加する
+linktitle: テーブルの追加
 type: docs
 weight: 10
 url: /ja/cpp/add-table-in-existing-pdf-document/
-description: Aspose.PDF for C++はPDFテーブルを作成、読み取り、編集するためのライブラリです。このライブラリを使用すると、C++を使用してPDFページにテーブルをページングできます。
-lastmod: "2021-11-11"
+description: C++ でセル結合、画像、枠線、パディング、繰り返しヘッダーを持つ PDF テーブルを作成する。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF テーブルを作成して書式設定する
+Abstract: 書式設定されたセル、画像、および LaTeX フラグメントを含む表を作成します。列の幅、ページ区切り、繰り返し行または列を制御します。
 ---
 
-## C++を使用してテーブルを作成する
+## 基本的な表の作成
 
-PDFドキュメントを扱う際、テーブルは重要です。情報を体系的に表示するための優れた機能を提供します。
+### テーブルを作成
 
-PDFドキュメント内のテーブルは、データを行と列に体系的に整理します。Aspose.PDF for C++ APIを使用すると、PDFドキュメントにテーブルを追加し、C++アプリケーションでそれに行と列を追加できます。[Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table/)クラスは、ドキュメントにテーブルを追加するために使用されます。C++を使用してPDFドキュメントにテーブルを追加するには、次の手順を実行します。
+生成された PDF は、サンプルテキストが10行ある3列のテーブルを含んでいます。
 
-### 既存のPDFドキュメントにテーブルを追加する
-
-Aspose.PDF for C++を使用して既存のPDFファイルにテーブルを追加するには、次の手順を実行します。
-
-1. ソースファイルをロードします。
-1. テーブルを初期化し、その列と行を設定します。
-1. テーブル設定を行います（境界線を設定しました）。
-1. テーブルにデータを入力します。
-1. テーブルをページに追加します。
-1. ファイルを保存します。
-
-以下のコードスニペットは、既存のPDFファイルにテキストを追加する方法を示しています。
-
->Headers
+1. [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/), を作成し、ページを追加し、[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/). を作成してください。
+2. テーブルおよびそのセルに明るいグレーの境界線を設定するには、[`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) を使用してください。
+3. [`Rows`](https://reference.aspose.com/pdf/cpp/aspose.pdf/rows/) と [`Cells`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cells/). を介して、各行にテキストセルが3つある10行を追加してください。
+4. テーブルをページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションに追加し、PDF を保存してください。
 
 ```cpp
-#include <system/date_time.h>
-#include <system/io/file.h>
-#include <system/console.h>
-#include <data/data_table.h>
-#include <data/data_column_collection.h>
-#include <system/type_info.h>
-
+#include <Aspose.PDF.Cpp/Color.h>
 #include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
-#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
-#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
-#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
-#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
-#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
-#include <Aspose.PDF.Cpp/Generator/GraphInfo.h>
-#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
-#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
-#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
-#include <Aspose.PDF.Cpp/Generator/Image.h>
-#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
-
-#include <Aspose.PDF.Cpp/Text/TextFragment.h>
-
-#include <Aspose.PDF.Cpp/Color.h>
-
-#include <Aspose.PDF.Cpp/Table/Table.h>
-#include <Aspose.PDF.Cpp/Table/Row.h>
-#include <Aspose.PDF.Cpp/Table/Rows.h>
 #include <Aspose.PDF.Cpp/Table/Cell.h>
 #include <Aspose.PDF.Cpp/Table/Cells.h>
-```
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
->サンプル
-
-```cpp
 using namespace System;
 using namespace Aspose::Pdf;
 
-void AddingTableInExistingPDFDocument() {
-    
-    String _dataDir("C:\\Samples\\");
-    
-    // ソースPDFドキュメントを読み込む
-    auto document = MakeObject<Document>(_dataDir + u"AddTable.pdf");
-    
-    // Tableの新しいインスタンスを初期化
+void CreateTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    
-    // テーブルの境界線の色をLightGrayに設定
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-    // テーブルセルの境界線を設定
-    table->set_DefaultCellBorder (MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Aspose::Pdf::Color::get_LightGray()));
-
-    // 10行を追加するループを作成
-    for (int row_count = 1; row_count < 10; row_count++)
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 5, Color::get_LightGray()));
+    for (int rowCount = 0; rowCount < 10; rowCount++)
     {
-        // テーブルに行を追加
         auto row = table->get_Rows()->Add();
-        // テーブルセルを追加
-        row->get_Cells()->Add(String::Format(u"Column ({0}, 1)", row_count));
-        row->get_Cells()->Add(String::Format(u"Column ({0}, 2)", row_count));
-        row->get_Cells()->Add(String::Format(u"Column ({0}, 3)", row_count));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-
-    // テーブルオブジェクトを入力ドキュメントの最初のページに追加
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    
-    // テーブルオブジェクトを含む更新されたドキュメントを保存
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-### ColSpanとRowSpanを使用した表
+### テーブルのセルに画像の追加
 
-Aspose.PDF for C++は、表の列を結合するための[ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1)プロパティと、行を結合するための[RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a)プロパティを提供しています。
+2列の表が、ソースファイルのパスと50ポイント×50ポイントの画像プレビューを並べて表示します。
 
-[Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell)オブジェクトに[ColSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#ae79c581d2245258699c98617e78c01d1)または[RowSpan](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell#a4eb7337d118314e6c2180670fb32721a)プロパティを使用して、表のセルを作成します。必要なプロパティを適用した後、作成されたセルを表に追加することができます。
+1. 2列の[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を作成し、1行を追加してください。
+2. 入力画像のパスを最初のセルに [`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/). として入力してください。
+3. ファイルを [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/), に読み込み、その幅と高さを50ポイントに設定して、2番目のセルの段落に追加してください。
+4. ページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションに表を追加し、PDF を保存してください。
 
 ```cpp
-void AddTable_RowColSpan()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddImage(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
 
-    // 元のPDFドキュメントをロード
     auto document = MakeObject<Document>();
-    document->get_Pages()->Add();
-
-    // Tableの新しいインスタンスを初期化
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // 表の境界線の色をLightGrayに設定
-    table->set_Border(MakeObject<Aspose::Pdf::BorderInfo>(
-        Aspose::Pdf::BorderSide::All, .5f, 
-        Color::get_Black()));
-    // 表のセルの境界線を設定
-    table->set_DefaultCellBorder(
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, .5f, 
-            Color::get_Black()));
-    
+    table->set_ColumnWidths(u"200 100");
 
-    // 1行目を表に追加
+    auto row = table->get_Rows()->Add();
+    row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(inputFile));
+    auto image = MakeObject<Image>();
+    image->set_File(inputFile);
+    image->set_FixWidth(50);
+    image->set_FixHeight(50);
+    row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+
+}
+```
+
+### SVG画像を表に追加する
+
+SVG カタログを PDF に作成し、各ファイルにパスとプレビューを持つ行を付けます。
+
+1. 3 つの名前付き SVG ファイルを含むディレクトリを入力パスとして渡してください。
+2. [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) の2列レイアウトを作成し、ファイルごとに1行追加してください。
+3. 1つ目のセルにはファイルパスを、2つ目のセルには [`Image`](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) を `Svg` のファイル形式で固定サイズで追加してください。
+4. ページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションにテーブルを追加し、PDF を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/ImageFileType.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <system/io/path.h>
+#include <vector>
+#include <initializer_list>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddSvgImage(String inputFile, String outputFile)
+{
+    std::vector<String> imageFiles;
+    for (const auto &name : {u"genetic-algorithm-svgrepo-com.svg", u"genetic-research-svgrepo-com.svg",
+                             u"gene-structure-svgrepo-com.svg"})
+        imageFiles.push_back(System::IO::Path::Combine(inputFile, name));
+
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(u"200 100");
+    for (const auto &imageFile : imageFiles)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(imageFile));
+        auto image = MakeObject<Image>();
+        image->set_FileType(ImageFileType::Svg);
+        image->set_File(imageFile);
+        image->set_FixWidth(50);
+        image->set_FixHeight(50);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(image);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### 行と列を結合
+
+1つのセルが2つの列にまたがり、別のセルが2つの行にまたがり、セルをマージする両方の方法を示しています。
+
+1. 5行と4列のレイアウトを持つ[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を作成してください。
+2. 2番目の行で2つの列をまたがるには、[`Cell::set_ColSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_colspan/)を使用してください。
+3. 5番目の行で4番目と5番目の行をまたがり、5番目の行を埋める際に既に占有されている列をスキップするには、[`Cell::set_RowSpan()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/set_rowspan/)を使用してください。
+4. ページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションにテーブルを追加し、PDF を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRowspanOrColspan(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+
     auto row1 = table->get_Rows()->Add();
     for (int cellCount = 1; cellCount < 5; cellCount++)
     {
-        // 表のセルを追加
-        row1->get_Cells()->Add(String::Format(u"Test 1 {0}", cellCount));
+        row1->get_Cells()->Add(String(u"Test 1") + String::Format(u"{0}", cellCount));
     }
 
-    // 2行目を表に追加
     auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"Test 2 1");
     auto cell = row2->get_Cells()->Add(u"Test 2 2");
     cell->set_ColSpan(2);
     row2->get_Cells()->Add(u"Test 2 4");
 
-    // 3行目を表に追加
     auto row3 = table->get_Rows()->Add();
     row3->get_Cells()->Add(u"Test 3 1");
     row3->get_Cells()->Add(u"Test 3 2");
     row3->get_Cells()->Add(u"Test 3 3");
     row3->get_Cells()->Add(u"Test 3 4");
 
-    // 4行目を表に追加
     auto row4 = table->get_Rows()->Add();
     row4->get_Cells()->Add(u"Test 4 1");
     cell = row4->get_Cells()->Add(u"Test 4 2");
-    cell->set_RowSpan (2);
+    cell->set_RowSpan(2);
     row4->get_Cells()->Add(u"Test 4 3");
     row4->get_Cells()->Add(u"Test 4 4");
 
-
-    // 5行目を表に追加
     auto row5 = table->get_Rows()->Add();
     row5->get_Cells()->Add(u"Test 5 1");
     row5->get_Cells()->Add(u"Test 5 3");
     row5->get_Cells()->Add(u"Test 5 4");
 
-    // 表オブジェクトを入力ドキュメントの最初のページに追加
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-
-    // 表オブジェクトを含む更新されたドキュメントを保存
-    document->Save(_dataDir + u"document_with_table_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-コードの実行結果は、次の画像に示されている表です：
+### テーブルとセルに罫線の適用
 
-![ColSpan and RowSpan demo](colspan_rowspan.png)
+より太い外枠がセルグリッドを囲み、1つのセルではテキストの折り返しが無効になっています。
 
-## 境界線、余白、パディングの操作
-
-表の境界線、余白、セルのパディングを設定する機能もサポートしていることに注意してください。まず、境界線、余白、パディングの概念を理解しましょう。以下の図に示されています：
-
-![Borders, margins and padding](set-border-style-margins-and-padding-of-table_1.png)
-
-図を詳細に確認してください。表、行、およびセルの境界線が重なっていることを示しています。Aspose.PDF for C++ を使用すると、表には余白があり、セルはインデントすることができます。セルの余白を設定するには、セルのパディングを設定する必要があります。
-
-## 境界線
-
-Table、[Row](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.row) および [Cell](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.cell) オブジェクトの境界線を設定するには、Table.Border、Row.Border および Cell.Border プロパティを使用します。 セル境界線は、[Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table)またはRowクラスのDefaultCellBorderプロパティを使用して設定することもできます。上記で説明したすべての境界線関連プロパティは、コンストラクターを呼び出すことによって作成されたRowクラスのインスタンスに割り当てられます。Rowクラスには、境界線をカスタマイズするために必要なほとんどすべてのパラメーターを受け取る多くのオーバーロードがあります。
-
-## マージンまたはパディング
-
-セルのパディングは、Tableクラスの[DefaultCellPadding](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#ac64196de6dfed7550c3278892ed9dbe0)プロパティを使用して管理できます。すべてのパディング関連プロパティは、カスタムマージンを作成するために`Left`、`Right`、`Top`、および`Bottom`パラメーターに関する情報を受け取る[MarginInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.margin_info/)クラスのインスタンスに割り当てられます。
-
-![PDFテーブルのマージンと境界線](margin-border.png)
+1. 3列の[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を作成し、ページに追加してください。
+2. [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) を使用して、1ポイントの外枠と0.1ポイントのデフォルトのセル枠を設定してください。
+3. [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/), を使用してデフォルトのセルのパディングを設定し、2行を入力し、1行目の3列目に[`Cell`](https://reference.aspose.com/pdf/cpp/aspose.pdf/cell/).で単語の折り返しを無効にします。
+4. [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) を出力 PDF に保存してください。
 
 ```cpp
-void AddTable_MergingPadding() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // 空のコンストラクタを呼び出してDocumentオブジェクトをインスタンス化
+void AddBorders(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
     auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // テーブルオブジェクトをインスタンス化
-    auto tab1 = MakeObject<Table>();
-    // 目的のセクションの段落コレクションにテーブルを追加
-    page->get_Paragraphs()->Add(tab1);
-    // テーブルの列幅を設定
-    tab1->set_ColumnWidths (u"50 50 50");
-    // BorderInfoオブジェクトを使用してデフォルトのセル境界線を設定
-    tab1->set_DefaultCellBorder (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 0.1F));
-    // 別のカスタマイズされたBorderInfoオブジェクトを使用してテーブル境界線を設定
-    tab1->set_Border (
-        MakeObject<Aspose::Pdf::BorderInfo>(
-            Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // MarginInfoオブジェクトを作成し、左、下、右、および上のマージンを設定
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top (5.0f);
-    margin->set_Left (5.0f);
-    margin->set_Right (5.0f);
-    margin->set_Bottom (5.0f);
-
-    // MarginInfoオブジェクトにデフォルトのセルパディングを設定
-    tab1->set_DefaultCellPadding (margin);
-    // テーブルに行を作成し、その行にセルを作成
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add();
-
-    auto mytext = MakeObject<Aspose::Pdf::Text::TextFragment>(u"col3 with large text string");
-        
-    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(mytext);
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
     row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
-    
 
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // Pdfを保存
-    document->Save(_dataDir + u"MarginsOrPadding_out.pdf");
+    document->Save(outputFile);
 }
 ```
-テーブルに丸い角を持たせるには、[BorderInfo](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info)クラスの[RoundedBorderRadius](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.border_info#a6a2bed69dd034fba9ce439dcbe1fd3de)値を使用し、テーブルの角のスタイルを丸く設定します。
+
+## テーブルのレイアウトとサイズ設定
+
+### テーブルの余白とセルのパディングの設定
+
+テーブルの余白はテーブルの周囲のスペースを制御し、セルのパディングはセルの境界線とその内容との間のスペースを設定します。
+
+1. 3列の[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)（外枠とセルの罫線付き）を作成してください。
+2. [`MarginInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/)を使用して、表の外枠の余白とデフォルトのセルのパディングを個別に設定してください。
+3. 2 行を作成し、1 行目の 3 番目のセルで折り返しを無効にし、PDF を保存します。
 
 ```cpp
-void AddTable_RoundedBorderRadius()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddMarginsOrPadding(String inputFile, String outputFile)
 {
-    // ドキュメントディレクトリへのパス。
-    String _dataDir("C:\\Samples\\");
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 10, 5, 15));
+    table->set_Margin(MakeObject<MarginInfo>(3, 3, 3, 3));
 
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
+    auto row1 = table->get_Rows()->Add();
+    row1->get_Cells()->Add(u"col1");
+    row1->get_Cells()->Add(u"col2");
+    row1->get_Cells()->Add();
+    row1->get_Cells()->idx_get(2)->get_Paragraphs()->Add(
+        MakeObject<TextFragment>(u"col3 with large text string"));
+    row1->get_Cells()->idx_get(2)->set_IsWordWrapped(false);
 
-    auto graph = MakeObject<GraphInfo>();
-    graph->set_Color(Color::get_Red());
-    // 空のBorderInfoオブジェクトを作成
-    auto bInfo = MakeObject<BorderInfo>(BorderSide::All, graph);
-
-    // 丸みの半径が15の丸い境界を設定
-    bInfo->set_RoundedBorderRadius(15);
-    // テーブルの角スタイルを丸く設定
-    tab1->set_CornerStyle (Aspose::Pdf::BorderCornerStyle::Round);
-    // テーブルの境界情報を設定
-    tab1->set_Border(bInfo);
+    auto row2 = table->get_Rows()->Add();
+    row2->get_Cells()->Add(u"item1");
+    row2->get_Cells()->Add(u"item2");
+    row2->get_Cells()->Add(u"item3");
+    document->Save(outputFile);
 }
 ```
 
-### ColumnAdjustmentType列挙型のAutoFitToWindowプロパティ
+### 利用可能な幅に列を合わせる
+
+自動カラム幅調整は、3列テーブルをページの利用可能な幅に合わせます。
+
+1. ページに3列の[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を追加し、初期のカラム幅を指定してください。
+2. [`ColumnAdjustment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/columnadjustment/) モードを `AutoFitToWindow` に設定してください。
+3. 境界線とパディングを設定し、2行を埋め、PDF を保存してください。
 
 ```cpp
-void AddTable_AutoFitToWindow() {
-    
-    // ドキュメントディレクトリへのパス。
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // 空のコンストラクタを呼び出してPdfオブジェクトをインスタンス化する
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AutoFit(String inputFile, String outputFile)
+{
     auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    page->get_Paragraphs()->Add(table);
+    table->set_ColumnWidths(u"50 50 50");
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToWindow);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1));
+    table->set_DefaultCellPadding(MakeObject<MarginInfo>(5, 5, 5, 5));
 
-    // Pdfオブジェクトにセクションを作成する
-    auto sec1 = document->get_Pages()->Add();
-
-    // テーブルオブジェクトをインスタンス化する
-    auto tab1 = MakeObject<Aspose::Pdf::Table>();
-    // 目的のセクションの段落コレクションにテーブルを追加する
-    sec1->get_Paragraphs()->Add(tab1);
-
-    // テーブルの列幅を設定する
-    tab1->set_ColumnWidths (u"50 50 50");
-    tab1->set_ColumnAdjustment (ColumnAdjustment::AutoFitToWindow);
-
-    // BorderInfoオブジェクトを使用してデフォルトのセル境界を設定する
-    tab1->set_DefaultCellBorder(MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 0.1F));
-
-    // 別のカスタマイズされたBorderInfoオブジェクトを使用してテーブル境界を設定する
-    tab1->set_Border (MakeObject<BorderInfo>(Aspose::Pdf::BorderSide::All, 1.0F));
-
-    // MarginInfoオブジェクトを作成し、その左、下、右、上のマージンを設定する
-    auto margin = MakeObject<MarginInfo>();
-    margin->set_Top(5.0f);
-    margin->set_Left(5.0f);
-    margin->set_Right(5.0f);
-    margin->set_Bottom(5.0f);
-
-    // MarginInfoオブジェクトにデフォルトのセルパディングを設定する
-    tab1->set_DefaultCellPadding(margin);
-
-    // テーブル内に行を作成し、その後に行内にセルを作成する
-    auto row1 = tab1->get_Rows()->Add();
+    auto row1 = table->get_Rows()->Add();
     row1->get_Cells()->Add(u"col1");
     row1->get_Cells()->Add(u"col2");
     row1->get_Cells()->Add(u"col3");
-
-    auto row2 = tab1->get_Rows()->Add();
+    auto row2 = table->get_Rows()->Add();
     row2->get_Cells()->Add(u"item1");
     row2->get_Cells()->Add(u"item2");
     row2->get_Cells()->Add(u"item3");
-    
-    // テーブルオブジェクトを含む更新されたドキュメントを保存する
-    document->Save(_dataDir + u"AutoFitToWindow_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### テーブルの幅を取得
+### マージされたヘッダーを繰り返される列と統合する
 
-テーブルの幅を動的に取得する必要があるタスクがあります。[Aspose.PDF.Table](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table) クラスにはこの目的のための [GetWidth] メソッドがあります (https://reference.aspose.com/pdf/cpp/class/aspose.pdf.table#a3361cc8d4af87eec2e3da616c474ac1c)。例えば、テーブルの列の幅を明示的に設定しておらず、[ColumnAdjustment] (https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#afc01382935026dd569c96d77d09dc3a4) を AutoFitToContent に設定していない場合、この場合、次のテーブルの幅を取得できます。
+カラフルなヘッダーのセルは、幅広いテーブルで複数の列にまたがり、その最初の2列は分割時に繰り返されます。
 
-```cpp
-void GetTableWidth() {
-    // 新しいドキュメントを作成
-    auto document = MakeObject<Document>();
-    
-    // ドキュメントにページを追加
-    auto page = document->get_Pages()->Add();
-
-    // 新しいテーブルを初期化
-    auto table = MakeObject<Table>();
-    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
-    
-    // テーブルに行を追加
-    auto row = table->get_Rows()->Add();
-
-    // テーブルにセルを追加
-    auto cell = row->get_Cells()->Add(u"Cell 1 text");
-    cell = row->get_Cells()->Add(u"Cell 2 text");
-    // テーブルの幅を取得
-    Console::WriteLine(table->GetWidth());
-}
-```
-
-## テーブルセルにSVG画像を追加
-
-Aspose.PDF for C++は、PDFファイルにテーブルセルを追加することができます。テーブルを作成する際に、セルにテキストや画像を追加できます。さらに、APIはSVGファイルをPDFに変換する機能も提供しています。これらの機能を組み合わせることで、SVG画像を読み込み、テーブルセルに追加することが可能です。
-
-以下のコードスニペットは、テーブルをインスタンス化し、SVG画像をテーブルセルに追加する手順を示しています。
+1. ページに[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を追加し、垂直方向の分割を設定して、最初の2列を繰り返すように設定してください。
+2. セルのデフォルト [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) を設定し、2列または3列にまたがるカラーセルでヘッダーを作成してください。
+3. 各17セルの行を3行追加し、PDF を保存してください。
 
 ```cpp
-void InsertSVGObject() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddTableHideBorders(String inputFile, String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-
-    // Documentオブジェクトをインスタンス化
     auto document = MakeObject<Document>();
-    // 画像インスタンスを作成
-    auto img = MakeObject<Aspose::Pdf::Image>();
-
-    // 画像タイプをSVGに設定
-    img->set_FileType(Aspose::Pdf::ImageFileType::Svg);
-    // ソースファイルのパス
-    img->set_File (_dataDir + u"SVGToPDF.svg");
-    // 画像インスタンスの幅を設定
-    img->set_FixWidth (50);
-    // 画像インスタンスの高さを設定
-    img->set_FixHeight(50);
-    // テーブルインスタンスを作成
-    auto table = MakeObject<Aspose::Pdf::Table>();
-    // テーブルセルの幅を設定
-    table->set_ColumnWidths (u"100 100");
-    // 行オブジェクトを作成し、テーブルインスタンスに追加
-    auto row = table->get_Rows()->Add();
-    // セルオブジェクトを作成し、行インスタンスに追加
-    auto cell = row->get_Cells()->Add();
-    // テキストフラグメントをセルオブジェクトの段落コレクションに追加
-    cell->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"First cell"));
-    // 行オブジェクトに別のセルを追加
-    cell = row->get_Cells()->Add();
-    // 最近追加されたセルインスタンスの段落コレクションにSVG画像を追加
-    cell->get_Paragraphs()->Add(img);
-    // ページオブジェクトを作成し、ドキュメントインスタンスのページコレクションに追加
     auto page = document->get_Pages()->Add();
-    // ページオブジェクトの段落コレクションにテーブルを追加
-    page->get_Paragraphs()->Add(table);    
-    // PDFファイルを保存
-    document->Save(_dataDir + u"AddSVGObject_out.pdf");
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All));
+    table->set_RepeatingColumnsCount(2);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    auto cell = row->get_Cells()->Add(u"header 1");
+    cell->set_ColSpan(2);
+    cell->set_BackgroundColor(Color::get_LightGray());
+    row->get_Cells()->Add(u"header 3");
+    auto cell2 = row->get_Cells()->Add(u"header 4");
+    cell2->set_ColSpan(2);
+    cell2->set_BackgroundColor(Color::get_LightBlue());
+    row->get_Cells()->Add(u"header 6");
+    auto cell3 = row->get_Cells()->Add(u"header 7");
+    cell3->set_ColSpan(2);
+    cell3->set_BackgroundColor(Color::get_LightGreen());
+    auto cell4 = row->get_Cells()->Add(u"header 9");
+    cell4->set_ColSpan(3);
+    cell4->set_BackgroundColor(Color::get_LightCoral());
+    for (int i = 12; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 0; rowCounter < 3; rowCounter++)
+    {
+        auto row1 = table->get_Rows()->Add();
+        for (int i = 1; i < 18; i++)
+        {
+            row1->get_Cells()->Add(String(u"col ") + String::Format(u"{0}", rowCounter) + String(u", ") +
+                                   String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
 }
 ```
 
-## テーブル内でのHTMLタグの使用
+### テーブルの角を丸くする
 
-いくつかのタスクでは、データベースの内容をいくつかのHTMLタグと共にインポートし、その内容をTableオブジェクトにインポートする必要があります。内容をインポートする際には、HTMLタグがPDFドキュメント内に表示される必要があります。
+A 15-point radius rounds the outer corners of the PDF table.
 
-以下のコードスニペットでは、テーブルの枠線の色を設定し、テーブルセルの枠線を設定することができます。その後、10行を追加するループを作成します。入力ドキュメントの最初のページにテーブルオブジェクトを追加し、更新されたドキュメントを保存します。
+1. Create a [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) and configure a [`BorderInfo`](https://reference.aspose.com/pdf/cpp/aspose.pdf/borderinfo/) with a corner radius of 15 points.
+2. テーブルのコーナースタイルを `Round` に設定し、ボーダーを割り当てます。
+3. 各3セルの行を10行追加し、テーブルをページに貼り付け、PDF を保存してください。
 
 ```cpp
-void AddHTMLFragmentToTableCell() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderCornerStyle.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    auto document = MakeObject<Document>(_dataDir + u"input.pdf");    
-    // Initializes a new instance of the Table
+using namespace System;
+using namespace Aspose::Pdf;
+
+void CreateTableWithRoundCorner(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
     auto table = MakeObject<Table>();
-    // Set the table border color as LightGray
-    table->set_Border(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // set the border for table cells
-    table->set_DefaultCellBorder(new BorderInfo(BorderSide::All, .5f, Color::get_LightGray()));
-    // create a loop to add 10 rows       
-    for (int row_count = 1; row_count < 10; row_count++) {
-        SmartPtr<Cell> cell;
-        // add row to table
+    auto borderInfo = MakeObject<BorderInfo>(BorderSide::All);
+    borderInfo->set_RoundedBorderRadius(15);
+    table->set_CornerStyle(BorderCornerStyle::Round);
+    table->set_Border(borderInfo);
+    for (int rowCount = 0; rowCount < 10; rowCount++)
+    {
         auto row = table->get_Rows()->Add();
-        // add table cells
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <strong>({0}, 1)</strong>", row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <span style='color:red'>({0}, 2)</span>",row_count)));
-
-        cell = row->get_Cells()->Add();
-        cell->get_Paragraphs()->Add(new HtmlFragment(String::Format(u"Column <span style='text-decoration: underline'>([0}, 3)</span>", row_count)));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 1)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 2)"));
+        row->get_Cells()->Add(String(u"Column (") + String::Format(u"{0}", rowCount) + String(u", 3)"));
     }
-    // Add table object to first page of input document
-    document->get_Pages()->idx_get(1)->get_Paragraphs()->Add(table);
-    // Save updated document containing table object
-    document->Save(_dataDir + u"AddHTMLObject_out.pdf");
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
 }
 ```
 
-## テーブルの行間にページ区切りを挿入する
+## セルに書式設定されたコンテンツの追加
 
-通常、PDF内でテーブルを作成する際、テーブルがページの下部マージンに達すると次のページに流れます。しかし、特定の行数がテーブルに追加されたときにページ区切りを強制的に挿入する必要がある場合があります。以下のコードスニペットは、テーブルに10行を追加する際にページ区切りを挿入する手順を示しています。
+### セルに LaTeX フラグメントの追加
 
-以下のコードスニペットは、テーブルに10行が追加されたときにページ区切りを挿入する手順を示しています。
+LaTeX フラグメントは、生成された PDF テーブルのセル内で描画されます。
+
+1. 明るい灰色の外枠とセル罫線を持つ [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) を作成してください。
+2. 9行を追加し、3つのセルそれぞれに [`TeXFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) を挿入して、書式付きテキストを描画します。
+3. ページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションにテーブルを追加し、PDF を保存してください。
 
 ```cpp
-void InsertPageBreak() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
 
-    // Documentインスタンスを作成
-    auto document = MakeObject<Document>();
-    
-    // PDFファイルのページコレクションにページを追加
-    auto page = document->get_Pages()->Add();
+using namespace System;
+using namespace Aspose::Pdf;
 
-    // テーブルインスタンスを作成
-    auto tab = MakeObject<Table>();
-
-    // テーブルの境界スタイルを設定
-    tab->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // 境界色を赤にしてテーブルのデフォルト境界スタイルを設定
-    tab->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
-    // テーブルの列幅を指定
-    tab->set_ColumnWidths(u"100 100");
-
-    // テーブルに200行を追加するループを作成
-    for (int counter = 0; counter <= 200; counter++) {
-        auto row = MakeObject<Row>();
-        tab->get_Rows()->Add(row);
-        auto cell1 = MakeObject<Cell>();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 0", counter)));
-        row->get_Cells()->Add(cell1);
-
-        auto cell2 = new Cell();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(String::Format(u"Cell {0}, 1", counter)));
-        row->get_Cells()->Add(cell2);
-        // 10行が追加されるたびに、新しいページに新しい行をレンダリング
-        if (counter % 10 == 0 && counter != 0)
-            row->set_IsInNewPage(true);
-    }
-    // PDFファイルの段落コレクションにテーブルを追加
-    page->get_Paragraphs()->Add(tab);
-
-    // PDFドキュメントを保存
-    document->Save(_dataDir + u"InsertPageBreak_out.pdf");
+void AddLatexFragments(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	auto table = MakeObject<Table>();
+	table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray()));
+	for (int rowCount = 1; rowCount < 10; rowCount++)
+	{
+		auto row = table->get_Rows()->Add();
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\mathbf{(") + String::Format(u"{0}", rowCount) + String(u", 1)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(
+			MakeObject<TeXFragment>(String(u"Column \\tiny{(") +String::Format(u"{0}", rowCount) + String(u", 2)}$")));
+		row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TeXFragment>(
+			String(u"Column $\\underline{(") + String::Format(u"{0}", rowCount) + String(u", 3)}$")));
+	}
+	page->get_Paragraphs()->Add(table);
+	document->Save(outputFile);
 }
 ```
 
-## 新しいページにテーブルをレンダリングする
+## コントロールテーブルのページング
 
-デフォルトでは、段落はページオブジェクトのParagraphsコレクションに追加されます。しかし、ページ上の以前に追加された段落レベルオブジェクトの直後ではなく、新しいページにテーブルをレンダリングすることも可能です。
+### 選択したテーブル行を新しいページから始める
 
-### サンプル: C++を使用して新しいページにテーブルをレンダリングする方法
+2列テーブルの選択された行が新しいページから始まります。
 
-新しいページにテーブルをレンダリングするには、[BaseParagraph](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph)クラスの[IsInNewPage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.base_paragraph#a614946048d22afb9dce4cd42346c7561)プロパティを使用します。以下のコードスニペットはその方法を示しています。
+1. 赤い枠線を持つ2列の[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を作成してください。
+2. 201行を埋め、行インデックス10、20、……200において[`Row::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/set_isinnewpage/)を呼び出します。
+3. ページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションにテーブルを追加し、PDF を保存してください。
 
 ```cpp
-void RenderTableOnNewPage()
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void InsertPageBreak(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>();
-    auto pageInfo = document->get_PageInfo();
-    auto marginInfo = pageInfo->get_Margin();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    table->set_ColumnWidths(u"100 100");
+    for (int counter = 0; counter < 201; counter++)
+    {
+        auto row = MakeObject<Row>();
+        table->get_Rows()->Add(row);
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 0")));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(
+            String(u"Cell ") + String::Format(u"{0}", counter) + String(u", 1")));
+        if (counter % 10 == 0 && counter != 0)
+        {
+            row->set_IsInNewPage(true);
+        }
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
 
-    marginInfo->set_Left (37);
-    marginInfo->set_Right (37);
-    marginInfo->set_Top (37);
-    marginInfo->set_Bottom (37);
+### 新しいページで2番目のテーブルを開始
 
-    pageInfo->set_IsLandscape(true);
+ランドスケープ PDF では、2番目のテーブルが新しいページで始まります。
 
-    auto table = MakeObject<Aspose::Pdf::Table>();
+1. [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) ページのデフォルトをランドスケープに設定し、余白を37ポイントにしてページを追加してください。
+2. 2列の[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を追加し、高さが120固定の行を配置した後、10行の2つ目のテーブルを作成してください。
+3. 第2テーブルで [`BaseParagraph::set_IsInNewPage()`](https://reference.aspose.com/pdf/cpp/aspose.pdf/baseparagraph/set_isinnewpage/) を呼び出し、同じ段落コレクションに追加して、PDF を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Generator/PageInfo.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddTableOnNewPage(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    document->get_PageInfo()->get_Margin()->set_Left(37);
+    document->get_PageInfo()->get_Margin()->set_Right(37);
+    document->get_PageInfo()->get_Margin()->set_Top(37);
+    document->get_PageInfo()->get_Margin()->set_Bottom(37);
+    document->get_PageInfo()->set_IsLandscape(true);
+
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
     table->set_ColumnWidths(u"50 100");
-    // ページを追加
-    auto curPage = document->get_Pages()->Add();
-    for (int i = 1; i <= 120; i++)
+    for (int i = 1; i < 121; i++)
     {
         auto row = table->get_Rows()->Add();
         row->set_FixedRowHeight(15);
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"Content 1"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"HHHHH"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 1"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 2"));
     }
-    auto paragraphs = curPage->get_Paragraphs();
-    paragraphs->Add(table);
+    page->get_Paragraphs()->Add(table);
 
-    //-------------------------------------
-
-    auto document = MakeObject<Document>();
-    auto table1 = MakeObject<Aspose::Pdf::Table>();
+    auto table1 = MakeObject<Table>();
     table1->set_ColumnWidths(u"100 100");
-
-    String _dataDir("C:\\Samples\\");
-
-    for (int i = 1; i <= 10; i++)
+    for (int i = 1; i < 11; i++)
     {
         auto row = table1->get_Rows()->Add();
-        auto cell1 = row->get_Cells()->Add();
-        cell1->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAAAAAA"));
-        auto cell2 = row->get_Cells()->Add();
-        cell2->get_Paragraphs()->Add(MakeObject<Aspose::Pdf::Text::TextFragment>(u"LAAGGGGGG"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 3"));
+        row->get_Cells()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Content 4"));
     }
-    
-    table1->set_IsInNewPage (true);
-    // テーブル1を次のページに保持したいです...
-    paragraphs->Add(table1);
-    
-    document->Save(_dataDir + u"IsNewPageProperty_Test_out.pdf");
+    table1->set_IsInNewPage(true);
+    page->get_Paragraphs()->Add(table1);
+    document->Save(outputFile);
 }
 ```
+
+### ページをまたいでヘッダー行を繰り返す
+
+最初の2行はヘッダーとして機能し、各継続ページで繰り返されます。
+
+1. [`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) の改行モードを `Vertical` に設定し、その最初の2行を繰り返すように構成してください。
+2. [`TextState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) を使用して、繰り返し行を12ポイントの赤色Times New Romanで装飾してください。フォントが実行環境で利用可能であることを確認してください。
+3. 背景色の異なる2つのヘッダー行を追加し、その後に100行のデータ行を追加してください。
+4. ページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションにテーブルを追加し、PDF を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddRepeatingRows(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::Vertical);
+    table->set_RepeatingRowsCount(2);
+    auto textState = MakeObject<TextState>();
+    textState->set_FontSize(12);
+    textState->set_Font(FontRepository::FindFont(u"Times New Roman"));
+    textState->set_ForegroundColor(Color::get_Red());
+    table->set_RepeatingRowsStyle(textState);
+    table->set_ColumnWidths(u"100 100 100");
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1, Color::get_Black()));
+
+    auto headerRow1 = table->get_Rows()->Add();
+    headerRow1->get_Cells()->Add(u"Header 1-1");
+    headerRow1->get_Cells()->Add(u"Header 1-2");
+    headerRow1->get_Cells()->Add(u"Header 1-3");
+    for (auto cell : headerRow1->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    auto headerRow2 = table->get_Rows()->Add();
+    headerRow2->get_Cells()->Add(u"Header 2-1");
+    headerRow2->get_Cells()->Add(u"Header 2-2");
+    headerRow2->get_Cells()->Add(u"Header 2-3");
+    for (auto cell : headerRow2->get_Cells())
+    {
+        cell->set_BackgroundColor(Color::get_LightBlue());
+    }
+    for (int i = 1; i < 101; i++)
+    {
+        auto row = table->get_Rows()->Add();
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-1"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-2"));
+        row->get_Cells()->Add(String(u"Data ") + String::Format(u"{0}", i) + String(u"-3"));
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+### テーブルが水平方向に分割されたときに列を繰り返す
+
+表が横方向のA5ページでセクションに分割される場合、設定された列が繰り返されます。
+
+1. 横方向のA5ページを追加し、[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) を `VerticalInSamePage` のブレイクモードで作成してください。
+2. `AutoFitToContent` を使用して、最初の5列を繰り返すように設定してください。
+3. ヘッダー行に17列、データ行に5列を配置し、繰り返す列に塗りつぶしを適用して、PDF を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/ColumnAdjustment.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/PageSize.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Table/VerticalBroken.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddRepeatingColumns(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    page->SetPageSize(PageSize::get_A5()->get_Height(), PageSize::get_A5()->get_Width());
+    auto border = MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_LightGray());
+    auto table = MakeObject<Table>();
+    table->set_Broken(TableBroken::VerticalInSamePage);
+    table->set_ColumnAdjustment(ColumnAdjustment::AutoFitToContent);
+    table->set_RepeatingColumnsCount(5);
+    table->set_Border(border);
+    table->set_DefaultCellBorder(border);
+    page->get_Paragraphs()->Add(table);
+
+    auto row = table->get_Rows()->Add();
+    for (int i = 1; i < 6; i++)
+    {
+        auto cell = row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+        cell->set_BackgroundColor(Color::get_LightGray());
+    }
+    for (int i = 6; i < 18; i++)
+    {
+        row->get_Cells()->Add(String(u"header ") + String::Format(u"{0}", i));
+    }
+
+    for (int rowCounter = 1; rowCounter < 6; rowCounter++)
+    {
+        row = table->get_Rows()->Add();
+        for (int i = 1; i < 6; i++)
+        {
+            auto cell = row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) +
+                                              String(u",") + String::Format(u"{0}", i));
+            cell->set_BackgroundColor(Color::get_LightGray());
+        }
+        for (int i = 6; i < 18; i++)
+        {
+            row->get_Cells()->Add(String(u"cell ") + String::Format(u"{0}", rowCounter) + String(u",") +
+                                  String::Format(u"{0}", i));
+        }
+    }
+    document->Save(outputFile);
+}
+```
+
+### 表のセル内のテキストを回転させる
+
+4つの隣接するセルに、それぞれ0度、90度、180度、270度で中央揃えのテキストが表示されます。
+
+1. 境界線付きの[`Table`](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/)を作成し、最小高さが200ポイントの[`Row`](https://reference.aspose.com/pdf/cpp/aspose.pdf/row/)を1つ追加してください。
+2. 4つのセルを追加し、それぞれに[`TextFragment`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/)を中央配置します。
+3. [`TextFragmentState`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/)の回転をそれぞれ0度、90度、180度、270度に設定してください。
+4. ページの [`Paragraphs`](https://reference.aspose.com/pdf/cpp/aspose.pdf/paragraphs/) コレクションにテーブルを追加し、PDF を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/BorderInfo.h>
+#include <Aspose.PDF.Cpp/Generator/BorderSide.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RotatedTextTable(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto page = document->get_Pages()->Add();
+    auto table = MakeObject<Table>();
+    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.5f, Color::get_Black()));
+    auto row = table->get_Rows()->Add();
+    row->set_MinRowHeight(200);
+    for (int cellCount = 0; cellCount < 4; cellCount++)
+    {
+        auto cell = row->get_Cells()->Add();
+        auto textFragment =
+            MakeObject<TextFragment>(String(u"Cell 1 ") + String::Format(u"{0}", (cellCount - 1)));
+        textFragment->get_TextState()->set_Rotation(90 * cellCount);
+        textFragment->set_HorizontalAlignment(HorizontalAlignment::Center);
+        cell->get_Paragraphs()->Add(textFragment);
+    }
+    page->get_Paragraphs()->Add(table);
+    document->Save(outputFile);
+}
+```
+
+## 関連する表のトピック
+
+- [テーブルの操作](/pdf/ja/cpp/working-with-tables/)
+- [テーブルの抽出](/pdf/ja/cpp/extract-table-from-existing-pdf-document/)
+- [データソースとのテーブルの統合](/pdf/ja/cpp/integrate-table/)
+- [テーブルの操作](/pdf/ja/cpp/manipulate-tables-in-existing-pdf/)
+- [テーブルの削除](/pdf/ja/cpp/remove-tables-from-existing-pdf/)

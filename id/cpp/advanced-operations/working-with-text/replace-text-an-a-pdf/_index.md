@@ -1,402 +1,615 @@
 ---
-title: Ganti Teks dalam PDF menggunakan C++
-linktitle: Ganti Teks dalam PDF
+title: Ganti Teks dalam PDF dengan C++
+linktitle: Ganti Teks
 type: docs
 weight: 40
 url: /id/cpp/replace-text-in-pdf/
-description: Pelajari lebih lanjut tentang berbagai cara mengganti dan menghapus teks dari PDF. Aspose.PDF memungkinkan penggantian teks di wilayah tertentu atau dengan ekspresi reguler.
-lastmod: "2021-12-13"
+description: Ganti teks dan font PDF, sesuaikan tata letak penggantian, serta hapus teks dari dokumen, halaman, atau wilayah menggunakan C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "monthly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Cari, ganti, ubah ukuran, dan hapus teks PDF dengan C++
+Abstract: Modifikasi konten PDF yang ada dengan TextFragmentAbsorber dan TextReplaceOptions. Contoh-contoh mencakup penggantian keseluruhan dokumen dan regional, perubahan font, penyesuaian penggantian, serta penghapusan teks yang terlihat maupun tidak terlihat.
 ---
 
-Terkadang muncul tugas untuk mengoreksi atau mengganti teks dalam dokumen PDF. Mencoba melakukannya secara manual akan menjadi tugas yang menakutkan, jadi inilah solusi untuk masalah tersebut.
+Gunakan TextFragmentAbsorber untuk menemukan teks PDF yang sudah ada dan memperbarui fragmen yang cocok. Konfigurasikan opsi penggantian jika teks baru perlu disesuaikan dengan persegi panjang yang berbeda. Contoh-contoh ini beroperasi pada konten teks, bukan pada teks yang disematkan dalam gambar yang dipindai.
 
-Sejujurnya, mengedit file PDF bukanlah tugas yang mudah. Jadi, situasi di mana Anda perlu mencari dan mengganti satu kata dengan kata lain saat mengedit file PDF, akan sangat sulit karena akan memakan waktu lama untuk melakukannya. Selain itu, Anda mungkin menghadapi banyak masalah dengan keluaran Anda, seperti pemformatan atau font yang rusak. Jika Anda ingin dengan mudah mencari dan mengganti teks dalam file PDF, kami sarankan Anda menggunakan perangkat lunak pustaka Aspose.Pdf karena ini akan menyelesaikan pekerjaan dalam hitungan menit.
+## Sebelum Anda memulai
 
-Dalam artikel ini, kami akan menunjukkan kepada Anda bagaimana menemukan dan mengganti teks dalam file PDF Anda dengan sukses menggunakan Aspose.PDF untuk C++.
+Konfigurasikan proyek C++ dengan Aspose.PDF for C++ dan terapkan lisensi Anda jika tersedia. Cuplikan kode merupakan fungsi-fungsi independen yang diadaptasi dari contoh-contoh yang disediakan: kualifikasi header dan namespace proyek contoh telah dihapus, sementara operasi PDF tetap dipertahankan. Sertakan header yang ditampilkan untuk setiap fungsi dan panggil fungsi tersebut dari aplikasi Anda. Fungsi pembantu, bila diperlukan, disertakan dalam blok yang sama.
 
-## Ganti Teks di semua halaman dokumen PDF
+Tetapkan jalur PDF yang sudah ada sebagai `inputFile`. Contoh yang mengakses halaman 2 memerlukan setidaknya dua halaman. Tetapkan jalur PDF tujuan sebagai `outputFile`.
 
-{{% alert color="primary" %}}
+API utama yang digunakan di sini adalah [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/), [TextReplaceOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/), [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/), [TextEditOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/texteditoptions/), [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
 
-Anda dapat mencoba menemukan dan mengganti teks dalam dokumen menggunakan Aspose.PDF dan mendapatkan hasilnya secara online di [tautan ini](https://products.aspose.app/pdf/redaction)
+## Mengganti teks
 
-{{% /alert %}}
+### Mengganti teks di semua halaman
 
-Untuk mengganti teks di semua halaman dokumen PDF, pertama-tama Anda perlu menggunakan TextFragmentAbsorber untuk menemukan frasa tertentu yang ingin Anda ganti. Setelah itu, Anda perlu melalui semua TextFragments untuk mengganti teks dan mengubah atribut lainnya. Setelah Anda selesai melakukannya, Anda hanya perlu menyimpan PDF keluaran menggunakan metode Save dari objek Document. Cuplikan kode berikut menunjukkan kepada Anda cara mengganti teks di semua halaman dokumen PDF.
+Cari setiap halaman untuk frasa literal PDF dan gantilah setiap kecocokan dengan pdf, lalu simpan dokumen yang telah dimodifikasi.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan buat [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) untuk frasa literal `PDF`.
+1. Kunjungi semua halaman dan atur teks setiap kecocokan menjadi `pdf`.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void ReplaceTextOnAllPages() {
+void ReplaceTextOnAllPages(String inputFile, String outputFile)
+{
+    String searchPhrase = String(u"PDF");
+    String replacePhrase = String(u"pdf");
 
-    String _dataDir("C:\\Samples\\");
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto absorber = MakeObject<TextFragmentAbsorber>(searchPhrase);
+        document->get_Pages()->Accept(absorber);
 
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+        for (auto fragment : absorber->get_TextFragments())
+        {
+            fragment->set_Text(replacePhrase);
+        }
 
-    // Buat objek TextAbsorber untuk menemukan semua instance dari frasa pencarian input
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("Web");
+        document->Save(outputFile);
+    }
+}
+```
 
-    // Terima absorber untuk halaman pertama dokumen
-    document->get_Pages()->Accept(textFragmentAbsorber);
+### Mengganti teks dalam wilayah halaman
 
-    // Dapatkan fragmen teks yang diekstrak ke dalam koleksi
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
+Pada halaman 1 saja, batasi pencarian doc ke dalam persegi panjang (300, 442, 500, 742) dan ganti kecocokan dengan DOC.
 
-    // Loop melalui fragmen
-    for (auto textFragment : textFragmentCollection) {
-        // Perbarui teks dan properti lainnya
-        textFragment->set_Text(u"World Wide Web");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan buat [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) untuk `doc`.
+1. Gunakan [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) untuk membatasi pencarian pada (300, 442, 500, 742) di halaman 1.
+1. Tetapkan teks setiap fragmen yang cocok menjadi `DOC`.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextInParticularPageRegion(String inputFile, String outputFile)
+{
+    String searchPhrase = String(u"doc");
+    String replacePhrase = String(u"DOC");
+
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto absorber = MakeObject<TextFragmentAbsorber>(searchPhrase);
+        absorber->get_TextSearchOptions()->set_LimitToPageBounds(true);
+        absorber->get_TextSearchOptions()->set_Rectangle(
+            MakeObject<Aspose::Pdf::Rectangle>(300, 442, 500, 742, true));
+        document->get_Pages()->idx_get(1)->Accept(absorber);
+
+        for (auto fragment : absorber->get_TextFragments())
+        {
+            fragment->set_Text(replacePhrase);
+        }
+
+        document->Save(outputFile);
+    }
+}
+```
+
+### Sesuaikan lebar penggantian tanpa mengatur ukuran font
+
+Ambil fragmen pertama di halaman 1, geser tepi persegi panjang kiri ke dalam sejauh 50 poin dan tepi kanan ke dalam sejauh 50 poin, lalu duplikasi teksnya. Contoh ini menggunakan AdjustSpaceWidth dan tidak secara eksplisit mengubah ukuran font.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan gunakan [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) untuk mendapatkan fragmen teks pertama di halaman 1.
+1. Gerakkan kedua sisi horizontal dari persegi panjangnya ke dalam sejauh 50 poin.
+1. Atur persegi panjang dan [AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) dalam opsi penggantian, lalu ganti teks fragmen dengan dua salinannya sendiri.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndShiftWithoutChangingFontSize(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    auto rectangle = fragment->get_Rectangle();
+    rectangle->set_LLX(rectangle->get_LLX() + 50);
+    rectangle->set_URX(rectangle->get_URX() - 50);
+    fragment->get_ReplaceOptions()->set_Rectangle(rectangle);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### Menggunakan persegi ganti berbasis halaman
+
+Ambil fragmen pertama pada halaman 1 dan atur sebuah persegi panjang pengganti yang diturunkan dari MediaBox halaman dengan inset kiri, kanan, dan atas sebesar 20 poin. Gandakan teks fragmen tersebut dan gunakan AdjustSpaceWidth.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan pilih fragmen teks pertama di halaman 1.
+1. Buat sebuah persegi panjang dari halaman [MediaBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) dengan inset 20-point di sisi kiri, kanan, dan atas.
+1. Atur persegi panjang dan [AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) dalam opsi penggantian, lalu gandakan teks fragmen.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndShiftParagraph(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    auto mediaBox = document->get_Pages()->idx_get(1)->get_MediaBox();
+    auto rectangle = MakeObject<Aspose::Pdf::Rectangle>(
+        mediaBox->get_LLX() + 20, mediaBox->get_LLY(),
+        mediaBox->get_URX() - 20, mediaBox->get_URY() - 20);
+    fragment->get_ReplaceOptions()->set_Rectangle(rectangle);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### Skala teks pengganti untuk mengisi persegi panjang
+
+Ambil fragmen pertama di halaman 1, atur persegi panjang pengganti menjadi (100, 300, 512, 692), dan salin teks tersebut. Gunakan ScaleToFill bersama dengan AdjustSpaceWidth.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan pilih fragmen teks pertama di halaman 1.
+1. Setel batas penggantian menjadi (100, 300, 512, 692) dan pilih [AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) dan `ScaleToFill`.
+1. Gantilah teks fragmen dengan dua salinan dari teks tersebut.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndExpandFont(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    fragment->get_ReplaceOptions()->set_Rectangle(
+        MakeObject<Aspose::Pdf::Rectangle>(100, 300, 512, 692, true));
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->get_ReplaceOptions()->set_FontSizeAdjustmentAction(
+        TextReplaceOptions::FontSizeAdjustment::ScaleToFill);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### Perkecil teks pengganti agar muat
+
+Ambil fragmen pertama di halaman 1 dan pertahankan persegi panjang aslinya sebagai batas pengganti. Duplikasi teksnya dan gabungkan ShrinkToFit dengan AdjustSpaceWidth. Setiap contoh fragmen pertama akan melempar pengecualian jika halaman tersebut tidak memiliki fragmen teks.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan pilih fragmen teks pertama di halaman 1.
+1. Gunakan persegi panjang asli fragmen sebagai batas pengganti dan pilih [ShrinkToFit](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) dan `AdjustSpaceWidth`.
+1. Gantilah teks fragmen dengan dua salinan dari teks tersebut.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndFitTextIntoRectangle(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    fragment->get_ReplaceOptions()->set_Rectangle(fragment->get_Rectangle());
+    fragment->get_ReplaceOptions()->set_FontSizeAdjustmentAction(
+        TextReplaceOptions::FontSizeAdjustment::ShrinkToFit);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### Mengganti placeholder dan atur gayanya
+
+Cari semua halaman untuk placeholder literal [Long_placeholder_Long_placeholder] dan ganti dengan John Smith, South Development Studio. Atur Calibri, ukuran 12-point, dan warna teks navy. Implementasi yang diberikan tidak secara eksplisit mengonfigurasi pengaturan ulang paragraf atau penyesuaian penggantian.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan cari semua halaman untuk placeholder literal `[Long_placeholder_Long_placeholder]`.
+1. Ganti setiap kecocokan dengan John Smith, South Development Studio.
+1. Atur teks pengganti menjadi Calibri 12 poin berwarna biru tua.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AutomaticallyRearrangePageContents(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>(String(u"[Long_placeholder_Long_placeholder]"));
+    document->get_Pages()->Accept(absorber);
+
+    for (auto textFragment : absorber->get_TextFragments())
+    {
+        textFragment->set_Text(String(u"John Smith, South Development Studio"));
+        textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Calibri")));
         textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
+        textFragment->get_TextState()->set_ForegroundColor(Color::get_Navy());
     }
-    // Simpan file PDF yang diperbarui
-    document->Save(_dataDir + u"Updated_Text.pdf");
+
+    document->Save(outputFile);
 }
 ```
 
-## Ganti Teks di wilayah halaman tertentu
+### Gantikan kecocokan dari ekspresi reguler
 
-Untuk mengganti teks di wilayah halaman tertentu, pertama-tama kita perlu membuat objek TextFragmentAbsorber, tentukan wilayah halaman menggunakan properti TextSearchOptions.Rectangle dan kemudian iterasi melalui semua TextFragments untuk mengganti teks. Setelah operasi ini selesai, kita hanya perlu menyimpan PDF keluaran menggunakan metode Save dari objek Document. Potongan kode berikut menunjukkan cara mengganti teks di semua halaman dokumen PDF.
+Pada halaman 1, cari nilai yang cocok dengan empat angka, tanda hubung, dan empat angka. Ganti dengan ABC1-2XZY dan terapkan font Verdana, latar depan biru, serta latar belakang hijau muda.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan aktifkan pencarian ekspresi reguler untuk empat digit, tanda hubung, dan empat digit lagi.
+1. Kunjungi halaman 1 dan ganti setiap kecocokan dengan `ABC1-2XZY`.
+1. Terapkan Verdana, latar depan biru, dan latar belakang hijau muda pada setiap penggantian.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ReplaceTextInParticularRegion() {
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <system/text/regularexpressions/regex.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // muat file PDF
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+void ReplaceTextBasedOnRegex(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>(
+        MakeObject<System::Text::RegularExpressions::Regex>(String(u"\\d{4}-\\d{4}")));
+    absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(true));
+    document->get_Pages()->idx_get(1)->Accept(absorber);
 
-    // buat objek TextFragment Absorber
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("PDF");
-
-    // cari teks dalam batas halaman
-    textFragmentAbsorber->get_TextSearchOptions()->set_LimitToPageBounds(true);
-
-    // tentukan wilayah halaman untuk Opsi Pencarian Teks
-    textFragmentAbsorber->get_TextSearchOptions()->set_Rectangle(new Rectangle(100, 700, 400, 770));
-
-    // cari teks dari halaman pertama file PDF
-    document->get_Pages()->idx_get(1)->Accept(textFragmentAbsorber);
-
-    // iterasi melalui setiap TextFragment
-    for (auto tf : textFragmentAbsorber->get_TextFragments()) {
-        // ganti teks dengan "---"
-        tf->set_Text(u"---");
+    for (auto fragment : absorber->get_TextFragments())
+    {
+        fragment->set_Text(String(u"ABC1-2XZY"));
+        fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Verdana")));
+        fragment->get_TextState()->set_FontSize(12);
+        fragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
+        fragment->get_TextState()->set_BackgroundColor(Color::get_LightGreen());
     }
 
-    // Simpan file PDF yang telah diperbarui
-    document->Save(_dataDir + u"Updated_Text.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## Ganti Teks Berdasarkan Ekspresi Reguler
+## Mengganti font dan hapus font yang tidak digunakan
 
-Jika Anda ingin mengganti beberapa frasa berdasarkan ekspresi reguler, Anda pertama-tama perlu menemukan semua frasa yang sesuai dengan ekspresi reguler tersebut menggunakan TextFragmentAbsorber. Anda harus mengoper ekspresi reguler sebagai parameter ke konstruktor TextFragmentAbsorber. Anda juga perlu membuat objek TextSearchOptions yang menentukan apakah ekspresi reguler digunakan atau tidak. Setelah Anda mendapatkan frasa yang cocok dalam TextFragments, Anda perlu melalui semuanya dan memperbaruinya sesuai kebutuhan. Terakhir, Anda perlu menyimpan PDF yang diperbarui menggunakan metode Save dari objek Document. Cuplikan kode berikut menunjukkan cara mengganti teks berdasarkan ekspresi reguler.
+### Mengganti font tertentu
+
+Cari semua halaman dan ubah hanya fragmen yang nama font-nya sama dengan Arial-BoldMT menjadi Verdana.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan kumpulkan fragmen teks dari semua halaman.
+1. Periksa nama font pada setiap fragmen dan tetapkan Verdana untuk fragmen yang menggunakan `Arial-BoldMT`.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ReplaceTextWithRegularExpression() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // muat file PDF
-    auto document = MakeObject<Document>(_dataDir + u"Sample.pdf");
-    // Buat objek TextAbsorber untuk menemukan semua contoh frasa pencarian input
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("\\d{4}-\\d{4}");
-    // seperti 1999-2000
+void ReplaceFonts(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    document->get_Pages()->Accept(absorber);
 
-    // Atur opsi pencarian teks untuk menentukan penggunaan ekspresi reguler
-    auto textSearchOptions = new TextSearchOptions(true);
-    textFragmentAbsorber->set_TextSearchOptions(textSearchOptions);
-
-    // Terima absorber untuk halaman pertama dokumen
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // Dapatkan fragmen teks yang diekstraksi ke dalam koleksi
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // Loop melalui fragmen
-    for (auto textFragment : textFragmentCollection) {
-        // Perbarui teks dan properti lainnya
-        textFragment->set_Text(u"ABCD-EFGH");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
-        textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
-    }
-
-    // Simpan file PDF yang diperbarui
-    document->Save(_dataDir + u"Updated_Text.pdf");
-}
-```
-
-## Ganti font dalam file PDF yang sudah ada
-
-Aspose.PDF untuk C++ mendukung kemampuan untuk mengganti teks dalam dokumen PDF. Namun, terkadang Anda memiliki kebutuhan untuk hanya mengganti font yang digunakan di dalam dokumen PDF. Jadi, alih-alih mengganti teks, hanya font yang digunakan yang diganti. Salah satu overload dari konstruktor TextFragmentAbsorber menerima objek TextEditOptions sebagai argumen dan kita dapat menggunakan nilai RemoveUnusedFonts dari enumerasi TextEditOptions.FontReplace untuk memenuhi kebutuhan kita. Cuplikan kode berikut menunjukkan cara mengganti font di dalam dokumen PDF.
-
-Dalam cuplikan kode berikut, Anda akan melihat bagaimana menggunakan font non-Inggris saat mengganti teks:
-
-```cpp
-void UseNonEnglishFontWhenReplacingText() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // Instansiasi objek Dokumen
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-
-    // Mari ubah setiap kata "PDF" menjadi beberapa teks Jepang dengan font spesifik
-    // MSGothic yang mungkin terinstal di OS
-    // Juga, mungkin font lain yang mendukung hieroglif
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("PDF");
-
-    // Buat instance dari opsi Pencarian Teks
-    auto searchOptions = MakeObject<TextSearchOptions>(true);
-    textFragmentAbsorber->set_TextSearchOptions(searchOptions);
-
-    // Terima penyerap untuk semua halaman dokumen
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // Dapatkan fragmen teks yang diekstraksi ke dalam koleksi
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // Loop melalui fragmen
-    for (auto textFragment : textFragmentCollection) {
-        // Perbarui teks dan properti lainnya
-        textFragment->set_Text(u"ファイル");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"TakaoMincho"));
-        textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
-    }
-    // Simpan dokumen yang telah diperbarui
-    document->Save(_dataDir + u"Japanese_Text.pdf");
-}
-```
-
-## Penggantian Teks harus secara otomatis mengatur ulang Konten Halaman
-
-Aspose.PDF untuk C++ mendukung pencarian dan penggantian teks dalam file PDF. Namun, baru-baru ini, beberapa klien mengalami masalah saat mengganti teks, di mana TextFragment tertentu diganti dengan konten yang lebih kecil dan beberapa spasi ekstra ditampilkan dalam PDF yang dihasilkan, atau jika TextFragment diganti dengan string yang lebih panjang, maka kata-kata bertumpang tindih dengan konten halaman yang ada. Oleh karena itu, diperlukan untuk memperkenalkan mekanisme yang, setelah mengganti teks di dalam dokumen PDF, mengatur ulang kontennya.
-
-Untuk melayani skenario yang disebutkan di atas, Aspose.PDF untuk C++ telah ditingkatkan sehingga masalah seperti itu tidak terjadi saat mengganti teks dalam file PDF. Cuplikan kode berikut menunjukkan cara mengganti teks dalam file PDF dan konten halaman harus diatur ulang secara otomatis.
-
-```cpp
-void RearrangeContent() {
-    String _dataDir("C:\\Samples\\");
-
-    // Buat objek Document
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-
-    // Buat objek TextFragment Absorber dengan ekspresi reguler
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("[PDF,Web]");
-
-    auto textSearchOptions = MakeObject<TextSearchOptions>(true);
-    textFragmentAbsorber->set_TextSearchOptions(textSearchOptions);
-
-    // Anda juga dapat menentukan opsi ReplaceAdjustment.WholeWordsHyphenation untuk
-    // membungkus teks pada baris berikutnya atau saat ini jika baris saat ini menjadi terlalu panjang atau
-    // pendek setelah penggantian:
-    //textFragmentAbsorber->get_TextReplaceOptions()->set_ReplaceAdjustmentAction(TextReplaceOptions::ReplaceAdjustment::WholeWordsHyphenation);
-
-    // Terima absorber untuk semua halaman dokumen
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // Dapatkan fragmen teks yang diekstrak ke dalam koleksi
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // Ganti setiap TextFragment
-    for (auto textFragment : textFragmentCollection) {
-        // Atur font fragmen teks yang diganti
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-        // Atur ukuran font
-        textFragment->get_TextState()->set_FontSize(10);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
-        // Ganti teks dengan string yang lebih besar dari placeholder
-        textFragment->set_Text(u"This is a larger string for the testing of this feature");
-    }
-    // Simpan PDF hasil
-    document->Save(_dataDir + u"RearrangeContentsUsingTextReplacement_out.pdf");
-}
-```
-
-## Rendering Replaceable Symbols during PDF creation
-
-Simbol yang dapat diganti adalah simbol khusus dalam string teks yang dapat diganti dengan konten yang sesuai saat waktu berjalan. Simbol yang dapat diganti saat ini didukung oleh Model Objek Dokumen baru dari namespace Aspose.PDF adalah `$P`, `$p`, `\n`, `\r`. `$p` dan `$P` digunakan untuk menangani penomoran halaman saat waktu berjalan. `$p` diganti dengan nomor halaman tempat kelas Paragraf saat ini berada. `$P` diganti dengan jumlah total halaman dalam dokumen. Ketika menambahkan `TextFragment` ke koleksi `paragraphs` dari dokumen PDF, itu tidak mendukung pemisahan baris di dalam teks. Namun untuk menambahkan teks dengan pemisahan baris, silakan gunakan `TextFragment` dengan `TextParagraph`:
-
-- gunakan "\r\n" atau Environment.NewLine dalam TextFragment daripada "\n" tunggal;
-- buat objek TextParagraph. Ini akan menambahkan teks dengan pemisahan baris;
-- tambahkan TextFragment dengan TextParagraph.AppendLine;
-- tambahkan TextParagraph dengan TextBuilder.AppendParagraph.
-
-## Simbol yang Dapat Diganti di Area Header/Footer
-
-Simbol yang dapat diganti juga dapat ditempatkan di bagian header/footer dari file PDF. Tinjau cuplikan kode berikut untuk melihat cara menambahkan simbol yang dapat diganti ke bagian footer.
-
-```csharp
-void ReplaceableSymbolsInHeaderFooterArea() {
-
-    auto document = MakeObject<Document>();
-    auto page = doc.getPages().add();
-
-    auto marginInfo = MakeObject<MarginInfo>();
-    marginInfo->set_Top(90);
-    marginInfo->set_Bottom(50);
-    marginInfo->set_Left(50);
-    marginInfo->set_Right(50);
-
-    // Tetapkan instance marginInfo ke properti Margin dari PageInfo
-    page.getPageInfo()->set_Margin(marginInfo);
-
-    auto hfFirst = MakeObject<HeaderFooter>();
-    page->set_Header(hfFirst);
-    hfFirst->get_Margin()->set_Left(50);
-    hfFirst->get_Margin()->set_Right(50);
-
-    // Instansiasi paragraf teks yang akan menyimpan konten untuk ditampilkan sebagai header
-    auto t1 = MakeObject<TextFragment>("judul laporan");
-    t1->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-    t1->get_TextState()->set_FontSize(16);
-    t1->get_TextState()->set_ForegroundColor(Color::get_Black());
-    t1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    t1->get_TextState()->set_HorizontalAlignment(HorizontalAlignment::Center);
-    t1->get_TextState()->set_LineSpacing(5.0f);
-    hfFirst->get_Paragraphs()->Add(t1);
-
-    auto t2 = MakeObject<TextFragment>("Nama_Laporan");
-    t2->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-    t2->get_TextState()->set_ForegroundColor(Color::get_Black());
-    t2->get_TextState()->set_HorizontalAlignment(HorizontalAlignment::Center);
-    t2->get_TextState()->set_LineSpacing(5.0f);
-    t2->get_TextState()->set_FontSize(12);
-    hfFirst->get_Paragraphs()->Add(t2);
-
-    // Buat objek HeaderFooter untuk bagian tersebut
-    auto hfFoot = MakeObject<HeaderFooter>();
-
-    // Tetapkan objek HeaderFooter ke footer ganjil & genap
-    page->set_Footer(hfFoot);
-    hfFoot->get_Margin()->set_Left(50);
-    hfFoot->get_Margin()->set_Right(50);
-
-    // Tambahkan paragraf teks yang berisi nomor halaman saat ini dari total jumlah halaman
-    auto t3 = MakeObject<TextFragment>("Dihasilkan pada tanggal uji");
-    auto t4 = MakeObject<TextFragment>("nama laporan ");
-    auto t5 = MakeObject<TextFragment>("Halaman $p dari $P");
-
-    // Instansiasi objek tabel
-    auto tab2 = MakeObject<Table>();
-
-    // Tambahkan tabel dalam koleksi `paragraphs` dari bagian yang diinginkan
-    hfFoot->get_Paragraphs()->Add(tab2);
-
-    // Tetapkan lebar kolom dari tabel
-    tab2->set_ColumnWidths(u"165 172 165");
-
-    // Buat baris dalam tabel dan kemudian sel dalam baris
-    auto row3 = tab2->get_Rows()->Add();
-
-    row3->get_Cells()->Add();
-    row3->get_Cells()->Add();
-    row3->get_Cells()->Add();
-
-    // Tetapkan perataan vertikal teks sebagai perataan tengah
-    row3->get_Cells()->idx_get(0)->set_Alignment(HorizontalAlignment::Left);
-    row3->get_Cells()->idx_get(1)->set_Alignment(HorizontalAlignment::Center);
-    row3->get_Cells()->idx_get(2)->set_Alignment(HorizontalAlignment::Right);
-
-    row3->get_Cells()->idx_get(0)->get_Paragraphs()->Add(t3);
-    row3->get_Cells()->idx_get(1)->get_Paragraphs()->Add(t4);
-    row3->get_Cells()->idx_get(2)->get_Paragraphs()->Add(t5);
-
-    auto table = MakeObject<Table>();
-
-    table->set_ColumnWidths(u"33% 33% 34%");
-    table->set_DefaultCellPadding(new MarginInfo());
-    table->get_DefaultCellPadding()->set_Top(10);
-    table->get_DefaultCellPadding()->set_Bottom(10);
-
-    // Tambahkan tabel dalam koleksi `paragraphs` dari bagian yang diinginkan
-    page.getParagraphs().add(table);
-
-    // Tetapkan batas sel default menggunakan objek BorderInfo
-    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
-
-    // Tetapkan batas tabel menggunakan objek BorderInfo yang disesuaikan lainnya
-    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1.0f));
-
-    table->set_RepeatingRowsCount(1);
-
-    // Buat baris dalam tabel dan kemudian sel dalam baris
-    auto row1 = table->get_Rows()->Add();
-
-    row1->get_Cells()->Add(u"kol1");
-    row1->get_Cells()->Add(u"kol2");
-    row1->get_Cells()->Add(u"kol3");
-
-    String CRLF ("\r\n");
-
-    for (int i = 0; i <= 10; i++) {
-        auto row = table->get_Rows()->Add();
-        row->set_IsRowBroken(true);
-        for (int c = 0; c <= 2; c++) {
-            SharedPtr<Cell> c1;
-            if (c == 2)
-                c1 = row->get_Cells()->Add(
-                    u"Aspose.Total untuk C++ adalah kompilasi dari setiap komponen Java yang ditawarkan oleh Aspose. Ini dikompilasi pada"
-                    + CRLF
-                    + u"setiap hari untuk memastikan berisi versi terbaru dari setiap komponen Java kami. "
-                    + CRLF
-                    + u"setiap hari untuk memastikan berisi versi terbaru dari setiap komponen Java kami. "
-                    + CRLF
-                    + u"Dengan menggunakan Aspose.Total untuk C++ pengembang dapat membuat berbagai macam aplikasi.");
-            else
-                c1 = row->get_Cells()->Add(u"item1" + c);
-            c1->set_Margin(new MarginInfo());
-            c1->get_Margin()->set_Left(30);
-            c1->get_Margin()->set_Top(10);
-            c1->get_Margin()->set_Bottom(10);
+    for (auto fragment : absorber->get_TextFragments())
+    {
+        if (String(u"Arial-BoldMT") == fragment->get_TextState()->get_Font()->get_FontName())
+        {
+            fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Verdana")));
         }
     }
 
-    _dataDir = _dataDir + "ReplaceableSymbolsInHeaderFooter_out.pdf";
-    doc.save(_dataDir);
+    document->Save(outputFile);
 }
 ```
 
-## Hapus Semua Teks dari Dokumen PDF
+### Mengganti font dan hapus sumber daya yang tidak digunakan
 
-### Hapus Semua Teks menggunakan Operator
+Buat TextEditOptions dengan RemoveUnusedFonts, kunjungi semua halaman, dan ubah setiap font fragmen yang ditemukan menjadi Times New Roman. Contoh ini juga mengganti font; bukan hanya operasi pembersihan sumber daya.
 
-Dalam beberapa operasi teks, Anda perlu menghapus semua teks dari dokumen PDF, dan untuk itu, Anda biasanya perlu mengatur teks yang ditemukan sebagai nilai string kosong. Faktanya adalah bahwa mengubah teks untuk satu set fragmen teks menyebabkan sejumlah operasi untuk memeriksa dan menyesuaikan posisi teks. Mereka diperlukan dalam skrip pengeditan teks. Kesulitannya terletak pada kenyataan bahwa Anda tidak dapat menentukan berapa banyak potongan teks yang akan dihapus dalam skrip di mana mereka diproses dalam loop.
-
-Oleh karena itu, kami menyarankan menggunakan pendekatan yang berbeda untuk skenario menghapus semua teks dari halaman PDF.
-
-Cuplikan kode berikut menunjukkan cara menyelesaikan tugas ini dengan cepat.
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan buat [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) dengan [TextEditOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/texteditoptions/) diatur untuk menghapus font yang tidak digunakan.
+1. Kunjungi setiap halaman dan atur font setiap fragmen yang dikumpulkan ke Times New Roman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void RemoveAllTextUsingOperators() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextEditOptions.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+void RemoveUnusedFonts(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<TextEditOptions>(TextEditOptions::FontReplace::RemoveUnusedFonts);
+    auto absorber = MakeObject<TextFragmentAbsorber>(options);
+    document->get_Pages()->Accept(absorber);
 
-    // Loop melalui semua halaman Dokumen PDF
-    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
-        auto page = document->get_Pages()->idx_get(i);
-        auto operatorSelector = MakeObject<OperatorSelector>(MakeObject<Aspose::Pdf::Operators::TextShowOperator>());
-        // Pilih semua teks di halaman
-        page->get_Contents()->Accept(operatorSelector);
-        // Hapus semua teks
-        page->get_Contents()->Delete(operatorSelector->get_Selected());
+    for (auto textFragment : absorber->get_TextFragments())
+    {
+        textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     }
-    // Simpan dokumen
-    document->Save(_dataDir + u"RemoveAllText_out.pdf");
+
+    document->Save(outputFile);
 }
 ```
+
+## Menghapus teks
+
+### Menghapus teks dari dokumen
+
+Panggil RemoveAllText dengan dokumen untuk menghapus konten teks di semua halaman, lalu simpan hasilnya.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Serahkan dokumen ke [RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/) untuk menghapus teks dari semua halaman.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RemoveAllTextUsingAbsorber1(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document);
+    document->Save(outputFile);
+}
+```
+
+### Menghapus teks dari satu halaman
+
+Panggil RemoveAllText hanya untuk halaman 1. Halaman lain tidak dilewatkan ke metode penghapusan.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan ambil halaman 1.
+1. Beri halaman tersebut ke [RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/).
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RemoveAllTextUsingAbsorber2(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document->get_Pages()->idx_get(1));
+    document->Save(outputFile);
+}
+```
+
+### Menghapus teks dari wilayah halaman
+
+Hapus teks dari persegi panjang (10, 200, 120, 600) pada halaman 1. Contoh ini tidak menghapus semua konten halaman atau memproses halaman lainnya.
+
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan ambil halaman 1.
+1. Lembar halaman 1 dan persegi panjang (10, 200, 120, 600) ke [RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/).
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RemoveAllTextUsingAbsorber3(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document->get_Pages()->idx_get(1),
+                            MakeObject<Aspose::Pdf::Rectangle>(10, 200, 120, 600, true));
+    document->Save(outputFile);
+}
+```
+
+### Menghapus fragmen teks yang tidak terlihat
+
+Kunjungi semua halaman dengan penyesuaian penggantian yang diatur ke None. Atur teks fragmen ke String::Empty hanya ketika flag TextState::Invisible-nya bernilai true. Ini tidak menargetkan setiap kemungkinan bentuk konten tersembunyi.
+
+1. Buka PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) dan konfigurasikan [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) dengan penyesuaian penggantian diatur ke `None`.
+1. Kunjungi setiap halaman dan periksa flag [Invisible](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/) dari setiap fragmen.
+1. Atur teks fragmen yang ditandai tidak terlihat ke `String::Empty`.
+1. Simpan PDF ke `outputFile` dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void RemoveHiddenText(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto textAbsorber = MakeObject<TextFragmentAbsorber>();
+    textAbsorber->set_TextReplaceOptions(
+        MakeObject<TextReplaceOptions>(TextReplaceOptions::ReplaceAdjustment::None));
+    document->get_Pages()->Accept(textAbsorber);
+
+    for (auto &fragment : textAbsorber->get_TextFragments())
+    {
+        if (fragment->get_TextState()->get_Invisible())
+        {
+            fragment->set_Text(String::Empty);
+        }
+    }
+
+    document->Save(outputFile);
+}
+```
+
+## Topik teks terkait
+
+- [Bekerja dengan teks](/pdf/id/cpp/working-with-text/)
+- [Menambah Teks ke PDF dalam C++](/pdf/id/cpp/add-text-to-pdf-file/)
+- [Menambahkan Tooltip ke Teks PDF dalam C++](/pdf/id/cpp/pdf-tooltip/)
+- [Gunakan FloatingBox untuk Tata Letak PDF dalam C++](/pdf/id/cpp/floating-box/)
+- [Rotasi Teks PDF dalam C++](/pdf/id/cpp/rotate-text-inside-pdf/)
+- [Cari dan Ekstrak Teks PDF dalam C++](/pdf/id/cpp/search-and-get-text-from-pdf/)
+- [Format PDF Text in C++](/pdf/id/cpp/text-formatting-inside-pdf/)
+
+Untuk tipe dan anggota tambahan, lihat [Aspose.PDF for C++ API reference](https://reference.aspose.com/pdf/cpp/).

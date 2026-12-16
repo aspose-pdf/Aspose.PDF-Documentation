@@ -4,8 +4,8 @@ linktitle: Reemplazar texto en PDF
 type: docs
 weight: 40
 url: /es/python-net/replace-text-in-pdf/
-description: Aprende cómo reemplazar texto en archivos PDF con Python, incluyendo reemplazar texto en varias páginas, limitar los cambios a una región de la página, usar expresiones regulares y eliminar texto.
-lastmod: "2026-06-05"
+description: Busque una frase y reemplácela en todas las páginas de un PDF con Python. También puede limitar el reemplazo a una región o buscar mediante expresiones regulares.
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,7 +16,7 @@ AlternativeHeadline: Reemplaza y elimina texto en archivos PDF usando Python
 Abstract: Este artículo muestra cómo reemplazar texto en documentos PDF con Aspose.PDF for Python via .NET. Cubre el reemplazo de texto en todas las páginas, el reemplazo por región de página, coincidencia regex, reemplazo de Font, ajuste del diseño del texto y eliminación de texto visible u oculto.
 ---
 
-Esta página muestra cómo **reemplazar texto en un PDF con Python** usando Aspose.PDF for Python via .NET.
+Busque una frase y reemplácela en todas las páginas de un PDF con Aspose.PDF for Python via .NET. El primer ejemplo busca coincidencias con el texto indicado en todo el documento y guarda el PDF con el texto actualizado.
 
 Utilice estos ejemplos cuando necesite actualizar valores de texto, eliminar contenido no deseado, reemplazar texto en una área específica de la página, o aplicar reglas de reemplazo de texto en múltiples páginas PDF.
 
@@ -34,13 +34,13 @@ El reemplazo de texto es un requisito común al actualizar o corregir contenido 
 
 Aspose.PDF for Python via .NET ofrece un método potente y eficiente para buscar y reemplazar texto programáticamente a través del [TextFragmentAbsorber](https://reference.aspose.com/pdf/python-net/aspose.pdf.text/textfragmentabsorber/) clase.
 
-Este ejemplo muestra cómo encontrar todas las apariciones de una frase específica (en este caso, "Black cat") y reemplazarlas por una nueva frase ("White dog") a lo largo de todo un documento PDF.
+En este ejemplo, Python busca el texto `PDF` en todas las páginas y sustituye cada coincidencia por `pdf`. Para buscar una frase distinta, cambie `search_phrase` y `replace_phrase`.
 
 1. Especifique frases de búsqueda y sustitución. Establezca el texto que desea encontrar y el texto con el que desea reemplazarlo.
-1. Cargar el documento PDF.
-1. Cree un Text Absorber. Un TextFragmentAbsorber se inicializa con la frase de búsqueda. Escanea el documento en busca de todas las instancias de la frase dada.
-1. Aplicar el Absorber a todas las páginas. Esto recorre todas las páginas y recopila fragmentos de texto que coinciden con la frase.
-1. Reemplace cada fragmento encontrado. Cada instancia de "Black cat" debe cambiarse a "White dog".
+1. Cargue el documento PDF.
+1. Cree un objeto `TextFragmentAbsorber` con el texto de búsqueda.
+1. Aplique el objeto a todas las páginas para recopilar los fragmentos que coincidan con el texto de búsqueda.
+1. Reemplace cada coincidencia con el texto de sustitución.
 1. Guarde el PDF actualizado.
 
 ```python
@@ -71,7 +71,7 @@ La biblioteca Aspose.PDF for Python via .NET permite esta funcionalidad al utili
 Este ejemplo demuestra cómo encontrar y reemplazar todas las ocurrencias de una frase objetivo dentro de una región rectangular definida en una página específica.
 
 1. Especifique frases de búsqueda y reemplazo.
-1. Cargar el documento PDF.
+1. Cargue el documento PDF.
 1. Crear un Text Absorber para buscar. Inicializar un TextFragmentAbsorber para encontrar el texto deseado.
 1. Restringir el Área de Búsqueda. El rectángulo especifica los límites de coordenadas x e y en la página.
 1. Aplicar el Absorber a una página específica. Esto realiza la búsqueda y recoge fragmentos de texto coincidentes dentro del área especificada.
@@ -104,7 +104,7 @@ def replace_text_in_particular_page_region(infile, outfile):
 Al reemplazar texto en un PDF, a veces deseas ajustar o reposicionar el nuevo texto dentro de un área específica sin modificar el tamaño de la fuente.
 Aspose.PDF for Python via .NET ofrece opciones para ajustar el diseño y el espaciado del texto sin cambiar el tamaño de fuente original.
 
-1. Cargar el documento PDF.
+1. Cargue el documento PDF.
 1. Recopile todos los fragmentos de texto de la página usando un 'TextFragmentAbsorber'.
 1. Seleccione el fragmento a modificar.
 1. Desplazar y redimensionar el rectángulo de texto.
@@ -138,7 +138,7 @@ def replace_text_and_resize_and_shift_without_changing_font_size(infile, outfile
 
 Al trabajar con PDFs, a veces necesitas reemplazar o ampliar un párrafo manteniéndolo visualmente alineado con el diseño de la página. Aspose.PDF te permite redimensionar el rectángulo delimitador del párrafo y ajustar el espaciado para que se ajuste al nuevo texto, todo sin cambiar el Font size.
 
-1. Cargar el documento PDF.
+1. Cargue el documento PDF.
 1. Utilice 'TextFragmentAbsorber' para recopilar todos los fragmentos de texto en la página.
 1. Seleccione el fragmento a modificar.
 1. Cambiar el tamaño y desplazar el párrafo. Use la caja de medios de la página para determinar los límites y ajustar el rectángulo.
@@ -284,7 +284,7 @@ Este ejemplo demuestra cómo encontrar patrones de texto (en este caso, cualquie
 
 El siguiente fragmento de código le muestra cómo reemplazar texto basado en una expresión regular.
 
-1. Cargar el documento PDF.
+1. Cargue el documento PDF.
 1. Crea un TextAbsorber basado en expresiones regulares. Inicializa el TextFragmentAbsorber con un patrón de expresión regular.
 1. Activar modo de expresiones regulares. El parámetro 'True' activa el modo de búsqueda de expresiones regulares.
 1. Aplica el Absorber a una página. Esto escanea la página en busca de todos los fragmentos de texto que coinciden con el patrón regex definido.
@@ -400,7 +400,7 @@ def remove_unused_fonts(input_file, output_file):
 Eliminar todo el contenido de texto de un archivo PDF mientras se mantienen intactas las imágenes, formas y estructuras de diseño.
 Al usar TextFragmentAbsorber, el código escanea eficientemente todo el documento y elimina cada fragmento de texto encontrado en cada página.
 
-1. Cargar el documento PDF.
+1. Cargue el documento PDF.
 1. Se crea un objeto TextFragmentAbsorber para detectar y manejar fragmentos de texto en el PDF.
 1. Eliminar todo el contenido de texto. El método 'absorber.remove_all_text()' elimina cada elemento de texto del documento cargado, dejando los componentes no textuales intactos.
 1. Guardar el documento actualizado.
@@ -444,7 +444,7 @@ def remove_all_text_using_absorber2(infile, outfile):
 Eliminar todo el texto de una región rectangular específica en una página utilizando TextFragmentAbsorber de Aspose.PDF.
 En lugar de borrar una página completa, este método realiza una eliminación de texto dirigida, lo que permite un control preciso sobre qué parte de la página se ve afectada.
 
-1. Cargar el documento PDF.
+1. Cargue el documento PDF.
 1. Crear un TextFragmentAbsorber.
 1. Definir el Área objetivo (Rectángulo).
 1. Eliminar texto de la Región especificada.
@@ -470,7 +470,7 @@ def remove_all_text_using_absorber3(infile, outfile):
 Eliminar todo el texto de una región rectangular específica en una página utilizando TextFragmentAbsorber de Aspose.PDF.
 En lugar de borrar una página completa, este método realiza una eliminación de texto dirigida, lo que permite un control preciso sobre qué parte de la página se ve afectada.
 
-1. Cargar el documento PDF.
+1. Cargue el documento PDF.
 1. Crear un TextFragmentAbsorber.
 1. Definir el Área objetivo (Rectángulo).
 1. Eliminar texto de la Región especificada.

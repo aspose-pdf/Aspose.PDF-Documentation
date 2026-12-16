@@ -1,26 +1,25 @@
 ---
-title: Adicionar, Excluir e Obter Anotação usando Aspose.PDF para C++
+title: Adicionar, excluir e obter PDF anotações em C++
+linktitle: Adicionar, Excluir e Obter Anotações
 type: docs
-linktitle: Adicionar, Excluir e Obter Anotação
 weight: 20
 url: /pt/cpp/add-delete-and-get-annotation/
-description: Com Aspose.PDF para C++ você pode adicionar, excluir e obter anotação do seu arquivo PDF. Verifique todas as listas de anotações para resolver sua tarefa.
-lastmod: "2021-11-24"
+description: Adicionar, inspecionar e excluir PDF anotações em fluxos de trabalho de texto, marcação, interativos, formas, mídia, segurança e marca d’água utilizando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Criar, Inspecionar e Remover PDF Anotações em C++
+Abstract: Explore os fluxos de trabalho de anotação disponíveis em Aspose.PDF for C++. Os guias abrangem marcação de texto, notas de revisão, links e botões, formas, multimídia, redação e marca d’água, com exemplos para criar, inspecionar e remover anotações.
 ---
 
-**O que são anotações em documentos PDF?**
+Utilize os seguintes guias para trabalhar com PDF anotações em C++. Cada guia descreve os exemplos em C++ fornecidos e inclui etapas vinculadas à Referência da API correspondente.
 
-Estes são objetos adicionais que você adiciona ao seu arquivo para expandir o conteúdo do texto, fazer edições, comentários para outros usuários. Também é possível tornar o texto no documento mais legível, destacá-lo, sublinhá-lo ou adicionar um texto completamente novo.
-
-Combinamos os diferentes tipos de anotações disponíveis para a biblioteca Aspose.PDF para C++ em grupos:
-
-- [Anotação de Texto em PDF](/pdf/pt/cpp/text-annotation/)
-- [Anotação de Destaques em PDF](/pdf/pt/cpp/highlights-annotation/)
-- [Anotação de Figuras em PDF](/pdf/pt/cpp/figures-annotation/)
-
-- [Anotação Multimídia](/pdf/pt/cpp/multimedia-annotation/)
-- [Anotações Extras](/pdf/pt/cpp/extra-annotations/)
-- [Anotação Fixa](/pdf/pt/cpp/sticky-annotations/)
+- [Anotações de texto](/pdf/pt/cpp/text-based-annotations/) – criar, inspecionar e excluir anotações de texto livre, destaque, tachado, ondulado e sublinhado em arquivos PDF.
+- [Anotações de marcação](/pdf/pt/cpp/markup-annotations/) – adicionar, inspecionar e excluir notas adesivas, marcadores de inserted caret e anotações de substituição agrupadas em arquivos PDF.
+- [Anotações interativas](/pdf/pt/cpp/interactive-annotations/) – adicionar, inspecionar e excluir links PDF e criar anotações de linha, botões de navegação e um botão de impressão.
+- [Anotações de forma](/pdf/pt/cpp/shape-annotations/) – adicionar, inspecionar e excluir anotações de quadrado, círculo, polígono, polilinha e linha em documentos PDF.
+- [Anotações de mídia](/pdf/pt/cpp/media-annotations/) – criar e inspecionar anotações de som, tela, mídia rica e 3D em PDF e excluir anotações de mídia rica.
+- [Anotações de segurança](/pdf/pt/cpp/security-annotations/) – marcar áreas de texto e imagens para redação e aplicar anotações de redação existentes em arquivos PDF.
+- [Anotações de marca d'água](/pdf/pt/cpp/watermark-annotations/) – adicionar uma anotação de marca d'água de texto, inspecionar seu retângulo e excluir anotações de marca d'água de uma página PDF.

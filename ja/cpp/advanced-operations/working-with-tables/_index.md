@@ -1,25 +1,23 @@
 ---
-title: C++を使用したPDF内のテーブル操作
-linktitle: テーブル操作
+title: C++ を使用して PDF のテーブルを操作する
+linktitle: テーブルの操作
 type: docs
 weight: 50
 url: /ja/cpp/working-with-tables/
-description: このセクションでは、C++ライブラリを使用してテーブルを追加および抽出する方法、テーブルを操作および統合する方法について説明します。
-lastmod: "2021-11-11"
+description: C++ を使用して PDF テーブルの作成、抽出、更新、削除および CSV データのインポートを行う。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF テーブルを作成および管理する
+Abstract: C++ のテーブル API を使用して PDF テーブルを構築し、それらをページ上に配置する方法を制御します。既存の PDF 内からテーブルを検索し、そのテキストを抽出したり、セルを更新したり、テーブルを削除したりします。
 ---
 
-データはテキストや画像だけでなく、PDFファイルとして保存されたレポートやスプレッドシートに埋め込まれたデータを含むテーブルの形式でも取得されることがあります。
+Aspose.PDF for C++ を使用して、PDF レポートにテーブルを追加したり、CSV データを PDF テーブルに変換したり、既存のドキュメント内のテーブルを処理したりします。
 
-そしてもちろん、そのようなテーブルを操作する必要があります。
-
-**Aspose.PDF for C++**は、PDFファイル内のテーブルを高度に操作することができます。この理想的なツールは、実際のデータのテーブルを抽出することでPDFの単純さを克服するのに役立ちます。C++ライブラリリソースを使用すると、既存のPDFにテーブルを簡単に作成または追加し、テーブルを抽出し、データソースと統合し、既存のPDFからテーブルを削除することができます。
-
-次のことが可能です：
-
-- [既存のPDFドキュメントにテーブルを作成または追加する](/pdf/ja/cpp/add-table-in-existing-pdf-document/) - 境界線、余白、パディングを考慮して列や行をマージしてPDFファイルにテーブルを作成します。
-- [既存のPDFドキュメントからテーブルを抽出](/pdf/ja/cpp/extract-table-from-existing-pdf-document/) - PDFファイルからテーブルを抽出するか、テーブルの境界を画像として抽出できます。
-- [既存のPDF内のテーブルを操作](/pdf/ja/cpp/manipulate-tables-in-existing-pdf/) - TableAbsorberを使用してPDF内のテーブルを操作します。
-- [既存のPDFからテーブルを削除](/pdf/ja/cpp/remove-tables-from-existing-pdf/) - PDFドキュメントからテーブルまたは複数のテーブルを削除します。
+- [Adding Tables](/pdf/ja/cpp/add-table-in-existing-pdf-document/) – セルの結合、画像、枠線、余白、繰り返しヘッダーを持つ PDF テーブルを作成します。
+- [Extracting Tables](/pdf/ja/cpp/extract-table-from-existing-pdf-document/) – 既存の PDF からテーブルの行、セル、およびテキストセグメントを読み取ります。
+- [Integrating Tables with Data Sources](/pdf/ja/cpp/integrate-table/) – 選択した CSV 列を読み取り、PDF にテーブルを書き込みます。
+- [Manipulating Tables](/pdf/ja/cpp/manipulate-tables-in-existing-pdf/) – セルのテキストを変更したり、PDF の最初のページに検出されたテーブルを置き換えたりします。
+- [Removing Tables](/pdf/ja/cpp/remove-tables-from-existing-pdf/) – 選択された PDF ページから、最初に検出されたテーブルまたはすべての検出されたテーブルを削除します。

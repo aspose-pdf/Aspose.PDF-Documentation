@@ -1,146 +1,152 @@
 ---
-title: PDF のリンクを更新する
-linktitle: リンクを更新する
+title: C++ の PDF リンクを更新
+linktitle: リンクを更新
 type: docs
 weight: 20
 url: /ja/cpp/update-links/
-description: Aspose.PDF for C++ を使用してプログラムで PDF 内のリンクを更新します。このガイドは、PDF ファイル内のリンクを更新する方法について説明しています。
-lastmod: "2022-01-31"
+description: PDF リンクの色を変更し、リンク領域内のテキストの色を再設定し、Aspose.PDF for C++ を使用してウェブ先の URI を更新します。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ の PDF リンク外観と URI ターゲットを変更
+Abstract: Aspose.PDF for C++ を使用して、1 ページ目のリンク注釈の色、テキストの外観、ウェブ先を更新します。テキスト色サンプルはリンク矩形を拡張し、生成された領域でテキストフラグメントを検索します。
 ---
 
-## PDF ファイル内のリンクを更新する
+これらの例は、ページ 1 の既存のリンクを変更します。リンク注釈を含む PDF を使用してください。URI の更新は GoToURIAction を持つリンクにのみ適用されます。
 
-PDF ファイルにハイパーリンクを追加する際に説明したように、[LinkAnnotation](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.link_annotation/) クラスを使用すると、PDF ファイルにリンクを追加することが可能です。また、PDF ファイル内の既存のリンクを取得するための同様のクラスもあります。既存のリンクを更新する必要がある場合は、これを使用します。既存のリンクを更新するには：
+C++ SDK の Aspose.PDF を設定し、ファイルを保存するサンプルを実行する前に出力ディレクトリを作成してください。スニペットには、ソースのインクルード、関数のパラメータ、座標、アクション設定が保持され、プロジェクトランナーヘッダーは省略されます。
 
-1. PDF ファイルを読み込む。
-1. PDF ファイルの特定のページに移動する。
-1. [GoToAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_action) オブジェクトの Destination プロパティを使用してリンク先を指定する。
-1. 指定されたページは、[XYZExplicitDestination](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.x_y_z_explicit_destination) コンストラクターを使用して指定されます。
+## リンク注釈の色を変更
 
-### 同じドキュメント内のページにリンクターゲットを設定する
+ページ1の各リンク注釈を赤に設定します。ファイル名とは異なり、このサンプルでは色のみを変更し、境界線の幅や点線の設定は変更しません。
 
-次のコードスニペットは、PDFファイル内のリンクを更新し、そのターゲットをドキュメントの2ページ目に設定する方法を示しています。
-
-```cpp
-void SetLinkTargetToAPageInTheSameDocument()
-{
-    String _dataDir("C:\\Samples\\");
-    // Documentインスタンスを作成
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // PDFファイルのページコレクションにページを追加
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // リンクの変更: リンク先を変更
-    auto goToAction = System::DynamicCast<Aspose::Pdf::Annotations::GoToAction>(link->get_Action());
-
-    // リンクオブジェクトの宛先を指定
-    // 座標 (left, top) をウィンドウの左上隅に位置させ、ページの内容を拡大率 zoom で拡大表示する明示的な宛先を表す。
-    // 第1パラメータは宛先ページ番号です。
-    // 第2パラメータは左座標です。
-    // 第3パラメータは上座標です。
-    // 第4引数は、該当ページを表示する際のズーム倍率です。2 を使用すると、ページは 200% のズームで表示されます。
-    goToAction->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(1, 1, 2, 2));
-
-    // 更新されたリンクでドキュメントを保存
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-### Webアドレスへのリンク先を設定する
-
-ハイパーリンクを更新してWebアドレスを指すようにするには、[GoToURIAction](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.annotations.go_to_u_r_i_action)オブジェクトをインスタンス化し、それをLinkAnnotationのActionプロパティに渡します。次のコードスニペットは、PDFファイル内のリンクを更新し、そのターゲットをWebアドレスに設定する方法を示しています。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). で開いてください。
+1. ページ1の注釈を [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/). でフィルタリングしてください。
+1. 一致するオブジェクトを [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/). にキャスト
+1. 注釈 [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/set_color/) を赤に設定してください。
+1. 結果を [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で保存してください。
 
 ```cpp
-void SetLinkDestinationToWebAddress() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateBorder(System::String inputFile, System::String outputFile)
 {
-    // PDFファイルをロードする
-    String _dataDir("C:\\Samples\\");
-    // Documentインスタンスを作成する
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            linkAnnotation->set_Color(Color::get_Red());
+        }
+    }
 
-    // PDFファイルのページコレクションにページを追加する
-    auto page = document->get_Pages()->idx_get(1);
-    auto link = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // リンクの変更：リンクアクションを変更し、ターゲットをWebアドレスとして設定する
-    link->set_Action(MakeObject<Aspose::Pdf::Annotations::GoToURIAction>("www.aspose.com"));
-
-    // 更新されたリンクでドキュメントを保存する
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
+    document->Save(outputFile);
 }
 ```
 
-### 別のPDFファイルへのリンクターゲットを設定する
+## リンク領域のテキストの色の変更
 
-次のコードスニペットは、PDFファイル内のリンクを更新して、そのターゲットを別のPDFファイルに設定する方法を示しています。
+各ページの1つのリンクについて、その矩形を各辺方向に2単位拡大し、一致するテキスト断片を赤に設定します。このコードは注釈の矩形そのものを変更し、近くのテキストを含めることができます。
 
-```cpp
-void SetLinkTargetToAnotherPDFFile()
-{
-    // PDFファイルを読み込む
-    String _dataDir("C:\\Samples\\");
-    // Documentインスタンスを作成
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // PDFファイルのページコレクションにページを追加
-    auto page = document->get_Pages()->idx_get(1);
-    auto linkAnnot = System::DynamicCast<Aspose::Pdf::Annotations::LinkAnnotation>(page->get_Annotations()->idx_get(1));
-
-    // リンクを修正: リンクアクションを変更し、ターゲットをウェブアドレスとして設定
-    auto goToR = System::DynamicCast<Aspose::Pdf::Annotations::GoToRemoteAction>(linkAnnot->get_Action());
-    // 次の行は宛先を更新し、ファイルを更新しない
-    goToR->set_Destination(MakeObject<Aspose::Pdf::Annotations::XYZExplicitDestination>(2, 0, 0, 1.5));
-    // 次の行はファイルを更新
-    goToR->set_File(MakeObject<FileSpecification>(_dataDir + u"input.pdf"));
-
-    // 更新されたリンクでドキュメントを保存
-    document->Save(_dataDir + u"UpdateLinks_out.pdf");
-}
-```
-
-### リンク注釈のテキストカラーを更新する
-
-リンク注釈にはテキストが含まれていません。代わりに、テキストは注釈の下のページの内容に配置されます。したがって、テキストの色を変更するには、注釈の色を変更しようとするのではなく、ページテキストの色を置き換えます。次のコードスニペットは、PDFファイル内のリンク注釈の色を更新する方法を示しています。
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). で開いてください。
+1. 各リンク注釈の矩形を [Annotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/). 経由で取得してください。
+1. [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) プロパティを通じてその座標を拡張します。
+1. [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) を作成し、[TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/). で制限します
+1. ページ 1 にアクセスし、各フラグメントの[TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) 前景色を赤に設定してください。
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). で結果を保存してください。
 
 ```cpp
-void UpdateLinkAnnotationTextColor() 
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+using namespace Aspose::Pdf::Text;
+
+void LinkAnnotationUpdateTextColor(System::String inputFile, System::String outputFile)
 {
-    // PDFファイルをロードする
-    String _dataDir("C:\\Samples\\");
-
-    // Documentインスタンスを作成する
-    auto document = MakeObject<Document>(_dataDir + u"UpdateLinks.pdf");
-
-    // PDFファイルのページコレクションにページを追加する
-    auto page = document->get_Pages()->idx_get(1);
-
-    for (auto annotation : page->get_Annotations())
-    {
-        if (annotation->get_AnnotationType() == Aspose::Pdf::Annotations::AnnotationType::Link)
-        {
-            // 注釈の下のテキストを検索する
-            auto ta = MakeObject<Aspose::Pdf::Text::TextFragmentAbsorber>();
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link) {
+            auto absorber = MakeObject<TextFragmentAbsorber>();
             auto rect = annotation->get_Rect();
-            rect->set_LLX(rect->get_LLX() - 10);
-            rect->set_LLY(rect->get_LLY() - 10);
-            rect->set_URX(rect->get_URX() + 10);
-            rect->set_URY(rect->get_URY() + 10);
-
-            ta->set_TextSearchOptions(MakeObject<Aspose::Pdf::Text::TextSearchOptions>(rect));
-            ta->Visit(page);
-            // テキストの色を変更する。
-            for (auto tf : ta->get_TextFragments())
-            {
-                tf->get_TextState()->set_ForegroundColor(Color::get_Red());
+            rect->set_LLX(rect->get_LLX() - 2);
+            rect->set_LLY(rect->get_LLY() - 2);
+            rect->set_URX(rect->get_URX() + 2);
+            rect->set_URY(rect->get_URY() + 2);
+            absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(rect));
+            absorber->Visit(document->get_Pages()->idx_get(1));
+            for (const auto& textFragment : absorber->get_TextFragments()) {
+                textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
             }
         }
-
     }
-    // 更新されたリンクでドキュメントを保存する
-    document->Save(_dataDir + u"UpdateLinkTextColor_out.pdf");
+
+    document->Save(outputFile);
+}
+```
+
+## ウェブリンクの宛先を更新します
+
+ページ 1 上の既存の GoToURIAction のターゲットを https://www.aspose.com. に変更します。その他のリンクアクションタイプはスキップされます。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). で開いてください。
+1. 1 ページ目に [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/) オブジェクトをフィルタリングしてください。
+1. 各アクションを[GoToURIAction](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/).で確認してください。
+1. [URI](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/gotouriaction/set_uri/)を置換用URLに設定してください。
+1. [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).で結果を保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/Annotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationCollection.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/AnnotationType.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/Annotations/LinkAnnotation.h>
+#include <Aspose.PDF.Cpp/InteractiveFeatures/GoToURIAction.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Annotations;
+
+void LinkAnnotationUpdateWebDestination(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
+        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
+            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
+                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+                action->set_URI(u"https://www.aspose.com");
+            }
+        }
+    }
+    document->Save(outputFile);
 }
 ```

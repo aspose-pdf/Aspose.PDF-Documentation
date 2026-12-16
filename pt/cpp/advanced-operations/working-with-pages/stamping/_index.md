@@ -1,20 +1,22 @@
 ---
-title: Stamping com Aspose.PDF usando C++
-linktitle: Stamping
+title: Carimbar páginas de PDF em C++
+linktitle: Carimbagem
 type: docs
-weight: 120
+weight: 100
 url: /pt/cpp/stamping/
-description: Esta seção descreve como adicionar carimbos de imagem e carimbos de texto a uma página PDF.
-lastmod: "2021-06-05"
+description: Adicione carimbos de imagem, texto, número de página e de página PDF às páginas de PDF usando Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Aplicar carimbos de Imagem, Texto, Página e Número em PDF em C++
+Abstract: Explore os fluxos de trabalho de carimbagem de PDF com Aspose.PDF for C++. Os guias abrangem carimbos de imagem e texto, numeração de páginas e o uso de conteúdo de outra página PDF como carimbo.
 ---
 
-Um carimbo em um documento PDF é análogo à aplicação de um carimbo de borracha em um documento de papel. O Carimbo no arquivo PDF fornece informações adicionais para o arquivo PDF, como proteger o arquivo PDF para ser usado por outros e confirmar a segurança do conteúdo do arquivo PDF. **Aspose.PDF para C++** permite adicionar carimbo de imagem ou texto no seu documento PDF.
+Adicione carimbos de imagem, texto, número de página e de página PDF às páginas de PDF usando Aspose.PDF for C++.
 
-Confira as seções a seguir para aprender como adicionar um carimbo com C++:
-
-- [Adicionar carimbos de imagem na página PDF](/pdf/pt/cpp/image-stamps-in-pdf-page/) - adicionar carimbo de imagem, controlar a qualidade da imagem, carimbo de imagem como fundo do seu arquivo PDF.
-
-- [Adicionar carimbos de texto no arquivo PDF](/pdf/pt/cpp/text-stamps-in-the-pdf-file/) - adicionar carimbo de texto, definir alinhamento para o objeto TextStamp, preencher texto de contorno como carimbo no arquivo PDF.
+- [Carimbos de Imagem](/pdf/pt/cpp/image-stamps-in-pdf-page/) — Adicione carimbos de imagem com configurações de posição, tamanho, rotação, opacidade ou qualidade, e adicione uma imagem de fundo em caixa flutuante usando Aspose.PDF for C++.
+- [Carimbos de Texto](/pdf/pt/cpp/text-stamps-in-the-pdf-file/) — Adicione um carimbo de texto a uma página PDF e configure sua fonte, cor, posição e rotação utilizando Aspose.PDF for C++.
+- [Carimbos de Número de Página](/pdf/pt/cpp/add-page-number/) — Adicione um carimbo de número de página à primeira página PDF ou utilize carimbos com números romanos em todas as páginas com Aspose.PDF for C++.
+- [Carimbos de Página](/pdf/pt/cpp/page-stamps-in-the-pdf-file/) — Utilize a primeira página de outro PDF como carimbo de fundo na primeira página de um PDF de destino com Aspose.PDF for C++.

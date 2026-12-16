@@ -1,118 +1,99 @@
 ---
-title: Ajouter des Pages dans un PDF avec C++
-linktitle: Ajouter des Pages
+title: Ajouter des pages PDF en C++
+linktitle: Ajouter des pages
 type: docs
 weight: 10
 url: /fr/cpp/add-pages/
-description: Cet article enseigne comment insérer (ajouter) une page à l'emplacement souhaité d'un fichier PDF. Apprenez comment déplacer, supprimer (effacer) des pages d'un fichier PDF en utilisant C++.
-lastmod: "2021-12-08"
+description: Ajouter des pages vierges, insérer une page à une position spécifique ou copier une page à partir d’un autre PDF à l’aide d’Aspose.PDF for C++++.
+lastmod: "2026-12-07"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Ajouter, insérer et copier des pages dans des fichiers PDF en C++
+Abstract: Découvrez comment ajouter une page vide PDF ou l’insérer à une position spécifiée à l’aide d’Aspose.PDF for C++++. Un exemple distinct permet de copier une page à partir d’un autre document PDF.
 ---
 
-Cette section montre comment ajouter des pages à un PDF en utilisant la bibliothèque **Aspose.PDF pour C++**.
+Ajouter des pages vides, insérer une page à une position précise ou copier une page à partir d’un autre PDF à l’aide d’Aspose.PDF for C++++.
 
-L'API Aspose.PDF pour C++ offre une flexibilité totale pour travailler avec les pages dans un document PDF en utilisant C++.
+## Ajouter une page vide à la fin
 
-Elle gère toutes les pages d'un document PDF dans [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) qui peut être utilisée pour travailler avec les pages PDF.
-Aspose.PDF pour C++ vous permet d'insérer une page dans un document PDF à n'importe quel emplacement dans le fichier ainsi que d'ajouter des pages à la fin d'un fichier PDF.
+1. Ouvrez le PDF d'entrée en tant que [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Appelez [Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/add/) sur le document [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/).
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-## Ajouter ou Insérer une Page dans un Fichier PDF
-
-Aspose.PDF pour C++ vous permet d'insérer une page dans un document PDF à n'importe quel emplacement dans le fichier ainsi que d'ajouter des pages à la fin d'un fichier PDF.
-
-### Insérer une Page Vide dans un Fichier PDF à l'Emplacement Souhaité
-
-Le code suivant vous explique comment ajouter une page dans un document PDF.
-
-1. Créez un objet de la classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) avec le fichier PDF d'entrée.
-2. Appelez la méthode [Insert](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#a1fb1fe44df4d325df5ad41b691501bb2) de la collection [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection) avec l'index spécifié.
-3. Enregistrez le PDF de sortie
-
-Le code suivant vous montre comment insérer une page dans un fichier PDF.
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddEmptyPageToEnd(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Add();
+    document->Save(outputFile);
+}
+```
+
+## Insérer une page vide
+
+Utiliser un PDF d'entrée comportant au moins une page.
+
+1. Ouvrez le PDF d’entrée comme un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Appelez [Insert()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/insert/) sur [PageCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) à la position 2.
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void InsertEmptyPage(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    document->get_Pages()->Insert(2);
+    document->Save(outputFile);
+}
+```
+
+## Copier une page à partir d’un autre document
+
+La sortie contient une nouvelle page textuelle suivie de la page copiée.
+
+1. Créez un [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) de sortie et ouvrir le PDF d’entrée.
+1. Ajoutez une première page avec une [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/).
+1. Appelez [CopyPage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/) pour ajouter la page 1 à partir de l’PDF d’entrée.
+1. Enregistrez le résultat avec [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
+void AddPageFromAnotherDocument(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>();
+    auto anotherDocument = MakeObject<Document>(inputFile);
 
-void InsertEmptyPageAtDesiredLocation() {
-    // Ouvrir le document
-    String _dataDir("C:\\Samples\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String inputFileName("InsertEmptyPage.pdf");
-
-    String outputFileName("InsertEmptyPage_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Insérer une page vide dans un PDF
-    document->get_Pages()->Insert(2);
-
-    // Enregistrer le fichier de sortie
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-Dans l'exemple de code suivant, vous pouvez insérer une page vide à l'emplacement souhaité en copiant les paramètres de la page spécifiée :
-
-```cpp
-void InsertEmptyPageAtDesiredLocation2() {
-    // Ouvrir le document
-    String _dataDir("C:\\Samples\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String inputFileName("InsertEmptyPage.pdf");
-
-    String outputFileName("InsertEmptyPage_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-    auto page = document->get_Pages()->idx_get(1);
-    // Insérer une page vide dans un PDF
-    auto pageNew = document->get_Pages()->Insert(2);
-
-    // copier les paramètres de la page depuis la page 1
-    pageNew->set_ArtBox(page->get_ArtBox());
-    pageNew->set_BleedBox(page->get_BleedBox());
-    pageNew->set_CropBox(page->get_CropBox());
-    pageNew->set_MediaBox(page->get_MediaBox());
-    pageNew->set_TrimBox(page->get_TrimBox());
-
-    // Enregistrer le fichier de sortie
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-### Ajouter une Page Vide à la Fin d'un Fichier PDF
-
-Parfois, vous souhaitez vous assurer qu'un document se termine par une page vide. Ce sujet explique comment insérer une page vide à la fin du document PDF.
-
-Pour insérer une page vide à la fin d'un fichier PDF :
-
-1. Créez un objet de classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) avec le fichier PDF d'entrée.
-1. Appelez la méthode [Add](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection#abb0362ffa129a1e2e5650a2f2e7057c1) de la collection [PageCollection](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page_collection), sans aucun paramètre.
-1. Enregistrez le PDF de sortie à l'aide de la méthode Save.
-
-L'extrait de code suivant vous montre comment insérer une page vide à la fin d'un fichier PDF.
-
-```cpp
-void AddEmptyPageEnd() {
-    // Ouvrir le document
-    String _dataDir("C:\\Samples\\");
-
-    // Chaîne pour le nom du fichier d'entrée
-    String inputFileName("InsertEmptyPageAtEnd.pdf");
-    String outputFileName("InsertEmptyPageAtEnd_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Insérer une page vide à la fin d'un fichier PDF
-    document->get_Pages()->Add();
-
-    // Enregistrer le fichier de sortie
-    document->Save(_dataDir + outputFileName);
+    document->get_Pages()->Add()->get_Paragraphs()->Add(MakeObject<TextFragment>(u"This is first page!"));
+    document->get_Pages()->CopyPage(anotherDocument->get_Pages()->idx_get(1));
+    document->Save(outputFile);
 }
 ```

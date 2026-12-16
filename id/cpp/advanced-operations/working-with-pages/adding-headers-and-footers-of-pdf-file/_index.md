@@ -1,223 +1,318 @@
 ---
-title: Tambahkan Header dan Footer ke PDF
-linktitle: Tambahkan Header dan Footer ke PDF
+title: Tambahkan header dan footer PDF di C++
+linktitle: Tambahkan Header dan Footer
 type: docs
-weight: 70
+weight: 20
 url: /id/cpp/add-headers-and-footers-of-pdf-file/
-description: Aspose.PDF untuk C++ memungkinkan Anda menambahkan header dan footer ke file PDF Anda menggunakan kelas TextStamp.
-lastmod: "2021-12-08"
+description: Tambahkan teks, gambar, HTML, LaTeX, tabel, dan placeholder nomor halaman ke header dan footer PDF menggunakan Aspose.PDF for C++.
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: Buat Header dan Footer PDF dengan Konten Campuran di C++
+Abstract: Pelajari cara menambahkan konten teks, gambar, HTML, LaTeX, dan tabel ke header dan footer PDF dengan Aspose.PDF for C++. Contoh-contoh tersebut juga menunjukkan placeholder nomor halaman.
 ---
 
-**Aspose.PDF untuk C++** memungkinkan Anda menambahkan header dan footer di file PDF yang sudah ada. Anda dapat menambahkan gambar atau teks ke dokumen PDF. Juga, coba tambahkan header yang berbeda dalam satu file PDF dengan C++.
+Tambahkan teks, gambar, HTML, LaTeX, tabel, dan placeholder nomor halaman ke header dan footer PDF menggunakan Aspose.PDF for C++.
 
-## Menambahkan Teks di Header File PDF
+## Menambahkan header dan footer teks
 
-Anda dapat menggunakan kelas [TextStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.text_stamp) untuk menambahkan teks di header file PDF. TextStamp class menyediakan properti yang diperlukan untuk membuat stempel berbasis teks seperti ukuran font, gaya font, dan warna font, dll. Untuk menambahkan teks di header, Anda perlu membuat objek Document dan objek TextStamp menggunakan properti yang diperlukan. Setelah itu, Anda dapat memanggil metode AddStamp dari Page untuk menambahkan teks di header PDF.
-
-Anda perlu mengatur properti TopMargin sedemikian rupa sehingga menyesuaikan teks di area header PDF Anda. Anda juga perlu mengatur HorizontalAlignment ke Center dan VerticalAlignment ke Top.
-
-Cuplikan kode berikut menunjukkan kepada Anda bagaimana menambahkan teks di header file PDF dengan C++.
-
-```cpp
-void AddingTextInHeaderOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinHeader.pdf");
-    String outputFileName("TextinHeader_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Create header
-    auto textStamp = MakeObject<TextStamp>(u"Header Text");
-
-    // Set properties of the stamp
-    textStamp->set_TopMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Add header on all pages
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
-}
-```
-## Menambahkan Teks di Footer File PDF
-
-Anda dapat menggunakan kelas TextStamp untuk menambahkan teks di footer file PDF. Kelas TextStamp menyediakan properti yang diperlukan untuk membuat stempel berbasis teks seperti ukuran font, gaya font, dan warna font, dll. Untuk menambahkan teks di footer, Anda perlu membuat objek Document dan objek TextStamp menggunakan properti yang diperlukan. Setelah itu, Anda dapat memanggil metode AddStamp dari Page untuk menambahkan teks di footer PDF.
-
-{{% alert color="primary" %}}
-
-Anda perlu mengatur properti Bottom Margin sedemikian rupa sehingga menyesuaikan teks di area footer PDF Anda. Anda juga perlu mengatur HorizontalAlignment ke Center dan VerticalAlignment ke Bottom
-
-{{% /alert %}}
-
-Cuplikan kode berikut menunjukkan cara menambahkan teks di footer file PDF dengan C++.
+1. Buat objek [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) terpisah untuk header dan footer.
+1. Tambahkan [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) ke setiap objek.
+1. Atur margin dengan [MarginInfo](https://reference.aspose.com/pdf/cpp/aspose.pdf/margininfo/).
+1. Buka file input PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Tetapkan header dan footer ke setiap [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Simpan hasil dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void AddingTextInFooterOfPdfFile() {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("TextinFooter.pdf");
-    String outputFileName("TextinFooter_out.pdf");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
 
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Buat footer
-    auto textStamp = MakeObject<TextStamp>(u"Teks Footer");
-
-    // Atur properti stempel
-    textStamp->set_BottomMargin(10);
-    textStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    textStamp->set_VerticalAlignment(VerticalAlignment::Bottom);
-
-    // Tambahkan footer di semua halaman
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(textStamp);
-    }
-
-    // Simpan dokumen yang diperbarui
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Menambahkan Gambar di Header File PDF
-
-Anda dapat menggunakan kelas [ImageStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.image_stamp) untuk menambahkan gambar di header file PDF. Kelas Image Stamp menyediakan properti yang diperlukan untuk membuat stempel berbasis gambar seperti ukuran font, gaya font, dan warna font, dll. Untuk menambahkan gambar di header, Anda perlu membuat objek Document dan objek Image Stamp menggunakan properti yang diperlukan. Setelah itu, Anda dapat memanggil metode AddStamp dari Page untuk menambahkan gambar di header file PDF.
-
-Cuplikan kode berikut menunjukkan cara menambahkan gambar di header file PDF dengan C++.
-
-```cpp
-void AddingImageInHeaderOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinHeader.pdf");
-    String outputFileName("ImageinHeader_out.pdf");
-
-    // Buka dokumen
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Buat header
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // Atur properti dari stempel
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment (VerticalAlignment::Top);
-
-    // Tambahkan header pada semua halaman
-    for(auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // Simpan dokumen yang diperbarui
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Menambahkan Gambar di Footer File PDF
-
-Anda dapat menggunakan kelas Image Stamp untuk menambahkan gambar di footer file PDF. Kelas Image Stamp menyediakan properti yang diperlukan untuk membuat stempel berbasis gambar seperti ukuran font, gaya font, dan warna font, dll. Untuk menambahkan gambar di footer, Anda perlu membuat objek Document dan objek Image Stamp menggunakan properti yang diperlukan. Setelah itu, Anda dapat memanggil metode AddStamp dari Page untuk menambahkan gambar di footer PDF.
-
-Anda perlu mengatur properti [BottomMargin](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.stamp#aeab91949cf3eb473018b31a74fed7173) sedemikian rupa sehingga menyesuaikan gambar di area footer PDF Anda. Anda juga perlu mengatur [HorizontalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#aefec9c0bf30ee5e6fb2640e69aed6cd9) ke `Center` dan [VerticalAlignment](https://reference.aspose.com/pdf/cpp/namespace/aspose.pdf#ad4956d03096fc515eaa34319a6bf636a) ke `Bottom`.
-
-Cuplikan kode berikut menunjukkan kepada Anda bagaimana cara menambahkan gambar di footer file PDF dengan C++.
-
-```cpp
-void AddingImageInFooterOfPdfFile() {
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ImageinFooter.pdf");
-    String outputFileName("ImageinFooter_out.pdf");
-
-    // Open document
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // Create header
-    auto imageStamp = MakeObject<ImageStamp>(_dataDir + u"aspose-logo.jpg");
-
-    // Set properties of the stamp
-    imageStamp->set_TopMargin(10);
-    imageStamp->set_HorizontalAlignment(HorizontalAlignment::Center);
-    imageStamp->set_VerticalAlignment(VerticalAlignment::Top);
-
-    // Add header on all pages
-    for (auto page : document->get_Pages())
-    {
-        page->AddStamp(imageStamp);
-    }
-
-    // Save updated document
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## Menambahkan Header yang Berbeda dalam Satu File PDF
-
-Kita tahu bahwa kita dapat menambahkan TextStamp di bagian Header/Footer dokumen dengan menggunakan properti TopMargin atau Bottom Margin, tetapi terkadang kita mungkin memiliki kebutuhan untuk menambahkan beberapa header/footer dalam satu dokumen PDF. **Aspose.PDF untuk C++** menjelaskan cara melakukan ini.
-
-Untuk memenuhi persyaratan ini, kita akan membuat objek TextStamp individu (jumlah objek tergantung pada jumlah Header/Footer yang diperlukan) dan akan menambahkannya ke dokumen PDF. Kita juga dapat menentukan informasi pemformatan yang berbeda untuk setiap objek cap. Dalam contoh berikut, kita telah membuat objek Document dan tiga objek TextStamp dan kemudian kita menggunakan metode [AddStamp](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.page#a3b998038dedf5266b4d60586b1b53d02) dari Page untuk menambahkan teks di bagian header dari PDF. Cuplikan kode berikut menunjukkan cara menambahkan gambar di footer dari file PDF dengan Aspose.PDF untuk C++.
-
-```cpp
-void AddingDifferentHeadersInOnePDFFile()
+void AddHeaderAndFooterAsText(System::String inputFile, System::String outputFile)
 {
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("multiheader.pdf");
-    String outputFileName("multiheader_out.pdf");
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo header"));
 
-    // Buka dokumen sumber
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Demo footer"));
 
-    // Buat tiga cap
-    auto stamp1 = MakeObject<TextStamp>("Header 1");
-    auto stamp2 = MakeObject<TextStamp>("Header 2");
-    auto stamp3 = MakeObject<TextStamp>("Header 3");
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
 
-    // Setel penempatan cap (letakkan cap di bagian atas halaman, terpusat secara horizontal)
-    stamp1->set_VerticalAlignment(VerticalAlignment::Top);
-    stamp1->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Tentukan gaya font sebagai Bold
-    stamp1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    // Setel informasi warna depan teks sebagai merah
-    stamp1->get_TextState()->set_ForegroundColor(Color::get_Red());
-    // Tentukan ukuran font sebagai 14
-    stamp1->get_TextState()->set_FontSize(14);
+    auto document = MakeObject<Document>(inputFile);
 
-    // Sekarang kita perlu mengatur penempatan vertikal dari objek cap kedua sebagai Atas
-    stamp2->set_VerticalAlignment(VerticalAlignment::Top);
-    // Setel informasi penempatan horizontal untuk cap sebagai Terpusat
-    stamp2->set_HorizontalAlignment (HorizontalAlignment::Center);
-    // Setel faktor zoom untuk objek cap
-    stamp2->set_Zoom(10);
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
 
-    // Setel pemformatan dari objek cap ketiga
-    // Tentukan informasi penempatan vertikal untuk objek cap sebagai Atas
-    stamp3->set_VerticalAlignment(VerticalAlignment::Top);
-    // Setel informasi penempatan horizontal untuk objek cap sebagai Terpusat
-    stamp3->set_HorizontalAlignment(HorizontalAlignment::Center);
-    // Setel sudut rotasi untuk objek cap
-    stamp3->set_RotateAngle(35);
-    // Setel pink sebagai warna latar belakang untuk cap
-    stamp3->get_TextState()->set_BackgroundColor(Color::get_Pink());
-    // Ubah informasi wajah font untuk cap menjadi Verdana
-    stamp3->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+## Menambahkan header dan footer gambar
 
-    // Cap pertama ditambahkan pada halaman pertama;
-    document->get_Pages()->idx_get(1)->AddStamp(stamp1);
-    // Cap kedua ditambahkan pada halaman kedua;
-    document->get_Pages()->idx_get(2)->AddStamp(stamp2);
-    // Cap ketiga ditambahkan pada halaman ketiga.
-    document->get_Pages()->idx_get(3)->AddStamp(stamp3);
+1. Buat objek [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/) terpisah menggunakan imageFile.
+1. Tambahkan setiap gambar ke [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Atur margin dan tetapkan header dan footer pada setiap [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Simpan hasilnya dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
-    // Simpan dokumen yang diperbarui
-    document->Save(_dataDir + outputFileName);
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsImage(System::String inputFile, System::String imageFile, System::String outputFile)
+{
+    auto headerImage = MakeObject<Image>();
+    headerImage->set_File(imageFile);
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(headerImage);
+
+    auto footerImage = MakeObject<Image>();
+    footerImage->set_File(imageFile);
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(footerImage);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        auto margin = MakeObject<MarginInfo>();
+        margin->set_Left(50);
+        header->set_Margin(margin);
+        footer->set_Margin(margin);
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Menambahkan header dan footer HTML
+
+README yang diberikan melaporkan bahwa contoh ini berhasil dikompilasi namun melempar kesalahan dari HtmlFragment::ConvertToPages saat penyimpanan dengan SDK 26.7.0. Penggunaan API tetap dipertahankan; verifikasilah dengan versi SDK yang Anda gunakan.
+
+1. Buat dua objek [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. Tambahkan konten [HtmlFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlfragment/) ke masing-masing dan atur margin.
+1. Buka input PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Tetapkan header dan footer untuk setiap [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Simpan hasilnya dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/HtmlFragment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+// Port of AddHeaderFooterExamples.addHeaderAndFooterAsHtml.
+// SDK 26.7.0 throws from HtmlFragment::ConvertToPages when saving this example.
+void AddHeaderAndFooterAsHtml(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"This is an HTML <strong>Header</strong>"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<HtmlFragment>(u"Powered by <i>Aspose.PDF</i>"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Menambahkan header dan footer LaTeX
+
+Footer mencakup tahun literal 2025 yang diberikan dan mengisi dengan jumlah total halaman. Pertahankan atau sesuaikan konten contoh ini untuk dokumen Anda.
+
+1. Buka input PDF sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Baca jumlah halaman.
+1. Buat objek [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) yang berisi konten [TeXFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/texfragment/) untuk setiap halaman.
+1. Tetapkan header dan footer ke [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Simpan hasil dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Generator/TeXFragment.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+
+void AddHeaderAndFooterAsLatex(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+
+    int pageCount = document->get_Pages()->get_Count();
+    for (int i = 1; i <= pageCount; i++) {
+        auto header = MakeObject<HeaderFooter>();
+        header->get_Paragraphs()->Add(MakeObject<TeXFragment>(u"This is a LaTeX Header. \\today\\", true));
+
+        auto footer = MakeObject<HeaderFooter>();
+        footer->get_Paragraphs()->Add(MakeObject<TeXFragment>(String::Format(u"\\copyright\\ 2025 My Company -- Page \\thepage\\ is {0}", pageCount), true));
+
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Menambahkan header dan footer tabel
+
+Lebar kolom menggunakan nilai tetap 594 dari sampel dan margin header atau footer. Sesuaikan lebar tersebut untuk ukuran halaman yang berbeda.
+
+1. Konfigurasikan objek header dan footer [TextState](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textstate/) menggunakan Arial dari [FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/).
+1. Buat objek [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) dan tambahkan [Table](https://reference.aspose.com/pdf/cpp/aspose.pdf/table/) ke masing-masing.
+1. Isi tabel dengan teks header dan footer serta atur margin.
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Tetapkan header dan footer ke setiap [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Simpan hasilnya dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Table/Cell.h>
+#include <Aspose.PDF.Cpp/Table/Cells.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/HorizontalAlignment.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Table/Row.h>
+#include <Aspose.PDF.Cpp/Table/Rows.h>
+#include <Aspose.PDF.Cpp/Table/Table.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AddHeaderAndFooterAsTable(System::String inputFile, System::String outputFile)
+{
+    auto textStateHeader = MakeObject<TextState>();
+    textStateHeader->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateHeader->set_FontSize(12);
+    textStateHeader->set_HorizontalAlignment(HorizontalAlignment::Center);
+
+    auto textStateFooter = MakeObject<TextState>();
+    textStateFooter->set_Font(FontRepository::FindFont(u"Arial"));
+    textStateFooter->set_FontSize(12);
+    textStateFooter->set_HorizontalAlignment(HorizontalAlignment::Left);
+
+    auto header = MakeObject<HeaderFooter>();
+    auto footer = MakeObject<HeaderFooter>();
+
+    auto tableHeader = MakeObject<Table>();
+    tableHeader->set_ColumnWidths(String::Format(u"{0}", 594 - header->get_Margin()->get_Left() - header->get_Margin()->get_Right()));
+    tableHeader->get_Rows()->Add()->get_Cells()->Add(u"This is a Table Header", textStateHeader);
+
+    auto table = MakeObject<Table>();
+    table->set_ColumnWidths(String::Format(u"{0}", 594 - footer->get_Margin()->get_Left() - footer->get_Margin()->get_Right()));
+    table->get_Rows()->Add()->get_Cells()->Add(u"Powered by Aspose.PDF", textStateFooter);
+
+    header->get_Paragraphs()->Add(tableHeader);
+    footer->get_Paragraphs()->Add(table);
+    footer->get_Margin()->set_Left(150);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
+}
+```
+
+## Menggunakan placeholder nomor halaman
+
+1. Buat objek [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/).
+1. Tambahkan konten [TextFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragment/) menggunakan $p untuk nomor halaman dan $P untuk jumlah total halaman.
+1. Atur margin.
+1. Buka PDF masukan sebagai [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Tetapkan header dan footer ke setiap [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
+1. Simpan hasil dengan [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Generator/HeaderFooter.h>
+#include <Aspose.PDF.Cpp/Generator/MarginInfo.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void UsingHeaderAndFooterForPageNumbering(System::String inputFile, System::String outputFile)
+{
+    auto header = MakeObject<HeaderFooter>();
+    header->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p from $P"));
+
+    auto footer = MakeObject<HeaderFooter>();
+    footer->get_Paragraphs()->Add(MakeObject<TextFragment>(u"Page $p / $P"));
+
+    auto margin = MakeObject<MarginInfo>();
+    margin->set_Left(50);
+    margin->set_Top(20);
+    header->set_Margin(margin);
+    footer->set_Margin(margin);
+
+    auto document = MakeObject<Document>(inputFile);
+
+    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
+        document->get_Pages()->idx_get(i)->set_Header(header);
+        document->get_Pages()->idx_get(i)->set_Footer(footer);
+    }
+    document->Save(outputFile);
 }
 ```

@@ -1,57 +1,47 @@
 ---
-title: Converter PDF/A para formato PDF
-linktitle: Converter PDF/A para formato PDF
+title: Converter PDF/A para PDF padrão em C++
+linktitle: Converter PDF/A para PDF
 type: docs
-weight: 110
+weight: 120
 url: /pt/cpp/convert-pdfa-to-pdf/
-lastmod: "2021-11-19"
-description: Este tópico mostra como Aspose.PDF permite converter um arquivo PDF/A para documento PDF com a biblioteca C++.
+description: Remover informações de conformidade PDF/A e salvar um documento PDF padrão em C++ usando Aspose.PDF.
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: Remover Informações de Conformidade PDF/A e Salvar PDFs Regulares em C++
+Abstract: Aprenda como abrir um documento PDF/A existente e remover suas informações de conformidade com Aspose.PDF for C++. O exemplo usa a API de Documento para salvar o resultado como um PDF regular.
 ---
 
-## Converter documento PDF/A para PDF
+Usar Aspose.PDF for C++ para remover informações de conformidade PDF/A de um documento PDF/A existente e salvar o resultado como um PDF regular. O exemplo a seguir utiliza a API de Documento em vez de uma opção de carregamento específica de formato.
 
-Converter documento PDF/A para PDF significa remover a restrição <abbr title="Portable Document Format Archive
-">PDF/A</abbr> do documento original. A classe [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) tem o método 'RemovePdfaCompliance' para remover as informações de conformidade PDF do arquivo de entrada/origem.
-Após [Save](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa) o arquivo de entrada.
+## Remover as informações de conformidade com PDF/A
 
-```cpp
-void ConvertPDFAtoPDF()
-{
-    std::clog << "PDF/A para PDF conversão: Início" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
+Abrir um documento PDF/A e remover suas informações de conformidade com PDF/A antes de salvar.
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
+Esta operação remove as informações de conformidade com PDF/A. Ela não converte o documento para outro padrão PDF arquivístico.
 
-    // Remover informações de conformidade PDF/A
-    document->RemovePdfaCompliance();
-
-    // Salvar documento atualizado
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A para PDF conversão: Fim" << std::endl;
-}
-```
-
-Esta informação também é removida se você fizer quaisquer alterações no documento (por exemplo, adicionar páginas). No exemplo a seguir, o documento de saída perde a conformidade com o PDF/A após a adição de páginas.
+1. Abra o arquivo de entrada PDF/A como um [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
+1. Chame [RemovePdfaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfacompliance/).
+1. Salve o arquivo de saída com [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
-void ConvertPDFAtoPDFAdvanced()
+#include <Aspose.PDF.Cpp/Document.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    // Adicionar uma nova página (vazia) remove as informações de conformidade PDF/A.
-
-    document->get_Pages()->Add();
-    // Salvar documento atualizado
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
+	void ConvertPDFAtoPDF(String path_infile, String path_outfile)
+	{
+		auto document = MakeObject<Document>(path_infile);
+		// Remove PDF/A compliance information
+		document->RemovePdfaCompliance();
+		// Save updated document
+		document->Save(path_outfile);
+	}
 }
 ```
