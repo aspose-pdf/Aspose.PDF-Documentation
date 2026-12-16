@@ -1,111 +1,46 @@
 ---
-title: C++を使用してPDFページを回転させる
-linktitle: PDFページを回転させる
+title: C++ で PDF のページを回転させる
+linktitle: ページの回転
 type: docs
-weight: 50
+weight: 90
 url: /ja/cpp/rotate-pages/
-description: このトピックでは、既存のPDFファイルのページの向きをC++でプログラム的に回転させる方法について説明します。
-lastmod: "2021-12-08"
+description: Aspose.PDF for C++ を使用して、PDF ドキュメントのすべてのページの回転角度を 90 度に設定する。
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF のすべてのページの回転角度を 90 度に設定する方法を学ぶ
+Abstract: Aspose.PDF for C++ を使用して、PDF ドキュメント内の各ページを順次処理し、各ページの回転角度を設定する方法を学びます。この例では、すべてのページに 90 度の回転を適用し、結果を保存します。
 ---
 
-このトピックでは、既存のPDFファイルのページの向きをC++でプログラム的に更新または変更する方法について説明します。
+C++ 用の Aspose.PDF を使用して、PDF のすべてのページの回転角度を 90 度に設定する。
 
-## ページの向きを変更する
+## すべてのページを90度回転させます
 
-Aspose.PDF for C++を使用すると、ページの向きを横向きから縦向きに、またその逆にも変更できます。ページの向きを変更するには、次のコードスニペットを使用してページのMediaBoxを設定します。また、Rotate()メソッドを使用して回転角度を設定することでもページの向きを変更できます。
+この例では、既存の回転に90度を加えるのではなく、絶対的な回転値として90度を設定します。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. すべての[Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).を繰り返し処理する
+1. [Rotation](https://reference.aspose.com/pdf/cpp/aspose.pdf/rotation/).から回転を90度に設定してください。
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).で結果を保存してください。
 
 ```cpp
-void ChangePageOrientation() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rotation.h>
 
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ChangeOrientation.pdf");
-    String outputFileName("ChangeOrientation_out.pdf");
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
+using namespace System;
+using namespace Aspose::Pdf;
 
-    for (auto page : document->get_Pages())
-    {
+void RotatePage(System::String inputFile, System::String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
 
-        auto r = page->get_MediaBox();
-        double newHeight = r->get_Width();
-        double newWidth = r->get_Height();
-        double newLLX = r->get_LLX();
-
-        // ページのサイズ変更を補うためにページを上に移動する必要があります。
-        // （ページの下端は0,0であり、情報は通常ページの上から配置されます。
-        //  そのため、古い高さと新しい高さの差分だけ下端を上に移動します。）
-
-        double newLLY = r->get_LLY() + (r->get_Height() - newHeight);
-        page->set_MediaBox(MakeObject<Rectangle>(newLLX, newLLY, newLLX + newWidth, newLLY + newHeight));
-        // オリジナルファイルにCropBoxが設定されている場合、CropBoxも設定する必要があります。
-        page->set_CropBox(MakeObject<Rectangle>(newLLX, newLLY, newLLX + newWidth, newLLY + newHeight));
-
-        // ページの回転角度を設定
+    for (const auto& page : document->get_Pages()) {
         page->set_Rotate(Rotation::on90);
     }
-
-    // 出力ファイルを保存
-    document->Save(_dataDir + outputFileName);
-}
-```
-
-## 新しいページの向きに合わせてページの内容を調整する
-
-上記のコードスニペットを使用する際、ページの高さが減少するため、ドキュメントのコンテンツの一部が切り取られる可能性があることに注意してください。これを避けるためには、幅を比例的に広げ、高さをそのままにしておきます。計算の例:
-
-```cpp
-void FittingPageContentToNewPageOrientation()
-{
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ChangeOrientation.pdf");
-    String outputFileName("ChangeOrientation_out.pdf");
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    for (auto page : document->get_Pages())
-    {
-        auto r = page->get_MediaBox();
-        // 新しい高さは同じ
-        double newHeight = r->get_Height();
-        // 新しい幅は向きを横向きにするために比例的に拡張
-        // （以前の向きが縦向きであると仮定します）
-        double newWidth = r->get_Height() * r->get_Height() / r->get_Width();
-
-        // ...
-
-    }
-}
-```
-
-上記の方法に加えて、ページコンテンツにズームを適用できるPdfPageEditorファサードの使用を検討してください。
-
-```cpp
-void ZoomPageContent()
-{
-
-    String _dataDir("C:\\Samples\\");
-    String inputFileName("ZoomToPageContents.pdf");
-    String outputFileName("ZoomToPageContents_out.pdf");
-
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + inputFileName);
-
-    // PDFの最初のページの長方形領域を取得
-    auto rect = document->get_Pages()->idx_get(1)->get_Rect();
-
-    // PdfPageEditorインスタンスを生成
-    auto ppe = MakeObject<Aspose::Pdf::Facades::PdfPageEditor>();
-    // ソースPDFをバインド
-    ppe->BindPdf(_dataDir + inputFileName);
-    // ズーム係数を設定
-    ppe->set_Zoom ((float)(rect->get_Width() / rect->get_Height()));
-    // ページサイズを更新
-    ppe->set_PageSize(MakeObject<PageSize>((float)rect->get_Height(), (float)rect->get_Width()));
-
-    // 出力ファイルを保存
-    document->Save(_dataDir + outputFileName);
+    document->Save(outputFile);
 }
 ```

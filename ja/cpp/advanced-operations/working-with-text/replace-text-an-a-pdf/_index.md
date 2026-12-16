@@ -1,467 +1,615 @@
 ---
-title: PDFでのテキスト置換をC++で行う
-linktitle: PDFでのテキスト置換
+title: "PDFのテキストをC++で置換"
+linktitle: "テキストを置換"
 type: docs
 weight: 40
 url: /ja/cpp/replace-text-in-pdf/
-description: PDFからテキストを置換および削除するさまざまな方法について学びます。Aspose.PDFは特定の領域や正規表現でテキストを置換することができます。
-lastmod: "2021-12-13"
+description: "PDFのテキストとフォントを置換し、置換後のレイアウトを調整し、C++を使用してドキュメント、ページ、または領域からテキストを削除する。"
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "monthly"
+    changefreq: monthly
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++でPDFのテキストを検索・置換・リサイズ・削除する"
+Abstract: "TextFragmentAbsorberとTextReplaceOptionsを使用して既存のPDFコンテンツを変更する。本サンプルでは、ドキュメント全体および領域単位での置換、フォント変更、置換後の適合調整、可視または不可視テキストの削除をカバーする。"
 ---
 
-PDFドキュメント内のテキストを修正または置換する必要がある場合があります。それを手動で行おうとすると骨の折れる作業になりますので、その問題の解決策をここに示します。
+TextFragmentAbsorber を使用して既存の PDF テキストを検索し、一致する断片を更新します。新しいテキストを異なる長方形領域に合わせる必要がある場合は、置換オプションを設定してください。以下の例は、スキャン画像内に埋め込まれたテキストではなく、テキスト コンテンツに対して操作を行います。
 
-正直なところ、PDFファイルを編集することは簡単な作業ではありません。PDFファイルを編集する際に、ある単語を別の単語に置き換える必要がある状況は非常に困難であり、それを行うのに長い時間がかかります。さらに、フォーマットやフォントの破損など、出力に多くの問題が発生する可能性があります。PDFファイル内のテキストを簡単に検索して置換したい場合は、Aspose.Pdfライブラリソフトウェアを使用することをお勧めします。これにより、数分で作業が完了します。
+## 開始する前に
 
-この記事では、Aspose.PDF for C++を使用してPDFファイル内のテキストを正常に検索し、置換する方法を紹介します。
+Aspose.PDF for C++ を使用して C++ プロジェクトを設定し、利用可能な場合はライセンスを適用してください。以下のスニペットは、提供されたサンプルから独立した関数として再構成されたもので、サンプルプロジェクトのヘッダーおよび名前空間修飾子は削除されていますが、PDF 操作は保持されています。各関数で示されているヘッダーをインクルードし、アプリケーションからその関数を呼び出してください。必要に応じて、ヘルパー関数は同じブロック内に含まれています。
 
-## PDFドキュメントの全ページでテキストを置換する
+既存の PDF のパスを `inputFile` として渡します。2ページ目にアクセスする例は、少なくとも2ページが必要です。出力先の PDF パスを `outputFile` として渡します。
 
-{{% alert color="primary" %}}
+ここでの主なAPIは[TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/)、[TextReplaceOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/)、[TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/)、[TextEditOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/texteditoptions/)、[FontRepository](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/fontrepository/)です。
 
-Aspose.PDFを使用してドキュメント内のテキストを置換し、この[リンク](https://products.aspose.app/pdf/redaction)でオンラインで結果を得ることができます。
+## テキストの置換
 
-{{% /alert %}}
+### 全ページのテキストの置換
 
-PDFドキュメントの全ページでテキストを置換するには、まずTextFragmentAbsorberを使用して置換したい特定のフレーズを見つける必要があります。その後、すべてのTextFragmentを通過してテキストを置換し、他の属性を変更する必要があります。その作業が完了したら、DocumentオブジェクトのSaveメソッドを使用して出力PDFを保存するだけです。以下のコードスニペットは、PDFドキュメントの全ページでテキストを置換する方法を示しています。
+全ページを検索して、文字列PDFを検索し、各一致箇所を「pdf」に置換して、変更されたドキュメントを保存する。
+
+1. 入力PDFを[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)として開き、文字列`PDF`用の[TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/)を作成してください。
+1. 全ページを巡回し、各一致箇所のテキストを`pdf`に設定してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+
 using namespace System;
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Text;
 
-void ReplaceTextOnAllPages() {
+void ReplaceTextOnAllPages(String inputFile, String outputFile)
+{
+    String searchPhrase = String(u"PDF");
+    String replacePhrase = String(u"pdf");
 
-    String _dataDir("C:\\Samples\\");
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto absorber = MakeObject<TextFragmentAbsorber>(searchPhrase);
+        document->get_Pages()->Accept(absorber);
 
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+        for (auto fragment : absorber->get_TextFragments())
+        {
+            fragment->set_Text(replacePhrase);
+        }
 
-    // 入力された検索フレーズのすべてのインスタンスを見つけるためにTextFragmentAbsorberオブジェクトを作成
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("Web");
+        document->Save(outputFile);
+    }
+}
+```
 
-    // ドキュメントの最初のページに対してアブソーバーを適用
-    document->get_Pages()->Accept(textFragmentAbsorber);
+### ページの領域内のテキストを置換する  ZXERAB0018XZ 1ページのみにおいて、ドキュメントの検索範囲を矩形（300, 442, 500, 742）に限定し、一致する箇所をDOCに置換してください
 
-    // 抽出されたテキストフラグメントをコレクションに取得
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
+ページ1のみに対し、ドキュメントの検索範囲を矩形領域（300, 442, 500, 742）に限定し、一致する部分を「DOC」で置換します。
 
-    // フラグメントをループ
-    for (auto textFragment : textFragmentCollection) {
-        // テキストとその他のプロパティを更新
-        textFragment->set_Text(u"World Wide Web");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開き、`doc` のための [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) を作成してください。
+1. [TextSearchOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textsearchoptions/) を使用して、1 ページの (300, 442, 500, 742) に検索範囲を制限します。
+1. 各一致するフラグメントのテキストを `DOC` に設定してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextInParticularPageRegion(String inputFile, String outputFile)
+{
+    String searchPhrase = String(u"doc");
+    String replacePhrase = String(u"DOC");
+
+    {
+        auto document = MakeObject<Document>(inputFile);
+        auto absorber = MakeObject<TextFragmentAbsorber>(searchPhrase);
+        absorber->get_TextSearchOptions()->set_LimitToPageBounds(true);
+        absorber->get_TextSearchOptions()->set_Rectangle(
+            MakeObject<Aspose::Pdf::Rectangle>(300, 442, 500, 742, true));
+        document->get_Pages()->idx_get(1)->Accept(absorber);
+
+        for (auto fragment : absorber->get_TextFragments())
+        {
+            fragment->set_Text(replacePhrase);
+        }
+
+        document->Save(outputFile);
+    }
+}
+```
+
+### フォントサイズを設定せずに置換幅を調整します
+
+1ページ目の最初のフラグメントを取り、左側の矩形境界線を50ポイント内側に移動し、右側の境界線も同様に50ポイント内側に移動した後、そのテキストを複製します。この例ではAdjustSpaceWidthを使用しており、フォントサイズを明示的に変更していません。
+
+1. PDFを[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)として開き、[TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/)を使用して1ページ目の最初のテキストフラグメントを取得してください。
+1. その矩形の左右の水平境界線をいずれも50ポイント内側に移動してください。
+1. 置換オプションに矩形および[AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/)を設定し、フラグメントのテキストを2つのコピーで置換してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndShiftWithoutChangingFontSize(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    auto rectangle = fragment->get_Rectangle();
+    rectangle->set_LLX(rectangle->get_LLX() + 50);
+    rectangle->set_URX(rectangle->get_URX() - 50);
+    fragment->get_ReplaceOptions()->set_Rectangle(rectangle);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### ページ単位の置換矩形の使用
+
+ページ1の最初のフラグメントを取り、ページのMediaBoxから、左、右、および上部にそれぞれ20ポイントの余白を持つ置換用矩形を導出してください。フラグメントのテキストを複製し、AdjustSpaceWidthを使用してください。
+
+1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開き、ページ1の最初のテキストフラグメントを選択してください。
+1. ページ[MediaBox](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/)から、左、右、および上部にそれぞれ20ポイントの余白を持つ矩形を構築してください。
+1. 置換オプションに矩形と[AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/)を設定し、その後フラグメントのテキストを2倍にしてください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndShiftParagraph(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    auto mediaBox = document->get_Pages()->idx_get(1)->get_MediaBox();
+    auto rectangle = MakeObject<Aspose::Pdf::Rectangle>(
+        mediaBox->get_LLX() + 20, mediaBox->get_LLY(),
+        mediaBox->get_URX() - 20, mediaBox->get_URY() - 20);
+    fragment->get_ReplaceOptions()->set_Rectangle(rectangle);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### 置換テキストをスケーリングして矩形全体を埋めるようにしてください
+
+1ページ目の最初の断片を取得し、置換矩形を (100, 300, 512, 692) に設定し、テキストを複製します。ScaleToFill と AdjustSpaceWidth を併用してください。
+
+1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開き、ページ1の最初のテキストフラグメントを選択してください。
+1. 置換範囲を (100, 300, 512, 692) に設定し、[AdjustSpaceWidth](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) と `ScaleToFill` を選択してください。
+1. フラグメントのテキストを、それ自身の2つのコピーで置換してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndResizeAndExpandFont(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    fragment->get_ReplaceOptions()->set_Rectangle(
+        MakeObject<Aspose::Pdf::Rectangle>(100, 300, 512, 692, true));
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->get_ReplaceOptions()->set_FontSizeAdjustmentAction(
+        TextReplaceOptions::FontSizeAdjustment::ScaleToFill);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### 置換テキストを収めるために縮小します
+
+ページ1の最初のフラグメントを取り、その元の矩形を置換範囲として保持します。そのテキストを複製し、ShrinkToFit と AdjustSpaceWidth を組み合わせます。各「最初のフラグメント」の例は、ページにテキストフラグメントが存在しない場合に例外をスローします。
+
+1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開き、ページ1の最初のテキストフラグメントを選択してください。
+1. フラグメントの元の矩形を置換範囲として使用し、[ShrinkToFit](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textreplaceoptions/) および `AdjustSpaceWidth` を選択してください。
+1. フラグメントのテキストを、それ自身の2つのコピーで置換してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
+
+```cpp
+#include <stdexcept>
+
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void ReplaceTextAndFitTextIntoRectangle(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->Visit(document->get_Pages()->idx_get(1));
+
+    if (absorber->get_TextFragments()->get_Count() == 0)
+        throw std::runtime_error("No matching text fragments found");
+    auto fragment = absorber->get_TextFragments()->idx_get(1);
+    String text = fragment->get_Text();
+    fragment->get_ReplaceOptions()->set_Rectangle(fragment->get_Rectangle());
+    fragment->get_ReplaceOptions()->set_FontSizeAdjustmentAction(
+        TextReplaceOptions::FontSizeAdjustment::ShrinkToFit);
+    fragment->get_ReplaceOptions()->set_ReplaceAdjustmentAction(
+        TextReplaceOptions::ReplaceAdjustment::AdjustSpaceWidth);
+    fragment->set_Text(text + String(u" ") + text);
+
+    document->Save(outputFile);
+}
+```
+
+### プレースホルダーを置換し、そのスタイルの設定
+
+すべてのページを検索し、リテラル プレースホルダー [Long_placeholder_Long_placeholder] を「John Smith, South Development Studio」で置換してください。フォントをCalibri、サイズを12ポイント、文字色をナビーブルーに設定してください。提供された実装では、段落の再フローまたは置換調整を明示的に設定しません。
+
+1. PDF を[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)として開き、すべてのページを検索してリテラル プレースホルダー `[Long_placeholder_Long_placeholder]` を探してください。
+1. 各一致個所を「John Smith, South Development Studio」で置換してください。
+1. 置換後のテキストを12ポイントのCalibri、ナビーブルーの文字色に設定してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+void AutomaticallyRearrangePageContents(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>(String(u"[Long_placeholder_Long_placeholder]"));
+    document->get_Pages()->Accept(absorber);
+
+    for (auto textFragment : absorber->get_TextFragments())
+    {
+        textFragment->set_Text(String(u"John Smith, South Development Studio"));
+        textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Calibri")));
         textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
+        textFragment->get_TextState()->set_ForegroundColor(Color::get_Navy());
     }
-    // 更新されたPDFファイルを保存
-    document->Save(_dataDir + u"Updated_Text.pdf");
+
+    document->Save(outputFile);
 }
 ```
 
-## 特定のページ領域でテキストを置換する
+### 正規表現の一致個所を置換してください。  ZXERAB0054XZ ページ1で、4桁、ハイフン、4桁に一致する値を探します。それらをABC1-2XZYに置き換え、フォントをVerdana、文字色を青、背景色を薄い緑に設定します
 
-特定のページ領域でテキストを置換するには、まずTextFragmentAbsorberオブジェクトをインスタンス化し、TextSearchOptions.Rectangleプロパティを使用してページ領域を指定し、すべてのTextFragmentを反復してテキストを置換する必要があります。これらの操作が完了したら、DocumentオブジェクトのSaveメソッドを使用して出力PDFを保存するだけです。次のコードスニペットは、PDFドキュメントのすべてのページでテキストを置換する方法を示しています。
+ページ1で、4桁の数字、ハイフン、4桁の数字に一致する値を検索し、それらを「ABC1-2XZY」に置換して、フォントをVerdana、文字色を青、背景色を明るい緑に適用します。
+
+1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開き、4桁の数字、ハイフン、その後に4桁の数字が続くパターンを正規表現で検索できるようにします。
+1. 1ページ目に移動し、各一致箇所を `ABC1-2XZY` で置換してください。
+1. 各置換結果に対して、フォントに Verdana を適用し、前景を青、背景を薄い緑に設定してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void ReplaceTextInParticularRegion() {
+#include <Aspose.PDF.Cpp/Color.h>
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextSearchOptions.h>
+#include <system/text/regularexpressions/regex.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // PDFファイルを読み込む
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+void ReplaceTextBasedOnRegex(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>(
+        MakeObject<System::Text::RegularExpressions::Regex>(String(u"\\d{4}-\\d{4}")));
+    absorber->set_TextSearchOptions(MakeObject<TextSearchOptions>(true));
+    document->get_Pages()->idx_get(1)->Accept(absorber);
 
-    // TextFragment Absorberオブジェクトをインスタンス化
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("PDF");
-
-    // ページ境界内でテキストを検索
-    textFragmentAbsorber->get_TextSearchOptions()->set_LimitToPageBounds(true);
-
-    // TextSearch Optionsのページ領域を指定
-    textFragmentAbsorber->get_TextSearchOptions()->set_Rectangle(new Rectangle(100, 700, 400, 770));
-
-    // PDFファイルの最初のページからテキストを検索
-    document->get_Pages()->idx_get(1)->Accept(textFragmentAbsorber);
-
-    // 個々のTextFragmentを反復
-    for (auto tf : textFragmentAbsorber->get_TextFragments()) {
-        // テキストを "---" に置換
-        tf->set_Text(u"---");
+    for (auto fragment : absorber->get_TextFragments())
+    {
+        fragment->set_Text(String(u"ABC1-2XZY"));
+        fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Verdana")));
+        fragment->get_TextState()->set_FontSize(12);
+        fragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
+        fragment->get_TextState()->set_BackgroundColor(Color::get_LightGreen());
     }
 
-    // 更新されたPDFファイルを保存
-    document->Save(_dataDir + u"Updated_Text.pdf");
+    document->Save(outputFile);
 }
 ```
 
-## 正規表現に基づいてテキストを置換する
+## フォントを置換し、使用されていないフォントの削除
 
-正規表現に基づいていくつかのフレーズを置換したい場合、まずTextFragmentAbsorberを使用してその特定の正規表現に一致するすべてのフレーズを見つける必要があります。正規表現をTextFragmentAbsorberのコンストラクターにパラメーターとして渡す必要があります。また、正規表現が使用されているかどうかを指定するTextSearchOptionsオブジェクトを作成する必要があります。TextFragmentsで一致するフレーズを取得したら、それらすべてをループして必要に応じて更新します。最後に、DocumentオブジェクトのSaveメソッドを使用して更新されたPDFを保存する必要があります。以下のコードスニペットは、正規表現に基づいてテキストを置換する方法を示しています。
+### 特定のフォントの置換
 
-```cpp
-void ReplaceTextWithRegularExpression() {
+すべてのページを検索し、フォント名が Arial-BoldMT である箇所のみ Verdana に変更します。
 
-    String _dataDir("C:\\Samples\\");
-
-    // PDFファイルをロード
-    auto document = MakeObject<Document>(_dataDir + u"Sample.pdf");
-    // 入力検索フレーズのすべてのインスタンスを見つけるためのTextAbsorberオブジェクトを作成
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("\\d{4}-\\d{4}");
-    // 例: 1999-2000
-
-    // 正規表現の使用を指定するためにテキスト検索オプションを設定
-    auto textSearchOptions = new TextSearchOptions(true);
-    textFragmentAbsorber->set_TextSearchOptions(textSearchOptions);
-
-    // ドキュメントの最初のページに対してアブソーバを受け入れる
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // 抽出されたテキストフラグメントをコレクションに取得
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // フラグメントをループ
-    for (auto textFragment : textFragmentCollection) {
-        // テキストやその他のプロパティを更新
-        textFragment->set_Text(u"ABCD-EFGH");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Verdana"));
-        textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
-    }
-
-    // 更新されたPDFファイルを保存
-    document->Save(_dataDir + u"Updated_Text.pdf");
-}
-```
-
-## 既存のPDFファイルのフォントを置き換える
-
-Aspose.PDF for C++は、PDFドキュメント内のテキストを置き換える機能をサポートしています。しかし、PDFドキュメント内で使用されているフォントのみを置き換える必要がある場合があります。この場合、テキストを置き換えるのではなく、使用されているフォントのみが置き換えられます。TextFragmentAbsorberコンストラクタのオーバーロードの1つは、TextEditOptionsオブジェクトを引数として受け取り、TextEditOptions.FontReplace列挙からRemoveUnusedFontsの値を使用して、要求を達成できます。次のコードスニペットは、PDFドキュメント内のフォントを置き換える方法を示しています。
+1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開き、すべてのページからテキストフラグメントを収集します。
+1. 各フラグメントのフォント名を確認し、`Arial-BoldMT` を使用しているフラグメントに Verdana を割り当てます。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void ReplaceFonts() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
 
-    // Documentオブジェクトをインスタンス化
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // テキストフラグメントを検索し、編集オプションを未使用フォントの削除に設定
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>(
-        MakeObject<TextEditOptions>(TextEditOptions::FontReplace::RemoveUnusedFonts));
+void ReplaceFonts(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    document->get_Pages()->Accept(absorber);
 
-    // ドキュメントのすべてのページにアブソーバーを適用
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // すべてのTextFragmentを巡回
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-    for (auto textFragment : textFragmentCollection) {
-        String fontName = textFragment->get_TextState()->get_Font()->get_FontName();
-        // フォント名がArialMTの場合、フォント名をArialに置き換える
-        if (fontName.Equals(u"ArialMT")) {
-            textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
+    for (auto fragment : absorber->get_TextFragments())
+    {
+        if (String(u"Arial-BoldMT") == fragment->get_TextState()->get_Font()->get_FontName())
+        {
+            fragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Verdana")));
         }
     }
 
-    // 更新されたPDFファイルを保存
-    document->Save(_dataDir + u"Updated_Text.pdf");
+    document->Save(outputFile);
 }
 ```
 
-次のコードスニペットでは、テキストを置換する際に非英語フォントを使用する方法を示します。
+### フォントの置換および未使用リソースの削除
+
+RemoveUnusedFonts を設定した TextEditOptions を作成し、すべてのページを巡回して、検出されたすべてのフリーガメントのフォントを「Times New Roman」に変更します。この例ではフォントの置換も行います；これは単なるリソースのクリーンアップ処理ではありません。
+
+1. PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) として開き、[TextEditOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/texteditoptions/) を使用して [TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/) を作成し、未使用フォントを削除するように設定してください。
+1. すべてのページを巡回し、収集された各フリーガメントのフォントを「Times New Roman」に設定してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void UseNonEnglishFontWhenReplacingText() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/Font.h>
+#include <Aspose.PDF.Cpp/Text/FontRepository.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextEditOptions.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // Documentオブジェクトをインスタンス化
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+void RemoveUnusedFonts(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto options = MakeObject<TextEditOptions>(TextEditOptions::FontReplace::RemoveUnusedFonts);
+    auto absorber = MakeObject<TextFragmentAbsorber>(options);
+    document->get_Pages()->Accept(absorber);
 
-    // すべての"PDF"という単語を特定のフォントである日本語テキストに変更します
-    // OSにインストールされている可能性があるMSGothic
-    // また、別のフォントでヒエログリフをサポートしているものかもしれません
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("PDF");
-
-    // テキスト検索オプションのインスタンスを作成
-    auto searchOptions = MakeObject<TextSearchOptions>(true);
-    textFragmentAbsorber->set_TextSearchOptions(searchOptions);
-
-    // ドキュメントのすべてのページにアブソーバーを適用
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // 抽出されたテキストフラグメントをコレクションに取得
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // フラグメントをループ
-    for (auto textFragment : textFragmentCollection) {
-        // テキストとその他のプロパティを更新
-        textFragment->set_Text(u"ファイル");
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"TakaoMincho"));
-        textFragment->get_TextState()->set_FontSize(12);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
+    for (auto textFragment : absorber->get_TextFragments())
+    {
+        textFragment->get_TextState()->set_Font(FontRepository::FindFont(String(u"Times New Roman")));
     }
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + u"Japanese_Text.pdf");
+
+    document->Save(outputFile);
 }
 ```
 
-## テキスト置換がページコンテンツを自動的に再配置する必要があります
+## テキストを削除
 
-Aspose.PDF for C++は、PDFファイル内のテキストの検索と置換をサポートしています。しかし最近、一部のクライアントがテキストを置換する際に問題に直面しました。特定のTextFragmentが小さいコンテンツで置換されると、生成されたPDFに余分な空白が表示されたり、TextFragmentが長い文字列で置換されると、単語が既存のページコンテンツと重なったりします。したがって、PDFドキュメント内のテキストを置換した後にコンテンツを再配置するメカニズムを導入する必要がありました。
+### 文書からテキストを削除  ZXERAB0072XZ：RemoveAllTextを呼び出して、ドキュメント内のすべてのページからテキストコンテンツを削除し、その後結果の保存
 
-上記のシナリオに対応するために、Aspose.PDF for C++が改善され、PDFファイル内のテキストを置換する際にそのような問題が発生しないようになりました。次のコードスニペットは、PDFファイル内のテキストを置換し、ページコンテンツが自動的に再配置されることを示しています。
+ドキュメントに対してRemoveAllTextを呼び出して、すべてのページのテキストコンテンツを削除した上で、結果を保存します。
+
+1. 入力PDFを[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)として開いてください。
+1. ドキュメントを [RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/) に渡して、すべてのページからテキストを削除してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void RearrangeContent() {
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
 
-    // Documentオブジェクトをインスタンス化
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // 正規表現を使ってTextFragment Absorberオブジェクトを作成
-    auto textFragmentAbsorber = MakeObject<TextFragmentAbsorber>("[PDF,Web]");
-
-    auto textSearchOptions = MakeObject<TextSearchOptions>(true);
-    textFragmentAbsorber->set_TextSearchOptions(textSearchOptions);
-
-    // ReplaceAdjustment.WholeWordsHyphenationオプションを指定して、
-    // 現在の行が置換後に長すぎたり短すぎたりした場合に、次の行または現在の行でテキストを折り返すこともできます：
-    //textFragmentAbsorber->get_TextReplaceOptions()->set_ReplaceAdjustmentAction(TextReplaceOptions::ReplaceAdjustment::WholeWordsHyphenation);
-
-    // ドキュメントのすべてのページに対してabsorberを適用
-    document->get_Pages()->Accept(textFragmentAbsorber);
-
-    // 抽出されたテキストフラグメントをコレクションに取得
-    auto textFragmentCollection = textFragmentAbsorber->get_TextFragments();
-
-    // 各TextFragmentを置換
-    for (auto textFragment : textFragmentCollection) {
-        // 置換するテキストフラグメントのフォントを設定
-        textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-        // フォントサイズを設定
-        textFragment->get_TextState()->set_FontSize(10);
-        textFragment->get_TextState()->set_ForegroundColor(Color::get_Blue());
-        textFragment->get_TextState()->set_BackgroundColor(Color::get_Gray());
-        // プレースホルダーよりも大きな文字列でテキストを置換
-        textFragment->set_Text(u"This is a larger string for the testing of this feature");
-    }
-    // 結果のPDFを保存
-    document->Save(_dataDir + u"RearrangeContentsUsingTextReplacement_out.pdf");
+void RemoveAllTextUsingAbsorber1(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document);
+    document->Save(outputFile);
 }
 ```
 
-## PDF作成中の置換可能なシンボルのレンダリング
+### 1ページからテキストの削除
 
-置換可能なシンボルは、実行時に対応するコンテンツに置き換えられるテキスト文字列内の特別なシンボルです。現在、新しいAspose.PDF名前空間のDocument Object Modelでサポートされている置換可能なシンボルは、`$P`、`$p`、`\n`、`\r`です。`$p`と`$P`は、実行時のページ番号を扱うために使用されます。`$p`は現在のParagraphクラスが存在するページの番号に置き換えられます。`$P`はドキュメント内の総ページ数に置き換えられます。PDFドキュメントの段落コレクションに`TextFragment`を追加する際、テキスト内での改行をサポートしていません。しかし、改行を含むテキストを追加するためには、`TextParagraph`で`TextFragment`を使用してください：
+ページ1のみに対して RemoveAllText を呼び出します。他のページは削除メソッドに渡されません。
 
-- 単一の"\n"の代わりに`TextFragment`で"\r\n"またはEnvironment.NewLineを使用します。
-- TextParagraphオブジェクトを作成します。これにより、テキストが分割されて追加されます。
-- TextParagraph.AppendLineでTextFragmentを追加します。
-- TextBuilder.AppendParagraphでTextParagraphを追加します。
+1. 入力PDFを[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)として開き、1ページ目を取得してください。
+1. そのページを[RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/)に渡してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
 ```cpp
-void RenderingReplaceableSymbols() {
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
 
-    String _dataDir("C:\\Samples\\");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // PDFファイルを読み込む
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-    auto page = document->get_Pages()->Add();
-
-    // 改行マーカーを含むテキストで新しいTextFragmentを初期化
-    auto textFragment = MakeObject<TextFragment>("Applicant Name: \r\n Joe Smoe");
-
-    // 必要に応じてテキストフラグメントのプロパティを設定
-    textFragment->get_TextState()->set_FontSize(12);
-    textFragment->get_TextState()->set_Font(FontRepository::FindFont(u"TimesNewRoman"));
-    textFragment->get_TextState()->set_BackgroundColor(Color::get_LightGray());
-    textFragment->get_TextState()->set_ForegroundColor(Color::get_Red());
-
-    // TextParagraphオブジェクトを作成
-    auto par = MakeObject<TextParagraph>();
-
-    // 段落に新しいTextFragmentを追加
-    par->AppendLine(textFragment);
-
-    // 段落の位置を設定
-    par->set_Position(MakeObject<Position>(100, 600));
-
-    // TextBuilderオブジェクトを作成
-    auto textBuilder = MakeObject<TextBuilder>(page);
-
-    // TextBuilderを使用してTextParagraphを追加
-    textBuilder->AppendParagraph(par);
-
-    document->Save(_dataDir + u"RenderingReplaceableSymbols_out.pdf");
+void RemoveAllTextUsingAbsorber2(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document->get_Pages()->idx_get(1));
+    document->Save(outputFile);
 }
 ```
 
-## ヘッダー/フッター領域の置換可能なシンボル
+### ページの領域からテキストの削除
 
-置換可能なシンボルは、PDFファイルのヘッダー/フッターセクション内にも配置できます。フッターセクションに置換可能なシンボルを追加する方法を確認するには、次のコードスニペットをレビューしてください。
+1ページ目における矩形領域(10, 200, 120, 600)からテキストを削除します。この例では、ページ全体のコンテンツを削除したり、他のページを処理したりすることはありません。
 
-```csharp
-void ReplaceableSymbolsInHeaderFooterArea() {
+1. 入力PDFを[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)として開き、1ページ目を取得してください。
+1. パスページ1と矩形（10, 200, 120, 600）を[RemoveAllText()](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/removealltext/)に渡してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
-    auto document = MakeObject<Document>();
-    auto page = doc.getPages().add();
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
 
-    auto marginInfo = MakeObject<MarginInfo>();
-    marginInfo->set_Top(90);
-    marginInfo->set_Bottom(50);
-    marginInfo->set_Left(50);
-    marginInfo->set_Right(50);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // MarginInfo インスタンスを PageInfo の Margin プロパティに割り当てる
-    page.getPageInfo()->set_Margin(marginInfo);
+void RemoveAllTextUsingAbsorber3(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto absorber = MakeObject<TextFragmentAbsorber>();
+    absorber->RemoveAllText(document->get_Pages()->idx_get(1),
+                            MakeObject<Aspose::Pdf::Rectangle>(10, 200, 120, 600, true));
+    document->Save(outputFile);
+}
+```
 
-    auto hfFirst = MakeObject<HeaderFooter>();
-    page->set_Header(hfFirst);
-    hfFirst->get_Margin()->set_Left(50);
-    hfFirst->get_Margin()->set_Right(50);
+### 不可視のテキストフラグメントを削除
 
-    // ヘッダーとして表示する内容を格納するテキスト段落をインスタンス化する
-    auto t1 = MakeObject<TextFragment>("report title");
-    t1->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-    t1->get_TextState()->set_FontSize(16);
-    t1->get_TextState()->set_ForegroundColor(Color::get_Black());
-    t1->get_TextState()->set_FontStyle(FontStyles::Bold);
-    t1->get_TextState()->set_HorizontalAlignment(HorizontalAlignment::Center);
-    t1->get_TextState()->set_LineSpacing(5.0f);
-    hfFirst->get_Paragraphs()->Add(t1);
+すべてのページを訪問し、置換調整を「なし（None）」に設定します。テキストフラグメントのTextState::Invisibleフラグがtrueの場合にのみ、そのフラグメントのテキストをString::Emptyに設定します。これは、可能なすべての形式の非表示コンテンツを対象とするものではありません。
 
-    auto t2 = MakeObject<TextFragment>("Report_Name");
-    t2->get_TextState()->set_Font(FontRepository::FindFont(u"Arial"));
-    t2->get_TextState()->set_ForegroundColor(Color::get_Black());
-    t2->get_TextState()->set_HorizontalAlignment(HorizontalAlignment::Center);
-    t2->get_TextState()->set_LineSpacing(5.0f);
-    t2->get_TextState()->set_FontSize(12);
-    hfFirst->get_Paragraphs()->Add(t2);
+1. PDFを[Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/)として開き、置換調整を`None`に設定した[TextFragmentAbsorber](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentabsorber/)を構成してください。
+1. すべてのページを訪問し、各フラグメントの[Invisible](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/textfragmentstate/)フラグを確認してください。
+1. 画面表示されていない部分（fragment）のテキストを `String::Empty` に設定してください。
+1. PDF を `outputFile` に [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存してください。
 
-    // セクション用の HeaderFooter オブジェクトを作成する
-    auto hfFoot = MakeObject<HeaderFooter>();
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragment.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentAbsorber.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentCollection.h>
+#include <Aspose.PDF.Cpp/Text/TextFragmentState.h>
+#include <Aspose.PDF.Cpp/Text/TextOptions/TextReplaceOptions.h>
 
-    // HeaderFooter オブジェクトを奇数および偶数フッターに設定する
-    page->set_Footer(hfFoot);
-    hfFoot->get_Margin()->set_Left(50);
-    hfFoot->get_Margin()->set_Right(50);
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
 
-    // 現在のページ番号と総ページ数を含むテキスト段落を追加する
-    auto t3 = MakeObject<TextFragment>("Generated on test date");
-    auto t4 = MakeObject<TextFragment>("report name ");
-    auto t5 = MakeObject<TextFragment>("Page $p of $P");
+void RemoveHiddenText(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto textAbsorber = MakeObject<TextFragmentAbsorber>();
+    textAbsorber->set_TextReplaceOptions(
+        MakeObject<TextReplaceOptions>(TextReplaceOptions::ReplaceAdjustment::None));
+    document->get_Pages()->Accept(textAbsorber);
 
-    // テーブルオブジェクトをインスタンス化する
-    auto tab2 = MakeObject<Table>();
-
-    // 希望するセクションの段落コレクションにテーブルを追加する
-    hfFoot->get_Paragraphs()->Add(tab2);
-
-    // テーブルの列幅を設定する
-    tab2->set_ColumnWidths(u"165 172 165");
-
-    // テーブル内に行を作成し、その行にセルを作成する
-    auto row3 = tab2->get_Rows()->Add();
-
-    row3->get_Cells()->Add();
-    row3->get_Cells()->Add();
-    row3->get_Cells()->Add();
-
-    // テキストの垂直方向の配置を中央揃えに設定する
-    row3->get_Cells()->idx_get(0)->set_Alignment(HorizontalAlignment::Left);
-    row3->get_Cells()->idx_get(1)->set_Alignment(HorizontalAlignment::Center);
-    row3->get_Cells()->idx_get(2)->set_Alignment(HorizontalAlignment::Right);
-
-    row3->get_Cells()->idx_get(0)->get_Paragraphs()->Add(t3);
-    row3->get_Cells()->idx_get(1)->get_Paragraphs()->Add(t4);
-    row3->get_Cells()->idx_get(2)->get_Paragraphs()->Add(t5);
-
-    auto table = MakeObject<Table>();
-
-    table->set_ColumnWidths(u"33% 33% 34%");
-    table->set_DefaultCellPadding(new MarginInfo());
-    table->get_DefaultCellPadding()->set_Top(10);
-    table->get_DefaultCellPadding()->set_Bottom(10);
-
-    // 希望するセクションの段落コレクションにテーブルを追加する
-    page.getParagraphs().add(table);
-
-    // BorderInfo オブジェクトを使ってデフォルトのセル境界を設定する
-    table->set_DefaultCellBorder(MakeObject<BorderInfo>(BorderSide::All, 0.1f));
-
-    // 別のカスタマイズされた BorderInfo オブジェクトを使ってテーブル境界を設定する
-    table->set_Border(MakeObject<BorderInfo>(BorderSide::All, 1.0f));
-
-    table->set_RepeatingRowsCount(1);
-
-    // テーブル内に行を作成し、その行にセルを作成する
-    auto row1 = table->get_Rows()->Add();
-
-    row1->get_Cells()->Add(u"col1");
-    row1->get_Cells()->Add(u"col2");
-    row1->get_Cells()->Add(u"col3");
-
-    String CRLF ("\r\n");
-
-    for (int i = 0; i <= 10; i++) {
-        auto row = table->get_Rows()->Add();
-        row->set_IsRowBroken(true);
-        for (int c = 0; c <= 2; c++) {
-            SharedPtr<Cell> c1;
-            if (c == 2)
-                c1 = row->get_Cells()->Add(
-                    u"Aspose.Total for C++ is a compilation of every Java component offered by Aspose. It is compiled on a"
-                    + CRLF
-                    + u"daily basis to ensure it contains the most up to date versions of each of our Java components. "
-                    + CRLF
-                    + u"daily basis to ensure it contains the most up to date versions of each of our Java components. "
-                    + CRLF
-                    + u"Using Aspose.Total for C++ developers can create a wide range of applications.");
-            else
-                c1 = row->get_Cells()->Add(u"item1" + c);
-            c1->set_Margin(new MarginInfo());
-            c1->get_Margin()->set_Left(30);
-            c1->get_Margin()->set_Top(10);
-            c1->get_Margin()->set_Bottom(10);
+    for (auto &fragment : textAbsorber->get_TextFragments())
+    {
+        if (fragment->get_TextState()->get_Invisible())
+        {
+            fragment->set_Text(String::Empty);
         }
     }
 
-    _dataDir = _dataDir + "ReplaceableSymbolsInHeaderFooter_out.pdf";
-    doc.save(_dataDir);
+    document->Save(outputFile);
 }
 ```
 
-## PDFドキュメントからすべてのテキストを削除
+## 関連するテキストトピック
 
-### 演算子を使用してすべてのテキストを削除
+- [テキストの操作](/pdf/ja/cpp/working-with-text/)
+- [C++ で PDF にテキストを追加する](/pdf/ja/cpp/add-text-to-pdf-file/)
+- [C++ で PDF のテキストにツールチップを追加する](/pdf/ja/cpp/pdf-tooltip/)
+- [C++ で FloatingBox を使用して PDF をレイアウトする](/pdf/ja/cpp/floating-box/)
+- [C++ の PDF テキストを回転](/pdf/ja/cpp/rotate-text-inside-pdf/)
+- [C++ の PDF テキストを検索して抽出](/pdf/ja/cpp/search-and-get-text-from-pdf/)
+- [C++ の PDF テキストをフォーマットする](/pdf/ja/cpp/text-formatting-inside-pdf/)
 
-いくつかのテキスト操作では、PDFドキュメントからすべてのテキストを削除する必要があり、そのためには通常、見つかったテキストを空の文字列値として設定する必要があります。 テキストの断片セットのテキストを変更すると、テキストの位置を確認および調整するための多くの操作が必要になります。 それらはテキスト編集スクリプトで必要です。 難しさは、ループで処理されるスクリプトで削除されるテキストのチャンク数を決定できないことにあります。
-
-したがって、PDFページからすべてのテキストを削除するシナリオには、別のアプローチを使用することをお勧めします。
-
-次のコードスニペットは、このタスクを迅速に解決する方法を示しています。
-
-```cpp
-void RemoveAllTextUsingOperators() {
-
-    String _dataDir("C:\\Samples\\");
-
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + u"sample.pdf");
-
-    // PDFドキュメントのすべてのページをループする
-    for (int i = 1; i <= document->get_Pages()->get_Count(); i++) {
-        auto page = document->get_Pages()->idx_get(i);
-        auto operatorSelector = MakeObject<OperatorSelector>(MakeObject<Aspose::Pdf::Operators::TextShowOperator>());
-        // ページ上のすべてのテキストを選択
-        page->get_Contents()->Accept(operatorSelector);
-        // すべてのテキストを削除
-        page->get_Contents()->Delete(operatorSelector->get_Selected());
-    }
-    // ドキュメントを保存
-    document->Save(_dataDir + u"RemoveAllText_out.pdf");
-}
-```
+追加の型およびメンバーについては、[Aspose.PDF C++ APIリファレンス](https://reference.aspose.com/pdf/cpp/) を参照してください。

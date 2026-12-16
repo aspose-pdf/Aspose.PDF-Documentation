@@ -4,7 +4,7 @@ linktitle: Converter PDF para Word
 type: docs
 weight: 10
 url: /pt/python-net/convert-pdf-to-word/
-lastmod: "2026-04-14"
+lastmod: "2026-12-15"
 description: Aprenda como converter PDF para Word em Python, incluindo PDF para DOC, PDF para DOCX e reconhecimento avançado de layout com Aspose.PDF.
 sitemap:
     changefreq: "monthly"
@@ -14,7 +14,60 @@ AlternativeHeadline: Converter PDF para DOC e DOCX em Python
 Abstract: Este artigo mostra como converter arquivos PDF para formatos Microsoft Word com Aspose.PDF for Python via .NET. Ele aborda PDF para DOC, PDF para DOCX e opções avançadas de reconhecimento de layout para criar documentos Word editáveis a partir do conteúdo PDF.
 ---
 
-Esta página mostra como **converter PDF para Word em Python**. Use estes exemplos quando precisar de saída editável em DOC ou DOCX a partir de um arquivo PDF para revisão, reutilização ou fluxos de trabalho de documentos de escritório.
+Converta um PDF em um documento Word editável no formato DOCX com o Aspose.PDF for Python via .NET. Use o formato DOC se precisar de compatibilidade com versões antigas do Word.
+
+## Converter PDF para DOCX em Python
+
+Aspose.PDF for Python API permite ler e converter documentos PDF para DOCX usando Python via .NET. DOCX é um formato bem conhecido para documentos Microsoft Word cuja estrutura foi alterada de binário simples para uma combinação de arquivos XML e binários. Arquivos DOCX podem ser abertos com Word 2007 e versões laterais, mas não com as versões anteriores do MS Word que suportam extensões de arquivo DOC.
+
+O trecho de código Python a seguir mostra o processo de conversão de um arquivo PDF para o formato DOCX.
+
+Etapas: Converter PDF para DOCX em Python
+
+1. Carregue o PDF de origem usando 'ap.Document'.
+1. Crie uma instância de 'DocSaveOptions'.
+1. Defina a propriedade format como 'DocFormat.DOC_X' para gerar um arquivo .docx (formato Word moderno).
+1. Salve o PDF como um arquivo DOCX com as opções de salvamento configuradas.
+
+```python
+from os import path
+import aspose.pdf as ap
+import sys
+
+def convert_PDF_to_DOCX(infile, outfile):
+    document = ap.Document(infile)
+    save_options = ap.DocSaveOptions()
+    save_options.format = ap.DocSaveOptions.DocFormat.DOC_X
+    document.save(outfile, save_options)
+```
+
+## Converter PDF para DOCX com reconhecimento avançado de layout {#convert-pdf-to-docx-with-advanced-layout-recognition}
+
+Converta um documento PDF em um arquivo DOCX (Word) usando Python e Aspose.PDF com configurações avançadas de reconhecimento. Ele utiliza o modo de fluxo aprimorado para preservar a estrutura do documento, tornando a saída mais editável e mais próxima do layout original.
+
+```python
+from os import path
+import aspose.pdf as ap
+import sys
+
+def convert_PDF_to_DOCX_advanced(infile, outfile):
+    document = ap.Document(infile)
+    save_options = ap.DocSaveOptions()
+    save_options.format = ap.DocSaveOptions.DocFormat.DOC_X
+    save_options.mode = ap.DocSaveOptions.RecognitionMode.ENHANCED_FLOW
+    document.save(outfile, save_options)
+```
+
+O [DocSaveOptions](https://reference.aspose.com/pdf/python-net/aspose.pdf/docsaveoptions/) A classe tem uma propriedade chamada Format que fornece a capacidade de especificar o formato do documento resultante, isto é, DOC ou DOCX. Para converter um arquivo PDF para o formato DOCX, por favor passe o valor Docx da enumeração DocSaveOptions.DocFormat.
+
+{{% alert color="warning" %}}
+**Tente converter PDF para DOCX online**
+
+Aspose.PDF for Python apresenta-lhe um aplicativo online ["PDF para Word"](https://products.aspose.app/pdf/conversion/pdf-to-docx), onde você pode tentar investigar a funcionalidade e a qualidade com que funciona.
+
+[![Aspose.PDF Conversão de PDF para Word App](/pdf/pt/net/images/pdf_to_word.png)](https://products.aspose.app/pdf/conversion/pdf-to-docx)
+
+{{% /alert %}}
 
 ## Converter PDF para DOC em Python
 
@@ -52,60 +105,6 @@ def convert_PDF_to_DOC(infile, outfile):
 Aspose.PDF for Python apresenta-lhe um aplicativo online [“PDF para DOC”](https://products.aspose.app/pdf/conversion/pdf-to-doc), onde você pode tentar investigar a funcionalidade e a qualidade com que funciona.
 
 [![Converter PDF para DOC](/pdf/pt/net/images/pdf_to_word.png)](https://products.aspose.app/pdf/conversion/pdf-to-doc)
-{{% /alert %}}
-
-## Converter PDF para DOCX em Python
-
-Aspose.PDF for Python API permite ler e converter documentos PDF para DOCX usando Python via .NET. DOCX é um formato bem conhecido para documentos Microsoft Word cuja estrutura foi alterada de binário simples para uma combinação de arquivos XML e binários. Arquivos DOCX podem ser abertos com Word 2007 e versões laterais, mas não com as versões anteriores do MS Word que suportam extensões de arquivo DOC.
-
-O trecho de código Python a seguir mostra o processo de conversão de um arquivo PDF para o formato DOCX.
-
-Etapas: Converter PDF para DOCX em Python
-
-1. Carregue o PDF de origem usando 'ap.Document'.
-1. Crie uma instância de 'DocSaveOptions'.
-1. Defina a propriedade format como 'DocFormat.DOC_X' para gerar um arquivo .docx (formato Word moderno).
-1. Salve o PDF como um arquivo DOCX com as opções de salvamento configuradas.
-1. Exiba uma mensagem de confirmação após a conversão.
-
-```python
-from os import path
-import aspose.pdf as ap
-import sys
-
-def convert_PDF_to_DOCX(infile, outfile):
-    document = ap.Document(infile)
-    save_options = ap.DocSaveOptions()
-    save_options.format = ap.DocSaveOptions.DocFormat.DOC_X
-    document.save(outfile, save_options)
-```
-
-## Convert PDF to DOCX with Advanced Layout Recognition
-
-Converta um documento PDF em um arquivo DOCX (Word) usando Python e Aspose.PDF com configurações avançadas de reconhecimento. Ele utiliza o modo de fluxo aprimorado para preservar a estrutura do documento, tornando a saída mais editável e mais próxima do layout original.
-
-```python
-from os import path
-import aspose.pdf as ap
-import sys
-
-def convert_PDF_to_DOCX_advanced(infile, outfile):
-    document = ap.Document(infile)
-    save_options = ap.DocSaveOptions()
-    save_options.format = ap.DocSaveOptions.DocFormat.DOC_X
-    save_options.mode = ap.DocSaveOptions.RecognitionMode.ENHANCED_FLOW
-    document.save(outfile, save_options)
-```
-
-O [DocSaveOptions](https://reference.aspose.com/pdf/python-net/aspose.pdf/docsaveoptions/) A classe tem uma propriedade chamada Format que fornece a capacidade de especificar o formato do documento resultante, isto é, DOC ou DOCX. Para converter um arquivo PDF para o formato DOCX, por favor passe o valor Docx da enumeração DocSaveOptions.DocFormat.
-
-{{% alert color="warning" %}}
-**Tente converter PDF para DOCX online**
-
-Aspose.PDF for Python apresenta-lhe um aplicativo online ["PDF para Word"](https://products.aspose.app/pdf/conversion/pdf-to-docx), onde você pode tentar investigar a funcionalidade e a qualidade com que funciona.
-
-[![Aspose.PDF Conversão de PDF para Word App](/pdf/pt/net/images/pdf_to_word.png)](https://products.aspose.app/pdf/conversion/pdf-to-docx)
-
 {{% /alert %}}
 
 ## Conversões relacionadas

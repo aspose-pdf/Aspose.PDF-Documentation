@@ -1,71 +1,47 @@
 ---
-title: PDFドキュメントを変換する
-linktitle: PDFドキュメントを変換する
+title: "C++ で PDF およびその他のファイル形式を変換"
+linktitle: "PDF 文書の変換"
 type: docs
-weight: 60
+weight: 70
 url: /ja/cpp/converting/
-lastmod: "2021-11-19"
-description: このセクションでは、Aspose.PDFライブラリを使用してC++でPDFドキュメントを変換するためのすべての可能なオプションについて説明します。
+description: "ファイルを PDF に変換し、PDF を文書および画像にエクスポートし、Aspose.PDF for C++ を使用して PDF 規格に対応して作業します。"
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: "C++ で PDF 文書をインポート・エクスポート"
+Abstract: "画像およびその他のファイルから PDF を作成するためのガイド、または PDF を Word、スプレッドシート、HTML、プレゼンテーション、および画像にエクスポートするためのガイドを選択してください。PDF/A、PDF/E、PDF/X の変換、検証、およびコンプライアンス情報削除について確認してください。"
 ---
 
-**Aspose.PDF for C++**ライブラリを使用すると、PDFドキュメントをさまざまな形式に変換したり、他の形式からPDFに変換することができます。
+Aspose.PDF for C++ を使用して、画像、テキスト、マークアップおよびページ記述ファイルから PDF ドキュメントを作成します。このセクションでは、同梱の C++ サンプルで示される変換処理および、既存ドキュメントから PDF/A 適合性情報の削除について説明します。
 
-私たちの**Aspose.PDF for C++**ライブラリを使用すると、PDFドキュメントを最も人気のある形式に、またその逆に、成功裏に、迅速に、簡単に変換することができます。
+以下のガイドでは、PDF から編集可能なドキュメント、ウェブコンテンツおよび画像へのエクスポート、および PDF 標準変換と検証についてもカバーします。
 
-## Aspose.PDFを使用して変換する方法
+## 他の形式を PDF に変換
 
-Aspose.PDFは、読み込みと保存の両方において、最も人気のあるドキュメント形式の最大数をサポートしています。
-
-現在のセクションでは人気のある変換のみを説明していることに注意してください。
-サポートされている形式の完全なリストについては、[Supported Aspose.PDF File Formats](https://docs.aspose.com/pdf/cpp/supported-file-formats/)を参照してください。
-
-コードスニペットを使用してドキュメントを変換するセクションを探索してください。
-
-Word文書は可能な限り多用途で編集可能です。PDFをWordに手動で変換することは非常に時間のかかる作業です。この記事では、C++でプログラム的にPDFをWordに変換する方法を紹介します。
-
-- [PDFをMicrosoft Wordに変換](/pdf/ja/cpp/convert-pdf-to-word/) - C++を使用してPDF文書をWord形式に変換できます
-
-数値形式は、表内のデータを読みやすくするだけでなく、表を使いやすくするためにも必要です。もちろん、PDF文書からExcel形式にデータを変換する必要がある場合は、Aspose.PDFライブラリを使用してください。
-
-- [PDFをMicrosoft Excelに変換](/pdf/ja/cpp/convert-pdf-to-excel/) - このセクションでは、PDF文書をXLSX、ODS、CSV、SpreadSheetMLに変換する方法について説明しています
-
-PowerPoint形式は、さまざまなプレゼンテーションを作成するために使用されます。PPTファイルには、さまざまな情報を含む多数のスライドやページが含まれています。
-
-- [PDFをMicrosoft PowerPointに変換](/pdf/ja/cpp/convert-pdf-to-powerpoint/) - ここでは、変換プロセスを追跡しながらPDFをPowerPointに変換する方法について説明しています
-
-HyperText Markup Languageは、ハイパーテキストドキュメントの記述言語であり、ウェブページを作成するための標準言語です。Aspose.PDF for C++を使用すると、HTMLドキュメントを簡単に変換できます。
-
-- [PDFファイルをHTML形式に変換する](/pdf/ja/cpp/convert-pdf-to-html/) - PDFドキュメントを別々のページとして、または単一のページとしてHTMLファイルに変換します
-
-さまざまな目的でPDFに変換する必要のある多くの画像形式があります。Aspose.PDFは、最も一般的な画像形式とその逆をサポートします。
-
-- [画像形式をPDFファイルに変換する](/pdf/ja/cpp/convert-images-format-to-pdf/) - さまざまな形式の画像をPDFファイルに変換します
-- [PDFをさまざまな画像形式に変換する](/pdf/ja/cpp/convert-pdf-to-images-format/) - PDFページをJPEG、PNGおよびその他の形式の画像として変換します
-
-このセクションには、EPUB、Markdown、PCL、XPS、LATex/TeX、テキスト、およびPostScriptなどの形式が含まれます。
-
-- [他のファイル形式をPDFに変換する](/pdf/ja/cpp/convert-other-files-to-pdf/) - このトピックでは、EPUB、XPS、Postscript、テキストなどのさまざまな形式での変換について説明します
-- [PDFファイルを他の形式に変換する](/pdf/ja/cpp/convert-pdf-to-other-files/) - このトピックでは、PDFドキュメントをさまざまな形式に変換する方法について説明します
-
-PDF/Aは、電子文書の長期保存用に設計されたPDFのバージョンです。
-正直なところ、外見上でPDFかPDF/Aかを判断するのは非常に難しいです。このファイルを確認するために、バリデーターが使用されます。PDFをPDF/Aに、またその逆に変換するための品質については、次の記事を確認してください。
-
-- [PDFをPDF/A形式に変換する](/pdf/ja/cpp/convert-pdf-to-pdfa/) - Aspose.PDFのC++ライブラリは、PDFをPDF/Aに変換する簡単な方法を提供します
-- [PDF/AをPDF形式に変換する](/pdf/ja/cpp/convert-pdfa-to-pdf/) - C++を使用してPDF/AをPDF形式に簡単、高速、高品質で変換します
-
-## PDFファイルをオンラインで変換してみる
-
-また、Aspose.PDF変換の品質を確認し、Aspose.PDFコンバータアプリケーションを使用してインターネット上で結果を確認することができます。
-
-{{% alert color="success" %}}
-**PDFファイルをオンラインで変換してみる**
-
-Aspose PDF APPSを使用して変換機能をお試しいただけます。
+- [画像を PDF に変換](/pdf/ja/cpp/convert-images-format-to-pdf/) — C++ で Aspose.PDF を使用し、BMP、JPEG、PNG、EMF、DICOM、TIFF、CGM、SVG 画像を PDF に変換します。
+- [他のファイル形式を PDF に変換](/pdf/ja/cpp/convert-other-files-to-pdf/) — Aspose.PDF for C++ を使用して、テキスト、LaTeX、Markdown、PostScript、XPS、および XSL-FO スタイルシート付きの XML を PDF に変換します。
+- [PDF/A を PDF に変換](/pdf/ja/cpp/convert-pdfa-to-pdf/) — PDF/A コンプライアンス情報を削除し、Aspose.PDFを使用して標準のPDF文書をC++で保存します。
 
 
-[![Aspose PDF APP](app.png)](https://products.aspose.app/pdf/conversion)
-{{% /alert %}}
-```
+## PDF を他の形式に変換
+
+- [PDF をWordに変換](/pdf/ja/cpp/convert-pdf-to-word/) — PDFをDOCまたはDOCXにエクスポートし、テキスト認識、改行、箇条書き認識、画像解像度を設定します。  ZXERAB0018XZ PDF をスプレッドシートに変換する
+- [PDF からスプレッドシートへの変換](/pdf/ja/cpp/convert-pdf-to-excel/) - PDF を XLSX、XLSM、CSV、ODS、または SpreadsheetML にエクスポートし、ワークシートと列のオプションを設定します。
+- [PDF を HTML に変換](/pdf/ja/cpp/convert-pdf-to-html/) - PDF を HTML にエクスポートし、画像フォルダー、ページ分割、SVG グラフィック、背景画像、本文マークアップ、テキスト、およびレイヤーを設定します。
+- [PDF を画像に変換](/pdf/ja/cpp/convert-pdf-to-images/) - PDF ページを BMP、GIF、JPEG、PNG、またはマルチページ TIFF としてレンダリングし、SVG ファイルをエクスポートします。
+- [PDF を PowerPoint に変換する](/pdf/ja/cpp/convert-pdf-to-powerpoint/) - PDF を既定の設定、画像ベースのスライド、または設定された画像解像度で PPTX にエクスポートします。
+- [PDF を他のフォーマットに変換する](/pdf/ja/cpp/convert-pdf-to-other-formats/) - PDF を EPUB、TeX、テキスト、XPS、XML、Markdown、MobiXML にエクスポートします。
+
+## 追加の入力フォーマット
+
+- [その他の画像を PDF に変換する](/pdf/ja/cpp/convert-additional-images-to-pdf/) - GIF と CDR ファイルから PDF を作成するか、EMF を PNG にラスタライズしてから PDF ページに配置します。
+- [OFD、EPS、PCL を PDF に変換します。](/pdf/ja/cpp/convert-additional-files-to-pdf/) - OFD、EPS、PCL ファイルをフォーマット固有のオプションで読み込み、PDF として保存します。
+
+## PDF 標準
+
+- [PDF を PDF/A に変換します。](/pdf/ja/cpp/convert-pdf-to-pdfa/) - PDF を PDF/A-1b、PDF/A-3a、または PDF/A-4 に変換し、ログ記録、フォント置換、添付ファイル、そして自動タグ付けを行います。  ZXERAB0036XZ PDF を PDF/E に変換
+- [PDF から PDF/E への変換](/pdf/ja/cpp/convert-pdf-to-pdfe/) - PDF を PDF/E-1 に変換し、PDF/E-1 標準に対して文書を検証します。
+- [PDF を PDF/X に変換します](/pdf/ja/cpp/convert-pdf-to-pdfx/) - 変換オプション、出力インテント、およびオプションの ICC プロファイルを使用して PDF を PDF/X-4 に変換します。
+- [PDF/UA を PDF に変換します](/pdf/ja/cpp/convert-pdfua-to-pdf/) - 既存の文書から PDF/UA コンプライアンス情報を削除し、結果を保存します。

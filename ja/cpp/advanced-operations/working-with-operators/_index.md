@@ -1,183 +1,184 @@
 ---
-title: C++を使用した演算子の操作
-linktitle: 演算子の操作
+title: C++ における PDF 演算子の操作
+linktitle: 演算子の使用
 type: docs
-weight: 170
+weight: 80
 url: /ja/cpp/operators/
-description: このトピックでは、C++でAspose.PDFを使用して演算子をどのように使用するかを説明します。演算子クラスはPDF操作のための優れた機能を提供します。
-lastmod: "2021-12-14"
+description: PDF 演算子を使用して画像の追加、選択されたグラフィックス命令の削除、および Aspose.PDF for C++ を用いた再利用可能な XForm の描画を行います。
+lastmod: "2026-12-08"
 sitemap:
-    changefreq: "weekly"
+    changefreq: "monthly"
     priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ での PDF コンテンツストリームの制御と XForm の再利用
+Abstract: Aspose.PDF for C++ を使用したページコンテンツストリームの操作方法を学習します。これらの例では、グラフィックス状態および変換演算子を用いて画像を配置し、選択されたパス描画演算子を削除し、再利用可能な XForm を通じて画像を2回描画します。
 ---
 
-## PDF演算子とその使用法の紹介
+PDF 演算子は、コンテンツストリーム内の命令であり、テキスト、画像、ベクターグラフィックスの描画方法を制御します。Aspose.PDF for C++ は、これらの命令をページの Contents コレクションおよび Aspose::Pdf::Operators 名前空間内のクラスを通じて提供します。
 
-演算子は、ページ上にグラフィカルな形を描くなど、実行されるべきアクションを指定するPDFキーワードです。演算子キーワードは、名前付きオブジェクトとの区別として初期のスラッシュ文字（2Fh）がないことによって識別されます。演算子はコンテンツストリーム内でのみ意味があります。
+描画指示や変換を直接制御する必要がある場合は、演算子を使用してください。次の例は、既存の PDF の最初のページを変更します。各関数は、入力 PDF パスと出力 PDF パスを受け取ります。
 
-コンテンツストリームは、ページ上に描画されるグラフィカル要素を説明する命令で構成されるPDFストリームオブジェクトです。PDF演算子の詳細については、[PDF仕様](https://opensource.adobe.com/dc-acrobat-sdk-docs/)をご覧ください。
+## PDF 演算子を使用して画像の追加
 
-### 実装の詳細
+この例は、入力 PDF と同じディレクトリから PDFOperators.jpg をロードし、最初のページリソースに追加します。その後、画像を描画するための演算子を付加します。
 
-このトピックでは、Aspose.PDFを使用して演算子をどのように使用するかを説明します。 選択された例では、概念を説明するために画像をPDFファイルに追加します。PDFファイルに画像を追加するには、さまざまなオペレーターが必要です。この例では、[GSave](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_save)、[ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.concatenate_matrix)、[Do](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.do)、および[GRestore](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.operators.g_restore)を使用します。
+GSave は現在のグラフィックス状態を保持し、ConcatenateMatrix は画像を拡大縮小および位置決めし、Do は名前付き画像リソースを描画し、GRestore は以前の状態を復元します。マトリックスは、現在の座標系で (100, 100) に平行移動された 100×100 の配置を指定します。
 
-- **GSave** オペレーターはPDFの現在のグラフィカル状態を保存します。
-- **ConcatenateMatrix** （行列の連結）オペレーターは、画像をPDFページにどのように配置するかを定義するために使用されます。
-- **Do** オペレーターはページに画像を描画します。
-- **GRestore** オペレーターはグラフィカル状態を復元します。
-
-PDFファイルに画像を追加するには：
-
-1. [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document/) オブジェクトを作成し、入力PDFドキュメントを開きます。 特定のページを取得し、画像を追加します。
-1. ページのリソースコレクションに画像を追加します。
-1. オペレーターを使用してページに画像を配置します:
-   - まず、GSaveオペレーターを使用して現在のグラフィカル状態を保存します。
-   - 次に、ConcatenateMatrixオペレーターを使用して画像を配置する場所を指定します。
-   - Doオペレーターを使用してページに画像を描画します。
-1. 最後に、GRestoreオペレーターを使用して更新されたグラフィカル状態を保存します。
-
-以下のコードスニペットはPDFオペレーターの使用方法を示しています。
+1. [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). を使用して入力 PDF を開いてください。
+1. PDFOperators.jpg をファイルストリームとして開いてください。
+1. 最初のページを取得し、そのページの [Resources.Images](https://reference.aspose.com/pdf/cpp/aspose.pdf/resources/get_images/) コレクションに画像を追加してください。
+1. [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) を追加して、グラフィック状態を保持します。
+1. [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/) を追加して、画像のスケールと位置を設定してください。
+1. 返された画像リソース名で [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/) を追加します。
+1. [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) を追加して、グラフィック状態を復元します。
+1. 出力 PDF を [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) で保存し、画像ストリームを閉じてください。
 
 ```cpp
-void ExampleUsingOperators()
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+#include <system/collections/list.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+void AddImage(String inputFile, String outputFile)
 {
-    // ドキュメントを開く
-    String _dataDir("C:\\Samples\\");
-
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + u"PDFOperators.pdf");
-
-    // 座標を設定
-    int lowerLeftX = 100;
-    int lowerLeftY = 100;
-    int upperRightX = 200;
-    int upperRightY = 200;
-
-    // 画像を追加するページを取得
+    auto document = MakeObject<Document>(inputFile);
+    auto image = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"PDFOperators.jpg"));
     auto page = document->get_Pages()->idx_get(1);
-
-    // ストリームに画像をロード
-    auto imageStream = System::IO::File::OpenRead(_dataDir + u"PDFOperators.jpg");
-    // ページリソースの画像コレクションに画像を追加
-    page->get_Resources()->get_Images()->Add(imageStream);
-
-    // GSaveオペレーターを使用: このオペレーターは現在のグラフィックス状態を保存します
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // Rectangle と Matrix オブジェクトを作成
-    auto rectangle = MakeObject<Rectangle>(lowerLeftX, lowerLeftY, upperRightX, upperRightY);
-    auto matrix = MakeObject<Matrix>(
-        new double[] {
-            rectangle->get_URX() - rectangle->get_LLX(), 0, 0,
-            rectangle->get_URY() - rectangle->get_LLY(),
-            rectangle->get_LLX(),  rectangle->get_LLY() });
-    // ConcatenateMatrix（マトリックスを連結）オペレーターを使用: 画像の配置方法を定義
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(matrix));
-    auto ximage = page->get_Resources()->get_Images()->idx_get(page->get_Resources()->get_Images()->get_Count());
-    // Doオペレーターを使用: このオペレーターは画像を描画します
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
-    // GRestoreオペレーターを使用: このオペレーターはグラフィックス状態を復元します
-    page->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + u"PDFOperators_out.pdf");
-}
-```
-## ページにXFormを描画するための演算子の使用
-
-このトピックでは、GSave/GRestore演算子、xFormを位置指定するためのContatenateMatrix演算子、およびページにxFormを描画するためのDo演算子の使用方法を示します。
-
-以下のコードは、PDFファイルの既存の内容をGSave/GRestore演算子ペアでラップします。このアプローチは、既存の内容の最後に初期グラフィックス状態を取得するのに役立ちます。このアプローチがなければ、既存の演算子チェーンの最後に望ましくない変換が残る可能性があります。
-
-```cpp
-void DrawXFormOnPageUsingOperators() {
-    // ドキュメントを開く
-    String _dataDir("C:\\Samples\\");
-
-    String imageFile(_dataDir + u"aspose-logo.jpg");
-    String inFile(_dataDir + u"DrawXFormOnPage.pdf");
-    String outFile(_dataDir + u"blank-sample2_out.pdf");
-
-    auto document = MakeObject<Document>(inFile);
-    auto pageContents = document->get_Pages()->idx_get(1)->get_Contents();
-
-    // サンプルは以下を示します
-    // GSave/GRestore演算子の使用
-    // xFormを位置指定するためのContatenateMatrix演算子の使用
-    // ページにxFormを描画するためのDo演算子の使用
-
-    // 既存の内容をGSave/GRestore演算子ペアでラップする
-    //        これは既存の内容の最後に初期グラフィックス状態を取得するため
-    //        さもなければ、既存の演算子チェーンの最後に望ましくない変換が残るかもしれません
-    pageContents->Insert(1, MakeObject<Aspose::Pdf::Operators::GSave>());
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // 新しいコマンドの後にグラフィックス状態を正しくクリアするためにグラフィックス状態演算子を保存する
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-
-    // xFormを作成
-
-    auto form = XForm::CreateNewForm(document->get_Pages()->idx_get(1), document);
-    document->get_Pages()->idx_get(1)->get_Resources()->get_Forms()->Add(form);
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // 画像の幅と高さを定義
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(200, 0, 0, 200, 0, 0));
-    // 画像をストリームにロード
-    auto imageStream = System::IO::File::OpenRead(imageFile);
-    // XFormリソースのImagesコレクションに画像を追加
-    form->get_Resources()->get_Images()->Add(imageStream);
-    auto ximage = form->get_Resources()->get_Images()->idx_get(form->get_Resources()->get_Images()->get_Count());
-    // Do演算子を使用: この演算子は画像を描画する
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::Do>(ximage->get_Name()));
-    form->get_Contents()->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // ----------------------------------------------------
-
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // x=100 y=500の座標にフォームを配置
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(1, 0, 0, 1, 100, 500));
-    // Do演算子でフォームを描画
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::Do>(form->get_Name()));
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GSave>());
-    // x=100 y=300の座標にフォームを配置
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::ConcatenateMatrix>(1, 0, 0, 1, 100, 300));
-    // Do演算子でフォームを描画
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::Do>(form->get_Name()));
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-
-    // GSaveの後にGRestoreでグラフィックス状態を復元
-    pageContents->Add(MakeObject<Aspose::Pdf::Operators::GRestore>());
-    document->Save(outFile);
+    auto name = page->get_Resources()->get_Images()->Add(image);
+    page->get_Contents()->Add(MakeObject<GSave>());
+    page->get_Contents()->Add(MakeObject<ConcatenateMatrix>(100, 0, 0, 100, 100, 100));
+    page->get_Contents()->Add(MakeObject<Do>(name));
+    page->get_Contents()->Add(MakeObject<GRestore>());
+    document->Save(outputFile);
+    image->Close();
 }
 ```
 
-## 演算子クラスを使用してグラフィックオブジェクトを削除する
+## 選択したグラフィック演算子の削除
 
-演算子クラスはPDF操作に優れた機能を提供します。PDFファイルに含まれるグラフィックが[PdfContentEditor](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_content_editor)クラスの[DeleteImage](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.facades.pdf_content_editor#af7d23ef932737bf606f008ad5ec48380)メソッドを使用して削除できない場合、演算子クラスを使用してそれらを削除することができます。
+この例では、最初のページのコンテンツストリームから Stroke、ClosePathStroke、Fill 演算子を収集し、列挙後に削除します。演算子を先に収集することで、イテレーション中にコレクションを変更するのを防ぎます。
 
-以下のコードスニペットは、グラフィックを削除する方法を示しています。PDFファイルにグラフィックのテキストラベルが含まれている場合、このアプローチを使用するとそれらはPDFファイルに残る可能性があることに注意してください。そのため、そのような画像を削除する代替方法を探すためにグラフィック演算子を検索してください。
+この例は、ページのコンテンツストリームからこれらの演算子タイプのみを削除します。画像リソースを削除したり、XForms を再帰的に編集したり、すべてのパス塗装演算子を対象にしたりはしません。ストリーム内の他の命令は残っているため、結果を元のドキュメントと比較して確認してください。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). で開いてください。
+1. 最初のページ [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/) コレクションを取得してください。
+1. 削除する [Operator](https://reference.aspose.com/pdf/cpp/aspose.pdf/operator/) オブジェクトを保持するリストを作成してください。
+1. コンテンツストリームを繰り返し処理し、[Stroke](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/stroke/),、[ClosePathStroke](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/closepathstroke/),、および[Fill](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/fill/)オペレーターを収集します。
+1. [Delete()](https://reference.aspose.com/pdf/cpp/aspose.pdf/operatorcollection/delete/) を呼び出して、[Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/). から収集された演算子を削除してください。
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). を使用して更新された PDF を保存してください。
 
 ```cpp
-void RemoveGraphicsObjects() {
-    // ドキュメントを開く
-    String _dataDir("C:\\Samples\\");
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+#include <system/collections/list.h>
 
-    // ドキュメントを開く
-    auto document = MakeObject<Document>(_dataDir + u"RemoveGraphicsObjects.pdf");
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
 
-    auto page = document->get_Pages()->idx_get(2);
-    auto oc = page->get_Contents();
+void RemoveGraphics(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto contents = document->get_Pages()->idx_get(1)->get_Contents();
+    auto removed = MakeObject<System::Collections::Generic::List<SharedPtr<Operator>>>();
+    for (auto& item : contents)
+    {
+        if (System::ExplicitCast<Stroke>(item)
+            || System::ExplicitCast<ClosePathStroke>(item)
+            || System::ExplicitCast<Fill>(item))
+            removed->Add(item);
+    }
+    contents->Delete(removed);
+    document->Save(outputFile);
+}
+```
 
-    // 使用されたパス描画演算子
-    auto operators = MakeArray<System::SmartPtr<Operator>>({
-            MakeObject<Aspose::Pdf::Operators::Stroke>(),
-            MakeObject<Aspose::Pdf::Operators::ClosePathStroke>(),
-            MakeObject<Aspose::Pdf::Operators::Fill>()
-    });
+## ページ上に再利用可能な XForm を描画する
 
-    oc->Delete(operators);
-    document->Save(_dataDir + u"No_Graphics_out.pdf");
+XForm は、コンテンツストリームを複数回描画できるフォーム XObject です。この例では sample-cover.jpg を含む XForm を作成し、最初のページに 2 回描画します。
+
+画像ファイルは入力 PDF と同じディレクトリに配置する必要があります。フォーム内の行列は画像を 200×200 ユニットに拡大します。その後、ページ演算子はフォームを (100, 500) および (100, 300) に平行移動し、同じフォームリソースを再利用します。
+
+1. 入力 PDF を [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) で開き、sample-cover.jpg 画像ストリームを使用してください。
+1. 最初のページとその [Contents](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_contents/) コレクションを取得してください。
+1. 既存のページコンテンツの前に [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) を挿入し、後に [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) を追加してグラフィックス状態を分離します。
+1. 新しい描画操作のために [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/) を追加してください。
+1. [XForm::CreateNewForm](https://reference.aspose.com/pdf/cpp/aspose.pdf/xform/createnewform/) を使用して [XForm](https://reference.aspose.com/pdf/cpp/aspose.pdf/xform/) を作成し、ページの [Resources.Forms](https://reference.aspose.com/pdf/cpp/aspose.pdf/resources/get_forms/) コレクションに登録してください。
+1. [XImageCollection::Add()](https://reference.aspose.com/pdf/cpp/aspose.pdf/ximagecollection/add/). を使用して画像をフォームリソースに追加してください。
+1. [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/), および [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) をフォームのコンテンツ・ストリームに追加してください。
+1. 各位置で、個別の [GSave](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/gsave/), [ConcatenateMatrix](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/concatenatematrix/), [Do](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/do/), および [GRestore](https://reference.aspose.com/pdf/cpp/aspose.pdf.operators/grestore/) のシーケンスを使用してフォームを描画します。
+1. ページのグラフィック状態を復元します。
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/) を使用して出力 PDF を保存し、画像ストリームを閉じてください。
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Operator.h>
+#include <Aspose.PDF.Cpp/OperatorCollection.h>
+#include <Aspose.PDF.Cpp/Resources.h>
+#include <Aspose.PDF.Cpp/XImageCollection.h>
+#include <Aspose.PDF.Cpp/XForm.h>
+#include <Aspose.PDF.Cpp/XFormCollection.h>
+#include <system/io/file.h>
+#include <system/io/file_stream.h>
+#include <system/io/path.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Operators;
+
+
+void DrawXForm(String inputFile, String outputFile)
+{
+    auto document = MakeObject<Document>(inputFile);
+    auto image = System::IO::File::OpenRead(
+        System::IO::Path::Combine(System::IO::Path::GetDirectoryName(inputFile), u"sample-cover.jpg"));
+    auto page = document->get_Pages()->idx_get(1);
+    auto contents = page->get_Contents();
+    contents->Insert(1, MakeObject<GSave>());
+    contents->Add(MakeObject<GRestore>());
+    contents->Add(MakeObject<GSave>());
+    auto form = XForm::CreateNewForm(page, document);
+    page->get_Resources()->get_Forms()->Add(form);
+    form->get_Contents()->Add(MakeObject<GSave>());
+    form->get_Contents()->Add(MakeObject<ConcatenateMatrix>(200, 0, 0, 200, 0, 0));
+    auto name = form->get_Resources()->get_Images()->Add(image);
+    form->get_Contents()->Add(MakeObject<Do>(name));
+    form->get_Contents()->Add(MakeObject<GRestore>());
+    for (int y : {500, 300})
+    {
+        contents->Add(MakeObject<GSave>());
+        contents->Add(MakeObject<ConcatenateMatrix>(1, 0, 0, 1, 100, y));
+        contents->Add(MakeObject<Do>(form->get_Name()));
+        contents->Add(MakeObject<GRestore>());
+    }
+    contents->Add(MakeObject<GRestore>());
+    document->Save(outputFile);
+    image->Close();
 }
 ```

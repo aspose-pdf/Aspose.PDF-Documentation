@@ -1,11 +1,11 @@
 ---
-title: Python で PDF をパワーポイントに変換
-linktitle: PDF をパワーポイントに変換
+title: Python で PDF を PowerPoint（PPTX）に変換
+linktitle: PDF を PowerPoint に変換
 type: docs
 weight: 30
 url: /ja/python-net/convert-pdf-to-powerpoint/
-description: Aspose.PDF を使って PDF を PowerPoint に変換する方法 (PDF から PPTX へ、スライドを画像に変換する方法、カスタム画像解像度など) を学びましょう。
-lastmod: "2026-06-09"
+description: Python コードで PDF を PowerPoint（PPTX）に変換します。テキストを編集できるスライドと、ページ全体を画像にしたスライドの出力方法を説明します。
+lastmod: "2026-12-15"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,34 +14,21 @@ AlternativeHeadline: Python で PDF を PPTX パワーポイントスライド�
 Abstract: この記事では、.NET 経由で Aspose.PDF for Python を使用して PDF ファイルを PowerPoint プレゼンテーションに変換する方法を説明します。PDF から PPTX への変換、スライドを画像として変換、およびプレゼンテーション出力用の画像解像度の設定について説明します。
 ---
 
-## Python で PDF をパワーポイントに変換
+## Python で PDF を PowerPoint に変換 {#python-で-pdf-をパワーポイントに変換}
 
-**.NET 経由の Python 用 Aspose.pdf ** を使用すると、PDF ファイルを Python コードから PowerPoint PPTX プレゼンテーションに変換できます。
+次のサンプルは、Aspose.PDF for Python via .NET を使用して `input.pdf` を `output.pptx` に変換します。PDF の各ページは、PowerPoint の 1 枚のスライドになります。
 
-このワークフローは、PDF レポート、スライドデッキ、パンフレット、または配布資料を PowerPoint ファイルとして再利用する必要がある場合に使用します。変換中、個々の PDF ページは PPTX ファイル内の個別のスライドに変換されます。
-
-PDF から PPTX への変換中に、テキストを PowerPoint で更新できる選択可能なテキストとしてレンダリングできます。PDF ファイルを PPTX 形式に変換するために、Aspose.PDF は次の機能を提供しています。 [PPTX 保存オプション](https://reference.aspose.com/pdf/python-net/aspose.pdf/pptxsaveoptions/) クラス。パス a `PptxSaveOptions` の 2 番目の引数としてのオブジェクト [保存 ()](https://reference.aspose.com/pdf/python-net/aspose.pdf/document/#methods) 方法。
-
-## Python で PDF を PPTX に変換
-
-PDF を PPTX に変換するには、次のコードステップを使用します。
-
-手順:Python で PDF をパワーポイントに変換
-
-1. のインスタンスを作成 [文書](https://reference.aspose.com/pdf/python-net/aspose.pdf/document/) クラス。
-1. のインスタンスを作成 [PPTX 保存オプション](https://reference.aspose.com/pdf/python-net/aspose.pdf/pptxsaveoptions/) クラス。
-1. に電話してください [ドキュメント.save ()](https://reference.aspose.com/pdf/python-net/aspose.pdf/document/#methods) 方法。
+### Python で PDF を PPTX に変換
 
 ```python
 import aspose.pdf as ap
-from os import path
-import sys
 
-def convert_PDF_to_PPTX(infile, outfile):
-    document = ap.Document(infile)
-    save_options = ap.PptxSaveOptions()
-    document.save(outfile, save_options)
+document = ap.Document("input.pdf")
+save_options = ap.PptxSaveOptions()
+document.save("output.pptx", save_options)
 ```
+
+通常の変換では、PDF のテキストを PowerPoint で編集できるテキストとして出力できます。ページ全体を 1 枚の画像として配置するには、`slides_as_images` を `True` に設定してください。この場合、スライド上でテキストを個別に編集できません。
 
 ## スライドを画像としてPDFをPPTXに変換
 
@@ -54,7 +41,7 @@ Aspose.PDF はオンラインで提供します [「PDF から PPTX へ」](http
 [![Aspose.PDF アプリで PDF から PPTX に変換](pdf_to_pptx.png)](https://products.aspose.app/pdf/conversion/pdf-to-pptx)
 {{% /alert %}}
 
-検索可能な PDF を、選択可能なテキストではなく画像として PPTX に変換する必要がある場合に備えて、Aspose.PDF は次のような機能を提供します。 [PPTX 保存オプション](https://reference.aspose.com/pdf/python-net/aspose.pdf/pptxsaveoptions/) クラス。これを実現するには、プロパティを設定します。 [slides_as](https://reference.aspose.com/pdf/python-net/aspose.pdf/pptxsaveoptions/#properties) の [PPTX 保存オプション](https://reference.aspose.com/pdf/python-net/aspose.pdf/pptxsaveoptions/) 次のコードサンプルに示すように、クラスを 'true' に設定します。
+[`PptxSaveOptions`](https://reference.aspose.com/pdf/python-net/aspose.pdf/pptxsaveoptions/) の `slides_as_images` を `True` に設定すると、PDF の各ページを画像として出力できます。
 
 ```python
 import aspose.pdf as ap

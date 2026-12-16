@@ -1,38 +1,43 @@
 ---
-title: Python で既存の PDF にイメージを追加する方法
+title: Python で既存の PDF に画像を追加する
 linktitle: PDF に画像を追加
 type: docs
 weight: 10
 url: /ja/python-net/add-image-to-existing-pdf-file/
-description: Python で既存の PDF ファイルに画像を追加する方法、固定座標に配置する方法、代替テキストを設定する方法、画像圧縮を使用する方法について説明します。
-lastmod: "2026-06-09"
+description: Python で既存の PDF の指定位置に PNG 画像を挿入し、同じロゴを全ページに追加する方法を説明します。
+lastmod: "2026-12-15"
 TechArticle: true
 AlternativeHeadline: Python を使用して既存の PDF ファイルに画像を追加する
 Abstract: この記事では、.NET 経由で Aspose.PDF for Python を使用して PDF ドキュメントに画像を追加する方法を説明します。固定座標への画像の配置、低レベルの PDF 演算子による画像の描画、アクセシビリティのための代替テキストの割り当て、Flate 圧縮による画像の埋め込みについて説明します。
 ---
 
-## Python で既存の PDF ファイルにイメージを追加する方法
+## Python で既存の PDF に画像を追加する {#python-で既存の-pdf-ファイルにイメージを追加する方法}
 
-この例は、.NET 経由の Aspose.PDF for Python を使用して、既存の PDF ページの固定位置に画像を配置する方法を示しています。
-
-既存のPDFレイアウトにロゴ、写真、スタンプ、グラフ、その他のグラフィックを追加する必要がある場合は、これらの例を使用してください。ページ座標を使用して画像を配置したり、演算子を使用して描画したり、アクセシビリティテキストを追加したり、画像圧縮を制御したりできます。
-
-1. で既存の PDF を読み込む `ap.Document(infile)`.
-1. ターゲットページを選択してください (`document.pages[1]` 最初のページ用）。
-1. コール `page.add_image()` と:
-    -画像ファイルのパス。
-    -A `Rectangle` 配置座標の定義
-1. 更新した PDF を保存します。
+Aspose.PDF for Python via .NET を使用して、`input.pdf` の最初のページに `logo.png` を追加します。`Rectangle` の引数は、配置領域の左下と右上の座標です。座標は PDF のポイント単位で指定します。
 
 ```python
 import aspose.pdf as ap
 
+document = ap.Document("input.pdf")
+position = ap.Rectangle(20, 20, 120, 70, True)
+document.pages[1].add_image("logo.png", position)
+document.save("output.pdf")
+```
 
-def add_image(infile, image_file, outfile):
-    document = ap.Document(infile)
-    page = document.pages[1]
-    page.add_image(image_file, ap.Rectangle(20, 730, 120, 830, True))
-    document.save(outfile)
+## 全ページへの同じロゴの追加
+
+各ページで `add_image()` を呼び出し、すべてのページに同じ座標でロゴを配置します。ページのサイズに合わせて、必要に応じて配置領域を調整してください。
+
+```python
+import aspose.pdf as ap
+
+document = ap.Document("input.pdf")
+position = ap.Rectangle(20, 20, 120, 70, True)
+
+for page in document.pages:
+    page.add_image("logo.png", position)
+
+document.save("output-with-logo.pdf")
 ```
 
 ## 演算子を使用して PDF に画像を追加する

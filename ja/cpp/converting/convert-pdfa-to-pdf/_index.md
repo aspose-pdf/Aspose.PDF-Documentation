@@ -1,57 +1,47 @@
 ---
-title: PDF/A を PDF 形式に変換
-linktitle: PDF/A を PDF 形式に変換
+title: C++ で PDF/A を標準の PDF に変換する
+linktitle: PDF/A を PDF に変換する
 type: docs
-weight: 110
+weight: 120
 url: /ja/cpp/convert-pdfa-to-pdf/
-lastmod: "2021-11-19"
-description: このトピックでは、Aspose.PDF を使用して PDF/A ファイルを C++ ライブラリで PDF ドキュメントに変換する方法を示します。
+description: C++ で Aspose.PDF を使用し、PDF/A との準拠情報を取り除いて標準の PDF ドキュメントを保存する
+lastmod: "2026-12-08"
 sitemap:
     changefreq: "monthly"
-    priority: 0.8
+    priority: 0.7
+TechArticle: true
+AlternativeHeadline: C++ で PDF/A 準拠情報を削除して通常の PDF を保存する
+Abstract: PDF/A ドキュメントを既存のものとして開き、Aspose.PDF for C++ を使用してその準拠情報を削除する方法を学びます。この例では Document API を使用して、結果を通常の PDF として保存します。
 ---
 
-## PDF/A ドキュメントを PDF に変換
+C++ 向けの Aspose.PDF を使用して、既存の PDF/A ドキュメントから PDF/A 準拠情報を削除し、結果を通常の PDF として保存します。以下の例では、フォーマット固有の読み込みオプションではなく Document API を使用しています。
 
-PDF/A ドキュメントを PDF に変換することは、元のドキュメントから<abbr title="Portable Document Format Archive
-">PDF/A</abbr>制限を削除することを意味します。クラス [Document](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document) には、入力/ソースファイルから PDF 準拠情報を削除するためのメソッド 'RemovePdfaCompliance' があります。
-入力ファイルを[保存](https://reference.aspose.com/pdf/cpp/class/aspose.pdf.document#ac082fe8e67b25685fc51d33e804269fa)した後。
+## PDF/A のコンプライアンス情報の削除
 
-```cpp
-void ConvertPDFAtoPDF()
-{
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
+PDF/A ドキュメントを開き、保存する前にその PDF/A コンプライアンス情報を削除する。
 
-    auto document = MakeObject<Document>(_dataDir + infilename);
+この操作は PDF/A のコンプライアンス情報を削除します。ドキュメントを別のアーカイブ用 PDF 標準に変換することはありません。
 
-    // PDF/A 準拠情報を削除
-    document->RemovePdfaCompliance();
-
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
-}
-```
-
-この情報は、ドキュメントに変更を加えた場合（例: ページを追加する）にも削除されます。次の例では、ページを追加した後、出力ドキュメントはPDF/Aの準拠性を失います。
+1. 入力 PDF/A ファイルを [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/). として開いてください。
+1. [RemovePdfaCompliance()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/removepdfacompliance/). を呼び出してください。
+1. [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/). を使用して出力ファイルを保存してください。
 
 ```cpp
-void ConvertPDFAtoPDFAdvanced()
+#include <Aspose.PDF.Cpp/Document.h>
+
+using namespace System;
+using namespace Aspose::Pdf;
+using namespace Aspose::Pdf::Text;
+
+namespace ConvertingExamples
 {
-    std::clog << "PDF/A to PDF convert: Start" << std::endl;
-    String _dataDir("C:\\Samples\\Conversion\\");
-    String infilename("sample-pdfa.pdf");
-    String outfilename("PDFAToPDF_out.pdf");
-
-    auto document = MakeObject<Document>(_dataDir + infilename);
-    // 新しい（空の）ページを追加すると、PDF/Aの準拠情報が削除されます。
-
-    document->get_Pages()->Add();
-    // 更新されたドキュメントを保存
-    document->Save(_dataDir + outfilename);
-    std::clog << "PDF/A to PDF convert: End" << std::endl;
+	void ConvertPDFAtoPDF(String path_infile, String path_outfile)
+	{
+		auto document = MakeObject<Document>(path_infile);
+		// Remove PDF/A compliance information
+		document->RemovePdfaCompliance();
+		// Save updated document
+		document->Save(path_outfile);
+	}
 }
 ```
