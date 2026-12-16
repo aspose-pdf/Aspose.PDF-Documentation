@@ -1,22 +1,22 @@
 ---
 title: "Создание портфолио PDF и управление ими на C++"
-linktitle: "Создание портфелей PDF и управление ими"
+linktitle: "Создание портфолио PDF и управление ими"
 type: docs
 weight: 20
 url: /ru/cpp/portfolio/
-description: "Узнайте, как на C++ создать портфель PDF из файлов Excel, Word и PNG или удалить все файлы из существующего портфеля."
+description: "Узнайте, как на C++ создать портфолио PDF из файлов Excel, Word и PNG или удалить все файлы из существующего портфолио."
 lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: "Объединение файлов в портфолио PDF на C++"
-Abstract: "Создайте коллекцию и добавьте спецификацию файла с описанием для каждого исходного файла. Узнайте, как удалить все файлы из существующего портфолиои сохранить результат."
+Abstract: "Создайте коллекцию и добавьте спецификацию файла с описанием для каждого исходного файла. Узнайте, как удалить все файлы из существующего портфолио и сохранить результат."
 ---
 
 Портфолио PDF объединяет связанные файлы в одном PDF, сохраняя их исходные форматы. Используйте [Aspose.PDF for C++](https://reference.aspose.com/pdf/cpp/) для создания портфолио или удаления его содержимого.
 
-## Создание портфеля PDF
+## Создание портфолио PDF
 
 Поместите `sample_excel.xlsx`, `sample_word.docx` и `sample_image.png` в `inputDir` перед запуском этого примера.
 
@@ -53,7 +53,7 @@ void CreatePortfolio(String inputDir, String outputFile)
 
 ## Удаление всех файлов из портфолио PDF
 
-В параметре `inputFile` укажите путь к портфелю PDF из предыдущего примера или к другому существующему портфелю.
+В параметре `inputFile` укажите путь к портфолио PDF из предыдущего примера или к другому существующему портфолио.
 
 1. Откройте портфолио с помощью [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Вызовите [get_Collection()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_collection/), чтобы получить коллекцию [Collection](https://reference.aspose.com/pdf/cpp/aspose.pdf/collection/) портфолио.
