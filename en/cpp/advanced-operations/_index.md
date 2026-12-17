@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /cpp/advanced-operations/
 description: Explore document management, PDF comparison, accessibility, tagged PDFs, and invoice XML attachments in C++.
-lastmod: "2026-12-16"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -16,11 +16,12 @@ Abstract: Explore advanced PDF processing with Aspose.PDF for C++, including doc
 
 This section covers PDF processing features beyond basic document creation, opening, and saving. Use the following guides to manage documents, compare PDF files, work with accessibility and logical structure, and attach invoice XML in C++.
 
-- [Working with Documents](/pdf/cpp/working-with-documents/) — create, format, validate, merge, optimize, and split documents and manage PDF layers.
+- [Working with Documents](/pdf/cpp/working-with-documents/) — create, format, validate, merge, optimize, and split documents.
 - [Working with Pages](/pdf/cpp/working-with-pages/) — add, delete, extract, move, resize, crop, rotate, and stamp pages and add headers and footers.
 - [Working with Text](/pdf/cpp/working-with-text/) — add, find, extract, format, replace, and rotate text.
 - [Working with Images](/pdf/cpp/working-with-images/) — add, extract, inspect, replace, and delete images.
 - [Working with Tables](/pdf/cpp/working-with-tables/) — create, extract, update, and remove PDF tables and import CSV data.
+- [Working with PDF layers](/pdf/cpp/working-with-layers/) — lock, export, flatten, or merge layers on the first PDF page.
 - [Working with Forms](/pdf/cpp/working-with-forms/) — create and fill fields, exchange form data, configure submission actions, and convert XFA forms.
 - [Working with Attachments](/pdf/cpp/attachments/) — add, extract, and remove embedded files, read attachment annotations, and create PDF portfolios.
 - [Working with Graphs](/pdf/cpp/working-with-graphs/) — draw lines, curves, arcs, circles, rectangles, and ellipses.

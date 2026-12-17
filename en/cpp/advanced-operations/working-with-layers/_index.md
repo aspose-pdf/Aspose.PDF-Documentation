@@ -1,11 +1,11 @@
 ---
-title: Work with PDF layers in C++
-linktitle: Work with PDF layers
+title: Working with PDF layers in C++
+linktitle: Working with PDF layers
 type: docs
-weight: 70
+weight: 55
 url: /cpp/working-with-layers/
 description: Inspect the supplied layer-creation example and lock, export, flatten, or merge layers on the first PDF page with Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7

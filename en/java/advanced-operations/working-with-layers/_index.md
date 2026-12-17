@@ -1,6 +1,6 @@
 ---
-title: Work with PDF Layers using Java
-linktitle: Work with PDF layers
+title: Working with PDF Layers using Java
+linktitle: Working with PDF layers
 type: docs
 weight: 50
 url: /java/working-with-pdf-layers/
