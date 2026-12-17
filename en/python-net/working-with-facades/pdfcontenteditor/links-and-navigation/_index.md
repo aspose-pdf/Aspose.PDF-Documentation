@@ -5,7 +5,7 @@ type: docs
 weight: 70
 url: /python-net/links-and-navigation-facades/
 description:
-lastmod: "2026-03-20"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "weekly"
     priority: 0.7
@@ -17,4 +17,4 @@ sitemap:
 - [Add JavaScript Link](/pdf/python-net/add-javascript-link/)
 - [Add Application Link](/pdf/python-net/add-application-link/)
 - [Add Custom Action Link](/pdf/python-net/add-custom-action-link/)
-- [Extract Links](/pdf/python-net/extract-links/)
+- [Extract Links](/pdf/python-net/extract-links-facades/)

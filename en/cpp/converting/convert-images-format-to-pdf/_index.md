@@ -4,17 +4,21 @@ linktitle: Convert Images to PDF
 type: docs
 weight: 60
 url: /cpp/convert-images-format-to-pdf/
-description: Convert BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM, and SVG images to PDF in C++ using Aspose.PDF.
-lastmod: "2026-11-26"
+aliases:
+    - /cpp/convert-additional-images-to-pdf/
+description: Convert BMP, JPEG, PNG, GIF, EMF, DICOM, TIFF, CGM, SVG, and CDR images to PDF in C++.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Create PDFs from Raster and Vector Images in C++
-Abstract: Learn how to convert BMP, JPEG, PNG, EMF, DICOM, TIFF, CGM, and SVG images to PDF with Aspose.PDF for C++. The examples use image placement or format-specific load options and demonstrate page sizing from a JPEG and SVG page size adjustment.
+Abstract: Create PDF documents from raster and vector images. The examples show how to size a page from a JPEG, adjust SVG page dimensions, and rasterize EMF before placing it on a page.
 ---
 
-Convert image files into PDF documents with Aspose.PDF for C++. These examples place images on PDF pages or load vector formats with dedicated options. They also cover SVG page size adjustment and page dimensions derived from a JPEG bitmap.
+Use Aspose.PDF for C++ to place raster images on PDF pages or load vector images with format-specific options. For EMF files, you can place the image directly or rasterize it as PNG first.
+
+Configure the Aspose.PDF for C++ SDK and create the output directory before running an example. Each function takes an existing input file and a writable output path.
 
 ## Convert BMP to PDF
 
@@ -419,3 +423,103 @@ namespace ConvertingExamples{void ConvertSVGtoPDF_Advanced(String path_infile, S
 }
 }
 ```
+
+## Convert GIF to PDF
+
+Place the GIF on one new PDF page inside the fixed rectangle (0, 0, 595, 842). The example does not iterate through animation frames.
+
+1. Create an empty [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) and add a page.
+1. Call [Page::AddImage()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/addimage/) with the input path and a [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf/rectangle/) spanning (0, 0, 595, 842).
+1. Save the PDF.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Rectangle.h>
+
+namespace ConvertingExamples
+{
+using namespace System;
+using namespace Aspose::Pdf;
+
+void ConvertGifToPdf(String inputFile, String outputFile)
+{
+	auto document = MakeObject<Document>();
+	auto page = document->get_Pages()->Add();
+	page->AddImage(inputFile, MakeObject<Rectangle>(0, 0, 595, 842));
+	document->Save(outputFile);
+}
+}
+```
+
+## Convert CDR to PDF
+
+Load the CorelDRAW file with CdrLoadOptions and save the resulting document as PDF.
+
+1. Create [CdrLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/cdrloadoptions/).
+1. Load `inputFile` into a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) using the load options.
+1. Save the result with [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/CdrLoadOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertCdrToPdf(String inputFile, String outputFile)
+	{
+		auto options = MakeObject<CdrLoadOptions>();
+		auto document = MakeObject<Document>(inputFile, options);
+		document->Save(outputFile);
+	}
+}
+```
+
+## Rasterize EMF before creating PDF
+
+Render the EMF through the C++ drawing library, encode the bitmap as PNG in memory, and add that stream to a PDF image. This workflow rasterizes the source rather than retaining vector content.
+
+1. Load the EMF with System::Drawing::Image::FromFile() and construct a bitmap.
+1. Save the bitmap as PNG to a MemoryStream and reset its position to zero.
+1. Create a PDF [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) and an [Image](https://reference.aspose.com/pdf/cpp/aspose.pdf/image/), assign the PNG stream with Image::set_ImageStream(), and add the image to a new page.
+1. Save the PDF while the image stream remains available.
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/Page.h>
+#include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Generator/Image.h>
+#include <Aspose.PDF.Cpp/Generator/Paragraphs.h>
+#include <drawing/bitmap.h>
+#include <drawing/imaging/image_format.h>
+#include <system/io/memory_stream.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertEmfToPdfRasterized(String inputFile, String outputFile)
+	{
+		auto emf = System::Drawing::Image::FromFile(inputFile);
+		auto bitmap = MakeObject<System::Drawing::Bitmap>(emf);
+		auto png = MakeObject<System::IO::MemoryStream>();
+		bitmap->Save(png, System::Drawing::Imaging::ImageFormat::get_Png());
+		png->set_Position(0);
+
+		auto document = MakeObject<Document>();
+		auto image = MakeObject<Aspose::Pdf::Image>();
+		image->set_ImageStream(png);
+		document->get_Pages()->Add()->get_Paragraphs()->Add(image);
+		document->Save(outputFile);
+	}
+}
+```
+
+## Related conversion guides
+
+- [PDF Conversion](/pdf/cpp/converting/)

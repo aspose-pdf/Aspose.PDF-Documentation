@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /python-net/advanced-operations/
 description: Aspose.PDF for Python via .NET can perform simple and easy tasks and cope with more complex goals. Check the next section for advanced users and developers.
-lastmod: "2025-02-27"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -25,6 +25,7 @@ You'll learn different ways to:
 - [Navigation and Interaction](/pdf/python-net/navigation-and-interaction/) - deal with actions, bookmarks, navigate pages.
 - [Annotations](/pdf/python-net/annotations/) - annotations allow users to add custom content on PDF pages. You can add, delete and modify the annotation from the PDF documents.
 - [Working with Tables](/pdf/python-net/working-with-tables/) - insert, decorate table in PDF, extract tabular data.
+- [Working with PDF layers](/pdf/python-net/working-with-pdf-layers/) - add, lock, extract, flatten, and merge PDF layers.
 - [Working with Forms](/pdf/python-net/working-with-forms/) - deal with interact PDF documents, add formfields, extract data.
 - [Working with Text](/pdf/python-net/working-with-text/) - add, format, search and replace text in PDF.
 - [Compare PDF documents](/pdf/python-net/compare-pdf-documents/) - possible to compare PDF documents content.
@@ -32,4 +33,3 @@ You'll learn different ways to:
 - [Working with Graphs](/pdf/python-net/working-with-graphs/) - manipulate with shapes on the page.
 - [Working with Operators](/pdf/python-net/working-with-operators/) - make low-level operations in PDF.
 - [Artifacts](/pdf/python-net/artifacts/) - deal with watermarks and other special objects in PDF.
-- [Working with PDF layers](/pdf/python-net/work-with-pdf-layers/) - lock layers, extract elements, flatten, and merge PDF layers.
