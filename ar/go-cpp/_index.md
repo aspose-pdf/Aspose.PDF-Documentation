@@ -32,14 +32,14 @@ SoftwareApplication: go-cpp
 - [نظرة عامة](/pdf/ar/go-cpp/overview/)
 - [ابدأ](/pdf/ar/go-cpp/get-started/)
 - [العمليات الأساسية](/pdf/ar/go-cpp/basic-operations/)
-- [ملاحظات الإصدار](https://releases.aspose.com/pdf/gocpp/)
+- [ملاحظات الإصدار](https://releases.aspose.com/pdf/go-cpp/)
 
 ## موارد Aspose.PDF for Go
 
 فيما يلي الروابط إلى بعض الموارد المفيدة التي قد تحتاجها لإنجاز مهامك.
 
 - [ميزات Aspose.PDF for Go](/pdf/ar/go-cpp/key-features/)
-- [ملاحظات الإصدار لـ Aspose.PDF for Go](https://releases.aspose.com/pdf/gocpp/)
+- [ملاحظات الإصدار لـ Aspose.PDF for Go](https://releases.aspose.com/pdf/go-cpp/)
 - [تحميل Aspose.PDF for Go](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [صفحة المنتج Aspose.PDF for Go](https://products.aspose.com/pdf/go-cpp/)
 - [دليل مرجع API لـ Aspose.PDF for Go](https://reference.aspose.com/pdf/go-cpp/)

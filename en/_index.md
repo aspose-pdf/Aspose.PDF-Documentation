@@ -206,9 +206,9 @@ The following links offer some useful resources you may need to accomplish your 
 
 - [Aspose.PDF for Go via C++ Online Documentation](/pdf/go-cpp/)
 - [Aspose.PDF for Go via C++ Features](/pdf/go-cpp/key-features/)
-- [Aspose.PDF for Go via C++ Release Notes](https://releases.aspose.com/pdf/gocpp/)
+- [Aspose.PDF for Go via C++ Release Notes](https://releases.aspose.com/pdf/go-cpp/)
 - [Aspose.PDF for Go via C++ Product Page](https://products-qa.aspose.com/pdf/go-cpp/)
-- [Download Aspose.PDF for Go via C++](https://releases.aspose.com/pdf/gocpp/)
+- [Download Aspose.PDF for Go via C++](https://releases.aspose.com/pdf/go-cpp/)
 - [Aspose.PDF for Go via C++ API Reference Guide](https://reference.aspose.com/pdf/go-cpp/)
 - [Download Examples at GitHub Repository](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [Aspose.PDF for Go via C++ Free Support Forum](https://forum.aspose.com/c/pdf/10)
