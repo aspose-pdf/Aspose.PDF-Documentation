@@ -22,6 +22,7 @@ Cette section couvre les fonctionnalités de traitement PDF au-delà de la créa
 - [Travailler avec les images](/pdf/fr/cpp/working-with-images/) — ajouter, extraire, inspecter, remplacer et supprimer les images.
 - [Travailler avec les tableaux](/pdf/fr/cpp/working-with-tables/) — créer, extraire, mettre à jour et supprimer les tables PDF et importer des données CSV.
 - [Travailler avec les formulaires](/pdf/fr/cpp/working-with-forms/) — créer et remplir des champs, échanger des données de formulaire, configurer les actions de soumission et convertir les formulaires XFA.
+- [Gérer les pièces jointes des PDF](/pdf/fr/cpp/attachments/) — ajouter, extraire et supprimer des fichiers incorporés, lire les annotations des pièces jointes et créer des porte-documents PDF.
 - [Travailler avec les graphiques](/pdf/fr/cpp/working-with-graphs/) — dessiner des lignes, des courbes, des arcs, des cercles, des rectangles et des ellipses.
 - [Travailler avec les opérateurs](/pdf/fr/cpp/operators/) — ajouter des images, supprimer les instructions graphiques et dessiner des XForms réutilisables.
 - [Travailler avec ZUGFeRD](/pdf/fr/cpp/working-with-zugferd/) — intégrer la facture XML dans un PDF et convertir le document en PDF/A-3A.

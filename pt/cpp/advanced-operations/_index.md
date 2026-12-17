@@ -22,6 +22,7 @@ Esta seção aborda recursos de processamento de PDF além da criação, abertur
 - [Trabalhar com imagens](/pdf/pt/cpp/working-with-images/) — adicionar, extrair, inspecionar, substituir e excluir imagens.
 - [Trabalhar com tabelas](/pdf/pt/cpp/working-with-tables/) — criar, extrair, atualizar e remover tabelas PDF e importar dados CSV.
 - [Trabalhar com formulários](/pdf/pt/cpp/working-with-forms/) — criar e preencher campos, trocar dados de formulário, configurar ações de envio e converter formulários XFA.
+- [Trabalhar com anexos em PDFs](/pdf/pt/cpp/attachments/) — adicionar, extrair e remover arquivos incorporados, ler anotações de anexos e criar portfólios PDF.
 - [Trabalhar com gráficos](/pdf/pt/cpp/working-with-graphs/) — desenhar linhas, curvas, arcos, círculos, retângulos e elipses.
 - [Trabalhar com operadores](/pdf/pt/cpp/operators/) — adicionar imagens, remover instruções gráficas e desenhar XForms reutilizáveis.
 - [Trabalhar com ZUGFeRD](/pdf/pt/cpp/working-with-zugferd/) — incorporar fatura XML em um PDF e converter o documento para PDF/A-3A.

@@ -22,6 +22,7 @@ Abstract: 고급 PDF 처리 기능을 Aspose.PDF for C++와 함께 살펴보세�
 - [이미지 작업](/pdf/ko/cpp/working-with-images/) — 이미지를 추가, 추출, 검사, 교체 및 삭제합니다.
 - [테이블 작업](/pdf/ko/cpp/working-with-tables/) — PDF 표를 생성, 추출, 업데이트 및 삭제하고 CSV 데이터를 가져옵니다.
 - [양식 작업](/pdf/ko/cpp/working-with-forms/) — 필드 생성 및 채우기, 양식 데이터 교환, 제출 동작 구성 및 XFA 양식 변환.
+- [PDF 첨부 파일 관리하기](/pdf/ko/cpp/attachments/) — 포함된 파일을 추가, 추출 또는 삭제하고 파일 첨부 주석을 읽고 PDF 포트폴리오를 만드세요.
 - [그래프 작업](/pdf/ko/cpp/working-with-graphs/) — 선, 곡선, 호, 원, 사각형 및 타원 그리기.
 - [연산자 작업](/pdf/ko/cpp/operators/) — 이미지 추가, 그래픽 지시문 제거, 재사용 가능한 XForms 그리기.
 - [ZUGFeRD 작업](/pdf/ko/cpp/working-with-zugferd/) — 송장 XML을 PDF에 삽입하고 문서를 PDF/A-3A로 변환합니다.

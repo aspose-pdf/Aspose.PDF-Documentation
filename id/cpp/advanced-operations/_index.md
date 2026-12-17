@@ -22,6 +22,7 @@ Bagian ini mencakup fitur pemrosesan PDF di luar pembuatan, pembukaan, dan penyi
 - [Mengelola gambar](/pdf/id/cpp/working-with-images/) — tambahkan, ekstrak, periksa, ganti, dan hapus gambar.
 - [Mengelola tabel](/pdf/id/cpp/working-with-tables/) — buat, ekstrak, perbarui, dan hapus tabel PDF serta impor data CSV.
 - [Mengelola formulir](/pdf/id/cpp/working-with-forms/) — buat dan isi bidang, tukar data formulir, konfigurasikan aksi pengiriman, dan konversi formulir XFA.
+- [Mengelola lampiran PDF](/pdf/id/cpp/attachments/) — tambahkan, ekstrak, dan hapus file tersemat, baca anotasi lampiran, dan buat portofolio PDF.
 - [Mengelola grafik](/pdf/id/cpp/working-with-graphs/) — gambar garis, kurva, busur, lingkaran, persegi panjang, dan elips.
 - [Mengelola operator](/pdf/id/cpp/operators/) — menambahkan gambar, menghapus instruksi grafis, dan menggambar XForms yang dapat digunakan kembali.
 - [Bekerja dengan ZUGFeRD](/pdf/id/cpp/working-with-zugferd/) — menyisipkan faktur XML dalam sebuah PDF dan mengonversi dokumen ke PDF/A-3A.

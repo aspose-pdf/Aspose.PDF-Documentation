@@ -22,6 +22,7 @@ This section covers PDF processing features beyond basic document creation, open
 - [Working with Images](/pdf/cpp/working-with-images/) — add, extract, inspect, replace, and delete images.
 - [Working with Tables](/pdf/cpp/working-with-tables/) — create, extract, update, and remove PDF tables and import CSV data.
 - [Working with Forms](/pdf/cpp/working-with-forms/) — create and fill fields, exchange form data, configure submission actions, and convert XFA forms.
+- [Working with Attachments](/pdf/cpp/attachments/) — add, extract, and remove embedded files, read attachment annotations, and create PDF portfolios.
 - [Working with Graphs](/pdf/cpp/working-with-graphs/) — draw lines, curves, arcs, circles, rectangles, and ellipses.
 - [Working with Operators](/pdf/cpp/working-with-operators/) — add images, remove graphics instructions, and draw reusable XForms.
 - [Working with ZUGFeRD](/pdf/cpp/working-with-zugferd/) — embed invoice XML in a PDF and convert the document to PDF/A-3A.

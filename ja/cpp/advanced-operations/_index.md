@@ -22,6 +22,7 @@ Abstract: 高度な PDF の処理を Aspose.PDF for C++ を使用して調べま
 - [画像の操作](/pdf/ja/cpp/working-with-images/) — 追加、抽出、検査、置換、削除。
 - [テーブルの操作](/pdf/ja/cpp/working-with-tables/) — 作成、抽出、更新、削除し、PDF テーブルを取り扱い、CSV データをインポート。
 - [フォームの操作](/pdf/ja/cpp/working-with-forms/) — フィールドの作成と入力、フォームデータの交換、送信アクションの設定、XFA フォームへの変換。
+- [PDF の添付ファイルの操作](/pdf/ja/cpp/attachments/) — 埋め込みファイルの追加、抽出、削除、ファイル添付注釈の読み取り、そして PDF ポートフォリオの作成。
 - [グラフの操作](/pdf/ja/cpp/working-with-graphs/) — 線、曲線、弧、円、長方形、楕円形を描画。
 - [演算子の操作](/pdf/ja/cpp/operators/) — 画像を追加し、グラフィック指示を削除し、再利用可能な XForms を描画します。
 - [ZUGFeRD の操作](/pdf/ja/cpp/working-with-zugferd/) — 請求書 XML を PDF に埋め込み、ドキュメントを PDF/A-3A に変換します。

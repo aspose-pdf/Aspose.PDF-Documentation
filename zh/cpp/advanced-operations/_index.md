@@ -22,6 +22,7 @@ Abstract: 使用 Aspose.PDF for C++ 探索高级 PDF 处理，包括文档和页
 - [图像操作](/pdf/zh/cpp/working-with-images/) — 添加、提取、检查、替换以及删除图像。
 - [表格操作](/pdf/zh/cpp/working-with-tables/) — 创建、提取、更新和移除 PDF 表格，并导入 CSV 数据。
 - [表单操作](/pdf/zh/cpp/working-with-forms/) — 创建并填写字段，交换表单数据，配置提交操作，并转换 XFA 表单。
+- [管理 PDF 附件](/pdf/zh/cpp/attachments/) — 添加、提取并移除嵌入文件，读取附件注释，并创建 PDF 文件包。
 - [图形操作](/pdf/zh/cpp/working-with-graphs/) — 绘制直线、曲线、弧线、圆形、矩形和椭圆。
 - [使用运算符](/pdf/zh/cpp/operators/) — 添加图像，删除图形指令，并绘制可复用的 XForms。
 - [使用 ZUGFeRD](/pdf/zh/cpp/working-with-zugferd/) — 将发票 XML 嵌入 PDF 中，并将文档转换为 PDF/A-3A。
