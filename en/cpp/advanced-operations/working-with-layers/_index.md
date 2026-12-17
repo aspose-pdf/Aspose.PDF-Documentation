@@ -1,6 +1,6 @@
 ---
-title: Work with PDF layers in C++
-linktitle: Work with PDF layers
+title: Working with PDF layers in C++
+linktitle: Working with PDF layers
 type: docs
 weight: 55
 url: /cpp/working-with-layers/

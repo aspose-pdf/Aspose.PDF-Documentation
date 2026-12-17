@@ -1,6 +1,6 @@
 ---
-title: Work with PDF Layers using Python
-linktitle: Work with PDF layers
+title: Working with PDF Layers using Python
+linktitle: Working with PDF layers
 type: docs
 weight: 50
 url: /python-net/working-with-pdf-layers/
