@@ -4,15 +4,15 @@ linktitle: Process Qt-generated PDFs
 type: docs
 weight: 20
 url: /cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
-description: Create a PDF with QPdfWriter, then use Aspose.PDF to create PDF/A-3a and AES-256 encrypted copies.
-lastmod: "2026-12-11"
+description: Post-process a PDF created by Qt's QPdfWriter with Aspose.PDF for C++ to save separate PDF/A-3a and AES-256 encrypted copies.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 ---
 
-Use the `pdf-cpp-qt-integration` sample to write a temporary PDF with Qt and pass its file path to Aspose.PDF. The sample opens the temporary PDF separately for archival conversion and encryption.
+The `pdf-cpp-qt-integration` sample shows how to add post-processing to a PDF generation workflow that already uses Qt. Qt draws the page with `QPainter` and writes a temporary PDF with `QPdfWriter`. After Qt finishes writing, Aspose.PDF for C++ opens the PDF by its file path and saves two copies, one converted to PDF/A-3a for archiving and one encrypted with AES-256.
 
 ## 1. Build the integration sample
 
@@ -106,7 +106,7 @@ painter.end();
 
 ## 3. Convert the Qt PDF to PDF/A-3a
 
-Build both output paths from the current working directory. Use `toSystemString()` to convert the Qt paths to the SDK's `System::String` type. Call `convertToPdfA3a()` with the temporary PDF path and the path for `converted_pdfa_3a.pdf`.
+The temporary PDF is the input to both post-processing steps. Build both output paths from the current working directory. Use `toSystemString()` to convert the Qt paths to the SDK's `System::String` type, then call `convertToPdfA3a()` with the temporary PDF path and the path for `converted_pdfa_3a.pdf`.
 
 The helper opens the source as an Aspose.PDF `Document` and passes `PDF_A_3A` in `PdfFormatConversionOptions`. If `Convert()` reports failure, the helper logs the error and returns `false`, and `main()` exits with status `1`. After successful conversion, the helper saves the archival copy and returns `true`.
 
