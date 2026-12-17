@@ -1,6 +1,6 @@
 ---
-title: Mostrar un PDF generado en una aplicación Qt Widgets
-linktitle: Mostrar PDFs en Qt
+title: "Mostrar un PDF generado en una aplicación de Qt Widgets"
+linktitle: "Mostrar PDF en Qt"
 type: docs
 weight: 30
 url: /es/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/
@@ -10,21 +10,23 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
+AlternativeHeadline: "Crear una tabla PDF a partir de CSV y previsualizarla en Qt"
+Abstract: "Leer filas CSV y generar una tabla PDF con encabezado repetido en C++. Cargar el archivo guardado en QPdfDocument y mostrarlo en QPdfView."
 ---
 
 El ejemplo `pdf-cpp-qt-viewer` pasa un PDF de Aspose.PDF for C++ a Qt. Aspose.PDF crea una tabla a partir de datos CSV y lo guarda como PDF. Qt carga el archivo guardado con `QPdfDocument` y lo muestra con `QPdfView` en la misma ventana donde el usuario seleccionó el CSV.
 
-## 1. Construir el visor
+## 1. Compilar el visor
 
-Utilice Qt 6 con Widgets, Pdf y PdfWidgets y los [Requisitos de compilación comunes](/pdf/es/cpp/work-with-pdf-documents-in-qt/#before-you-begin).
+Utilice Qt 6 con Widgets, Pdf y PdfWidgets y los [requisitos comunes de compilación](/pdf/es/cpp/work-with-pdf-documents-in-qt/#before-you-begin).
 
-### Configurar el objetivo de Qt
+### Configurar el destino de Qt
 
-En `CMakeLists.txt`, se requiere CMake 3.16 y C++17. Encuentre los módulos Qt 6 que usa el visor. Widgets proporciona la ventana principal, el botón y el selector de archivos. Pdf proporciona `QPdfDocument`, que carga el PDF guardado. PdfWidgets proporciona `QPdfView`, que lo muestra.
+En `CMakeLists.txt`, requiere CMake 3.16 y C++17. Encuentre los módulos Qt 6 usados por el visor. Widgets proporciona la ventana principal, el botón y el selector de archivos. Pdf proporciona `QPdfDocument`, que carga el PDF guardado. PdfWidgets proporciona `QPdfView`, que lo muestra.
 
-Llama a `qt_standard_project_setup()` antes de crear el ejecutable. Esto habilita `AUTOMOC` para el código meta‑objeto de Qt y `AUTOUIC` para generar `ui_mainwindow.h` del formulario Designer. Incluye el punto de entrada de la aplicación, la implementación de la ventana, el encabezado y el formulario en el destino. [Referencia de configuración del proyecto Qt](https://doc.qt.io/qt-6/qt-standard-project-setup.html)
+Llame a `qt_standard_project_setup()` antes de crear el ejecutable. Esto habilita `AUTOMOC` para el código de meta‑objeto de Qt y `AUTOUIC` para generar `ui_mainwindow.h` desde el formulario de Designer. Incluya el punto de entrada de la aplicación, la implementación de la ventana, el encabezado y el formulario en el objetivo. [Configuración del proyecto Qt](https://doc.qt.io/qt-6/qt-standard-project-setup.html)
 
-~~~cmake
+```cmake
 find_package(Qt6 REQUIRED COMPONENTS Widgets Pdf PdfWidgets)
 
 qt_standard_project_setup()
@@ -35,13 +37,13 @@ qt_add_executable(SimplePdfViewer
     mainwindow.h
     mainwindow.ui
 )
-~~~
+```
 
-### Agregar el SDK de Aspose.PDF
+### Añadir el SDK de Aspose.PDF
 
-Agregue `include/` para los encabezados Aspose.PDF y `include/asposecpplib/` para los encabezados del tiempo de ejecución de CodePorting. Enlace el ejecutable a los tres módulos Qt y a ambas bibliotecas compartidas Linux x86-64 empaquetadas. En el bloque de propiedades del objetivo, `BUILD_RPATH` apunta a `${CMAKE_SOURCE_DIR}/lib` para que el ejecutable pueda encontrar esas bibliotecas cuando lo ejecute desde el árbol de compilación.
+Agregue `include/` para los encabezados Aspose.PDF y `include/asposecpplib/` para los encabezados del tiempo de ejecución de CodePorting. Enlace el ejecutable con los tres módulos Qt y ambas bibliotecas compartidas Linux x86-64 empaquetadas. En el bloque de propiedades del objetivo, `BUILD_RPATH` apunta a `${CMAKE_SOURCE_DIR}/lib` para que el ejecutable pueda encontrar esas bibliotecas cuando lo ejecute desde el árbol de compilación.
 
-~~~cmake
+```cmake
 target_include_directories(SimplePdfViewer PRIVATE
     ${CMAKE_SOURCE_DIR}/include
     ${CMAKE_SOURCE_DIR}/include/asposecpplib
@@ -54,22 +56,22 @@ target_link_libraries(SimplePdfViewer PRIVATE
     ${CMAKE_SOURCE_DIR}/lib/libAspose.PDF.Cpp_x86_64_libstdcpp_libc2.27.so
     ${CMAKE_SOURCE_DIR}/lib/libcodeporting.translator.cs2cpp.framework_x86_64_libstdcpp_libc2.23.so
 )
-~~~
+```
 
-Desde la raíz del proyecto de ejemplo, configura y compila el ejecutable.
+Desde la raíz del proyecto de ejemplo, configure y compile el ejecutable.
 
-~~~bash
+```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel
-~~~
+```
 
 ## 2. Configurar la ventana del visor
 
-Abrir `mainwindow.ui` en Qt Designer para ver la ventana **Simple PDF Viewer**. El widget central apila el botón **Create PDF from CSV...** (`createPdfFromCsvButton`) sobre el área de vista previa (`pdfViewerContainer`). La vista previa comienza vacía. Una barra de estado en la parte inferior muestra la ruta del archivo guardado o un error.
+Abrir `mainwindow.ui` en Qt Designer para ver la ventana **Simple PDF Viewer**. El widget central apila el botón **Create PDF from CSV...** (`createPdfFromCsvButton`) encima del área de vista previa (`pdfViewerContainer`). La vista previa comienza en blanco. Una barra de estado en la parte inferior muestra la ruta del archivo guardado o un error.
 
-En `mainwindow.cpp`, el constructor crea un `QPdfDocument` y un `QPdfView`, luego llama a `ui->setupUi(this)` para crear los widgets desde el formulario. Coloca la vista en el contenedor de vista previa sin márgenes adicionales, adjunta el documento, habilita el desplazamiento entre páginas y ajusta cada página a la vista. La llamada final `connect()` conecta la señal `clicked` del botón a `onCreatePdfFromCsvClicked()`. [Qt QPdfView reference](https://doc.qt.io/qt-6/qpdfview.html)
+En `mainwindow.cpp`, el constructor crea un `QPdfDocument` y un `QPdfView`, luego llama a `ui->setupUi(this)` para crear los widgets a partir del formulario. Coloca la vista en el contenedor de vista previa sin márgenes adicionales, adjunta el documento, habilita el desplazamiento entre páginas y ajusta cada página a la vista. La llamada final `connect()` conecta la señal `clicked` del botón a `onCreatePdfFromCsvClicked()`. [Referencia de QPdfView en Qt](https://doc.qt.io/qt-6/qpdfview.html)
 
-~~~cpp
+```cpp
 auto *viewerLayout = new QVBoxLayout(ui->pdfViewerContainer);
 viewerLayout->setContentsMargins(0, 0, 0, 0);
 viewerLayout->addWidget(m_pdfView);
@@ -80,18 +82,18 @@ m_pdfView->setZoomMode(QPdfView::ZoomMode::FitInView);
 
 connect(ui->createPdfFromCsvButton, &QPushButton::clicked,
         this, &MainWindow::onCreatePdfFromCsvClicked);
-~~~
+```
 
-## 3. Cargar filas CSV y crear la tabla PDF
+## 3. Cargar las filas del CSV y crear la tabla PDF
 
-Cuando el usuario hace clic en **Create PDF from CSV...**, `onCreatePdfFromCsvClicked()` abre el **Select CSV file** selector con filtros **CSV files** y **All files**. Si el usuario cancela, el controlador devuelve antes de leer o escribir un archivo.
+Cuando el usuario hace clic en **Create PDF from CSV...**, `onCreatePdfFromCsvClicked()` abre el selector **Select CSV file** con los filtros **CSV files** y **All files**. Si el usuario cancela, el manejador devuelve antes de leer o escribir un archivo.
 
-1. Llame a `LoadCsvRows()` con la ruta seleccionada. Lee una línea a la vez, rastrea la fila más larga y rellena las filas más cortas con celdas vacías. Use CSV UTF-8 con un registro por línea. El analizador gestiona comas entre comillas y comillas dobles dentro de un campo.
-2. Si el CSV no se puede abrir o está vacío, muestre **CSV error** y retorne. El helper `showError()` de la muestra muestra los detalles tanto en la barra de estado como en un cuadro de mensaje.
-3. Utilice `QFileInfo` para construir la ruta del PDF en el directorio del CSV. `completeBaseName()` conserva los puntos en el nombre, por lo que `schedule.v2.csv` se convierte en `schedule.v2.pdf`.
-4. Pase las filas analizadas, el recuento de columnas y la ruta de salida a `CreatePdfWithTable()`. Si la generación o el guardado falla, muestre **PDF creation error** y retorne antes de intentar cargar el archivo.
+1. Llame a `LoadCsvRows()` con la ruta seleccionada. Lee una línea a la vez, rastrea la fila más larga y rellena las filas más cortas con celdas vacías. Use CSV UTF-8 con un registro por línea. El analizador maneja comas entre comillas y comillas dobles dentro de un campo.
+2. Si el CSV no se puede abrir o está vacío, muestre **CSV error** y regrese. El asistente `showError()` del ejemplo muestra los detalles tanto en la barra de estado como en un cuadro de mensaje.
+3. Use `QFileInfo` para construir la ruta PDF en el directorio del CSV. `completeBaseName()` conserva los puntos en el nombre, de modo que `schedule.v2.csv` se convierte en `schedule.v2.pdf`.
+4. Pase las filas analizadas, el recuento de columnas y la ruta de salida a `CreatePdfWithTable()`. Si la generación o el guardado falla, muestre **PDF creation error** y regrese antes de intentar cargar el archivo.
 
-~~~cpp
+```cpp
 const QFileInfo csvFileInfo(csvPath);
 const QString pdfPath =
     csvFileInfo.absolutePath() + QLatin1Char('/') + csvFileInfo.completeBaseName() + QStringLiteral(".pdf");
@@ -100,11 +102,11 @@ if (!CreatePdfWithTable(rows, columnCount, pdfPath, &errorMessage)) {
     showError(tr("PDF creation error"), errorMessage);
     return;
 }
-~~~
+```
 
-En `CreatePdfWithTable()`, crea un documento, agrega una página y rellena una tabla con las filas analizadas. El ejemplo aplica bordes y relleno de celdas, luego sombrea la primera fila y la repite en las páginas siguientes. Añade la tabla a los párrafos de la página y guarda el documento mediante Aspose.PDF.
+En `CreatePdfWithTable()`, crea un documento, agrega una página y rellena una tabla con las filas analizadas. El ejemplo aplica bordes y relleno de celdas, luego sombrea la primera fila y la repite en páginas subsiguientes. Añade la tabla a los párrafos de la página y guarda el documento mediante Aspose.PDF.
 
-~~~cpp
+```cpp
 auto document = System::MakeObject<Aspose::Pdf::Document>();
 auto page = document->get_Pages()->Add();
 auto table = System::MakeObject<Aspose::Pdf::Table>();
@@ -132,13 +134,13 @@ for (std::size_t rowIndex = 0; rowIndex < rows.size(); ++rowIndex) {
 
 page->get_Paragraphs()->Add(table);
 document->Save(ToSystemString(pdfPath));
-~~~
+```
 
 ## 4. Cargar el PDF guardado
 
-Después de que `CreatePdfWithTable()` tenga éxito, el controlador de clic pasa la ruta guardada a `QPdfDocument::load()`. La vista adjunta muestra el documento una vez que se carga, y la barra de estado muestra la ruta de salida durante diez segundos. Si la carga falla, el controlador muestra **PDF viewer error** y reporta la ruta del PDF que ya se había guardado. [Qt QPdfDocument reference](https://doc.qt.io/qt-6/qpdfdocument.html)
+Después de que `CreatePdfWithTable()` tenga éxito, el controlador de clics pasa la ruta guardada a `QPdfDocument::load()`. La vista adjunta muestra el documento una vez que se carga, y la barra de estado muestra la ruta de salida durante diez segundos. Si la carga falla, el controlador muestra **PDF viewer error** y reporta la ruta del PDF que ya había sido guardada. [Referencia de QPdfDocument en Qt](https://doc.qt.io/qt-6/qpdfdocument.html)
 
-~~~cpp
+```cpp
 const QPdfDocument::Error loadError = m_pdfDocument->load(pdfPath);
 if (loadError != QPdfDocument::Error::None) {
     showError(tr("PDF viewer error"), tr("The PDF was created, but the viewer could not open it."));
@@ -147,16 +149,16 @@ if (loadError != QPdfDocument::Error::None) {
 }
 
 statusBar()->showMessage(tr("Created and loaded PDF: %1").arg(pdfPath), 10000);
-~~~
+```
 
-## 5. Ejecutar y comprobar el resultado
+## 5. Ejecutar y comprobar los resultados
 
-~~~bash
+```bash
 ./build/SimplePdfViewer
-~~~
+```
 
-1. Haga clic en **Create PDF from CSV...** y seleccione `sample_data/schedule.csv`. Use una copia con permisos de escritura si la carpeta de ejemplo es de solo lectura.
-2. Verifique que `schedule.pdf` aparezca junto al CSV y que la tabla sea visible en la ventana.
-3. Pruebe un CSV lo suficientemente largo como para abarcar varias páginas. Desplácese hacia abajo y confirme que la primera fila se repite como encabezado de la tabla.
+1. Haga clic en **Create PDF from CSV...** y seleccione `sample_data/schedule.csv`. Use una copia escribible si la carpeta de ejemplo es de solo lectura.
+2. Compruebe que `schedule.pdf` aparezca junto al CSV y que la tabla sea visible en la ventana.
+3. Pruebe un CSV lo suficientemente largo como para ocupar varias páginas. Desplácese hacia abajo y confirme que la primera fila se repite como encabezado de la tabla.
 
-[Vuelve al trabajo con documentos PDF en Qt](/pdf/es/cpp/work-with-pdf-documents-in-qt/)
+[Volver a la guía de PDF en Qt](/pdf/es/cpp/work-with-pdf-documents-in-qt/)

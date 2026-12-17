@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ru/cpp/get-started/
 description: "Начните создавать PDF-документы в C++ с примерами для стилизованного текста, размещения изображений, абзацев и таблиц с помощью Aspose.PDF."
-lastmod: "2026-12-17"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -26,7 +26,7 @@ Abstract: "Изучите базовый процесс создания док�
 
 - [Пример «Hello World»](/pdf/ru/cpp/hello-world-example/) - создать PDF с позиционированным и стилизованным текстом.
 - [Создание сложного PDF](/pdf/ru/cpp/complex-pdf-example/) - объединить изображение, заголовок, абзац и оформленную таблицу.
-- [Работа с PDF в Qt](/pdf/ru/cpp/work-with-pdf-documents-in-qt/)
+- [Работа с PDF в Qt](/pdf/ru/cpp/work-with-pdf-documents-in-qt/) - преобразовывать, обрабатывать и отображать файлы PDF в Qt‑приложениях.
 
 ## Дальнейшая обработка PDF
 

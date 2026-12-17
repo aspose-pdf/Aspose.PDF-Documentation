@@ -1,6 +1,6 @@
 ---
-title: معالجة PDF تم إنشاؤه بواسطة Qt في C++
-linktitle: معالجة ملفات PDF التي تم إنشاؤها بواسطة Qt
+title: "معالجة ملف PDF أنشأه Qt باستخدام C++"
+linktitle: "معالجة ملفات PDF التي ينشئها Qt"
 type: docs
 weight: 20
 url: /ar/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
@@ -10,28 +10,30 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
+AlternativeHeadline: "إنشاء نسخ أرشيفية ومشفرة من PDF في Qt"
+Abstract: "اكتب PDF مؤقتًا باستخدام QPdfWriter واستخدمه لإنشاء ملفات منفصلة PDF/A-3a وملفات مشفرة بـ AES-256. تحقق من تنسيق الأرشفة وتفحص الأذونات على النسخة المشفرة."
 ---
 
 يوضح مثال `pdf-cpp-qt-integration` كيفية إضافة معالجة لاحقة إلى سير عمل إنشاء ملفات PDF الذي يستخدم Qt بالفعل. يرسم Qt الصفحة باستخدام `QPainter` ويكتب ملف PDF مؤقت باستخدام `QPdfWriter`. بعد أن ينتهي Qt من الكتابة، يقوم Aspose.PDF for C++ بفتح ملف PDF عبر مسار الملف ويحفظ نسختين، إحداهما محوّلة إلى PDF/A-3a للأرشفة والأخرى مشفرة باستخدام AES-256.
 
-## 1. بناء عينة التكامل
+## 1. بناء مثال التكامل
 
-استخدم Qt 6.9 أو إصدار أحدث مع Core و Gui ومكوّن منصة offscreen، بالإضافة إلى [متطلبات البناء المشتركة](/pdf/ar/cpp/work-with-pdf-documents-in-qt/#before-you-begin). المصدر يستدعي `QPdfWriter::setAuthor()`، والتي قدمتها Qt في 6.9. [Qt QPdfWriter reference](https://doc.qt.io/qt-6/qpdfwriter.html)
+استخدم Qt 6.9 أو أحدث مع Core و Gui وإضافة المنصة offscreen، بالإضافة إلى [متطلبات البناء المشتركة](/pdf/ar/cpp/work-with-pdf-documents-in-qt/#before-you-begin). المصدر يستدعي `QPdfWriter::setAuthor()`، التي قدمتها Qt في 6.9. [مرجع QPdfWriter في Qt](https://doc.qt.io/qt-6/qpdfwriter.html)
 
-### تكوين هدف Qt
+### إعداد هدف Qt
 
-في `CMakeLists.txt`، يلزم CMake 3.16 و C++17. الاتصال الأول `find_package()` يبحث عن Qt 6 أو Qt 5 ويضبط `QT_VERSION_MAJOR`. الثاني يحمل Core و Gui لتلك النسخة. اختر مجموعة أدوات Qt 6.9 أو أحدث لبناء العينة كما هو مكتوب. يوفر Core فئات الملف المؤقت والمسار والتسجيل. يوفر Gui `QGuiApplication`، `QPdfWriter`، و`QPainter`.
+في `CMakeLists.txt` ، يتطلب CMake 3.16 و C++17. تبحث الندوة الأولى لـ `find_package()` عن Qt 6 أو Qt 5 وتحدد `QT_VERSION_MAJOR`. الثانية تقوم بتحميل Core و Gui لتلك النسخة. اختر مجموعة أدوات Qt 6.9 أو أحدث لبناء العينة كما هو مكتوب. توفر Core ملفًا مؤقتًا، والمسار، وفئات التسجيل. توفر Gui `QGuiApplication`، `QPdfWriter`، و`QPainter`.
 
-~~~cmake
+```cmake
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core Gui)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui)
-~~~
+```
 
 ### إضافة حزمة Aspose.PDF SDK
 
-تشير العينة `AsposePdfSdkDir` إلى جذر المشروع وتحدد المسارات إلى المكتبتين المشتركين لنظام Linux x86-64 الموجودتين تحت `lib/`. يتوقف CMake عند وقت التكوين إذا كانت أي من المكتبتين مفقودة. يمرر هدف الواجهة `AsposePdfSdk` دلائل رؤوس SDK و CodePorting والمكتبات إلى `SimplePdfIntegration` عندما يربط البرنامج التنفيذي به. هذا يسمح لهدف واحد بحمل جميع إعدادات SDK. [مكتبات واجهة CMake](https://cmake.org/cmake/help/latest/command/add_library.html#interface-libraries)
+تشير العينة `AsposePdfSdkDir` إلى جذر المشروع وتحدد المسارات إلى مكتبتين مشتركَتين من نوع Linux x86-64 ضمن `lib/`. يتوقف CMake عند وقت التكوين إذا كانت إحدى المكتبتين مفقودة. يمرر هدف الواجهة `AsposePdfSdk` مجلدات رؤوس SDK و CodePorting والمكتبات إلى `SimplePdfIntegration` عندما يربط الملف التنفيذي به. هذا يسمح لهدف واحد بحمل جميع إعدادات SDK. [مكتبات الواجهة في CMake](https://cmake.org/cmake/help/latest/command/add_library.html#interface-libraries)
 
-~~~cmake
+```cmake
 add_library(AsposePdfSdk INTERFACE)
 target_include_directories(AsposePdfSdk INTERFACE
     "$<BUILD_INTERFACE:${AsposePdfSdkDir}/include>"
@@ -50,24 +52,24 @@ target_link_libraries(SimplePdfIntegration PRIVATE
     Qt${QT_VERSION_MAJOR}::Gui
     AsposePdfSdk
 )
-~~~
+```
 
-تشير `BUILD_RPATH` الخاصة بالتنفيذ إلى دليل `lib/` للمشروع. إذا قمت بتثبيت العينة، فإن قواعد التثبيت تضع الملف التنفيذي والمكتبات المشتركة في الدلائل القياسية للثنائيات والمكتبات في المنصة. `INSTALL_RPATH` يحدد موقع المكتبات المثبتة بالنسبة للملف التنفيذي.
+تشير الخاصية `BUILD_RPATH` للملف التنفيذي إلى دليل `lib/` الخاص بالمشروع. إذا قمت بتثبيت العينة، فإن قواعد التثبيت تضع القابلة للتنفيذ والمكتبات المشتركة في أدلة الثنائيات والمكتبات القياسية للمنصة. `INSTALL_RPATH` يحدد مواقع المكتبات المثبتة نسبةً إلى القابلة للتنفيذ.
 
-من جذر مشروع العينة، قم بتكوين وبناء الملف التنفيذي.
+من جذر مشروع العينة، قم بتهيئة وبناء الملف التنفيذي.
 
-~~~bash
+```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel
-~~~
+```
 
-## 2. كتابة PDF مؤقت باستخدام Qt
+## 2. إنشاء ملف PDF مؤقت باستخدام Qt
 
-في `main.cpp`، اضبط `QT_QPA_PLATFORM` إلى `offscreen` قبل إنشاء `QGuiApplication`. يَـقوم تطبيق وحدة التحكم بتهيئة فئات الرسم في Qt بدون عرض، ويُشغِّل خطوات المعالجة في `main()`، ثم يخرج.
+في `main.cpp`، قم بتعيين `QT_QPA_PLATFORM` إلى `offscreen` قبل إنشاء `QGuiApplication`. يقوم تطبيق الطرفية بتهيئة فئات الرسم في Qt دون عرض، ويُنفّذ خطوات المعالجة في `main()`، ثم يخرج.
 
-افتح `QTemporaryFile` في دليل النظام المؤقت. يستبدل Qt `XXXXXX` في القالب بقيمة فريدة. إذا فشل الفتح، سجل خطأ واخرج بالحالة `1`. احفظ اسم الملف الذي تم إنشاؤه وأغلق مقبض الملف حتى يتمكن `QPdfWriter` من فتح نفس المسار. يبقى كائن `QTemporaryFile` في نطاقه لإزالة الملف عندما تُعيد `main()`. [Qt QTemporaryFile reference](https://doc.qt.io/qt-6/qtemporaryfile.html)
+افتح `QTemporaryFile` في دليل النظام المؤقت. يقوم Qt باستبدال `XXXXXX` في القالب بقيمة فريدة. إذا فشل الفتح، سجل خطأ واخرج بالحالة `1`. احفظ اسم الملف المُولد وأغلق مقبض الملف حتى يتمكن `QPdfWriter` من فتح نفس المسار. يبقى كائن `QTemporaryFile` ضمن النطاق لإزالة الملف عندما يُعيد `main()`. [مرجع QTemporaryFile في Qt](https://doc.qt.io/qt-6/qtemporaryfile.html)
 
-~~~cpp
+```cpp
 qputenv("QT_QPA_PLATFORM", "offscreen");
 QGuiApplication app(argc, argv);
 
@@ -81,11 +83,11 @@ if (!temporaryPdf.open())
 
 const QString temporaryPdfPath = temporaryPdf.fileName();
 temporaryPdf.close();
-~~~
+```
 
-مرّر المسار المؤقت إلى `QPdfWriter`. اضبط حجم الصفحة إلى A4، والدقة إلى 300 DPI، وعنوان المستند والمؤلف. تحقق من أن الرسام نشط قبل رسم النص التجريبي بخط Arial بحجم 16 نقطة. استدعِ `painter.end()` لإنهاء الكتابة قبل أن يفتح Aspose.PDF الملف.
+قم بتمرير المسار المؤقت إلى `QPdfWriter`. اضبط حجم الصفحة إلى A4، والدقة إلى 300 DPI، وعنوان المستند والمؤلف. تحقق من أن الرسام نشط قبل رسم النص التجريبي بخط Arial بحجم 16 نقطة. استدعِ `painter.end()` لإنهاء الكتابة قبل أن يفتح Aspose.PDF الملف.
 
-~~~cpp
+```cpp
 QPdfWriter writer(temporaryPdfPath);
 writer.setPageSize(QPageSize(QPageSize::A4));
 writer.setResolution(300);
@@ -102,15 +104,15 @@ if (!painter.isActive())
 painter.setFont(QFont("Arial", 16));
 painter.drawText(200, 200, "Generated from a Qt 6 Console App!");
 painter.end();
-~~~
+```
 
 ## 3. تحويل ملف PDF الذي أنشأه Qt إلى PDF/A-3a
 
-ملف PDF المؤقت هو الإدخال للخطوتين التاليتين للمعالجة. أنشئ مساري الإخراج من دليل العمل الحالي. استخدم `toSystemString()` لتحويل مسارات Qt إلى نوع `System::String` الخاص بـ SDK، ثم استدعِ `convertToPdfA3a()` باستخدام مسار PDF المؤقت والمسار الخاص بـ `converted_pdfa_3a.pdf`.
+قم بإنشاء مساري الإخراج من الدليل العامل الحالي. استخدم `toSystemString()` لتحويل مسارات Qt إلى نوع `System::String` الخاص بـ SDK. استدعِ `convertToPdfA3a()` مع مسار PDF المؤقت والمسار لـ `converted_pdfa_3a.pdf`.
 
-يفتح المساعد المصدر كـ Aspose.PDF `Document` ويُمرّر `PDF_A_3A` في `PdfFormatConversionOptions`. إذا أبلغ `Convert()` عن الفشل، يسجل المساعد الخطأ ويعيد `false`، و`main()` يخرج بحالة `1`. بعد التحويل الناجح، يحفظ المساعد نسخة الأرشفة ويعيد `true`.
+يفتح المساعد المصدر كـ Aspose.PDF `Document` ويُمرّر `PDF_A_3A` في `PdfFormatConversionOptions`. إذا أبلغ `Convert()` عن فشل، يسجل المساعد الخطأ ويعيد `false`، ويخرج `main()` بالحالة `1`. بعد التحويل الناجح، يحفظ المساعد نسخة الأرشيف ويعيد `true`.
 
-~~~cpp
+```cpp
 bool convertToPdfA3a(const System::String &sourcePath,
                      const System::String &outputPath)
 {
@@ -127,13 +129,13 @@ bool convertToPdfA3a(const System::String &sourcePath,
     pdfaDocument->Save(outputPath);
     return true;
 }
-~~~
+```
 
 ## 4. حفظ نسخة مشفرة منفصلة
 
-بعد حفظ النسخة الأرشيفية، يستدعي `main()` `createEncryptedPdf()` مع مسار ملف PDF المؤقت الأصلي والمسار الخاص بـ `encrypted.pdf`. يفتح المساعد المصدر كـ `Document` جديد، يطبق إعدادات التشفير، ويحفظ النتيجة. هذا يبقي النسخة الأرشيفية متاحة للتحقق من صحة PDF/A.
+بعد حفظ النسخة الأرشيفية، `main()` يستدعي `createEncryptedPdf()` مع مسار المؤقت الأصلي PDF والمسار الخاص بـ `encrypted.pdf`. يفتح المساعد المصدر كـ `Document` جديد، يطبق إعدادات التشفير، ويحفظ النتيجة. هذا يبقي النسخة الأرشيفية متاحة لـ PDF/A التحقق.
 
-~~~cpp
+```cpp
 void createEncryptedPdf(const System::String &sourcePath,
                         const System::String &outputPath,
                         const System::String &ownerPassword)
@@ -148,25 +150,25 @@ void createEncryptedPdf(const System::String &sourcePath,
         false);
     encryptedDocument->Save(outputPath);
 }
-~~~
+```
 
-استدعاء `Encrypt()` يستخدم `AESx256` وإعداد أذونات `ForbidAll`. تسمح كلمة مرور المستخدم الفارغة بفتح الملف دون طلب، و`Demo!123` هي كلمة مرور مالك العينة. القيمة النهائية لـ `false` هي قيمة الخيار `usePdf20`. يكتب `Save()` اللاحق الملف المشفر.
+يستخدم استدعاء `Encrypt()` `AESx256` وإعداد أذونات `ForbidAll` المسبق. كلمة مرور المستخدم الفارغة تسمح بفتح الملف دون طلب، و`Demo!123` هي كلمة مرور مالك العينة. القيمة النهائية لـ`false` هي قيمة الخيار `usePdf20`. الـ`Save()` اللاحق يكتب الملف المشفر.
 
-إذا رَمِى أي خطوة معالجة استثناءً قياسيًا في C++، `main()` يسجل رسالته ويعيد الحالة `1`. عندما ينجح كل من الحفظين، يطبع التطبيق مساراتهما ويعيد الحالة `0`.
+إذا ألقى أي من خطوة المعالجة استثناءً قياسيًا بلغة C++، يقوم `main()` بتسجيل رسالته ويعيد الحالة `1`. عندما تنجح كلتا العمليتين حفظًا، يطبع التطبيق مساراتهما ويعيد الحالة `0`.
 
-## 5. الالتشغيل والتحقق من النتائج
+## 5. التشغيل والتحقق من النتائج
 
 من جذر مشروع العينة، شغّل الملف التنفيذي في دليل عمل قابل للكتابة.
 
-~~~bash
+```bash
 cd build
 ./SimplePdfIntegration
-~~~
+```
 
-1. تحقق من وحدة التحكم للحصول على رسالة تفيد بمساري الإخراج. إذا فشل التحويل إلى PDF/A، يخرج البرنامج قبل إنشاء النسخة المشفرة.
-2. افتح `converted_pdfa_3a.pdf` وتأكد من أنه يحتوي على النص المرسوم بواسطة Qt. للتحقق من توافق PDF/A-3a مع veraPDF، شغّل `verapdf --flavour 3a converted_pdfa_3a.pdf`.
-3. افتح `encrypted.pdf` وتفقد خصائص الأمان الخاصة به في قارئ PDF يُظهر التشفير والصلاحيات.
+1. تحقق من وحدة التحكم لرسالة تُبلغ عن مساري الإخراج. إذا فشل تحويل PDF/A، ينهي البرنامج التنفيذ قبل إنشاء النسخة المشفرة.
+2. افتح `converted_pdfa_3a.pdf` وتأكد من أنه يحتوي على النص المرسوم بواسطة Qt. للتحقق من مطابقة الملف لمعيار PDF/A-3a باستخدام veraPDF، شغّل `verapdf --flavour 3a converted_pdfa_3a.pdf`.
+3. افتح `encrypted.pdf` وتفحص خصائص الأمان فيه باستخدام قارئ PDF يُظهر التشفير والأذونات.
 
-على نظام Linux، تقارير `pdfinfo encrypted.pdf` الخاصة بـ Poppler تُظهر `algorithm:AES-256` وتظهر الطباعة والنسخ والتحرير والتعليقات التوضيحية غير مسموح بها. يتم إزالة ملف PDF المصدر المؤقت عندما يخرج البرنامج.
+على نظام Linux، تقارير `pdfinfo encrypted.pdf` من Poppler تفيد بـ `algorithm:AES-256` وتظهر أن الطباعة والنسخ والتحرير والتعليقات غير مسموح بها. يتم حذف المصدر المؤقت PDF عند خروج البرنامج.
 
-[العودة إلى العمل مع مستندات PDF في Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/)
+[العودة إلى دليل PDF في Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/)

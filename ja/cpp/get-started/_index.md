@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ja/cpp/get-started/
 description: C++ で PDF ドキュメントの作成を開始しましょう。Aspose.PDF を使った例で、スタイル付きテキスト、画像配置、段落、テーブルの作成方法をご紹介します。
-lastmod: "2026-12-17"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -26,7 +26,7 @@ C++ SDK のヘッダーとライブラリ用に Aspose.PDF を使用して C++ �
 
 - [Hello World Example](/pdf/ja/cpp/hello-world-example/) - 位置指定およびスタイル付きテキストを含む PDF を作成します。
 - [Creating a complex PDF](/pdf/ja/cpp/complex-pdf-example/) - 画像、見出し、段落、フォーマットされたテーブルを組み合わせます。
-- [QtでPDFを操作する](/pdf/ja/cpp/work-with-pdf-documents-in-qt/)
+- [Qt での PDF 操作](/pdf/ja/cpp/work-with-pdf-documents-in-qt/) - Qt アプリケーションで PDF ファイルを変換、処理、表示します。
 
 ## PDF の処理を続行する
 

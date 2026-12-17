@@ -10,6 +10,8 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
+AlternativeHeadline: Build a Qt PDF Converter for DOCX, XLSX, and PDF/A-2b
+Abstract: Build a Qt Widgets dialog that validates a PDF path and saves the converted file beside the original. Check the output and review the conversion log if PDF/A-2b conversion fails.
 ---
 
 The `pdf-cpp-qt-converter` sample demonstrates how to use Qt and Aspose.PDF for C++ in one application with minimal coupling. Qt Widgets provides the desktop interface for selecting a PDF, choosing an output format, and reporting the result. Aspose.PDF opens the selected PDF, converts it to DOCX, XLSX, or PDF/A-2b, and saves the result beside the source file.
@@ -30,15 +32,15 @@ The first `find_package()` call selects Qt 6 or Qt 5 and sets `QT_VERSION_MAJOR`
 
 After creating the target, set the header and library paths relative to the sample project directory. The bundled Linux x86-64 SDK has two shared libraries. Link the Aspose.PDF library and the CodePorting runtime, and add both header directories so includes such as `<Aspose.PDF.Cpp/Document.h>` and `<system/exception.h>` resolve.
 
-~~~cmake
+```cmake
 set(ASPOSE_PDF_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 set(ASPOSE_PDF_LIBRARY "${CMAKE_CURRENT_SOURCE_DIR}/lib/libAspose.PDF.Cpp_x86_64_libstdcpp_libc2.27.so")
 set(ASPOSE_PDF_TRANSLATOR_LIBRARY "${CMAKE_CURRENT_SOURCE_DIR}/lib/libcodeporting.translator.cs2cpp.framework_x86_64_libstdcpp_libc2.23.so")
-~~~
+```
 
 The sample checks for `Document.h` and both libraries at configuration time and stops with an error naming the missing file or directory. It then adds the include paths, links the libraries, and sets `BUILD_RPATH` to the sample's `lib/` directory so the executable in the build tree can find the bundled libraries at runtime.
 
-~~~cmake
+```cmake
 target_include_directories(SimplePdfConverter PRIVATE
     "${ASPOSE_PDF_INCLUDE_DIR}"
     "${ASPOSE_PDF_INCLUDE_DIR}/asposecpplib"
@@ -52,14 +54,14 @@ target_link_libraries(SimplePdfConverter PRIVATE
 set_target_properties(SimplePdfConverter PROPERTIES
     BUILD_RPATH "${CMAKE_CURRENT_SOURCE_DIR}/lib"
 )
-~~~
+```
 
 Open a shell at the sample project root and run the build.
 
-~~~bash
+```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel
-~~~
+```
 
 ## 2. Set up the converter dialog
 
@@ -79,7 +81,7 @@ The constructor calls `ui->setupUi(this)` to create the widgets. Qt automaticall
 
 `on_pushButton_clicked()` opens **Select a PDF file** in the user's home directory with a `*.pdf` filter. When the user chooses a file, the handler copies its path into `lineEdit`. Cancelling returns an empty path, so the existing field value is preserved.
 
-~~~cpp
+```cpp
 void Dialog::on_pushButton_clicked()
 {
     QString filePath = QFileDialog::getOpenFileName(
@@ -92,7 +94,7 @@ void Dialog::on_pushButton_clicked()
         ui->lineEdit->setText(filePath);
     }
 }
-~~~
+```
 
 Whether the user types a path or selects one through **Browse**, changing the field triggers `validateInputFile()` through its `textChanged` signal. Validation trims the path, checks that it identifies an existing file, and compares the suffix with `pdf` without regard to case. The dialog updates the status and enables **Convert** only after these checks pass.
 
@@ -104,16 +106,16 @@ Whether the user types a path or selects one through **Browse**, changing the fi
 2. Read the checked radio button and select the extension `docx`, `xlsx`, or `pdf`. If no option is selected, show an error and return.
 3. Use `QFileInfo::completeBaseName()` and the source directory to build `<base>_convert.<extension>`. For example, choosing **to PDF/A** for `report.v2.pdf` produces `report.v2_convert.pdf` beside the input.
 
-~~~cpp
+```cpp
 const QString outputPath = sourceInfo.dir().filePath(
     QStringLiteral("%1_convert.%2").arg(sourceInfo.completeBaseName(), outputExtension));
-~~~
+```
 
 ### Run the selected conversion
 
 Once the Qt handler has the input path, output path, and format, load the source into an Aspose.PDF `Document` inside the `try` block. The `toSystemString()` helper converts Qt paths to Aspose strings using UTF-8. For DOCX or XLSX, pass the corresponding save options to `Document::Save()`. For PDF/A-2b, call `Document::Convert()` before saving.
 
-~~~cpp
+```cpp
 auto document = System::MakeObject<Aspose::Pdf::Document>(toSystemString(sourcePath));
 
 if (ui->radioButton->isChecked()) {
@@ -137,7 +139,7 @@ if (ui->radioButton->isChecked()) {
 
     document->Save(toSystemString(outputPath));
 }
-~~~
+```
 
 For PDF/A, `ConvertErrorAction::Delete` allows the SDK to remove content that cannot be converted. The conversion log is written to `<output>.log.xml`. If `Convert()` returns `false`, the handler displays the log path and returns before saving the PDF.
 
@@ -145,9 +147,9 @@ If loading, conversion, or saving throws an Aspose.PDF or standard C++ exception
 
 ## 4. Run and check the results
 
-~~~bash
+```bash
 ./build/SimplePdfConverter
-~~~
+```
 
 1. Click **Browse** and select a PDF in a writable directory, such as `report.pdf`.
 2. Select **to DOCX**, then click **Convert**. Check the status field and open `report_convert.docx`.

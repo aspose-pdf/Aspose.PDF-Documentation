@@ -10,6 +10,8 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
+AlternativeHeadline: Convert, Process, and View PDFs in Qt with C++
+Abstract: Choose a Qt sample to convert an existing PDF, process a document created by QPdfWriter, or display a PDF table in QPdfView. Review the Linux build requirements shared by all three projects.
 ---
 
 Qt and Aspose.PDF for C++ can work together in a single project with a simple handoff. In the converter, Qt provides the graphical interface and passes the selected file path and output format to the conversion code, which uses Aspose.PDF. The other two examples pass a saved PDF from one library to the other.

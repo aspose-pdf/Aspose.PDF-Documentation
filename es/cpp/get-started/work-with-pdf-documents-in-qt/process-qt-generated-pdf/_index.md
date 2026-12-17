@@ -1,6 +1,6 @@
 ---
-title: Procesar un PDF generado por Qt en C++
-linktitle: Procesar PDFs generados por Qt
+title: "Procesar un PDF generado por Qt en C++"
+linktitle: "Procesar archivos PDF generados por Qt"
 type: docs
 weight: 20
 url: /es/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
@@ -10,28 +10,30 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
+AlternativeHeadline: "Crear copias archivísticas y cifradas de un PDF de Qt"
+Abstract: "Escribir un PDF temporal con QPdfWriter y usarlo para crear PDF/A-3a separados y archivos cifrados con AES-256. Verificar el formato de archivo y examinar los permisos en la copia cifrada."
 ---
 
 El ejemplo `pdf-cpp-qt-integration` muestra cómo agregar posprocesamiento a un flujo de trabajo de generación de PDF que ya usa Qt. Qt dibuja la página con `QPainter` y escribe un PDF temporal con `QPdfWriter`. Después de que Qt termina de escribir, Aspose.PDF for C++ abre el PDF por su ruta de archivo y guarda dos copias, una convertida a PDF/A-3a para archivado y otra encriptada con AES-256.
 
-## 1. Construir la muestra de integración
+## 1. Compilar el ejemplo de integración
 
-Utilice Qt 6.9 o posterior con Core, Gui y el complemento de plataforma offscreen, más los [Requisitos de compilación comunes](/pdf/es/cpp/work-with-pdf-documents-in-qt/#before-you-begin). El origen llama a `QPdfWriter::setAuthor()`, que Qt introdujo en 6.9. [Qt QPdfWriter reference](https://doc.qt.io/qt-6/qpdfwriter.html)
+Utiliza Qt 6.9 o posterior con Core, Gui y el complemento de plataforma offscreen, además de los [requisitos comunes de compilación](/pdf/es/cpp/work-with-pdf-documents-in-qt/#before-you-begin). El código fuente llama a `QPdfWriter::setAuthor()`, que Qt introdujo en la 6.9. [Referencia de QPdfWriter en Qt](https://doc.qt.io/qt-6/qpdfwriter.html)
 
-### Configurar el objetivo de Qt
+### Configurar el destino de Qt
 
-En `CMakeLists.txt`, requiera CMake 3.16 y C++17. La primera llamada `find_package()` busca Qt 6 o Qt 5 y establece `QT_VERSION_MAJOR`. La segunda carga Core y Gui para esa versión. Seleccione un kit Qt 6.9 o superior para compilar el ejemplo tal como está escrito. Core proporciona las clases de archivo temporal, ruta y registro. Gui proporciona `QGuiApplication`, `QPdfWriter` y `QPainter`.
+En `CMakeLists.txt`, requiere CMake 3.16 y C++17. La primera llamada `find_package()` busca Qt 6 o Qt 5 y establece `QT_VERSION_MAJOR`. La segunda carga Core y Gui para esa versión. Seleccione un kit Qt 6.9 o más reciente para compilar el ejemplo tal como está escrito. Core proporciona las clases de archivo temporal, ruta y registro. Gui proporciona `QGuiApplication`, `QPdfWriter` y `QPainter`.
 
-~~~cmake
+```cmake
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core Gui)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui)
-~~~
+```
 
-### Agregar el SDK de Aspose.PDF
+### Añadir el SDK de Aspose.PDF
 
-El ejemplo apunta `AsposePdfSdkDir` al directorio raíz del proyecto y define rutas a las dos bibliotecas compartidas Linux x86-64 incluidas bajo `lib/`. CMake se detiene en tiempo de configuración si falta alguna de las bibliotecas. El objetivo de interfaz `AsposePdfSdk` pasa los directorios de encabezados y bibliotecas del SDK y CodePorting a `SimplePdfIntegration` cuando el ejecutable se enlaza con él. Esto permite que un único objetivo lleve todas las configuraciones del SDK. [CMake interface libraries](https://cmake.org/cmake/help/latest/command/add_library.html#interface-libraries)
+El ejemplo apunta `AsposePdfSdkDir` a la raíz del proyecto y define rutas a las dos bibliotecas compartidas de Linux x86-64 empaquetadas bajo `lib/`. CMake se detiene en tiempo de configuración si falta alguna de las bibliotecas. El objetivo de interfaz `AsposePdfSdk` pasa los directorios de encabezados y bibliotecas del SDK y CodePorting a `SimplePdfIntegration` cuando el ejecutable lo enlaza. Esto permite que un objetivo lleve todas las configuraciones del SDK. [Bibliotecas de interfaz de CMake](https://cmake.org/cmake/help/latest/command/add_library.html#interface-libraries)
 
-~~~cmake
+```cmake
 add_library(AsposePdfSdk INTERFACE)
 target_include_directories(AsposePdfSdk INTERFACE
     "$<BUILD_INTERFACE:${AsposePdfSdkDir}/include>"
@@ -50,24 +52,24 @@ target_link_libraries(SimplePdfIntegration PRIVATE
     Qt${QT_VERSION_MAJOR}::Gui
     AsposePdfSdk
 )
-~~~
+```
 
-El `BUILD_RPATH` del ejecutable apunta al directorio `lib/` del proyecto. Si instala el ejemplo, las reglas de instalación colocan el ejecutable y las bibliotecas compartidas en los directorios binarios y de bibliotecas estándar de la plataforma. `INSTALL_RPATH` localiza las bibliotecas instaladas en relación con el ejecutable.
+El `BUILD_RPATH` del ejecutable apunta al directorio `lib/` del proyecto. Si instalas el ejemplo, las reglas de instalación colocan el ejecutable y las bibliotecas compartidas en los directorios binarios y de bibliotecas estándar de la plataforma. `INSTALL_RPATH` localiza las bibliotecas instaladas en relación con el ejecutable.
 
 Desde la raíz del proyecto de ejemplo, configure y compile el ejecutable.
 
-~~~bash
+```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel
-~~~
+```
 
-## 2. Escribir un PDF temporal con Qt
+## 2. Crear un PDF temporal con Qt
 
-En `main.cpp`, establece `QT_QPA_PLATFORM` a `offscreen` antes de construir `QGuiApplication`. La aplicación de consola inicializa las clases de pintura de Qt sin una pantalla, ejecuta los pasos de procesamiento en `main()` y sale.
+En `main.cpp`, establece `QT_QPA_PLATFORM` a `offscreen` antes de crear `QGuiApplication`. La aplicación de consola inicializa las clases de pintura de Qt sin una pantalla, ejecuta los pasos de procesamiento en `main()` y sale.
 
-Abra un `QTemporaryFile` en el directorio temporal del sistema. Qt reemplaza `XXXXXX` en la plantilla con un valor único. Si la apertura falla, registre un error y salga con el estado `1`. Guarde el nombre de archivo generado y cierre el manejador del archivo para que `QPdfWriter` pueda abrir la misma ruta. El objeto `QTemporaryFile` permanece en alcance para eliminar el archivo cuando `main()` regrese. [Qt QTemporaryFile reference](https://doc.qt.io/qt-6/qtemporaryfile.html)
+Abre un `QTemporaryFile` en el directorio temporal del sistema. Qt reemplaza `XXXXXX` en la plantilla con un valor único. Si la apertura falla, registra un error y sale con el estado `1`. Guarda el nombre de archivo generado y cierra el descriptor de archivo para que `QPdfWriter` pueda abrir la misma ruta. El objeto `QTemporaryFile` permanece en alcance para eliminar el archivo cuando `main()` devuelve. [Referencia de QTemporaryFile en Qt](https://doc.qt.io/qt-6/qtemporaryfile.html)
 
-~~~cpp
+```cpp
 qputenv("QT_QPA_PLATFORM", "offscreen");
 QGuiApplication app(argc, argv);
 
@@ -81,11 +83,11 @@ if (!temporaryPdf.open())
 
 const QString temporaryPdfPath = temporaryPdf.fileName();
 temporaryPdf.close();
-~~~
+```
 
-Pase la ruta temporal a `QPdfWriter`. Establezca el tamaño de página a A4, la resolución a 300 DPI y el título y autor del documento. Verifique que el pintor esté activo antes de dibujar el texto de muestra en Arial de 16 puntos. Llame a `painter.end()` para terminar de escribir antes de que Aspose.PDF abra el archivo.
+Pase la ruta temporal a `QPdfWriter`. Establezca el tamaño de página a A4, la resolución a 300 DPI, y el título y autor del documento. Verifique que el pintor esté activo antes de dibujar el texto de muestra en Arial de 16 puntos. Llame a `painter.end()` para finalizar la escritura antes de que Aspose.PDF abra el archivo.
 
-~~~cpp
+```cpp
 QPdfWriter writer(temporaryPdfPath);
 writer.setPageSize(QPageSize(QPageSize::A4));
 writer.setResolution(300);
@@ -102,15 +104,15 @@ if (!painter.isActive())
 painter.setFont(QFont("Arial", 16));
 painter.drawText(200, 200, "Generated from a Qt 6 Console App!");
 painter.end();
-~~~
+```
 
 ## 3. Convertir el PDF de Qt a PDF/A-3a
 
-El PDF temporal es la entrada para ambos pasos de post‑procesamiento. Construye ambas rutas de salida a partir del directorio de trabajo actual. Usa `toSystemString()` para convertir las rutas Qt al tipo `System::String` del SDK, luego llama a `convertToPdfA3a()` con la ruta del PDF temporal y la ruta para `converted_pdfa_3a.pdf`.
+Construya ambas rutas de salida desde el directorio de trabajo actual. Utilice `toSystemString()` para convertir las rutas de Qt al tipo `System::String` del SDK. Llame a `convertToPdfA3a()` con la ruta temporal PDF y la ruta para `converted_pdfa_3a.pdf`.
 
-El asistente abre el origen como un Aspose.PDF `Document` y pasa `PDF_A_3A` en `PdfFormatConversionOptions`. Si `Convert()` informa de un fallo, el asistente registra el error y devuelve `false`, y `main()` sale con el estado `1`. Después de una conversión exitosa, el asistente guarda la copia de archivo y devuelve `true`.
+El asistente abre la fuente como un Aspose.PDF `Document` y pasa `PDF_A_3A` en `PdfFormatConversionOptions`. Si `Convert()` informa un fallo, el asistente registra el error y devuelve `false`, y `main()` sale con el estado `1`. Tras una conversión exitosa, el asistente guarda la copia de archivo y devuelve `true`.
 
-~~~cpp
+```cpp
 bool convertToPdfA3a(const System::String &sourcePath,
                      const System::String &outputPath)
 {
@@ -127,13 +129,13 @@ bool convertToPdfA3a(const System::String &sourcePath,
     pdfaDocument->Save(outputPath);
     return true;
 }
-~~~
+```
 
-## 4. Guardar una copia cifrada separada
+## 4. Guardar una copia cifrada independiente
 
-Después de que se guarda la copia de archivo, `main()` llama a `createEncryptedPdf()` con la ruta original del PDF temporal y la ruta para `encrypted.pdf`. El asistente abre la fuente como un nuevo `Document`, aplica la configuración de cifrado y guarda el resultado. Esto mantiene la copia de archivo disponible para la validación de PDF/A.
+Después de que se guarde la copia archivada, `main()` llama a `createEncryptedPdf()` con la ruta temporal original PDF y la ruta para `encrypted.pdf`. El ayudante abre la fuente como un nuevo `Document`, aplica la configuración de cifrado y guarda el resultado. Esto mantiene la copia archivada disponible para la validación de PDF/A.
 
-~~~cpp
+```cpp
 void createEncryptedPdf(const System::String &sourcePath,
                         const System::String &outputPath,
                         const System::String &ownerPassword)
@@ -148,25 +150,25 @@ void createEncryptedPdf(const System::String &sourcePath,
         false);
     encryptedDocument->Save(outputPath);
 }
-~~~
+```
 
-La llamada `Encrypt()` usa `AESx256` y la configuración preestablecida de permisos `ForbidAll`. La contraseña de usuario vacía permite que el archivo se abra sin un mensaje, y `Demo!123` es la contraseña del propietario de la muestra. El `false` final es el valor de la opción `usePdf20`. El `Save()` posterior escribe el archivo cifrado.
+El llamado `Encrypt()` usa `AESx256` y el preset de permisos `ForbidAll`. La contraseña de usuario vacía permite que el archivo se abra sin un mensaje, y `Demo!123` es la contraseña del propietario de la muestra. El último `false` es el valor de la opción `usePdf20`. El siguiente `Save()` escribe el archivo cifrado.
 
-Si cualquiera de los pasos de procesamiento lanza una excepción estándar de C++, `main()` registra su mensaje y devuelve el estado `1`. Cuando ambas guardas tienen éxito, la aplicación imprime sus rutas y devuelve el estado `0`.
+Si cualquiera de los pasos de procesamiento lanza una excepción estándar de C++ , `main()` registra su mensaje y devuelve el estado `1`. Cuando ambas guardas tienen éxito, la aplicación imprime sus rutas y devuelve el estado `0`.
 
-## 5. Ejecutar y verificar los resultados
+## 5. Ejecutar y comprobar los resultados
 
-Desde la raíz del proyecto de ejemplo, ejecute el ejecutable en un directorio de trabajo con permisos de escritura.
+Desde la raíz del proyecto de ejemplo, ejecuta el ejecutable en un directorio de trabajo con permisos de escritura.
 
-~~~bash
+```bash
 cd build
 ./SimplePdfIntegration
-~~~
+```
 
-1. Busque en la consola el mensaje con las dos rutas de salida. Si la conversión de PDF/A falla, el programa sale antes de crear la copia cifrada.
-2. Abra `converted_pdfa_3a.pdf` y confirme que contiene el texto dibujado por Qt. Para verificar la conformidad de PDF/A-3a con veraPDF, ejecute `verapdf --flavour 3a converted_pdfa_3a.pdf`.
-3. Abra `encrypted.pdf` e inspeccione sus propiedades de seguridad en un lector de PDF que muestre el cifrado y los permisos.
+1. Revisa la consola para ver un mensaje que informe ambas rutas de salida. Si la conversión PDF/A falla, el programa sale antes de crear la copia cifrada.
+2. Abre `converted_pdfa_3a.pdf` y confirma que contiene el texto dibujado por Qt. Para comprobar la conformidad PDF/A-3a con veraPDF, ejecuta `verapdf --flavour 3a converted_pdfa_3a.pdf`.
+3. Abre `encrypted.pdf` e inspecciona sus propiedades de seguridad en un lector PDF que muestra el cifrado y los permisos.
 
-En Linux, el `pdfinfo encrypted.pdf` de Poppler informa `algorithm:AES-256` y muestra la impresión, copia, edición y anotaciones como no permitidas. El PDF fuente temporal se elimina cuando el programa se cierra.
+En Linux, el `pdfinfo encrypted.pdf` de Poppler informa `algorithm:AES-256` y muestra la impresión, copia, edición y anotaciones como no permitidas. El origen temporal PDF se elimina cuando el programa sale.
 
-[Volver al trabajo con documentos PDF en Qt](/pdf/es/cpp/work-with-pdf-documents-in-qt/)
+[Volver a la guía de PDF en Qt](/pdf/es/cpp/work-with-pdf-documents-in-qt/)

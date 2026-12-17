@@ -1,6 +1,6 @@
 ---
-title: Qt で生成した PDF を C++ で処理する
-linktitle: Qtが生成したPDFを処理する
+title: "Qt で生成した PDF を C++ で処理する"
+linktitle: "Qt で生成した PDF の処理"
 type: docs
 weight: 20
 url: /ja/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
@@ -10,28 +10,30 @@ sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
+AlternativeHeadline: "Qt PDF のアーカイブコピーと暗号化コピーを作成する"
+Abstract: "QPdfWriterで一時的なPDFを書き込み、それを使って別々のPDF/A-3aとAES-256暗号化ファイルを作成する。アーカイブ形式を確認し、暗号化コピーの権限を検査する。"
 ---
 
 `pdf-cpp-qt-integration` サンプルは、すでに Qt を使用している PDF 生成ワークフローにポストプロセスを追加する方法を示しています。Qt はページを `QPainter` で描画し、`QPdfWriter` を使用して一時的な PDF を書き込みます。Qt による書き込みが完了した後、Aspose.PDF for C++ は PDF をファイルパスで開き、2つのコピーを保存します。1つはアーカイブ用に PDF/A-3a に変換されたもの、もう1つは AES-256 で暗号化されたものです。
 
-## 1. 統合サンプルをビルドする
+## 1. 連携サンプルのビルド
 
-Qt 6.9 以降（Core、Gui、およびオフスクリーンプラットフォームプラグイン）および[共有ビルドの前提条件](/pdf/ja/cpp/work-with-pdf-documents-in-qt/#before-you-begin)を使用してください。ソースコードは Qt 6.9 で導入された `QPdfWriter::setAuthor()` を呼び出します。[Qt QPdfWriter リファレンス](https://doc.qt.io/qt-6/qpdfwriter.html)
+Qt 6.9以降を、Core、Gui、offscreen プラットフォームプラグインとともに使用し、さらに[共通のビルド要件](/pdf/ja/cpp/work-with-pdf-documents-in-qt/#before-you-begin)を確認してください。ソースは`QPdfWriter::setAuthor()`を呼び出します。これはQtが6.9で導入したものです。[Qt の QPdfWriter リファレンス](https://doc.qt.io/qt-6/qpdfwriter.html)
 
-### Qtターゲットを設定する
+### Qt ターゲットの設定
 
-`CMakeLists.txt` では、CMake 3.16 および C++17 を必須とします。最初の `find_package()` 呼び出しは Qt 6 または Qt 5 を検索し、`QT_VERSION_MAJOR` を設定します。2番目の呼び出しでは、そのバージョンに対応する Core および Gui を読み込みます。 Core は一時ファイル、パス、およびロギングクラスを提供します。Gui は `QGuiApplication`、`QPdfWriter`、および `QPainter` を提供します。指定された通りにサンプルをビルドするには、Qt 6.9 以降のキットを選択してください。
+`CMakeLists.txt` では、CMake 3.16 と C++17 が必要です。最初の `find_package()` 呼び出しは Qt 6 または Qt 5 を検索し、`QT_VERSION_MAJOR` を設定します。2 番目の呼び出しはそのバージョン用に Core と Gui をロードします。サンプルをそのままビルドするには、Qt 6.9 以降のキットを選択してください。Core は一時ファイル、パス、ロギングクラスを提供します。Gui は `QGuiApplication`、`QPdfWriter`、および `QPainter` を提供します。
 
-~~~cmake
+```cmake
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core Gui)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Gui)
-~~~
+```
 
-### Aspose.PDF SDK を追加する
+### Aspose.PDF SDK の追加
 
-サンプルポイント `AsposePdfSdkDir` はプロジェクトのルートを指し、`lib/` 配下の2つのバンドルされた Linux x86-64 共有ライブラリへのパスを定義します。いずれかのライブラリが missing の場合、CMake は設定時に停止します。`AsposePdfSdk` インターフェースターゲットは、実行可能ファイルがリンクする際に、SDK および CodePorting のヘッダーディレクトリとライブラリを `SimplePdfIntegration` に渡します。これにより、1つのターゲットで SDK のすべての設定を引き継ぐことができます。[CMake インターフェースライブラリ](https://cmake.org/cmake/help/latest/command/add_library.html#interface-libraries)
+サンプルは `AsposePdfSdkDir` をプロジェクトのルートに設定し、`lib/` 配下の 2 つの同梱 Linux x86-64 共有ライブラリへのパスを定義します。いずれかのライブラリが欠如している場合、CMake は設定時に停止します。`AsposePdfSdk` インターフェースターゲットは、実行ファイルがそれにリンクする際に SDK と CodePorting のヘッダーディレクトリおよびライブラリを `SimplePdfIntegration` に渡します。これにより、1 つのターゲットがすべての SDK 設定を保持できます。[CMake のインターフェイスライブラリ](https://cmake.org/cmake/help/latest/command/add_library.html#interface-libraries)
 
-~~~cmake
+```cmake
 add_library(AsposePdfSdk INTERFACE)
 target_include_directories(AsposePdfSdk INTERFACE
     "$<BUILD_INTERFACE:${AsposePdfSdkDir}/include>"
@@ -50,24 +52,24 @@ target_link_libraries(SimplePdfIntegration PRIVATE
     Qt${QT_VERSION_MAJOR}::Gui
     AsposePdfSdk
 )
-~~~
+```
 
-実行可能ファイルの `BUILD_RPATH` は、プロジェクトの `lib/` ディレクトリを指します。サンプルをインストールした場合、インストールルールにより、実行可能ファイルおよび共有ライブラリがプラットフォームの標準バイナリおよびライブラリディレクトリに配置されます。`INSTALL_RPATH` は、実行可能ファイルに対して相対的な位置でインストールされたライブラリを検出します。
+実行ファイルの`BUILD_RPATH`はプロジェクトの`lib/`ディレクトリを指しています。サンプルをインストールすると、インストール規則により実行ファイルと共有ライブラリがプラットフォームの標準バイナリおよびライブラリディレクトリに配置されます。`INSTALL_RPATH`は実行ファイルに対してインストールされたライブラリを相対的に検索します。
 
-サンプルプロジェクトのルートから、実行可能ファイルを設定し、ビルドします。
+サンプルプロジェクトのルートから、実行ファイルを構成してビルドします。
 
-~~~bash
+```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --parallel
-~~~
+```
 
-## 2. Qt を使用して一時的な PDF を作成する
+## 2. Qt による一時 PDF の作成
 
-`main.cpp` において、`QGuiApplication` を構築する前に `QT_QPA_PLATFORM` を `offscreen` に設定してください。コンソールアプリケーションは、ディスプレイなしで Qt の描画クラスを初期化し、`main()` 内で処理ステップを実行した後、終了します。
+`main.cpp`で、`QT_QPA_PLATFORM`を`offscreen`に設定してから`QGuiApplication`を構築します。コンソールアプリはディスプレイなしでQtの描画クラスを初期化し、`main()`で処理ステップを実行し、終了します。
 
-システムの一時ディレクトリに`QTemporaryFile`を開きます。Qtは、テンプレート内の`XXXXXX`を一意の値で置き換えます。開くことに失敗した場合は、エラーを記録し、ステータス`1`で終了します。生成されたファイル名を保存し、ファイルハンドルを閉じて、`QPdfWriter`が同じパスを開けるようにします。`QTemporaryFile`オブジェクトは`main()`が返されたときにファイルを削除できるようスコープ内に保持されます。[Qt QTemporaryFileリファレンス](https://doc.qt.io/qt-6/qtemporaryfile.html)
+システムの一時ディレクトリに`QTemporaryFile`を開きます。Qtはテンプレート内の`XXXXXX`を一意の値に置き換えます。オープンに失敗した場合、エラーをログに記録し、ステータス`1`で終了します。生成されたファイル名を保存し、ファイルハンドルを閉じて`QPdfWriter`が同じパスを開けるようにします。`QTemporaryFile`オブジェクトはスコープ内に残り、`main()`が戻るときにファイルを削除します。[Qt の QTemporaryFile リファレンス](https://doc.qt.io/qt-6/qtemporaryfile.html)
 
-~~~cpp
+```cpp
 qputenv("QT_QPA_PLATFORM", "offscreen");
 QGuiApplication app(argc, argv);
 
@@ -81,11 +83,11 @@ if (!temporaryPdf.open())
 
 const QString temporaryPdfPath = temporaryPdf.fileName();
 temporaryPdf.close();
-~~~
+```
 
-`QPdfWriter` に一時パスを渡します。ページサイズを A4、解像度を 300 DPI、文書のタイトルと著者を設定します。サンプルテキストを 16 ポイントの Arial で描画する前に、ペインタがアクティブであることを確認します。Aspose.PDF がファイルを開く前に、`painter.end()` を呼び出して書き込みを終了します。
+一時パスを `QPdfWriter` に渡します。ページサイズを A4、解像度を 300 DPI、文書のタイトルと著者を設定します。ペインタがアクティブであることを確認してから、16 ポイントの Arial でサンプルテキストを描画します。`painter.end()` を呼び出して書き込みを完了し、Aspose.PDF がファイルを開く前に実行します。
 
-~~~cpp
+```cpp
 QPdfWriter writer(temporaryPdfPath);
 writer.setPageSize(QPageSize(QPageSize::A4));
 writer.setResolution(300);
@@ -102,15 +104,15 @@ if (!painter.isActive())
 painter.setFont(QFont("Arial", 16));
 painter.drawText(200, 200, "Generated from a Qt 6 Console App!");
 painter.end();
-~~~
+```
 
-## 3. Qt PDF を PDF/A-3a に変換する
+## 3. Qt で生成した PDF の PDF/A-3a への変換
 
-一時的なPDFは、後の2つの後処理ステップの入力となります。出力パスはいずれも、カレントワーキングディレクトリから構築します。`toSystemString()`を使用してQtパスをSDKの`System::String`型に変換した後、`convertToPdfA3a()`を呼び出し、一時的なPDFパスと`converted_pdfa_3a.pdf`のパスを引数として渡します。
+現在の作業ディレクトリから両方の出力パスを構築します。`toSystemString()` を使用して Qt パスを SDK の `System::String` 型に変換します。`convertToPdfA3a()` を、一時的な PDF パスと `converted_pdfa_3a.pdf` 用のパスと共に呼び出します。
 
-ヘルパーは、ソースを Aspose.PDF `Document` として開き、`PDF_A_3A` を `PdfFormatConversionOptions` に渡します。`Convert()` が失敗を報告した場合、ヘルパーはエラーをログに記録し `false` を返し、`main()` はステータス `1` で終了します。変換が成功した後、ヘルパーはアーカイブ用コピーを保存し `true` を返します。
+ヘルパーはソースを Aspose.PDF `Document` として開き、`PdfFormatConversionOptions` 内で `PDF_A_3A` を渡します。`Convert()` が失敗を報告した場合、ヘルパーはエラーをログに記録し、`false` を返し、`main()` はステータス `1` で終了します。変換が成功した後、ヘルパーはアーカイブコピーを保存し、`true` を返します。
 
-~~~cpp
+```cpp
 bool convertToPdfA3a(const System::String &sourcePath,
                      const System::String &outputPath)
 {
@@ -127,13 +129,13 @@ bool convertToPdfA3a(const System::String &sourcePath,
     pdfaDocument->Save(outputPath);
     return true;
 }
-~~~
+```
 
-## 4. 別の暗号化されたコピーを保存する
+## 4. 暗号化したコピーの別ファイルへの保存
 
-アーカイブコピーが保存された後、`main()` は元の一時 PDF のパスおよび `encrypted.pdf` のパスを `createEncryptedPdf()` に渡します。このヘルパーは、ソースを新規の `Document` として開き、暗号化設定を適用した上で結果を保存します。これにより、アーカイブコピーが PDF/A の検証に利用可能な状態で残ります。
+アーカイブコピーが保存された後、`main()` は、元の一時的な PDF パスと `encrypted.pdf` のパスを指定して `createEncryptedPdf()` を呼び出します。ヘルパーはソースを新しい `Document` として開き、暗号化設定を適用し、結果を保存します。これにより、PDF/A の検証のためにアーカイブコピーを利用できるように保たれます。
 
-~~~cpp
+```cpp
 void createEncryptedPdf(const System::String &sourcePath,
                         const System::String &outputPath,
                         const System::String &ownerPassword)
@@ -148,25 +150,25 @@ void createEncryptedPdf(const System::String &sourcePath,
         false);
     encryptedDocument->Save(outputPath);
 }
-~~~
+```
 
-`Encrypt()` 呼び出しでは、`AESx256` および `ForbidAll` 権限プリセットを使用します。空のユーザー パスワードにより、プロンプトを表示せずにファイルを開くことができます。また、`Demo!123` はサンプルの所有者パスワードです。最後の `false` は、`usePdf20` オプションの値です。その後の `Save()` は、暗号化されたファイルを書き込みます。
+The `Encrypt()` 呼び出しは `AESx256` と `ForbidAll` 権限プリセットを使用します。空のユーザーパスワードによりファイルはプロンプトなしで開くことができ、`Demo!123` はサンプルの所有者パスワードです。最後の `false` は `usePdf20` オプションの値です。その後の `Save()` が暗号化されたファイルを書き込みます。
 
-いずれかの処理ステップで標準のC++例外がスローされた場合、`main()` はそのメッセージをログ出力し、ステータス `1` を返します。両方の保存が成功した場合、アプリケーションはそのパスを出力し、ステータス `0` を返します。
+いずれかの処理ステップが標準の C++ 例外をスローした場合、`main()` がそのメッセージを記録し、ステータス `1` を返します。両方の保存が成功したとき、アプリはそれらのパスを出力し、ステータス `0` を返します。
 
-## 5. 実行して結果を確認する
+## 5. 実行と結果の確認
 
-サンプルプロジェクトのルートから、書き込み可能な作業ディレクトリで実行可能ファイルを実行します。
+サンプルプロジェクトのルートから、書き込み可能な作業ディレクトリで実行ファイルを実行します。
 
-~~~bash
+```bash
 cd build
 ./SimplePdfIntegration
-~~~
+```
 
-1. コンソールを確認して、両方の出力パスを報告するメッセージを確認してください。PDF/A の変換が失敗した場合、プログラムは暗号化されたコピーを作成する前に終了します。
-2. `converted_pdfa_3a.pdf` を開き、Qt によって描画されたテキストが含まれていることを確認してください。PDF/A-3a が veraPDF に準拠していることを確認するには、`verapdf --flavour 3a converted_pdfa_3a.pdf` を実行してください。
-3. `encrypted.pdf` を開き、PDF リーダーでそのセキュリティプロパティ（暗号化と権限）を検証します。
+1. コンソールで両方の出力パスを報告するメッセージを確認してください。PDF/A 変換が失敗した場合、プログラムは暗号化されたコピーを作成する前に終了します。
+2. `converted_pdfa_3a.pdf` を開き、Qt が描画したテキストが含まれていることを確認してください。veraPDF で PDF/A-3a への準拠を確認するには、`verapdf --flavour 3a converted_pdfa_3a.pdf` を実行してください。
+3. `encrypted.pdf` を開き、暗号化と権限を表示する PDF リーダーでそのセキュリティプロパティを検査してください。
 
-Linux環境では、Popplerの`pdfinfo encrypted.pdf`は`algorithm:AES-256`を報告し、印刷・コピー・編集および注釈が禁止されていることを示します。一時的なソースPDFは、プログラム終了時に削除されます。
+Linux上では、Popplerの`pdfinfo encrypted.pdf`は`algorithm:AES-256`を報告し、印刷、コピー、編集、および注釈が禁止されていることを示します。プログラム終了時に一時的なソースPDFが削除されます。
 
-[Qt で PDF ドキュメントを操作する ](/pdf/ja/cpp/work-with-pdf-documents-in-qt/)へ戻る
+[Qt での PDF 操作に戻る](/pdf/ja/cpp/work-with-pdf-documents-in-qt/)
