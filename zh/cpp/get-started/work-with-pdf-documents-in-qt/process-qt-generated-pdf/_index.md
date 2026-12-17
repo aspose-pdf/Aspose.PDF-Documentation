@@ -4,8 +4,8 @@ linktitle: "处理 Qt 生成的 PDF"
 type: docs
 weight: 20
 url: /zh/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
-description: "使用 QPdfWriter 创建 PDF，然后使用 Aspose.PDF 来创建 PDF/A-3a 以及 AES-256 加密的副本。"
-lastmod: "2026-12-16"
+description: 使用 Aspose.PDF for C++ 对 Qt 的 QPdfWriter 创建的 PDF 进行后处理，以保存单独的 PDF/A-3a 和 AES-256 加密副本。
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: "为 Qt PDF 创建归档副本和加密副本"
 Abstract: "使用 QPdfWriter 写入临时 PDF，并使用它创建独立的 PDF/A-3a 和 AES-256 加密文件。验证归档格式并检查加密副本的权限。"
 ---
 
-使用 `pdf-cpp-qt-integration` 示例通过 Qt 写入临时 PDF，并将其文件路径传递给 Aspose.PDF。该示例会单独打开临时 PDF 进行归档转换和加密。
+`pdf-cpp-qt-integration` 示例展示了如何在已经使用 Qt 的 PDF 生成工作流中添加后处理。Qt 使用 `QPainter` 绘制页面，并使用 `QPdfWriter` 写入临时 PDF。Qt 完成写入后，Aspose.PDF for C++ 通过文件路径打开 PDF，并保存两个副本，一个转换为用于归档的 PDF/A-3a，另一个使用 AES-256 加密。
 
 ## 1. 构建集成示例
 

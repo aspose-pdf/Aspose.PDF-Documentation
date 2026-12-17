@@ -4,8 +4,8 @@ linktitle: "Qt での PDF 操作"
 type: docs
 weight: 40
 url: /ja/cpp/work-with-pdf-documents-in-qt/
-description: "Qt C++ アプリケーションを作成し、PDF を変換し、Qt が生成した PDF を処理し、Qt ビューアで PDF を表示します。"
-lastmod: "2026-12-16"
+description: QtとAspose.PDF for C++を組み合わせて、Qt GUIからPDFを変換したり、Qtが生成したPDFを後処理したり、Aspose.PDFで作成したPDFをプレビューしたりします。
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,13 +14,13 @@ AlternativeHeadline: "Qt と C++ で PDF を変換、処理、表示します"
 Abstract: "既存の PDF を変換し、QPdfWriter が作成したドキュメントを処理し、または QPdfView で PDF テーブルを表示する Qt サンプルを選択してください。3 つのプロジェクトすべてで共有されている Linux ビルド要件を確認してください。"
 ---
 
-Aspose.PDF for C++ を使用して、Qt アプリケーションで PDF を変換または生成します。これらのガイドでは、既存の PDF を変換し、Qt が作成した PDF を処理し、または Qt ビューアで Aspose.PDF ドキュメントを表示する方法を示します。
+QtとAspose.PDF for C++は、単一プロジェクト内で簡易的な連携により共同動作可能です。変換機能においては、Qtがグラフィカルユーザーインターフェースを提供し、選択されたファイルパスと出力形式を変換コードに渡します。変換コードはAspose.PDFを使用して処理を行います。他の2つの例では、保存されたPDFを1つのライブラリからもう1つのライブラリへ渡しています。
 
 ## ガイドの選択
 
-- [Qt Widgets アプリで PDF ファイルを変換する](/pdf/ja/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/) — 既存の PDF を DOCX、XLSX、または PDF/A-2b にデスクトップ ダイアログから変換します。
-- [Qt で生成した PDF の処理](/pdf/ja/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/) — PDF を `QPdfWriter` で作成し、Aspose.PDF でアーカイブおよび暗号化されたコピーを保存します。
-- [Qt での PDF 表示](/pdf/ja/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/) — Aspose.PDF で CSV テーブルを PDF として保存し、`QPdfView` で開きます。
+- [Qt Widgets アプリで PDF ファイルを変換する](/pdf/ja/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/)。QtダイアログでソースPDFと出力形式を選択し、Aspose.PDFを使用して結果をDOCX、XLSX、またはPDF/A-2bとして保存します。
+- [Qt で生成した PDF の処理](/pdf/ja/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/)。 `QPdfWriter` を使用して PDF を作成した後、Aspose.PDF を使用して、別々のアーカイブ用コピーと暗号化されたコピーを保存します。
+- [Qt での PDF 表示](/pdf/ja/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/)。 Aspose.PDF を使用して CSV データから PDF テーブルを作成した後、保存したファイルを Qt の PDF ビューアーで開きます。
 
 ## 事前準備 {#before-you-begin}
 

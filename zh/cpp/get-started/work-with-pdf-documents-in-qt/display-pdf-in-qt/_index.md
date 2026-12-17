@@ -4,8 +4,8 @@ linktitle: "在 Qt 中显示 PDF"
 type: docs
 weight: 30
 url: /zh/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/
-description: "从 CSV 文件生成一个带有 Aspose.PDF 的 PDF 表，并在 QPdfView 中显示已保存的文档。"
-lastmod: "2026-12-16"
+description: 使用 Aspose.PDF for C++ 从 CSV 数据创建 PDF 表格，然后使用 Qt 加载并显示已保存的 PDF。
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: "从 CSV 创建一个 PDF 表并在 Qt 中预览它"
 Abstract: "读取 CSV 行并在 C++ 中生成一个带有重复标题的 PDF 表。将已保存的文件加载到 QPdfDocument 中，并在 QPdfView 中显示。"
 ---
 
-使用 `pdf-cpp-qt-viewer` 示例将 CSV 文件转换为 PDF 表，并在同一窗口中显示已保存的文件。
+`pdf-cpp-qt-viewer` 示例将 Aspose.PDF for C++ 生成的 PDF 交给 Qt 显示。Aspose.PDF 从 CSV 数据创建表格并将其保存为 PDF。Qt 使用 `QPdfDocument` 加载保存的文件，并在用户选择 CSV 的同一窗口中使用 `QPdfView` 显示它。
 
 ## 1. 构建查看器
 

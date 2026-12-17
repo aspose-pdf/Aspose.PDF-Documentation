@@ -4,8 +4,8 @@ linktitle: "Qt で生成した PDF の処理"
 type: docs
 weight: 20
 url: /ja/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
-description: "QPdfWriterでPDFを作成し、次にAspose.PDFを使用してPDF/A-3aとAES-256で暗号化したコピーを作成する。"
-lastmod: "2026-12-16"
+description: QtのQPdfWriterによって生成されたPDFをAspose.PDF for C++で後処理し、個別のPDF/A-3aおよびAES-256で暗号化されたコピーを保存します。
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: "Qt PDF のアーカイブコピーと暗号化コピーを
 Abstract: "QPdfWriterで一時的なPDFを書き込み、それを使って別々のPDF/A-3aとAES-256暗号化ファイルを作成する。アーカイブ形式を確認し、暗号化コピーの権限を検査する。"
 ---
 
-`pdf-cpp-qt-integration`サンプルを使用して、Qtで一時的なPDFを書き込み、そのファイルパスをAspose.PDFに渡す。サンプルは、一時的なPDFを別々に開き、アーカイブ変換と暗号化を行う。
+`pdf-cpp-qt-integration` サンプルは、すでに Qt を使用している PDF 生成ワークフローにポストプロセスを追加する方法を示しています。Qt はページを `QPainter` で描画し、`QPdfWriter` を使用して一時的な PDF を書き込みます。Qt による書き込みが完了した後、Aspose.PDF for C++ は PDF をファイルパスで開き、2つのコピーを保存します。1つはアーカイブ用に PDF/A-3a に変換されたもの、もう1つは AES-256 で暗号化されたものです。
 
 ## 1. 連携サンプルのビルド
 

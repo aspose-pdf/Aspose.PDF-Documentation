@@ -4,8 +4,8 @@ linktitle: "Trabalhar com PDF no Qt"
 type: docs
 weight: 40
 url: /pt/cpp/work-with-pdf-documents-in-qt/
-description: "Crie aplicativos Qt C++ que convertem PDF, processam PDF gerados pelo Qt e exibem PDF em um visualizador Qt."
-lastmod: "2026-12-16"
+description: Use Qt e Aspose.PDF for C++ juntos para converter PDFs a partir de uma interface gráfica Qt, pós-processar PDFs gerados pelo Qt e visualizar PDFs criados pelo Aspose.PDF.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,13 +14,13 @@ AlternativeHeadline: "Converta, processe e visualize PDF no Qt com C++"
 Abstract: "Escolha um exemplo Qt para converter um PDF existente, processar um documento criado pelo QPdfWriter ou exibir uma tabela PDF no QPdfView. Revise os requisitos de compilação para Linux compartilhados por todos os três projetos."
 ---
 
-Use Aspose.PDF for C++ para converter ou gerar PDF em um aplicativo Qt. Estes guias mostram como converter um PDF existente, processar um PDF criado pelo Qt ou exibir um documento Aspose.PDF em um visualizador Qt.
+Qt e Aspose.PDF for C++ podem trabalhar juntos em um único projeto com uma entrega simples. No conversor, o Qt fornece a interface gráfica e passa o caminho do arquivo selecionado e o formato de saída para o código de conversão, que usa Aspose.PDF. Os outros dois exemplos transferem um PDF salvo de uma biblioteca para a outra.
 
 ## Escolher um guia
 
-- [Converter arquivos PDF em um aplicativo Qt Widgets](/pdf/pt/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/) para transformar um PDF existente em DOCX, XLSX ou PDF/A-2b a partir de uma caixa de diálogo da área de trabalho.
-- [Processar PDFs gerados pelo Qt](/pdf/pt/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/) para criar um PDF com `QPdfWriter` e então salvar cópias arquivísticas e criptografadas com Aspose.PDF.
-- [Exibir PDFs no Qt](/pdf/pt/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/) para salvar uma tabela CSV como um PDF com Aspose.PDF e abri‑la em `QPdfView`.
+- [Converter arquivos PDF em um aplicativo Qt Widgets](/pdf/pt/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/). Escolha o PDF de origem e o formato de saída em uma caixa de diálogo Qt, então use Aspose.PDF para salvar o resultado como DOCX, XLSX ou PDF/A-2b.
+- [Processar PDFs gerados pelo Qt](/pdf/pt/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/). Criar um PDF com `QPdfWriter`, em seguida, usar Aspose.PDF para salvar cópias de arquivo e criptografadas separadas.
+- [Exibir PDFs no Qt](/pdf/pt/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/). Criar uma tabela PDF a partir de dados CSV com Aspose.PDF, em seguida, abrir o arquivo salvo no visualizador de PDF do Qt.
 
 ## Antes de começar {#before-you-begin}
 

@@ -4,8 +4,8 @@ linktitle: "Convertir des PDF dans Qt"
 type: docs
 weight: 10
 url: /fr/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/
-description: "Créer un convertisseur Qt Widgets qui enregistre PDF au format DOCX, XLSX ou PDF/A-2b."
-lastmod: "2026-12-16"
+description: Utilisez Qt Widgets pour l'interface du convertisseur et Aspose.PDF for C++ pour enregistrer les PDF au format DOCX, XLSX ou PDF/A-2b.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,9 @@ AlternativeHeadline: "Créer un convertisseur PDF avec Qt pour DOCX, XLSX et PDF
 Abstract: "Créer une boîte de dialogue Qt Widgets qui valide un chemin PDF et enregistre le fichier converti à côté de l'original. Vérifiez la sortie et examinez le journal de conversion si la conversion PDF/A-2b échoue."
 ---
 
-Utilisez l'exemple `pdf-cpp-qt-converter` pour créer une boîte de dialogue de bureau qui accepte un PDF existant et enregistre un fichier converti à côté.
+L'exemple `pdf-cpp-qt-converter` montre comment utiliser Qt et Aspose.PDF for C++ dans une même application avec un couplage minimal. Qt Widgets fournit l'interface de bureau pour sélectionner un PDF, choisir un format de sortie et afficher le résultat. Aspose.PDF ouvre le PDF sélectionné, le convertit en DOCX, XLSX ou PDF/A-2b, et enregistre le résultat à côté du fichier source.
+
+Le gestionnaire du bouton connecte les deux parties. Il lit le chemin et le format sélectionnés à partir des contrôles Qt, puis utilise les API Aspose.PDF pour traiter le document.
 
 ## 1. Compiler le convertisseur
 
@@ -111,7 +113,7 @@ const QString outputPath = sourceInfo.dir().filePath(
 
 ### Exécuter la conversion sélectionnée
 
-À l'intérieur du bloc `try` du gestionnaire, chargez le fichier dans un Aspose.PDF `Document`. L'aide `toSystemString()` convertit les chemins Qt en chaînes Aspose en utilisant UTF-8. Pour DOCX ou XLSX, transmettez les options de sauvegarde correspondantes à `Document::Save()`. Pour PDF/A-2b, appelez `Document::Convert()` avant d'enregistrer.
+Une fois que le gestionnaire Qt possède le chemin d'entrée, le chemin de sortie et le format, chargez la source dans un Aspose.PDF `Document` à l'intérieur du bloc `try`. L'assistant `toSystemString()` convertit les chemins Qt en chaînes Aspose en utilisant UTF-8. Pour DOCX ou XLSX, transmettez les options d'enregistrement correspondantes à `Document::Save()`. Pour PDF/A-2b, appelez `Document::Convert()` avant d'enregistrer.
 
 ```cpp
 auto document = System::MakeObject<Aspose::Pdf::Document>(toSystemString(sourcePath));

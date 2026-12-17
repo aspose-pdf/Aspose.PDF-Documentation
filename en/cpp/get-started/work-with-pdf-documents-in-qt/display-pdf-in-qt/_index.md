@@ -4,8 +4,8 @@ linktitle: Display PDFs in Qt
 type: docs
 weight: 30
 url: /cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/
-description: Generate a PDF table from a CSV file with Aspose.PDF and display the saved document in QPdfView.
-lastmod: "2026-12-16"
+description: Create a PDF table from CSV data with Aspose.PDF for C++, then load and display the saved PDF with Qt.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: Create a PDF Table from CSV and Preview It in Qt
 Abstract: Read CSV rows and generate a PDF table with a repeating header in C++. Load the saved file into QPdfDocument and display it in QPdfView.
 ---
 
-Use the `pdf-cpp-qt-viewer` sample to turn a CSV file into a PDF table and display the saved file in the same window.
+The `pdf-cpp-qt-viewer` sample passes a PDF from Aspose.PDF for C++ to Qt. Aspose.PDF creates a table from CSV data and saves it as a PDF. Qt loads the saved file with `QPdfDocument` and displays it with `QPdfView` in the same window where the user selected the CSV.
 
 ## 1. Build the viewer
 

@@ -4,8 +4,8 @@ linktitle: "Procesar archivos PDF generados por Qt"
 type: docs
 weight: 20
 url: /es/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
-description: "Crear un PDF con QPdfWriter, luego usar Aspose.PDF para crear PDF/A-3a y copias cifradas con AES-256."
-lastmod: "2026-12-16"
+description: Post-procesar un PDF creado por QPdfWriter de Qt con Aspose.PDF for C++ para guardar copias separadas PDF/A-3a y cifradas con AES-256.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: "Crear copias archivísticas y cifradas de un PDF de Qt"
 Abstract: "Escribir un PDF temporal con QPdfWriter y usarlo para crear PDF/A-3a separados y archivos cifrados con AES-256. Verificar el formato de archivo y examinar los permisos en la copia cifrada."
 ---
 
-Utilizar el ejemplo `pdf-cpp-qt-integration` para escribir un PDF temporal con Qt y pasar su ruta de archivo a Aspose.PDF. El ejemplo abre el PDF temporal por separado para la conversión archivística y el cifrado.
+El ejemplo `pdf-cpp-qt-integration` muestra cómo agregar posprocesamiento a un flujo de trabajo de generación de PDF que ya usa Qt. Qt dibuja la página con `QPainter` y escribe un PDF temporal con `QPdfWriter`. Después de que Qt termina de escribir, Aspose.PDF for C++ abre el PDF por su ruta de archivo y guarda dos copias, una convertida a PDF/A-3a para archivado y otra encriptada con AES-256.
 
 ## 1. Compilar el ejemplo de integración
 

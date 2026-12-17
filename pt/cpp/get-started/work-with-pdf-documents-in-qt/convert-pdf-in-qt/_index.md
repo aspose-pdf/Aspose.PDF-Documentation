@@ -4,8 +4,8 @@ linktitle: "Converter PDF no Qt"
 type: docs
 weight: 10
 url: /pt/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/
-description: "Criar um conversor Qt Widgets que salva PDF como DOCX, XLSX ou PDF/A-2b."
-lastmod: "2026-12-16"
+description: Use Qt Widgets para a interface do conversor e Aspose.PDF for C++ para salvar PDFs como DOCX, XLSX ou PDF/A-2b.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,9 @@ AlternativeHeadline: "Criar um conversor de PDF no Qt para DOCX, XLSX e PDF/A-2b
 Abstract: "Criar um diálogo Qt Widgets que valide um caminho PDF e salve o arquivo convertido ao lado do original. Verifique a saída e revise o log de conversão se a conversão PDF/A-2b falhar."
 ---
 
-Use o exemplo `pdf-cpp-qt-converter` para criar um diálogo de desktop que aceite um PDF existente e salve um arquivo convertido ao lado dele.
+O exemplo `pdf-cpp-qt-converter` demonstra como usar Qt e Aspose.PDF for C++ em uma única aplicação com acoplamento mínimo. Qt Widgets fornece a interface de desktop para selecionar um PDF, escolher um formato de saída e relatar o resultado. Aspose.PDF abre o PDF selecionado, converte‑o para DOCX, XLSX ou PDF/A-2b, e salva o resultado ao lado do arquivo fonte.
+
+O manipulador do botão conecta as duas partes. Ele lê o caminho e o formato selecionados dos controles Qt, depois usa as APIs Aspose.PDF para processar o documento.
 
 ## 1. Compilar o conversor
 
@@ -111,7 +113,7 @@ const QString outputPath = sourceInfo.dir().filePath(
 
 ### Executar a conversão selecionada
 
-Dentro do bloco `try` do manipulador, carregue o arquivo em um Aspose.PDF `Document`. O auxiliar `toSystemString()` converte caminhos Qt em strings Aspose usando UTF-8. Para DOCX ou XLSX, passe as opções de salvamento correspondentes para `Document::Save()`. Para PDF/A-2b, chame `Document::Convert()` antes de salvar.
+Assim que o manipulador Qt tiver o caminho de entrada, o caminho de saída e o formato, carregue a fonte em um Aspose.PDF `Document` dentro do bloco `try`. O auxiliar `toSystemString()` converte caminhos Qt em strings Aspose usando UTF-8. Para DOCX ou XLSX, passe as opções de salvamento correspondentes para `Document::Save()`. Para PDF/A-2b, chame `Document::Convert()` antes de salvar.
 
 ```cpp
 auto document = System::MakeObject<Aspose::Pdf::Document>(toSystemString(sourcePath));

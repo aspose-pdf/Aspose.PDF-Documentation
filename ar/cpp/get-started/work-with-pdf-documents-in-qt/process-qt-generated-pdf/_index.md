@@ -4,8 +4,8 @@ linktitle: "معالجة ملفات PDF التي ينشئها Qt"
 type: docs
 weight: 20
 url: /ar/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
-description: "أنشئ ملف PDF باستخدام QPdfWriter، ثم استخدم Aspose.PDF لإنشاء PDF/A-3a ونسخ مشفرة بـ AES-256."
-lastmod: "2026-12-16"
+description: معالجة ما بعد لإنشاء PDF تم إنشاؤه بواسطة QPdfWriter الخاص بـ Qt باستخدام Aspose.PDF for C++ لحفظ نسخ منفصلة بصيغة PDF/A-3a ومشفَّرة بتقنية AES-256.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: "إنشاء نسخ أرشيفية ومشفرة من PDF ف�
 Abstract: "اكتب PDF مؤقتًا باستخدام QPdfWriter واستخدمه لإنشاء ملفات منفصلة PDF/A-3a وملفات مشفرة بـ AES-256. تحقق من تنسيق الأرشفة وتفحص الأذونات على النسخة المشفرة."
 ---
 
-استخدم عينة `pdf-cpp-qt-integration` لكتابة PDF مؤقتًا باستخدام Qt وتمرير مسار الملف إلى Aspose.PDF. تفتح العينة PDF المؤقتة بشكل منفصل للتحويل إلى أرشيف والتشفير.
+يوضح مثال `pdf-cpp-qt-integration` كيفية إضافة معالجة لاحقة إلى سير عمل إنشاء ملفات PDF الذي يستخدم Qt بالفعل. يرسم Qt الصفحة باستخدام `QPainter` ويكتب ملف PDF مؤقت باستخدام `QPdfWriter`. بعد أن ينتهي Qt من الكتابة، يقوم Aspose.PDF for C++ بفتح ملف PDF عبر مسار الملف ويحفظ نسختين، إحداهما محوّلة إلى PDF/A-3a للأرشفة والأخرى مشفرة باستخدام AES-256.
 
 ## 1. بناء مثال التكامل
 

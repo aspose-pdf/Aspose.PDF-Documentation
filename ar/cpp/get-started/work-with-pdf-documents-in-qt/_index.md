@@ -4,8 +4,8 @@ linktitle: "ملفات PDF في Qt"
 type: docs
 weight: 40
 url: /ar/cpp/work-with-pdf-documents-in-qt/
-description: "أنشئ تطبيقات Qt C++ التي تقوم بتحويل PDF، ومعالجة PDF التي يولدها Qt، وعرض PDF في عارض Qt."
-lastmod: "2026-12-16"
+description: استخدم Qt و Aspose.PDF for C++ معًا لتحويل ملفات PDF من واجهة مستخدم Qt، ومعالجة ملفات PDF التي تم إنشاؤها بواسطة Qt لاحقًا، ومعاينة ملفات PDF التي أنشأتها Aspose.PDF.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,13 +14,13 @@ AlternativeHeadline: "حوّل، وعالج، واعرض PDF في Qt باستخ�
 Abstract: "اختر مثال Qt لتحويل PDF الموجود، ومعالجة مستند تم إنشاؤه بواسطة QPdfWriter، أو عرض جدول PDF في QPdfView. راجع متطلبات بناء Linux المشتركة بين جميع المشاريع الثلاثة."
 ---
 
-استخدم Aspose.PDF for C++ لتحويل أو إنشاء PDF في تطبيق Qt. توضح هذه الأدلة كيفية تحويل PDF الموجود، ومعالجة PDF التي أنشأتها Qt، أو عرض مستند Aspose.PDF في عارض Qt.
+يمكن لـ Qt و Aspose.PDF for C++ العمل معًا في مشروع واحد مع تسليم بسيط. في المحول، يوفر Qt الواجهة الرسومية ويمرّر مسار الملف المحدد وتنسيق الإخراج إلى كود التحويل، الذي يستخدم Aspose.PDF. ينقل المثالان الآخران ملف PDF محفوظًا من إحدى المكتبتين إلى الأخرى.
 
 ## اختيار دليل
 
-- [تحويل ملفات PDF في تطبيق Qt Widgets](/pdf/ar/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/) لتحويل PDF موجود إلى DOCX أو XLSX أو PDF/A-2b من حوار سطح المكتب.
-- [معالجة ملفات PDF التي ينشئها Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/) لإنشاء PDF مع `QPdfWriter` ثم حفظ نسخ أرشيفية ومشفرة باستخدام Aspose.PDF.
-- [عرض ملفات PDF في Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/) لحفظ جدول CSV كـ PDF مع Aspose.PDF وفتحه في `QPdfView`.
+- [تحويل ملفات PDF في تطبيق Qt Widgets](/pdf/ar/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/). اختر ملف PDF المصدر وتنسيق الإخراج في مربع حوار Qt، ثم استخدم Aspose.PDF لحفظ النتيجة كـ DOCX أو XLSX أو PDF/A-2b.
+- [معالجة ملفات PDF التي ينشئها Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/). أنشئ PDF باستخدام `QPdfWriter`، ثم استخدم Aspose.PDF لحفظ نسخ أرشيفية ومشفرة منفصلة.
+- [عرض ملفات PDF في Qt](/pdf/ar/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/). أنشئ جدول PDF من بيانات CSV باستخدام Aspose.PDF، ثم افتح الملف المحفوظ في عارض PDF الخاص بـ Qt.
 
 ## قبل البدء {#before-you-begin}
 

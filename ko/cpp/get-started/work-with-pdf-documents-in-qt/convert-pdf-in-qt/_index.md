@@ -4,8 +4,8 @@ linktitle: "Qt에서 PDF 변환"
 type: docs
 weight: 10
 url: /ko/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/
-description: "DOCX, XLSX 또는 PDF/A-2b 로 PDF를 저장하는 Qt Widgets 변환기를 구축합니다."
-lastmod: "2026-12-16"
+description: "Qt 위젯을 사용하여 변환기 인터페이스를 구성하고, Aspose.PDF for C++을 사용하여 PDF를 DOCX, XLSX 또는 PDF/A-2b로 저장합니다."
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,9 @@ AlternativeHeadline: "DOCX, XLSX 및 PDF/A-2b 용 Qt PDF 변환기를 구축합�
 Abstract: "원본 옆에 변환된 파일을 저장하고 PDF 경로를 검증하는 Qt Widgets 대화 상자를 구축합니다. 출력 결과를 확인하고 PDF/A-2b 변환이 실패하면 변환 로그를 검토하십시오."
 ---
 
-`pdf-cpp-qt-converter` 샘플을 사용하여 기존 PDF를 받아 변환된 파일을 그 옆에 저장하는 데스크톱 대화 상자를 구축합니다.
+`pdf-cpp-qt-converter` 예제는 최소한의 결합으로 하나의 애플리케이션에서 Qt와 Aspose.PDF for C++을 사용하는 방법을 보여줍니다. Qt Widgets는 PDF 선택, 출력 형식 지정 및 결과 보고를 위한 데스크톱 인터페이스를 제공합니다. Aspose.PDF는 선택한 PDF를 열어 DOCX, XLSX 또는 PDF/A-2b로 변환한 뒤 소스 파일과 같은 디렉터리에 결과를 저장합니다.
+
+버튼 핸들러는 두 부분을 연결합니다. 이 핸들러는 Qt 컨트롤에서 선택한 경로와 형식을 읽은 후, Aspose.PDF API를 사용하여 문서를 처리합니다.
 
 ## 1. 변환기 빌드
 
@@ -111,7 +113,7 @@ const QString outputPath = sourceInfo.dir().filePath(
 
 ### 선택한 변환 실행
 
-핸들러의 `try` 블록 내부에서 파일을 Aspose.PDF `Document`에 로드합니다. `toSystemString()` 헬퍼는 Qt 경로를 UTF-8을 사용하여 Aspose 문자열로 변환합니다. DOCX 또는 XLSX의 경우, 해당 저장 옵션을 `Document::Save()`에 전달합니다. PDF/A-2b의 경우 저장하기 전에 `Document::Convert()`를 호출합니다.
+Qt 핸들러가 입력 경로, 출력 경로 및 형식을 받으면, `try` 블록 내부에 Aspose.PDF `Document`을 로드합니다. `toSystemString()` 헬퍼는 UTF-8을 사용하여 Qt 경로를 Aspose 문자열로 변환합니다. DOCX 또는 XLSX의 경우, 해당 저장 옵션을 `Document::Save()`에 전달합니다. PDF/A-2b의 경우, 저장하기 전에 `Document::Convert()`을 호출합니다.
 
 ```cpp
 auto document = System::MakeObject<Aspose::Pdf::Document>(toSystemString(sourcePath));

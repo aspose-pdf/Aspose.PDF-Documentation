@@ -4,8 +4,8 @@ linktitle: "تحويل ملفات PDF في Qt"
 type: docs
 weight: 10
 url: /ar/cpp/work-with-pdf-documents-in-qt/convert-pdf-in-qt/
-description: "إنشاء محول Qt Widgets يحفظ PDF كـ DOCX أو XLSX أو PDF/A-2b."
-lastmod: "2026-12-16"
+description: "استخدام Qt Widgets لواجهة المحول وAspose.PDF for C++ لحفظ ملفات PDF بصيغ DOCX أو XLSX أو PDF/A-2b."
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,9 @@ AlternativeHeadline: "إنشاء محول Qt PDF لملفات DOCX و XLSX و PD
 Abstract: "إنشاء نافذة حوار Qt Widgets تتحقق من مسار PDF وتحفظ الملف المحول بجوار الأصلي. تحقق من المخرجات وراجع سجل التحويل إذا فشل تحويل PDF/A-2b."
 ---
 
-استخدم مثال `pdf-cpp-qt-converter` لإنشاء نافذة حوار سطح مكتب تقبل PDF موجودًا وتحفظ ملفًا محولًا بجواره.
+يُظهر العنصر النماذجي `pdf-cpp-qt-converter` كيفية استخدام Qt و Aspose.PDF for C++ في تطبيق واحد مع أدنى قدر من الارتباط. توفر ويدجات Qt الواجهة المكتبية لتحديد PDF، واختيار تنسيق الإخراج، والإبلاغ عن النتيجة. تقوم Aspose.PDF بفتح PDF المحدد، وتحويله إلى تنسيق DOCX أو XLSX أو PDF/A-2b، ثم حفظ النتيجة إلى جانب الملف الأصلي.
+
+يقوم معالج الزر بتوصيل الجزأين معًا. يقوم بقراءة المسار المحدد والتنسيق من عناصر تحكم Qt، ثم يستخدم واجهات برمجة تطبيقات Aspose.PDF لمعالجة المستند.
 
 ## 1. بناء المحوّل
 
@@ -111,7 +113,7 @@ const QString outputPath = sourceInfo.dir().filePath(
 
 ### تنفيذ التحويل المحدد
 
-داخل كتلة `try` للمعالج، حمّل الملف إلى Aspose.PDF `Document`. المساعد `toSystemString()` يحوّل مسارات Qt إلى سلاسل Aspose باستخدام UTF-8. بالنسبة إلى DOCX أو XLSX، مرّر خيارات الحفظ المقابلة إلى `Document::Save()`. بالنسبة إلى PDF/A-2b، استدعِ `Document::Convert()` قبل الحفظ.
+بمجرد حصول معالج Qt على مسار الإدخال ومسار الإخراج والصيغة، حمّل الملف المصدر في كائن `Document` من Aspose.PDF داخل كتلة `try`. يستخدم مساعد `toSystemString()` مسارات Qt ويحولها إلى سلاسل Aspose باستخدام UTF-8. ولتحويل DOCX أو XLSX، مرِّر خيارات الحفظ المقابلة إلى `Document::Save()`.أما في حالة PDF/A-2b، استدعِ `Document::Convert()` قبل الحفظ.
 
 ```cpp
 auto document = System::MakeObject<Aspose::Pdf::Document>(toSystemString(sourcePath));

@@ -4,8 +4,8 @@ linktitle: "Memproses PDF yang dihasilkan Qt"
 type: docs
 weight: 20
 url: /id/cpp/work-with-pdf-documents-in-qt/process-qt-generated-pdf/
-description: "Buat sebuah PDF dengan QPdfWriter, lalu gunakan Aspose.PDF untuk membuat PDF/A-3a dan salinan terenkripsi AES-256."
-lastmod: "2026-12-16"
+description: Lakukan proses lanjutan pada PDF yang dibuat oleh QPdfWriter Qt dengan Aspose.PDF for C++ untuk menyimpan salinan terpisah PDF/A-3a dan salinan yang dienkripsi AES-256.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: "Membuat salinan arsip dan salinan terenkripsi dari PDF yan
 Abstract: "Tulis sebuah PDF sementara dengan QPdfWriter dan gunakan itu untuk membuat PDF/A-3a terpisah serta file terenkripsi AES-256. Verifikasi format arsip dan periksa izin pada salinan terenkripsi."
 ---
 
-Gunakan contoh `pdf-cpp-qt-integration` untuk menulis sebuah PDF sementara dengan Qt dan berikan jalur berkasnya ke Aspose.PDF. Contoh tersebut membuka PDF sementara secara terpisah untuk konversi arsip dan enkripsi.
+Contoh `pdf-cpp-qt-integration` menunjukkan cara menambahkan pascapemrosesan pada alur kerja pembuatan PDF yang sudah menggunakan Qt. Qt menggambar halaman dengan `QPainter` dan menulis PDF sementara dengan `QPdfWriter`. Setelah Qt selesai menulis, Aspose.PDF for C++ membuka PDF berdasarkan jalur file dan menyimpan dua salinan, satu dikonversi ke PDF/A-3a untuk pengarsipan dan satu lagi dienkripsi dengan AES-256.
 
 ## 1. Membangun contoh integrasi
 

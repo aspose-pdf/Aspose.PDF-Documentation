@@ -4,8 +4,8 @@ linktitle: "عرض ملفات PDF في Qt"
 type: docs
 weight: 30
 url: /ar/cpp/work-with-pdf-documents-in-qt/display-pdf-in-qt/
-description: "أنشئ جدول PDF من ملف CSV باستخدام Aspose.PDF واعرض المستند المحفوظ في QPdfView."
-lastmod: "2026-12-16"
+description: إنشاء جدول PDF من بيانات CSV باستخدام Aspose.PDF for C++، ثم تحميل وعرض ملف PDF المحفوظ باستخدام Qt.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -14,7 +14,7 @@ AlternativeHeadline: "أنشئ جدول PDF من CSV واعرض معاينته �
 Abstract: "اقرأ صفوف CSV وأنشئ جدول PDF مع رأس متكرر في C++ . حمّل الملف المحفوظ إلى QPdfDocument واعرضه في QPdfView."
 ---
 
-استخدم عينة `pdf-cpp-qt-viewer` لتحويل ملف CSV إلى جدول PDF وعرض الملف المحفوظ في النافذة نفسها.
+يعرض مثال `pdf-cpp-qt-viewer` ملف PDF من Aspose.PDF for C++ إلى Qt. Aspose.PDF ينشئ جدولًا من بيانات CSV ويحفظه كملف PDF. يقوم Qt بتحميل الملف المحفوظ باستخدام `QPdfDocument` ويعرضه باستخدام `QPdfView` في نفس النافذة التي اختار فيها المستخدم ملف CSV.
 
 ## 1. بناء العارض
 
