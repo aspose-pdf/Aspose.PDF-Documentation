@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /pt/cpp/get-started/
 description: Comece a criar documentos PDF em C++ com exemplos de texto estilizado, posicionamento de imagens, parágrafos e tabelas usando Aspose.PDF.
-lastmod: "2026-12-08"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -26,6 +26,7 @@ Escolha um caminho de saída gravável para o PDF. O exemplo "Hello World" utili
 
 - [Exemplo "Hello World"](/pdf/pt/cpp/hello-world-example/) – criar uma PDF com texto posicionado e estilizado.
 - [Criando um PDF complexo](/pdf/pt/cpp/complex-pdf-example/) – combinar uma imagem, um título, um parágrafo e uma tabela formatada.
+- [Trabalhar com PDFs no Qt](/pdf/pt/cpp/work-with-pdf-documents-in-qt/)
 
 ## Continuar com o processamento do PDF
 

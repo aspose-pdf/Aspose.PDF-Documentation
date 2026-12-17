@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /ko/cpp/get-started/
 description: C++에서 PDF 문서를 예제를 통해 생성하는 방법을 시작하세요. 여기에는 스타일이 적용된 텍스트, 이미지 배치, 단락 및 표를 위한 Aspose.PDF 사용 예제가 포함되어 있습니다.
-lastmod: "2026-12-08"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -26,6 +26,7 @@ Aspose.PDF for C++ SDK 헤더 및 라이브러리를 사용하여 C++ 프로젝�
 
 - [Hello World 예제](/pdf/ko/cpp/hello-world-example/) - 위치와 서식이 지정된 텍스트가 포함된 PDF를 생성합니다.
 - [복합 PDF 생성](/pdf/ko/cpp/complex-pdf-example/) - 이미지, 제목, 문단 및 서식이 적용된 표를 조합합니다.
+- [Qt에서 PDF 작업하기](/pdf/ko/cpp/work-with-pdf-documents-in-qt/)
 
 ## PDF 처리 계속하기
 

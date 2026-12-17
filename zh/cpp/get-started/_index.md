@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /zh/cpp/get-started/
 description: 使用 Aspose.PDF，在 C++ 中开始创建 PDF 文档，示例包括样式化文本、图像放置、段落和表格。
-lastmod: "2026-12-03"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -29,6 +29,7 @@ aliases:
 
 - [Hello World 示例](/pdf/zh/cpp/hello-world-example/) - 创建一个具有定位和样式文本的 PDF。
 - [创建复杂的 PDF](/pdf/zh/cpp/complex-pdf-example/) - 合并图像、标题、段落和格式化表格。
+- [在 Qt 中处理 PDF](/pdf/zh/cpp/work-with-pdf-documents-in-qt/)
 
 ## 继续进行 PDF 处理
 
