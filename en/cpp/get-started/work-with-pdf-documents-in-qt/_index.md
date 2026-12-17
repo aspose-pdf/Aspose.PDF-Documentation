@@ -5,11 +5,13 @@ type: docs
 weight: 40
 url: /cpp/work-with-pdf-documents-in-qt/
 description: Build Qt C++ applications that convert PDFs, process Qt-generated PDFs, and display PDFs in a Qt viewer.
-lastmod: "2026-12-10"
+lastmod: "2026-12-16"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
+AlternativeHeadline: Convert, Process, and View PDFs in Qt with C++
+Abstract: Choose a Qt sample to convert an existing PDF, process a document created by QPdfWriter, or display a PDF table in QPdfView. Review the Linux build requirements shared by all three projects.
 ---
 
 Use Aspose.PDF for C++ to convert or generate PDFs in a Qt application. These guides show how to convert an existing PDF, process a PDF created by Qt, or display an Aspose.PDF document in a Qt viewer.
