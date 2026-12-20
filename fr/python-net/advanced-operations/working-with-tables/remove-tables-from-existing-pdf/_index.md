@@ -25,6 +25,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def remove_one_table(infile: str, outfile: str) -> None:
     # Load existing PDF document
     document = ap.Document(infile)
@@ -49,6 +50,7 @@ Avec notre bibliothÃ¨que, vous pouvez supprimer toutes les tables d'une page spÃ
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def remove_all_tables(infile: str, outfile: str) -> None:
     # Load existing PDF document

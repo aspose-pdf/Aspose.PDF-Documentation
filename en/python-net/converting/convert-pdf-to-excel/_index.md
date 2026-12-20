@@ -43,6 +43,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_spread_sheet2003(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -65,6 +66,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -82,6 +84,7 @@ When converting a PDF to an Excel format, a blank column can be added as the fir
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_control_column(infile, outfile):
     document = ap.Document(infile)
@@ -109,6 +112,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_single_excel_worksheet(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -127,6 +131,7 @@ This Python example shows how to convert a PDF file into an Excel file in XLSM f
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_macro(infile, outfile):
     document = ap.Document(infile)
@@ -154,6 +159,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_csv(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -177,6 +183,7 @@ Conversion to ODS format performs in the same way as all other formats.
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_ods(infile, outfile):
     document = ap.Document(infile)

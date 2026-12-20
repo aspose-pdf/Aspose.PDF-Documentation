@@ -26,8 +26,8 @@ PDF ファイルに関連付けられているすべての添付ファイルを�
 次のコードスニペットは、PDF ドキュメントから添付ファイルを削除する方法を示しています。
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ def remove_attachment(infile, outfile):
 次のコードスニペットは、名前を指定して添付ファイルを 1 つ削除します。
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

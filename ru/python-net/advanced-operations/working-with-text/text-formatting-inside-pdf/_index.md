@@ -38,6 +38,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def specify_line_spacing_simple_case(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -69,6 +70,7 @@ def specify_line_spacing_simple_case(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def specify_line_spacing_specific_case(outfile):
     document = ap.Document()
@@ -117,6 +119,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def character_spacing_using_text_fragment(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -146,6 +149,7 @@ Aspose.PDF позволяет задавать межсимвольный инт
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def character_spacing_using_text_paragraph(outfile):
     document = ap.Document()
@@ -179,6 +183,7 @@ Aspose.PDF for Python via .NET предоставляет несколько г�
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_bullet_list(outfile):
     document = ap.Document()
@@ -214,6 +219,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_numbered_list(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -248,6 +254,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_numbered_list_html_version(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -272,6 +279,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_bullet_list_html_version(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -295,6 +303,7 @@ def create_bullet_list_html_version(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_bullet_list_latex_version(outfile):
     document = ap.Document()
@@ -323,6 +332,7 @@ def create_bullet_list_latex_version(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_numbered_list_latex_version(outfile):
     document = ap.Document()
@@ -354,6 +364,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_footnote(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -381,6 +392,7 @@ def add_footnote(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote_custom_text_style(outfile):
     document = ap.Document()
@@ -415,6 +427,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_footnote_custom_text(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -438,6 +451,7 @@ def add_footnote_custom_text(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote_with_custom_line_style(outfile):
     document = ap.Document()
@@ -468,6 +482,7 @@ def add_footnote_with_custom_line_style(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote_with_image_and_table(outfile):
     document = ap.Document()
@@ -509,6 +524,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_endnote(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -532,6 +548,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def force_new_page(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -546,7 +563,7 @@ def force_new_page(output_file_name):
         row.cells.add(f"Row {i + 1} - Col 2")
         row.cells.add(f"Row {i + 1} - Col 3")
 
-    table.is_in_new_page = True          # Ключевой момент
+    table.is_in_new_page = True  # Ключевой момент
 
     page.paragraphs.add(table)
     document.save(output_file_name)
@@ -558,6 +575,7 @@ def force_new_page(output_file_name):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def using_inline_paragraph_property(output_file_name):
     document = ap.Document()
@@ -596,6 +614,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_multi_column_pdf(output_file_name):
     document = ap.Document()
     document.page_info.margin.left = 40
@@ -613,6 +632,7 @@ def create_multi_column_pdf(output_file_name):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def custom_tab_stops(output_file_name):
     document = ap.Document()

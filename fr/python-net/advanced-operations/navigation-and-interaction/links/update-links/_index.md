@@ -32,6 +32,7 @@ import sys
 from os import path
 from aspose.pycore import cast, is_assignable
 
+
 def link_annotation_update_text_color(infile, outfile):
     document = ap.Document(infile)
     link_annotations = [
@@ -65,6 +66,7 @@ import sys
 from os import path
 from aspose.pycore import cast, is_assignable
 
+
 def link_annotation_update_border(infile, outfile):
     document = ap.Document(infile)
     link_annotations = [
@@ -89,6 +91,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 from aspose.pycore import cast, is_assignable
+
 
 def link_annotation_update_web_destination(infile, outfile):
     document = ap.Document(infile)

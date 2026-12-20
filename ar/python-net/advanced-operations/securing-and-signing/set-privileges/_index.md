@@ -39,6 +39,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def set_privileges_on_existing_pdf_file(infile: str, outfile: str) -> None:
     """Set restricted privileges on an existing PDF document."""
     with ap.Document(infile) as document:
@@ -75,6 +76,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def encrypt_pdf_file(infile: str, outfile: str) -> None:
     """Encrypt a PDF document with user and owner passwords."""
     with ap.Document(infile) as document:
@@ -102,6 +104,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def decrypt_pdf_file(infile: str, outfile: str) -> None:
     """Decrypt a password-protected PDF document."""
     with ap.Document(infile, "password") as document:
@@ -117,6 +120,7 @@ from os import path
 
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def pub_sec_encryption(
     crypto_algorithm,
@@ -173,6 +177,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def change_password(infile: str, outfile: str) -> None:
     """Change the passwords of a password-protected PDF document."""
     with ap.Document(infile, "owner") as document:
@@ -199,6 +204,7 @@ from os import path
 
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def determine_correct_password_from_array(infile: str) -> None:
     """Try a list of passwords until the document opens successfully."""

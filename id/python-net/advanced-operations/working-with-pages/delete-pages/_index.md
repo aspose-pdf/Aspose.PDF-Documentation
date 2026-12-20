@@ -31,6 +31,7 @@ Potongan kode berikut menunjukkan cara menghapus halaman tertentu dari file PDF 
 ```python
 import aspose.pdf as ap
 
+
 def delete_page(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.delete(2)
@@ -47,6 +48,7 @@ Menghapus beberapa halaman memungkinkan Anda menghapus satu set halaman tertentu
 
 ```python
 import aspose.pdf as ap
+
 
 def delete_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

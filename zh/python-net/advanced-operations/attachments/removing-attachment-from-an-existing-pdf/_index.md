@@ -26,8 +26,8 @@ Aspose.PDF for Python 可以删除 PDF 文件中的附件。PDF 文档的附件�
 下面的代码片段展示了如何从 PDF 文档中删除附件。
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ def remove_attachment(infile, outfile):
 以下代码片段通过名称删除一个附件。
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

@@ -23,6 +23,7 @@ Collect pagination artifacts with the `BACKGROUND` subtype before deleting them.
 ```python
 import aspose.pdf as ap
 
+
 def remove_background(infile, outfile):
     with ap.Document(infile) as document:
         backgrounds = [

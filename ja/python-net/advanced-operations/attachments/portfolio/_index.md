@@ -35,6 +35,7 @@ PDF ポートフォリオは、各ファイルを元の形式のまま 1 つの 
 ```python
 import aspose.pdf as ap
 
+
 def create_pdf_portfolio(input_files, outfile):
     # Instantiate Document Object
     document = ap.Document()
@@ -67,6 +68,7 @@ PDF ポートフォリオからファイルを削除/削除するには、次の
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_files_from_pdf_portfolio(infile, outfile):
     # Open document

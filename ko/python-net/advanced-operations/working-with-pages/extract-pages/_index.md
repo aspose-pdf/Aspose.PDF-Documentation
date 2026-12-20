@@ -27,6 +27,7 @@ PDF 문서에서 특정 페이지를 추출하고 새 파일로 저장합니다.
 ```python
 import aspose.pdf as ap
 
+
 def extract_page(input_file_name: str, output_file_name: str) -> None:
     src_document = ap.Document(input_file_name)
     dst_document = ap.Document()
@@ -46,6 +47,7 @@ PDF 문서에서 특정 페이지를 여러 개 추출하여 새 파일에 저�
 
 ```python
 import aspose.pdf as ap
+
 
 def extract_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

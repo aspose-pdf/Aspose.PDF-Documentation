@@ -59,6 +59,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def add_image_using_pdf_operators(infile, imagefile, outfile):
     with ap.Document(infile) as document:
         lower_left_x = 100
@@ -113,6 +114,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def draw_xform_on_page(infile, imagefile, outfile):
     with ap.Document(infile) as document:
         page_contents = document.pages[1].contents
@@ -160,6 +162,7 @@ O trecho de código a seguir mostra como remover gráficos. Observe que, se o ar
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def remove_graphics_objects(infile, outfile):
     with ap.Document(infile) as document:

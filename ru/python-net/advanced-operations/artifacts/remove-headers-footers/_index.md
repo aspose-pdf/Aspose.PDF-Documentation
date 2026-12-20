@@ -23,6 +23,7 @@ Abstract: Удалить артефакты заголовка и нижнего
 ```python
 import aspose.pdf as ap
 
+
 def delete_header_footer_artifact(infile, outfile):
     with ap.Document(infile) as document:
         header_footers = [

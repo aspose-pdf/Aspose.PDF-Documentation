@@ -32,6 +32,7 @@ Use this page when you need structured text containers, multi-column layouts, an
 ```python
 import aspose.pdf as ap
 
+
 def create_and_add_floating_box(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -75,6 +76,7 @@ If you set this property to `True`, the text reflows to subsequent pages at the 
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout(outfile):
     # Create PDF document
@@ -129,6 +131,7 @@ This example uses the same multi-column setup, but forces each added paragraph t
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout_2(outfile):
     # Create PDF document
@@ -187,6 +190,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def background_support(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -220,6 +224,7 @@ The location is fixed by `left` and `top`; it does not depend on earlier element
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def offset_support(outfile):
     # Create PDF document
@@ -255,6 +260,7 @@ Align `FloatingBox` elements on a PDF page using [`VerticalAlignment`](https://r
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def align_text_to_float(outfile):
     # Create PDF document

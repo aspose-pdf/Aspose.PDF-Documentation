@@ -54,6 +54,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA(infile, outfile):
     """Convert PDF to PDF/A-1B format."""
 
@@ -85,6 +86,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA4(infile, outfile):
     logfile = outfile.replace(".pdf", "_log.xml")
 
@@ -113,6 +115,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA_with_attachment(infile, attachement_file, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
     document = ap.Document(infile)
@@ -140,6 +143,7 @@ def convert_PDF_to_PDFA_with_attachment(infile, attachement_file, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_replace_missing_fonts(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -176,6 +180,7 @@ def convert_PDF_to_PDFA_replace_missing_fonts(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_with_automatic_tagging(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -216,6 +221,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDF_E(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
 
@@ -250,6 +256,7 @@ def convert_PDF_to_PDF_E(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDF_X(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")

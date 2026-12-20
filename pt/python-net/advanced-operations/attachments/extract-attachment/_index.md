@@ -26,6 +26,7 @@ Extrair um único arquivo incorporado de um documento PDF usando Python e Aspose
 ```python
 import aspose.pdf as ap
 
+
 def extract_single_attachment(infile, attachment_name, outfile):
     with ap.Document(infile) as document:
         print(f"Extracting attachment: {attachment_name}")
@@ -65,6 +66,7 @@ Este trecho de código demonstra como extrair todos os arquivos incorporados de 
 from os import path
 import aspose.pdf as ap
 
+
 def extract_attachments(infile, output_dir):
     with ap.Document(infile) as document:
         print(f"Total files: {len(document.embedded_files)}")
@@ -89,10 +91,10 @@ from os import path
 import aspose.pdf as ap
 from aspose.pycore import cast
 
+
 def extract_file_attachment_annotation(infile, output_dir):
     # Open PDF document
     with ap.Document(infile) as document:
-
         # Get first page
         page = document.pages[1]
 
@@ -101,7 +103,8 @@ def extract_file_attachment_annotation(infile, output_dir):
             (
                 annot
                 for annot in page.annotations
-                if annot.annotation_type == ap.annotations.AnnotationType.FILE_ATTACHMENT
+                if annot.annotation_type
+                == ap.annotations.AnnotationType.FILE_ATTACHMENT
             ),
             None,
         )

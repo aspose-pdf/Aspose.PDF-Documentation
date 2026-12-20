@@ -29,6 +29,7 @@ Utilisez Aspose.PDF for Python via .NET pour sécuriser un document PDF avec un 
 ```python
 import aspose.pdf as ap
 
+
 def encrypt_password(infile, outfile):
     """
     Encrypt PDF with password and permissions.
@@ -75,6 +76,7 @@ Cryptez un document PDF tout en autorisant les permissions d'accès complet à l
 ```python
 import aspose.pdf as ap
 
+
 def encrypt_pdf_file(infile, outfile):
     """
     Encrypt PDF with full permissions.
@@ -114,6 +116,7 @@ Pour supprimer la protection par mot de passe et rétablir l'accès complet :
 ```python
 import aspose.pdf as ap
 
+
 def decrypt_pdf_file(infile, outfile):
     """
     Decrypt password-protected PDF.
@@ -147,6 +150,7 @@ Mettez à jour les informations d'identification de sécurité (mots de passe ut
 ```python
 import aspose.pdf as ap
 
+
 def change_password(infile, outfile):
     """
     Change user and owner passwords.
@@ -167,7 +171,6 @@ def change_password(infile, outfile):
     document = ap.Document(infile, "ownerpassword")
     document.change_passwords("ownerpassword", "newuser", "newowner")
     document.save(outfile)
-
 ```
 
 ## Déterminer le mot de passe correct à partir du tableau
@@ -183,6 +186,7 @@ Le processus comprend :
 
 ```python
 import aspose.pdf as ap
+
 
 def determine_correct_password_from_list(infile):
     """

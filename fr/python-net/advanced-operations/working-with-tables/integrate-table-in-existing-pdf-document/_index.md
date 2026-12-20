@@ -34,6 +34,7 @@ import pandas as pd
 import aspose.pdf as ap
 from config import set_license, initialize_data_dir
 
+
 def create_pdf_from_dataframe(
     outfile: str, df: pd.DataFrame, max_rows: int = 20
 ) -> None:
@@ -67,6 +68,7 @@ import sys
 import pandas as pd
 import aspose.pdf as ap
 from config import set_license, initialize_data_dir
+
 
 def create_table_from_dataframe(df: pd.DataFrame, max_rows: int = 20) -> ap.Table:
     """Create an Aspose.PDF table from a pandas DataFrame."""

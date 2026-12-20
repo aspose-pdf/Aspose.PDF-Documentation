@@ -32,6 +32,7 @@ Aspose.PDF for Python では、ある PDF から別の PDF にページを移動
 ```python
 import aspose.pdf as ap
 
+
 def move_page_from_one_document_to_another(
     input_file_name: str, output_file_name: str
 ) -> None:
@@ -61,6 +62,7 @@ def move_page_from_one_document_to_another(
 ```python
 import aspose.pdf as ap
 
+
 def move_multiple_pages_from_one_document_to_another(
     input_file_name: str, output_file_name: str
 ) -> None:
@@ -88,6 +90,7 @@ PDFレイアウトを再編成または編集するときによく必要な、�
 
 ```python
 import aspose.pdf as ap
+
 
 def move_page_in_new_location_in_same_document(
     input_file_name: str, output_file_name: str

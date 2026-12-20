@@ -23,6 +23,7 @@ Bates编号为文档集合中的页面分配顺序标识符。配置一个 `Bate
 ```python
 import aspose.pdf as ap
 
+
 def _create_bates_artifact():
     """Create a Bates numbering artifact with default settings."""
     artifact = ap.BatesNArtifact()
@@ -56,6 +57,7 @@ def add_bates_n_artifact(infile, outfile):
 
 ```python
 import aspose.pdf as ap
+
 
 def add_bates_n_artifact_pagination(infile, outfile):
     """Add Bates numbering using pagination artifacts collection."""

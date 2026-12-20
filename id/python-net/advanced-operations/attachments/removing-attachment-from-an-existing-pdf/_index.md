@@ -26,8 +26,8 @@ Untuk menghapus semua lampiran yang terkait dengan file PDF:
 Potongan kode berikut menunjukkan cara menghapus lampiran dari dokumen PDF.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ Untuk menghapus lampiran tertentu:
 Potongan kode berikut menghapus satu lampiran berdasarkan namanya.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

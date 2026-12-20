@@ -30,6 +30,7 @@ Siga los pasos a continuación:
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_circle(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -55,6 +56,7 @@ Este ejemplo muestra cómo agregar un círculo y rellenarlo con color.
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_circle_filled(outfile: str):
     document = ap.Document()

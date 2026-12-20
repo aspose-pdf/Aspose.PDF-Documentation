@@ -35,6 +35,7 @@ import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
 
+
 def text_absorber_search(input_file_path):
     # Open PDF document
     document = ap.Document(input_file_path)
@@ -72,6 +73,7 @@ import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
 
+
 def text_absorber_search_page(input_file_path):
     document = ap.Document(input_file_path)
 
@@ -106,6 +108,7 @@ import shutil
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
+
 
 def text_fragment_absorber_search(input_file_path):
     document = ap.Document(input_file_path)
@@ -143,6 +146,7 @@ import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
 
+
 def text_fragment_absorber_search_page(input_file_path):
     document = ap.Document(input_file_path)
 
@@ -171,6 +175,7 @@ import shutil
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
+
 
 def text_fragment_absorber_sequential_search(input_file_path):
     document = ap.Document(input_file_path)
@@ -215,6 +220,7 @@ import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
 
+
 def text_fragment_absorber_search_phrase(input_file_path):
     document = ap.Document(input_file_path)
 
@@ -245,6 +251,7 @@ import shutil
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
+
 
 def text_fragment_absorber_search_regex(input_file_path):
     document = ap.Document(input_file_path)
@@ -277,6 +284,7 @@ import shutil
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
+
 
 def text_fragment_absorber_search_and_add_hyperlink(input_file_path):
     document = ap.Document(input_file_path)
@@ -313,6 +321,7 @@ import shutil
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
+
 
 def text_fragment_absorber_search_styled_text(input_file_path):
     document = ap.Document(input_file_path)
@@ -355,6 +364,7 @@ import shutil
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 from os import path
+
 
 def text_fragment_absorber_search_and_highlight(infile):
     resolution = 150

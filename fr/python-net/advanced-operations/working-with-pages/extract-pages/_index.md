@@ -27,6 +27,7 @@ Extrayez une page spécifique d'un document PDF et enregistrez‑la dans un nouv
 ```python
 import aspose.pdf as ap
 
+
 def extract_page(input_file_name: str, output_file_name: str) -> None:
     src_document = ap.Document(input_file_name)
     dst_document = ap.Document()
@@ -46,6 +47,7 @@ Extrayez plusieurs pages spécifiques d'un document PDF et enregistrez-les dans 
 
 ```python
 import aspose.pdf as ap
+
 
 def extract_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

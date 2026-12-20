@@ -37,6 +37,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def create_link_annotation_launch_action(infile, outfile):
     document = ap.Document(infile)
     page = document.pages[1]
@@ -73,6 +74,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def create_link_annotation_go_to_remote_action(infile, outfile):
     document = ap.Document(infile)
     page = document.pages[1]
@@ -92,6 +94,7 @@ This code demonstrates how to add a link annotation to a specific page of a PDF 
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def create_link_annotation_go_to_action(infile, outfile):
     document = ap.Document(infile)
@@ -128,7 +131,8 @@ This functionality is useful for embedding helpful external references, document
 import aspose.pdf as ap
 from os import path
 import sys
-    
+
+
 def create_link_annotation_go_to_URI_action(infile, outfile):
     document = ap.Document(infile)
     page = document.pages[1]

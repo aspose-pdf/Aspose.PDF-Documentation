@@ -34,6 +34,7 @@ Potongan kode berikut menunjukkan cara menambahkan sebuah [Arc](https://referenc
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_arc(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -63,6 +64,7 @@ Contoh ini menunjukkan cara menambahkan segmen busur yang terisi dengan warna.
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_arc_filled(outfile: str):
     document = ap.Document()

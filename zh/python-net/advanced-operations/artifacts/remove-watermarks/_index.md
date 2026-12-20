@@ -23,6 +23,7 @@ Abstract: 在 Python 中移除 PDF 第一页的水印伪影。
 ```python
 import aspose.pdf as ap
 
+
 def delete_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         watermarks = [

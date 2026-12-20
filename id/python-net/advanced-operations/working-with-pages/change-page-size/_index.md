@@ -39,6 +39,7 @@ Potongan kode berikut menunjukkan cara mengubah dimensi halaman PDF ke ukuran A4
 ```python
 import aspose.pdf as ap
 
+
 def set_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
     # Get particular page
@@ -78,6 +79,7 @@ Potongan kode ini membaca PDF dan mengambil dimensi (lebar dan tinggi) dari hala
 ```python
 import aspose.pdf as ap
 
+
 def get_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
 
@@ -100,6 +102,7 @@ Dapatkan dimensi halaman PDF sebelum dan sesudah menerapkan rotasi 90°. Ini men
 
 ```python
 import aspose.pdf as ap
+
 
 def get_page_size_rotation(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

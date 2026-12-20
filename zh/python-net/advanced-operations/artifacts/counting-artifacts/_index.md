@@ -24,6 +24,7 @@ Abstract: 统计 PDF 页面上的分页工件，以检查水印、背景、页�
 from collections import Counter
 import aspose.pdf as ap
 
+
 def count_pdf_artifacts(infile):
     """Count and display artifacts of different types on the first page."""
     with ap.Document(infile) as document:

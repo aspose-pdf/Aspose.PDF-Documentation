@@ -36,6 +36,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -62,6 +63,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_storing_images(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -86,6 +88,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_multi_page(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -108,6 +111,7 @@ Esta función convierte un PDF a formato HTML mientras almacena todas las imáge
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_HTML_storing_svg(infile, outfile):
     document = ap.Document(infile)
@@ -135,6 +139,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_compress_svg(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -160,6 +165,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_PNG_background(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -184,6 +190,7 @@ Esta función convierte un PDF al formato HTML, generando contenido 'body-only' 
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_HTML_body_content(infile, outfile):
     document = ap.Document(infile)
@@ -213,6 +220,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_transparent_text_rendering(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -236,6 +244,7 @@ Esta función convierte un PDF al formato HTML, preservando las capas del docume
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_HTML_document_layers_rendering(infile, outfile):
     document = ap.Document(infile)

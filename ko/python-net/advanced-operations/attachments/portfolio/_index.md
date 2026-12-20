@@ -35,6 +35,7 @@ PDF 포트폴리오를 사용하면 어디에서나 프레젠테이션을 고품
 ```python
 import aspose.pdf as ap
 
+
 def create_pdf_portfolio(input_files, outfile):
     # Instantiate Document Object
     document = ap.Document()
@@ -67,6 +68,7 @@ PDF 포트폴리오에서 파일을 삭제/제거하려면 다음 코드 줄을 
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_files_from_pdf_portfolio(infile, outfile):
     # Open document

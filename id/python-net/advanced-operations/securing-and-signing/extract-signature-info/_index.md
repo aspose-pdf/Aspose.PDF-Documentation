@@ -26,6 +26,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def extract_images_from_signature_field(infile: str, outfile: str) -> None:
     """Extract the image stored in a signature field."""
     with ap.Document(infile) as document:
@@ -51,6 +52,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def get_signatures_info(infile: str) -> None:
     """Print information about all signatures in a PDF document."""
     with ap.Document(infile) as document:
@@ -71,6 +73,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def extract_certificate(infile: str, outfile: str) -> None:
     """Extract a certificate from a signature field and save it to disk."""
@@ -101,6 +104,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def extract_certificate_try_extract_certificate_method(infile: str) -> None:
     """Extract certificates with the try_extract_certificate facade method."""
     with ap.Document(infile, password="owner") as document:
@@ -120,6 +124,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def verify_external_signature(infile: str) -> None:
     """Verify an external signature in a PDF document."""
@@ -141,6 +146,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def check(infile: str) -> None:
     """Check whether a PDF contains compromised signatures."""

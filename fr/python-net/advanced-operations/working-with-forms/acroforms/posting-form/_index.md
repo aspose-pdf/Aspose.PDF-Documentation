@@ -26,6 +26,7 @@ L'extrait de code suivant montre comment ajouter un bouton de soumission à un f
 ```python
 import aspose.pdf as ap
 
+
 def add_submit_button(input_file_name, output_file_name):
     editor = ap.facades.FormEditor(input_file_name, output_file_name)
     editor.add_submit_btn(
@@ -47,6 +48,7 @@ L'extrait de code suivant explique comment créer un bouton de soumission person
 
 ```python
 import aspose.pdf as ap
+
 
 def add_submit_action(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

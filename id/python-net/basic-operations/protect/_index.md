@@ -29,6 +29,7 @@ Gunakan Aspose.PDF for Python via .NET untuk mengamankan dokumen PDF dengan enkr
 ```python
 import aspose.pdf as ap
 
+
 def encrypt_password(infile, outfile):
     """
     Encrypt PDF with password and permissions.
@@ -75,6 +76,7 @@ Enkripsi dokumen PDF sambil mengizinkan izin akses penuh menggunakan Aspose.PDF 
 ```python
 import aspose.pdf as ap
 
+
 def encrypt_pdf_file(infile, outfile):
     """
     Encrypt PDF with full permissions.
@@ -114,6 +116,7 @@ Untuk menghapus perlindungan kata sandi dan mengembalikan akses penuh:
 ```python
 import aspose.pdf as ap
 
+
 def decrypt_pdf_file(infile, outfile):
     """
     Decrypt password-protected PDF.
@@ -147,6 +150,7 @@ Perbarui kredensial keamanan (kata sandi pengguna dan pemilik) dari sebuah dokum
 ```python
 import aspose.pdf as ap
 
+
 def change_password(infile, outfile):
     """
     Change user and owner passwords.
@@ -167,7 +171,6 @@ def change_password(infile, outfile):
     document = ap.Document(infile, "ownerpassword")
     document.change_passwords("ownerpassword", "newuser", "newowner")
     document.save(outfile)
-
 ```
 
 ## Tentukan kata sandi yang benar dari Array
@@ -183,6 +186,7 @@ Proses mencakup:
 
 ```python
 import aspose.pdf as ap
+
 
 def determine_correct_password_from_list(infile):
     """

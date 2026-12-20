@@ -31,6 +31,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_OFD_to_PDF(infile, outfile):
     load_options = ap.OfdLoadOptions()
     document = ap.Document(infile, load_options)
@@ -63,6 +64,7 @@ Pasos para convertir TEX a PDF en Python:
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_TEX_to_PDF(infile, outfile):
     load_options = ap.LatexLoadOptions()
@@ -101,6 +103,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_EPUB_to_PDF(infile, outfile):
     load_options = ap.EpubLoadOptions()
     document = ap.Document(infile, load_options)
@@ -129,6 +132,7 @@ El siguiente fragmento de código muestra cómo usar esta funcionalidad con la b
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_MD_to_PDF(infile, outfile):
     load_options = ap.MdLoadOptions()
@@ -163,6 +167,7 @@ Pasos para convertir PCL a PDF en Python:
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_PCL_to_PDF(infile, outfile):
     load_options = ap.PclLoadOptions()
@@ -201,6 +206,7 @@ Pasos Convertir TEXTO a PDF en Python:
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_TXT_to_PDF(infile, outfile):
     with open(infile, "r") as file:
@@ -249,6 +255,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_PS_to_PDF(infile, outfile):
     load_options = ap.PsLoadOptions()
 
@@ -270,6 +277,7 @@ El siguiente fragmento de código muestra el proceso de convertir un archivo XPS
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_XPS_to_PDF(infile, outfile):
     load_options = ap.XpsLoadOptions()
@@ -296,6 +304,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_XSLFO_to_PDF(xsltfile, xmlfile, outfile):
     load_options = ap.XslFoLoadOptions(xsltfile)
     load_options.parsing_errors_handling_type = (
@@ -320,6 +329,7 @@ Este ejemplo muestra cómo convertir un archivo XML en un PDF al transformarlo p
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_XSLFO_to_PDF(xsltfile, xmlfile, outfile):
     load_options = ap.XslFoLoadOptions(xsltfile)

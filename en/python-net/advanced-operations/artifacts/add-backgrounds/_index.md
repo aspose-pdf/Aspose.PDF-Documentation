@@ -24,6 +24,7 @@ Set `background_image` from an image stream and append the artifact to the page.
 from io import FileIO
 import aspose.pdf as ap
 
+
 def add_background_image_to_pdf(infile, imagefile, outfile, opacity=1.0):
     """Add a background image to a PDF document as an artifact."""
     with ap.Document(infile) as document:
@@ -48,6 +49,7 @@ Set `background_color` on the artifact to apply a solid color.
 
 ```python
 import aspose.pdf as ap
+
 
 def add_background_color_to_pdf(infile, outfile):
     """Add a solid color background to a PDF document as an artifact."""

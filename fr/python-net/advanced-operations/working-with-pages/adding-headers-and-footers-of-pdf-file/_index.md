@@ -35,6 +35,7 @@ Le fragment de code suivant montre comment ajouter des en-têtes et des pieds de
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_text(input_file, output_file):
     # Create header text
     header_text = ap.text.TextFragment("Demo header")
@@ -86,6 +87,7 @@ Ajoutez une numérotation automatique des pages aux en-têtes et pieds de page d
 
 ```python
 import aspose.pdf as ap
+
 
 def using_header_and_footer_for_page_numbering(input_file, output_file):
     # Create header text
@@ -139,6 +141,7 @@ Le fragment de code suivant montre comment ajouter des en-têtes et des pieds de
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_html(input_file, output_file):
     # Create header HTML
@@ -197,6 +200,7 @@ Cette technique est idéale pour marquer les documents avec des logos ou des fil
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_image(input_file, image_file, output_file):
     # Create header image
     header_image = ap.Image()
@@ -250,6 +254,7 @@ Cet extrait de code ajoute des en-têtes et des pieds de page (en utilisant des 
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_table(input_file, output_file):
     text_state_header = ap.text.TextState()
@@ -308,6 +313,7 @@ Le fragment de code suivant montre comment utiliser [`TeXFragment`](https://refe
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_latex(input_file, output_file):
     # Open PDF document

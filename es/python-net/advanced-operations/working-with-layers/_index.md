@@ -39,6 +39,7 @@ El PDF resultante contendrá tres capas separadas: una línea roja, una línea v
 ```python
 import aspose.pdf as ap
 
+
 def add_layers(outfile: str) -> None:
     document = ap.Document()
     page = document.pages.add()
@@ -94,6 +95,7 @@ Si el PDF contiene capas, la primera capa se bloqueará, garantizando que su est
 ```python
 import aspose.pdf as ap
 
+
 def lock_layer(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     page = document.pages[1]
@@ -121,6 +123,7 @@ Para crear un nuevo PDF a partir de una capa, se puede usar el siguiente fragmen
 ```python
 import aspose.pdf as ap
 
+
 def extract_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     layers = document.pages[1].layers
@@ -142,6 +145,7 @@ Es posible extraer los elementos de capa de PDF y guardarlos en una nueva secuen
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def extract_layers_stream(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -169,6 +173,7 @@ Este script usa Aspose.PDF for Python via .NET para aplanar todas las capas en l
 
 ```python
 import aspose.pdf as ap
+
 
 def flatten_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -198,6 +203,7 @@ Este fragmento de código utiliza Aspose.PDF para combinar todas las capas de la
 
 ```python
 import aspose.pdf as ap
+
 
 def merge_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)

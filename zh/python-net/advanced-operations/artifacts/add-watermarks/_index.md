@@ -23,6 +23,7 @@ Abstract: 在 Python 中向 PDF 页面添加样式化文本水印工件。
 ```python
 import aspose.pdf as ap
 
+
 def add_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         text_state = ap.text.TextState()

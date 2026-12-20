@@ -23,6 +23,7 @@ Abstract: Python에서 PDF 페이지에 스타일이 적용된 텍스트 워터�
 ```python
 import aspose.pdf as ap
 
+
 def add_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         text_state = ap.text.TextState()

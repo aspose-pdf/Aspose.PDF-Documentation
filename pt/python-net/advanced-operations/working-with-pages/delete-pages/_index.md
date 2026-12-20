@@ -31,6 +31,7 @@ O trecho de código a seguir mostra como excluir uma página específica do arqu
 ```python
 import aspose.pdf as ap
 
+
 def delete_page(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.delete(2)
@@ -47,6 +48,7 @@ Excluir várias páginas permite remover um conjunto de páginas especificadas e
 
 ```python
 import aspose.pdf as ap
+
 
 def delete_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

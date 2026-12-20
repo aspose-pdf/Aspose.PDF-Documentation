@@ -46,6 +46,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_BMP_to_PDF(infile, outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -84,6 +85,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_CGM_to_PDF(infile, outfile):
     options = ap.CgmLoadOptions()
     document = ap.Document(infile, options)
@@ -114,6 +116,7 @@ The following code snippet shows how to convert DICOM files to PDF format with A
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_DICOM_to_PDF(infile, outfile):
     # Load the DICOM file
@@ -163,10 +166,10 @@ Aspose presents you online application ["DICOM to PDF"](https://products.aspose.
 The following code snippet shows how to convert an EMF to PDF with Python:
 
 ```python
-
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_EMF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -197,10 +200,10 @@ Convert GIF files to PDF document using **Aspose.PDF for Python via .NET** libra
 So the following code snippet follows these steps and shows how to convert BMP to PDF using Python:
 
 ```python
-
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_GIF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -239,6 +242,7 @@ Moreover, the code snippet below shows how to convert PNG to PDF with Python:
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PNG_to_PDF(infile, outfile):
     document = ap.Document()
@@ -281,6 +285,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_SVG_to_PDF(infile, outfile):
     load_options = ap.SvgLoadOptions()
     document = ap.Document(infile, load_options)
@@ -301,6 +306,7 @@ You can convert TIFF to PDF in the same manner as the rest raster file formats g
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_TIFF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -325,6 +331,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_CDR_to_PDF(infile, outfile):
     load_options = ap.CdrLoadOptions()
     document = ap.Document(infile, load_options)
@@ -347,6 +354,7 @@ This example shows how to convert JPEG to PDF file using Aspose.PDF for Python v
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_JPEG_to_PDF(infile, outfile):
     document = ap.Document()

@@ -30,6 +30,7 @@ Abstract: 이 문서에서는.NET을 통해 파이썬용 Aspose.PDF 를 사용�
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_circle(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -55,6 +56,7 @@ def add_circle(outfile: str):
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_circle_filled(outfile: str):
     document = ap.Document()

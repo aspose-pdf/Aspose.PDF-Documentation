@@ -23,6 +23,7 @@ Contoh ini hanya menghapus artefak bertipe `PAGINATION` dan bersubtipe `WATERMAR
 ```python
 import aspose.pdf as ap
 
+
 def delete_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         watermarks = [

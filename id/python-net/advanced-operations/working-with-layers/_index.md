@@ -39,6 +39,7 @@ PDF yang dihasilkan akan berisi tiga lapisan terpisah: sebuah garis merah, sebua
 ```python
 import aspose.pdf as ap
 
+
 def add_layers(outfile: str) -> None:
     document = ap.Document()
     page = document.pages.add()
@@ -94,6 +95,7 @@ Jika PDF berisi lapisan, lapisan pertama akan dikunci, memastikan keadaan visibi
 ```python
 import aspose.pdf as ap
 
+
 def lock_layer(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     page = document.pages[1]
@@ -121,6 +123,7 @@ Untuk membuat PDF baru dari lapisan, cuplikan kode berikut dapat digunakan:
 ```python
 import aspose.pdf as ap
 
+
 def extract_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     layers = document.pages[1].layers
@@ -142,6 +145,7 @@ Dimungkinkan untuk mengekstrak elemen lapisan PDF dan menyimpannya ke dalam alir
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def extract_layers_stream(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -169,6 +173,7 @@ Skrip ini menggunakan Aspose.PDF for Python via .NET untuk meratakan semua lapis
 
 ```python
 import aspose.pdf as ap
+
 
 def flatten_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -198,6 +203,7 @@ Potongan kode ini menggunakan Aspose.PDF untuk menggabungkan semua lapisan pada 
 
 ```python
 import aspose.pdf as ap
+
 
 def merge_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)

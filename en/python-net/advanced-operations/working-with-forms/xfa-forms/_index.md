@@ -35,6 +35,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def convert_dynamic_xfa_to_acroform(infile: str, outfile: str):
     """Convert dynamic XFA form to standard AcroForm."""
     with ap.Document(infile) as document:
@@ -50,6 +51,7 @@ This example demonstrates how to convert a dynamic XFA form to a standard AcroFo
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def convert_xfa_form_with_ignore_needs_rendering(infile: str, outfile: str):
     """Convert XFA form ignoring needs rendering flag."""

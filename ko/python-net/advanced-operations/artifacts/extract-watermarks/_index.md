@@ -23,6 +23,7 @@ Python에서 PDF의 첫 페이지에 있는 워터마크 아티팩트의 텍스�
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

@@ -34,6 +34,7 @@ Abstract: >
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_text_box_field(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -76,6 +77,7 @@ Python과 Aspose.PDF 를 사용하여 PDF에 여러 위젯 모양이 포함된 �
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_text_box_field_nt(output_file_name):
     document = ap.Document()
@@ -132,6 +134,7 @@ def add_text_box_field_nt(output_file_name):
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_radio_button(output_file_name):
     document = ap.Document()
     document.pages.add()
@@ -153,6 +156,7 @@ def add_radio_button(output_file_name):
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_combo_box(output_file_name):
     document = ap.Document()
@@ -177,6 +181,7 @@ def add_combo_box(output_file_name):
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_checkbox_field_to_pdf(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -196,6 +201,7 @@ def add_checkbox_field_to_pdf(output_file_name):
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_list_box_field_to_pdf(output_file_name):
     document = ap.Document()
@@ -219,6 +225,7 @@ def add_list_box_field_to_pdf(output_file_name):
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_signature_field(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -236,6 +243,7 @@ def add_signature_field(output_file_name):
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_barcode_field(output_file_name):
     document = ap.Document()

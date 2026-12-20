@@ -32,6 +32,7 @@ Abstract: 이 문서에서는.NET을 통해 Python용 Aspose.PDF 를 사용하�
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_curve(outfile: str):
     document = ap.Document()
     page = document.pages.add()

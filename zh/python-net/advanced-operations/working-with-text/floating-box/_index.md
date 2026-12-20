@@ -32,6 +32,7 @@ Abstract: 本文介绍了如何在 Aspose.PDF for Python via .NET 中使用 Floa
 ```python
 import aspose.pdf as ap
 
+
 def create_and_add_floating_box(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -75,6 +76,7 @@ def create_and_add_floating_box(outfile):
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout(outfile):
     # Create PDF document
@@ -129,6 +131,7 @@ def multi_column_layout(outfile):
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout_2(outfile):
     # Create PDF document
@@ -187,6 +190,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def background_support(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -220,6 +224,7 @@ a 的位置 `FloatingBox` 页面上由...控制 `positioning_mode`, `left`，和
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def offset_support(outfile):
     # Create PDF document
@@ -255,6 +260,7 @@ def offset_support(outfile):
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def align_text_to_float(outfile):
     # Create PDF document

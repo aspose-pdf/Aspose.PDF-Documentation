@@ -23,6 +23,7 @@ L’exemple supprime uniquement les artefacts de type `PAGINATION` et de sous-ty
 ```python
 import aspose.pdf as ap
 
+
 def delete_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         watermarks = [

@@ -41,6 +41,7 @@ from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
 
+
 def create_table(outfile: str) -> None:
     # Create new PDF document
     document = ap.Document()
@@ -86,6 +87,7 @@ from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
 
+
 def add_image(image: str, outfile: str) -> None:
     # Instantiate Document object
     document = ap.Document()
@@ -128,6 +130,7 @@ import aspose.pdf as ap
 from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
+
 
 def add_svg_image(images: list[str], outfile: str) -> None:
     # Instantiate Document object
@@ -182,6 +185,7 @@ import aspose.pdf as ap
 from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
+
 
 def add_rowspan_or_colspan(outfile: str) -> None:
     # Create new PDF document
@@ -254,6 +258,7 @@ from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
 
+
 def add_borders(outfile: str) -> None:
     # Create new PDF document
     document = ap.Document()
@@ -314,6 +319,7 @@ from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
 
+
 def auto_fit(outfile: str) -> None:
     # Create new PDF document
     document = ap.Document()
@@ -359,6 +365,7 @@ import aspose.pdf as ap
 from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
+
 
 def add_table_hide_borders(outfile: str) -> None:
     # Create PDF document
@@ -444,6 +451,7 @@ from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
 
+
 def create_table_with_round_corner(outfile: str) -> None:
     # Create new PDF document
     document = ap.Document()
@@ -496,6 +504,7 @@ import aspose.pdf as ap
 from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
+
 
 def add_html_fragments(outfile: str) -> None:
     # Instantiate Document object
@@ -556,6 +565,7 @@ from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
 
+
 def add_latex_fragments(outfile: str) -> None:
     # Instantiate Document object
     document = ap.Document()
@@ -606,6 +616,7 @@ import aspose.pdf as ap
 from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
+
 
 def insert_page_break(outfile: str) -> None:
     # Create PDF document
@@ -667,6 +678,7 @@ import aspose.pdf as ap
 from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
+
 
 def add_repeating_rows(outfile: str) -> None:
     # Create PDF document
@@ -746,6 +758,7 @@ from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
 
+
 def add_repeating_columns(outfile: str) -> None:
     # Create PDF document
     document = ap.Document()
@@ -799,6 +812,7 @@ import aspose.pdf as ap
 from aspose.pdf import Color, HorizontalAlignment
 from os import path
 import sys
+
 
 def rotated_text_table(outfile: str) -> None:
     # Create PDF document

@@ -27,6 +27,7 @@ Gunakan pendekatan ini untuk mengisi formulir PDF dari data XML eksternal.
 from io import FileIO
 import aspose.pdf as ap
 
+
 def import_data_from_xml(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -50,6 +51,7 @@ Metode ini mengekspor nilai bidang formulir dari dokumen PDF ke XML.
 from io import FileIO
 import aspose.pdf as ap
 
+
 def export_data_to_xml(input_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -69,6 +71,7 @@ The `import_data_from_fdf` metode mengimpor data bidang formulir dari file FDF (
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def import_data_from_fdf(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
@@ -91,6 +94,7 @@ Contoh ini mengekspor data formulir dari dokumen PDF ke file FDF.
 from io import FileIO
 import aspose.pdf as ap
 
+
 def export_data_to_fdf(input_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -112,6 +116,7 @@ Gunakan metode ini untuk mengimpor data bidang formulir dari file XFDF (XML Form
 from io import FileIO
 import aspose.pdf as ap
 
+
 def import_data_from_xfdf(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -132,6 +137,7 @@ Kode ini mengekspor data bidang formulir dari dokumen PDF ke file XFDF.
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def export_data_to_xfdf(input_file_name, output_file_name):
     form = ap.facades.Form()
@@ -155,7 +161,10 @@ Contoh ini mentransfer data bidang formulir dari PDF sumber ke PDF tujuan dengan
 from io import StringIO
 import aspose.pdf as ap
 
-def import_data_from_another_pdf(source_pdf_name, destination_pdf_name, output_file_name):
+
+def import_data_from_another_pdf(
+    source_pdf_name, destination_pdf_name, output_file_name
+):
     form_source = ap.facades.Form()
     form_dest = ap.facades.Form()
 
@@ -182,6 +191,7 @@ Metode ini mengekspor bidang formulir ke file JSON dengan menggunakan `export_js
 from io import FileIO
 import aspose.pdf as ap
 
+
 def extract_form_fields_to_json(input_file_name, output_file_name):
     form = ap.facades.Form(input_file_name)
     with FileIO(output_file_name, "w") as json_file:
@@ -201,6 +211,7 @@ Contoh ini membuat dokumen JSON kustom dari nama dan nilai field formulir.
 ```python
 import json
 import aspose.pdf as ap
+
 
 def extract_form_fields_to_json_doc(input_file_name, output_file_name):
     form = ap.facades.Form(input_file_name)

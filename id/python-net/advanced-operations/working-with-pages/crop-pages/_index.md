@@ -38,6 +38,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def crop_page(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
 
@@ -71,6 +72,7 @@ Potong yang pertama [`Page`](https://reference.aspose.com/pdf/python-net/aspose.
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def crop_page_by_content(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

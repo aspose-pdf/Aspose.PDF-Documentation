@@ -16,34 +16,31 @@ sitemap:
 Existem várias maneiras de abrir um documento. A mais fácil é especificar um nome de arquivo.
 
 ```python
+import aspose.pdf as ap
 
-    import aspose.pdf as ap
-
-    # Abrir documento
-    document = ap.Document(input_pdf)
-    print("Páginas: " + str(len(document.pages)))
+# Abrir documento
+document = ap.Document(input_pdf)
+print("Páginas: " + str(len(document.pages)))
 ```
 
 ## Abrir documento PDF existente a partir de um stream
 
 ```python
+import aspose.pdf as ap
 
-    import aspose.pdf as ap
-
-    input_pdf = DIR_INPUT + "sample.pdf"
-    stream = io.FileIO(input_pdf, 'r')
-    # Abrir documento
-    document = ap.Document(stream)
-    print("Páginas: " + str(len(document.pages)))
+input_pdf = DIR_INPUT + "sample.pdf"
+stream = io.FileIO(input_pdf, "r")
+# Abrir documento
+document = ap.Document(stream)
+print("Páginas: " + str(len(document.pages)))
 ```
 
 ## Abrir documento PDF criptografado
 
 ```python
+import aspose.pdf as ap
 
-    import aspose.pdf as ap
-
-    # Abrir documento
-    document = ap.Document(input_pdf, password)
-    print("Páginas: " + str(len(document.pages)))
+# Abrir documento
+document = ap.Document(input_pdf, password)
+print("Páginas: " + str(len(document.pages)))
 ```

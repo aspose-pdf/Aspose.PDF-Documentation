@@ -35,6 +35,7 @@ O trecho de código a seguir demonstra como adicionar cabeçalhos e rodapés com
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_text(input_file, output_file):
     # Create header text
     header_text = ap.text.TextFragment("Demo header")
@@ -86,6 +87,7 @@ Adicione numeração automática de páginas aos cabeçalhos e rodapés de um do
 
 ```python
 import aspose.pdf as ap
+
 
 def using_header_and_footer_for_page_numbering(input_file, output_file):
     # Create header text
@@ -139,6 +141,7 @@ O trecho de código a seguir demonstra como adicionar cabeçalhos e rodapés com
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_html(input_file, output_file):
     # Create header HTML
@@ -197,6 +200,7 @@ Esta técnica é ideal para aplicar logotipos ou marcas d'água em documentos, n
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_image(input_file, image_file, output_file):
     # Create header image
     header_image = ap.Image()
@@ -250,6 +254,7 @@ Este trecho de código adiciona cabeçalhos e rodapés (usando tabelas) a cada p
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_table(input_file, output_file):
     text_state_header = ap.text.TextState()
@@ -308,6 +313,7 @@ O seguinte trecho de código mostra como usar [`TeXFragment`](https://reference.
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_latex(input_file, output_file):
     # Open PDF document

@@ -48,6 +48,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_spread_sheet2003(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -65,6 +66,7 @@ Lors de la conversion d'un PDF en format Excel, une colonne vide peut être ajou
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_control_column(infile, outfile):
     document = ap.Document(infile)
@@ -92,6 +94,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_single_excel_worksheet(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -110,6 +113,7 @@ Cet exemple Python montre comment convertir un fichier PDF en un fichier Excel a
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_macro(infile, outfile):
     document = ap.Document(infile)
@@ -137,6 +141,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_csv(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -160,6 +165,7 @@ La conversion au format ODS s'effectue de la même manière que tous les autres 
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_ods(infile, outfile):
     document = ap.Document(infile)

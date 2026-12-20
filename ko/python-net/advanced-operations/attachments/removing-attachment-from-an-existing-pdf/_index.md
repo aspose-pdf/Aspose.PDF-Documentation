@@ -26,8 +26,8 @@ PDF 파일과 관련된 모든 첨부 파일을 삭제하려면:
 다음 코드 스니펫은 PDF 문서에서 첨부 파일을 제거하는 방법을 보여줍니다.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ def remove_attachment(infile, outfile):
 다음 코드 스니펫은 이름을 기준으로 첨부 파일 하나를 제거합니다.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

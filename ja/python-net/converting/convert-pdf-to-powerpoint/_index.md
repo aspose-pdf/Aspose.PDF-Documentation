@@ -48,6 +48,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PPTX_slides_as_images(infile, outfile):
 
     document = ap.Document(infile)
@@ -70,6 +71,7 @@ def convert_PDF_to_PPTX_slides_as_images(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PPTX_image_resolution(infile, outfile):
     document = ap.Document(infile)

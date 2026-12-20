@@ -23,6 +23,7 @@ Abstract: Прочитайте текст и ограничивающий пря
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

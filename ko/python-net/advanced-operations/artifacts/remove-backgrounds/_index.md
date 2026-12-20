@@ -23,6 +23,7 @@ Python에서 PDF 첫 페이지의 배경 아티팩트를 제거합니다.
 ```python
 import aspose.pdf as ap
 
+
 def remove_background(infile, outfile):
     with ap.Document(infile) as document:
         backgrounds = [

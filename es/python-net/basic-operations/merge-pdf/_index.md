@@ -29,6 +29,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def merge_two_documents(infile1, infile2, outfile):
     document1 = ap.Document(infile1)
     document2 = ap.Document(infile2)

@@ -23,6 +23,7 @@ Abstract: إزالة عناصر الخلفية من الصفحة الأولى م
 ```python
 import aspose.pdf as ap
 
+
 def remove_background(infile, outfile):
     with ap.Document(infile) as document:
         backgrounds = [

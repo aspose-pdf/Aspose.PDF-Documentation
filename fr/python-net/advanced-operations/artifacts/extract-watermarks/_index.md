@@ -23,6 +23,7 @@ Affichez le texte et le rectangle englobant de chaque artefact de pagination du 
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

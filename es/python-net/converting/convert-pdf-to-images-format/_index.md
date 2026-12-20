@@ -58,6 +58,7 @@ from io import FileIO
 from os import path
 import sys
 
+
 def convert_PDF_to_TIFF(infile, outfile):
     document = ap.Document(infile)
 
@@ -117,6 +118,7 @@ from io import FileIO
 from os import path
 import sys
 
+
 def convert_PDF_to_BMP(infile, outfile):
     document = ap.Document(infile)
     resolution = ap.devices.Resolution(300)
@@ -139,6 +141,7 @@ from io import FileIO
 from os import path
 import sys
 
+
 def convert_PDF_to_EMF(infile, outfile):
     document = ap.Document(infile)
     resolution = ap.devices.Resolution(300)
@@ -160,6 +163,7 @@ import aspose.pdf as ap
 from io import FileIO
 from os import path
 import sys
+
 
 def convert_PDF_to_JPEG(infile, outfile):
     document = ap.Document(infile)
@@ -184,6 +188,7 @@ from io import FileIO
 from os import path
 import sys
 
+
 def convert_PDF_to_PNG(infile, outfile):
     document = ap.Document(infile)
     resolution = ap.devices.Resolution(300)
@@ -204,6 +209,7 @@ import aspose.pdf as ap
 from io import FileIO
 from os import path
 import sys
+
 
 def convert_PDF_to_PNG_with_default_font(infile, outfile):
     document = ap.Document(infile)
@@ -230,6 +236,7 @@ import aspose.pdf as ap
 from io import FileIO
 from os import path
 import sys
+
 
 def convert_PDF_to_GIF(infile, outfile):
     document = ap.Document(infile)
@@ -288,6 +295,7 @@ import aspose.pdf as ap
 from io import FileIO
 from os import path
 import sys
+
 
 def convert_PDF_to_SVG(infile, outfile):
     document = ap.Document(infile)

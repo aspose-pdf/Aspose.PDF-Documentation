@@ -26,6 +26,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_properties(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -65,6 +66,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_text_elements(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -86,7 +88,6 @@ def set_text_elements(outfile):
 
         # Save Tagged PDF Document
         document.save(outfile)
-
 ```
 
 ## 텍스트 블록 구조 요소 설정
@@ -108,6 +109,7 @@ def set_text_elements(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_text_block_elements(outfile):
     # Create PDF Document
@@ -167,6 +169,7 @@ Aspose.PDF for Python via .NET를 사용하여 태그가 지정된 PDF의 헤더
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_inline_elements(outfile):
     # Create PDF Document
@@ -308,6 +311,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_tag_name(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -378,6 +382,7 @@ Aspose.PDF for Python via .NET를 사용하여 태그가 지정된 PDF에서 링
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_elements(imagefile, outfile):
     # Create PDF document
@@ -469,6 +474,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_link_element(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -540,6 +546,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_note_element(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -593,6 +600,7 @@ Aspose.PDF for Python via .NET API는 PDF/UA 사양에 따라 문서의 언어�
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_language_and_title(outfile):
     # Create PDF Document

@@ -32,6 +32,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def using_graphics_absorber(infile: str):
     with ap.Document(infile) as document:
         with ap.vector.GraphicsAbsorber() as graphics_absorber:
@@ -60,6 +61,7 @@ After extraction, set a new `position` on each element to relocate it on the sam
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def move_graphics(infile: str, outfile: str):
     with ap.Document(infile) as document:
@@ -95,6 +97,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def remove_graphics_method_1(infile: str, outfile: str):
     with ap.Document(infile) as document:
         with ap.vector.GraphicsAbsorber() as graphics_absorber:
@@ -126,6 +129,7 @@ This approach gathers matching elements into a [GraphicElementCollection](https:
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def remove_graphics_method_2(infile: str, outfile: str):
     with ap.Document(infile) as document:
@@ -164,6 +168,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_to_another_page_method_1(infile: str, outfile: str):
     with ap.Document(infile) as document:
         with ap.vector.GraphicsAbsorber() as graphics_absorber:
@@ -193,6 +198,7 @@ Use this method when you want to copy all extracted elements to a page in a sing
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_to_another_page_method_2(infile: str, outfile: str):
     with ap.Document(infile) as document:

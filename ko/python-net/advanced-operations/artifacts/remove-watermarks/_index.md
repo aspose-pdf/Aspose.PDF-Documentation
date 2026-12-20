@@ -23,6 +23,7 @@ Python을 사용하여 PDF 첫 페이지에서 워터마크 아티팩트를 제�
 ```python
 import aspose.pdf as ap
 
+
 def delete_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         watermarks = [

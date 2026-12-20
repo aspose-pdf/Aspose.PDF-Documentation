@@ -23,6 +23,7 @@ O exemplo remove da primeira página apenas os artefatos do tipo `PAGINATION` e 
 ```python
 import aspose.pdf as ap
 
+
 def delete_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         watermarks = [

@@ -31,6 +31,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_table(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -150,6 +151,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def style_table(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -245,6 +247,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def style_table_row(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -325,6 +328,7 @@ Aspose.PDF for Python via .NET 允许在 Tagged PDF 文档中对表格单元格�
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def style_table_cell(outfile):
     # Create PDF document
@@ -423,6 +427,7 @@ def style_table_cell(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def adjust_table_position(outfile):
     # Create PDF document

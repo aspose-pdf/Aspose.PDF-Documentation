@@ -39,6 +39,7 @@ O PDF resultante conterá três camadas separadas: uma linha vermelha, uma linha
 ```python
 import aspose.pdf as ap
 
+
 def add_layers(outfile: str) -> None:
     document = ap.Document()
     page = document.pages.add()
@@ -94,6 +95,7 @@ Se o PDF contiver camadas, a primeira camada será travada, garantindo que seu e
 ```python
 import aspose.pdf as ap
 
+
 def lock_layer(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     page = document.pages[1]
@@ -121,6 +123,7 @@ Para criar um novo PDF a partir de uma camada, o seguinte trecho de código pode
 ```python
 import aspose.pdf as ap
 
+
 def extract_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     layers = document.pages[1].layers
@@ -142,6 +145,7 @@ def extract_layers(infile: str, outfile: str) -> None:
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def extract_layers_stream(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -169,6 +173,7 @@ Este script usa Aspose.PDF for Python via .NET para achatar todas as camadas na 
 
 ```python
 import aspose.pdf as ap
+
 
 def flatten_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -198,6 +203,7 @@ Este trecho de código usa Aspose.PDF para mesclar todas as camadas na primeira 
 
 ```python
 import aspose.pdf as ap
+
 
 def merge_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)

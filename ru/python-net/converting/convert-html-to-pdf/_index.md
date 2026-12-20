@@ -31,6 +31,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_HTML_to_PDF(infile, outfile):
     load_options = ap.HtmlLoadOptions()
     load_options.page_layout_option = ap.HtmlPageLayoutOption.SCALE_TO_PAGE_WIDTH
@@ -67,6 +68,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_HTML_to_PDF_media_type(infile, outfile):
     load_options = ap.HtmlLoadOptions()
     load_options.html_media_type = ap.HtmlMediaType.SCREEN
@@ -88,6 +90,7 @@ def convert_HTML_to_PDF_media_type(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_HTML_to_PDF_priority_css_page_rule(infile, outfile):
     load_options = ap.HtmlLoadOptions()
@@ -111,6 +114,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_HTML_to_PDF_embed_fonts(infile, outfile):
     load_options = ap.HtmlLoadOptions()
     load_options.is_embed_fonts = True
@@ -133,6 +137,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_HTML_to_PDF_render_content_to_same_page(infile, outfile):
     options = ap.HtmlLoadOptions()
     options.is_render_to_single_page = True
@@ -154,6 +159,7 @@ def convert_HTML_to_PDF_render_content_to_same_page(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_MHTML_to_PDF(infile, outfile):
     load_options = ap.MhtLoadOptions()

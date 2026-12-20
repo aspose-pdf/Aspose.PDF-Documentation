@@ -27,6 +27,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def add_page_stamp(input_file_name, page_stamp_name, output_file_name):
     # Open PDF document
     document = ap.Document(input_file_name)

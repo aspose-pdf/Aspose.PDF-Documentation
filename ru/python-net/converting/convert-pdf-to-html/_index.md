@@ -36,6 +36,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -62,6 +63,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_storing_images(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -85,6 +87,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_multi_page(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -107,6 +110,7 @@ def convert_PDF_to_HTML_multi_page(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_HTML_storing_svg(infile, outfile):
     document = ap.Document(infile)
@@ -134,6 +138,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_compress_svg(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -158,6 +163,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_PNG_background(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -181,6 +187,7 @@ def convert_PDF_to_HTML_PNG_background(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_HTML_body_content(infile, outfile):
     document = ap.Document(infile)
@@ -209,6 +216,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_HTML_transparent_text_rendering(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.HtmlSaveOptions()
@@ -231,6 +239,7 @@ def convert_PDF_to_HTML_transparent_text_rendering(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_HTML_document_layers_rendering(infile, outfile):
     document = ap.Document(infile)

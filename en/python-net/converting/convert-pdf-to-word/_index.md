@@ -37,6 +37,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_PDF_to_DOC(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.DocSaveOptions()
@@ -73,6 +74,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_PDF_to_DOCX(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.DocSaveOptions()
@@ -88,6 +90,7 @@ Convert a PDF document into a DOCX (Word) file using Python and Aspose.PDF with 
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_PDF_to_DOCX_advanced(infile, outfile):
     document = ap.Document(infile)

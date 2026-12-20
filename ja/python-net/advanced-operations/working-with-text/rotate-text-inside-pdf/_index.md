@@ -35,6 +35,7 @@ Abstract: この記事では、.NET 経由で Aspose.PDF for Python を使用し
 ```python
 import aspose.pdf as ap
 
+
 def rotate_text_inside_pdf_1(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -99,6 +100,7 @@ def rotate_text_inside_pdf_1(outfile):
 
 ```python
 import aspose.pdf as ap
+
 
 def rotate_text_inside_pdf_2(outfile):
     # Create PDF document
@@ -167,6 +169,7 @@ def rotate_text_inside_pdf_2(outfile):
 ```python
 import aspose.pdf as ap
 
+
 def rotate_text_inside_pdf_3(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -229,6 +232,7 @@ def rotate_text_inside_pdf_3(outfile):
 
 ```python
 import aspose.pdf as ap
+
 
 def rotate_text_inside_pdf_4(outfile):
     # Create PDF document

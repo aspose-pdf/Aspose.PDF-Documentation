@@ -54,6 +54,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA(infile, outfile):
     """Convert PDF to PDF/A-1B format."""
 
@@ -85,6 +86,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA4(infile, outfile):
     logfile = outfile.replace(".pdf", "_log.xml")
 
@@ -112,6 +114,7 @@ Le prochain extrait de code montre comment intégrer des fichiers externes dans 
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_with_attachment(infile, attachement_file, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -141,6 +144,7 @@ Cette fonction convertit un PDF au format PDF/A-1B tout en gérant les polices m
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_replace_missing_fonts(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -177,6 +181,7 @@ Cette fonction convertit un document PDF au format PDF/A-1B tout en balisant aut
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_with_automatic_tagging(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -217,6 +222,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDF_E(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
 
@@ -251,6 +257,7 @@ Le prochain extrait de code convertit un document PDF au format PDF/X-4, qui est
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDF_X(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")

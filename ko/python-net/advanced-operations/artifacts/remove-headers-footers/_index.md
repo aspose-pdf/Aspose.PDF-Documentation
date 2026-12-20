@@ -23,6 +23,7 @@ Python을 사용하여 PDF의 첫 페이지에서 머리글 및 바닥글 흔적
 ```python
 import aspose.pdf as ap
 
+
 def delete_header_footer_artifact(infile, outfile):
     with ap.Document(infile) as document:
         header_footers = [

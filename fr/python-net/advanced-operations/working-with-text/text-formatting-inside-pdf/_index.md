@@ -38,6 +38,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def specify_line_spacing_simple_case(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -80,6 +81,7 @@ L'exemple montre comment le comportement de l'interligne peut varier selon le mo
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def specify_line_spacing_specific_case(outfile):
     document = ap.Document()
@@ -135,6 +137,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def character_spacing_using_text_fragment(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -179,6 +182,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def character_spacing_using_text_paragraph(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -222,6 +226,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_bullet_list(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -255,6 +260,7 @@ def create_bullet_list(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_numbered_list(outfile):
     document = ap.Document()
@@ -303,6 +309,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_numbered_list_html_version(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -338,6 +345,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_bullet_list_html_version(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -372,6 +380,7 @@ Créez une liste à puces dans un PDF à l'aide de fragments LaTeX (`TeXFragment
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_bullet_list_latex_version(outfile):
     document = ap.Document()
@@ -409,6 +418,7 @@ Créez une liste numérotée dans un PDF à l'aide de fragments LaTeX (`TeXFragm
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_numbered_list_latex_version(outfile):
     document = ap.Document()
@@ -449,6 +459,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_footnote(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -483,6 +494,7 @@ def add_footnote(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote_custom_text_style(outfile):
     document = ap.Document()
@@ -525,6 +537,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_footnote_custom_text(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -566,6 +579,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_footnote_with_custom_line_style(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -604,6 +618,7 @@ Comment enrichir des notes de bas de page dans un document PDF en intégrant des
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote_with_image_and_table(outfile):
     document = ap.Document()
@@ -655,6 +670,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_endnote(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -697,6 +713,7 @@ Ajoutez une note de fin à un fragment de texte dans un document PDF, avec un sy
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_endnote_custom_text(outfile):
     document = ap.Document()
@@ -743,6 +760,7 @@ En définissant la propriété `is_in_new_page`, vous pouvez contrôler précis�
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def force_new_page(output_file_name):
     # Create new PDF document
@@ -791,6 +809,7 @@ Le troisième fragment de texte commence un nouveau paragraphe, ce qui illustre 
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def using_inline_paragraph_property(output_file_name):
     # Create a PDF document
@@ -847,6 +866,7 @@ Cet exemple montre comment combiner du texte, de la mise en forme HTML et des gr
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_multi_column_pdf(output_file_name):
     # Create PDF document
@@ -939,6 +959,7 @@ En définissant les positions, les alignements et les styles de remplissage des 
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def custom_tab_stops(output_file_name):
     # Create PDF document

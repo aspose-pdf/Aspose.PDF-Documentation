@@ -26,8 +26,8 @@ Abstract: تتناول هذه المقالة كيفية إزالة المرفق�
 يوضح مقتطف الشفرة التالي كيفية إزالة المرفقات من مستند PDF.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ def remove_attachment(infile, outfile):
 يزيل مقتطف الشفرة التالي مرفقًا واحدًا باسمه.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

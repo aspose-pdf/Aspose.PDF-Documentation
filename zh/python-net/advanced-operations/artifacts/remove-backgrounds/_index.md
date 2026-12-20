@@ -23,6 +23,7 @@ Abstract: 在 Python 中删除 PDF 第一页的背景伪影。
 ```python
 import aspose.pdf as ap
 
+
 def remove_background(infile, outfile):
     with ap.Document(infile) as document:
         backgrounds = [

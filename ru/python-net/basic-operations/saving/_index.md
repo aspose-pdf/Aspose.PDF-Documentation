@@ -21,6 +21,7 @@ Abstract: Статья предоставляет рекомендации по 
 ```python
 import aspose.pdf as ap
 
+
 def save_document_to_file(infile, outfile):
     document = ap.Document(infile)
     # make some manipulation, e.g. add new empty page
@@ -36,11 +37,12 @@ def save_document_to_file(infile, outfile):
 import aspose.pdf as ap
 import io
 
+
 def save_document_to_stream(infile, outfile):
     document = ap.Document(infile)
     # make some manipulation, e.g. add new empty page
     document.pages.add()
-    with io.FileIO(outfile, 'w') as stream:
+    with io.FileIO(outfile, "w") as stream:
         document.save(stream)
 ```
 

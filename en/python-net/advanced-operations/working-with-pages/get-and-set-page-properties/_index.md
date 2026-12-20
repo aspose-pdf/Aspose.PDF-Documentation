@@ -34,6 +34,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def get_page_count(input_file_name):
     # Open document
     document = ap.Document(input_file_name)
@@ -50,6 +51,7 @@ Sometimes we generate the PDF files on the fly and during PDF file creation, we 
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def get_page_count_without_saving(input_file_name):
     # Instantiate Document instance
@@ -93,6 +95,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def get_page_properties(input_file_name):
     # Open document
     document = ap.Document(input_file_name)
@@ -132,6 +135,7 @@ The following code snippet shows how to iterate through individual page of PDF f
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def get_page_color_type(input_file_name):
     # Open source PDF file

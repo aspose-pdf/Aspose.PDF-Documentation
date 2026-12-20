@@ -32,6 +32,7 @@ Gunakan halaman ini ketika Anda membutuhkan kontainer teks terstruktur, tata let
 ```python
 import aspose.pdf as ap
 
+
 def create_and_add_floating_box(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -75,6 +76,7 @@ Jika Anda mengatur properti ini menjadi `True`, teks mengalir ke halaman berikut
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout(outfile):
     # Create PDF document
@@ -129,6 +131,7 @@ Contoh ini menggunakan pengaturan multi-kolom yang sama, tetapi memaksa setiap p
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout_2(outfile):
     # Create PDF document
@@ -187,6 +190,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def background_support(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -220,6 +224,7 @@ Lokasinya ditetapkan oleh `left` dan `top`; itu tidak tergantung pada elemen seb
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def offset_support(outfile):
     # Create PDF document
@@ -255,6 +260,7 @@ Ratakan `FloatingBox` elemen pada halaman PDF menggunakan [`VerticalAlignment`](
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def align_text_to_float(outfile):
     # Create PDF document

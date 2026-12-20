@@ -37,6 +37,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def rotate_text_inside_pdf_1(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -103,6 +104,7 @@ def rotate_text_inside_pdf_1(outfile):
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def rotate_text_inside_pdf_2(outfile):
     # Create PDF document
@@ -173,6 +175,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def rotate_text_inside_pdf_3(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -237,6 +240,7 @@ def rotate_text_inside_pdf_3(outfile):
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def rotate_text_inside_pdf_4(outfile):
     # Create PDF document

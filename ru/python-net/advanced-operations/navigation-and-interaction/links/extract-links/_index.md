@@ -32,6 +32,7 @@ import sys
 from os import path
 from aspose.pycore import cast, is_assignable
 
+
 def extract_link_annotation(infile):
 
     document = ap.Document(infile)
@@ -68,6 +69,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 from aspose.pycore import cast, is_assignable
+
 
 def extract_hyperlinks(infile):
     document = ap.Document(infile)

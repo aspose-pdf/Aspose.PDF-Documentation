@@ -26,6 +26,7 @@ Cuplikan kode berikut menunjukkan cara menambahkan tombol kirim ke formulir PDF 
 ```python
 import aspose.pdf as ap
 
+
 def add_submit_button(input_file_name, output_file_name):
     editor = ap.facades.FormEditor(input_file_name, output_file_name)
     editor.add_submit_btn(
@@ -47,6 +48,7 @@ Potongan kode berikut menjelaskan cara membuat tombol kirim khusus dalam formuli
 
 ```python
 import aspose.pdf as ap
+
 
 def add_submit_action(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

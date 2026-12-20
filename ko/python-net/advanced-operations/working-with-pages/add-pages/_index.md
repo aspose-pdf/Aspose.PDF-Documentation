@@ -35,6 +35,7 @@ PDF 파일에 빈 페이지를 삽입하려면:
 ```python
 import aspose.pdf as ap
 
+
 def insert_empty_page(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.insert(2)
@@ -56,6 +57,7 @@ PDF 파일 끝에 빈 페이지를 삽입하려면:
 ```python
 import aspose.pdf as ap
 
+
 def add_empty_page_to_end(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.add()
@@ -75,6 +77,7 @@ def add_empty_page_to_end(input_file_name: str, output_file_name: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def add_page_from_another_document(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document()

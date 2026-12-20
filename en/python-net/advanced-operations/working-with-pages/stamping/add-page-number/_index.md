@@ -34,6 +34,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def add_page_num_stamp(input_file_name, output_file_name):
     # Open document
     document = ap.Document(input_file_name)
@@ -76,6 +77,7 @@ Add page numbers in Roman numeral format to all pages of a PDF document. The pag
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def add_page_num_stamp_roman(input_file_name, output_file_name):
     # Open document

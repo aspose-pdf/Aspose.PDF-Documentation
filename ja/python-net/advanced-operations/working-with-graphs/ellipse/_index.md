@@ -22,6 +22,7 @@ Abstract: この記事では、.NET 経由で Aspose.PDF for Python を使用し
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_ellipse(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -51,6 +52,7 @@ def add_ellipse(outfile: str):
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def create_ellipse_filled(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -78,6 +80,7 @@ def create_ellipse_filled(outfile: str):
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_text_inside_ellipse(outfile: str):
     document = ap.Document()

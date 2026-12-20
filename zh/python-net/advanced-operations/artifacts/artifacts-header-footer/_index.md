@@ -23,6 +23,7 @@ Abstract: 在 Python 中向 PDF 页面添加带样式的页眉和页脚元素。
 ```python
 import aspose.pdf as ap
 
+
 def _create_text_artifact(artifact_class, text):
     """Create a text artifact (header/footer) with common styling."""
     artifact = artifact_class()
@@ -41,6 +42,7 @@ def _create_text_artifact(artifact_class, text):
 ```python
 import aspose.pdf as ap
 
+
 def add_header_artifact(infile, outfile):
     """Add a header artifact to the first page of a PDF document."""
     with ap.Document(infile) as document:
@@ -55,6 +57,7 @@ def add_header_artifact(infile, outfile):
 
 ```python
 import aspose.pdf as ap
+
 
 def add_footer_artifact(infile, outfile):
     """Add a footer artifact to the first page of a PDF document."""

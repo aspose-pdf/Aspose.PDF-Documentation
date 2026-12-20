@@ -34,6 +34,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def extract(infile: str) -> None:
     """Extract and print all tables from a PDF file."""
     document = ap.Document(infile)

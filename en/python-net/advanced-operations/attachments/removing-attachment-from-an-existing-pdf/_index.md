@@ -26,8 +26,8 @@ To delete all attachments associated with a PDF file:
 The following code snippet shows how to remove attachments from a PDF document.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ To delete a specific attachment:
 The following code snippet removes one attachment by its name.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

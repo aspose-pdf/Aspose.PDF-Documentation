@@ -26,6 +26,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_properties(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -65,6 +66,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_text_elements(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -86,7 +88,6 @@ def set_text_elements(outfile):
 
         # Save Tagged PDF Document
         document.save(outfile)
-
 ```
 
 ## 设置文本块结构元素
@@ -108,6 +109,7 @@ def set_text_elements(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_text_block_elements(outfile):
     # Create PDF Document
@@ -167,6 +169,7 @@ def set_text_block_elements(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_inline_elements(outfile):
     # Create PDF Document
@@ -308,6 +311,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_tag_name(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -378,6 +382,7 @@ def set_tag_name(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_elements(imagefile, outfile):
     # Create PDF document
@@ -469,6 +474,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_link_element(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -540,6 +546,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_note_element(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -593,6 +600,7 @@ Aspose.PDF for Python via .NET API 还允许您根据 PDF/UA 规范为文档设�
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_language_and_title(outfile):
     # Create PDF Document

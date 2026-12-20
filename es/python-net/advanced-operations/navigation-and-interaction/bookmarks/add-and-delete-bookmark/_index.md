@@ -31,6 +31,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_bookmark(infile, outfile):
     # Open PDF document
     document = ap.Document(infile)
@@ -70,6 +71,7 @@ Los siguientes fragmentos de código muestran cómo agregar un marcador hijo a u
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_child_bookmark(infile, outfile):
     # Open PDF document
@@ -113,6 +115,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def delete_bookmarks(infile, outfile):
     # Open PDF document
     document = ap.Document(infile)
@@ -139,6 +142,7 @@ Los siguientes fragmentos de código muestran cómo eliminar un marcador especí
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def delete_bookmark(infile, outfile):
     # Open PDF document

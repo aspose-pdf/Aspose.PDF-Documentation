@@ -43,6 +43,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_spread_sheet2003(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -65,6 +66,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -82,6 +84,7 @@ Saat mengonversi PDF ke format Excel, kolom kosong dapat ditambahkan sebagai kol
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_control_column(infile, outfile):
     document = ap.Document(infile)
@@ -109,6 +112,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_single_excel_worksheet(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -127,6 +131,7 @@ Contoh Python ini menunjukkan cara mengonversi file PDF menjadi file Excel dalam
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_macro(infile, outfile):
     document = ap.Document(infile)
@@ -154,6 +159,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_csv(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -177,6 +183,7 @@ Konversi ke format ODS dilakukan dengan cara yang sama seperti semua format lain
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_ods(infile, outfile):
     document = ap.Document(infile)

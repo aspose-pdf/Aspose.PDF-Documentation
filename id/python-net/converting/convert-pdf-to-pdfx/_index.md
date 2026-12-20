@@ -54,6 +54,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA(infile, outfile):
     """Convert PDF to PDF/A-1B format."""
 
@@ -85,6 +86,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA4(infile, outfile):
     logfile = outfile.replace(".pdf", "_log.xml")
 
@@ -112,6 +114,7 @@ Potongan kode berikut menunjukkan cara menyematkan file eksternal ke dalam PDF d
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_with_attachment(infile, attachement_file, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -141,6 +144,7 @@ Fungsi ini mengonversi PDF ke format PDF/A-1B sambil menangani font yang hilang 
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_replace_missing_fonts(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -177,6 +181,7 @@ Fungsi ini mengonversi dokumen PDF menjadi format PDF/A-1B sambil secara otomati
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_with_automatic_tagging(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -217,6 +222,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDF_E(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
 
@@ -251,6 +257,7 @@ Potongan kode berikut mengonversi dokumen PDF ke format PDF/X-4, yang merupakan 
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDF_X(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")

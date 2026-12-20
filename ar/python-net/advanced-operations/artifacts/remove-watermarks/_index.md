@@ -23,6 +23,7 @@ Abstract: إزالة عناصر العلامات المائية من الصفح�
 ```python
 import aspose.pdf as ap
 
+
 def delete_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         watermarks = [

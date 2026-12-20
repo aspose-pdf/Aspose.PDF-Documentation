@@ -27,6 +27,7 @@ Ekstrak halaman tertentu dari dokumen PDF dan simpan sebagai file baru. Mengguna
 ```python
 import aspose.pdf as ap
 
+
 def extract_page(input_file_name: str, output_file_name: str) -> None:
     src_document = ap.Document(input_file_name)
     dst_document = ap.Document()
@@ -46,6 +47,7 @@ Ekstrak beberapa halaman spesifik dari dokumen PDF dan simpan ke dalam file baru
 
 ```python
 import aspose.pdf as ap
+
 
 def extract_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

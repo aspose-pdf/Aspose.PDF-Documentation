@@ -38,6 +38,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def specify_line_spacing_simple_case(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -80,6 +81,7 @@ Contoh ini menunjukkan bagaimana perilaku jarak baris dapat bervariasi tergantun
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def specify_line_spacing_specific_case(outfile):
     document = ap.Document()
@@ -135,6 +137,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def character_spacing_using_text_fragment(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -178,6 +181,7 @@ Menggunakan TextParagraph ideal bila Anda memerlukan kontrol yang presisi atas p
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def character_spacing_using_text_paragraph(outfile):
     document = ap.Document()
@@ -226,6 +230,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_bullet_list(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -259,6 +264,7 @@ def create_bullet_list(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_numbered_list(outfile):
     document = ap.Document()
@@ -307,6 +313,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_numbered_list_html_version(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -341,6 +348,7 @@ Perpustakaan kami menunjukkan cara membuat daftar berbulu (tidak terurut) dalam 
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_bullet_list_html_version(outfile):
     document = ap.Document()
@@ -377,6 +385,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_bullet_list_latex_version(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -387,9 +396,9 @@ def create_bullet_list_latex_version(outfile):
         "Fourth item",
     ]
     tex_list = (
-        "Lists are easy to create: \begin itemize"
-        + "".join([f"\item {i}" for i in items])
-        + "\end itemize"
+        "Lists are easy to create: \\begin{itemize}"
+        + "".join([f"\\item {i}" for i in items])
+        + "\\end{itemize}"
     )
     tex_fragment = ap.TeXFragment(tex_list)
     page.paragraphs.add(tex_fragment)
@@ -414,6 +423,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_numbered_list_latex_version(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -424,9 +434,9 @@ def create_numbered_list_latex_version(outfile):
         "Fourth item",
     ]
     tex_list = (
-        "Lists are easy to create: \begin enumerate"
-        + "".join([f"\item {i}" for i in items])
-        + "\end enumerate"
+        "Lists are easy to create: \\begin{enumerate}"
+        + "".join([f"\\item {i}" for i in items])
+        + "\\end{enumerate}"
     )
     tex_fragment = ap.TeXFragment(tex_list)
     page.paragraphs.add(tex_fragment)
@@ -452,6 +462,7 @@ Tambahkan catatan kaki ke fragmen teks dalam dokumen PDF menggunakan Aspose.PDF 
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote(outfile):
     document = ap.Document()
@@ -487,6 +498,7 @@ def add_footnote(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote_custom_text_style(outfile):
     document = ap.Document()
@@ -529,6 +541,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_footnote_custom_text(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -570,6 +583,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_footnote_with_custom_line_style(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -608,6 +622,7 @@ Bagaimana cara memperkaya catatan kaki dalam dokumen PDF dengan menyematkan gamb
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_footnote_with_image_and_table(outfile):
     document = ap.Document()
@@ -659,6 +674,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_endnote(outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -701,6 +717,7 @@ Tambahkan catatan akhir ke fragmen teks dalam dokumen PDF, dengan simbol penanda
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_endnote_custom_text(outfile):
     document = ap.Document()
@@ -747,6 +764,7 @@ Dengan mengatur properti is_in_new_page, Anda dapat mengontrol tata letak dan st
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def force_new_page(output_file_name):
     # Create new PDF document
@@ -795,6 +813,7 @@ Fragmen teks ketiga memulai paragraf baru, menunjukkan perilaku pemutusan baris 
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def using_inline_paragraph_property(output_file_name):
     # Create a PDF document
@@ -851,6 +870,7 @@ Ini menunjukkan cara menggabungkan teks, pemformatan HTML, dan grafis dalam sebu
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_multi_column_pdf(output_file_name):
     # Create PDF document
@@ -943,6 +963,7 @@ Dengan mendefinisikan posisi tab stop, perataan, dan gaya pemimpin, Anda dapat m
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def custom_tab_stops(output_file_name):
     # Create PDF document

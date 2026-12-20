@@ -54,6 +54,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA(infile, outfile):
     """Convert PDF to PDF/A-1B format."""
 
@@ -85,6 +86,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDFA4(infile, outfile):
     logfile = outfile.replace(".pdf", "_log.xml")
 
@@ -112,6 +114,7 @@ Next code snippet demonstrates how to embed external files into a PDF and then c
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_with_attachment(infile, attachement_file, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -141,6 +144,7 @@ This function converts a PDF into PDF/A-1B format while handling missing fonts b
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_replace_missing_fonts(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -177,6 +181,7 @@ This function converts a PDF document into PDF/A-1B format while automatically t
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDFA_with_automatic_tagging(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
@@ -217,6 +222,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PDF_E(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")
 
@@ -251,6 +257,7 @@ Next code snippet converts a PDF document into PDF/X-4 format, which is an ISO s
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PDF_X(infile, outfile):
     logfile = outfile.replace(".pdf", "-log.xml")

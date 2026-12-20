@@ -32,6 +32,7 @@ Potongan kode berikut menunjukkan cara memindahkan satu halaman.
 ```python
 import aspose.pdf as ap
 
+
 def move_page_from_one_document_to_another(
     input_file_name: str, output_file_name: str
 ) -> None:
@@ -61,6 +62,7 @@ Potongan kode berikut menunjukkan cara memindahkan beberapa halaman.
 ```python
 import aspose.pdf as ap
 
+
 def move_multiple_pages_from_one_document_to_another(
     input_file_name: str, output_file_name: str
 ) -> None:
@@ -88,6 +90,7 @@ Ini menunjukkan cara memindahkan halaman tertentu ke posisi yang berbeda dalam d
 
 ```python
 import aspose.pdf as ap
+
 
 def move_page_in_new_location_in_same_document(
     input_file_name: str, output_file_name: str

@@ -33,6 +33,7 @@ L'exemple suivant montre comment ajouter un [TextBoxField](https://reference.asp
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_text_box_field(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -75,6 +76,7 @@ Créer un champ de formulaire de zone de texte avec plusieurs apparences de widg
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_text_box_field_nt(output_file_name):
     document = ap.Document()
@@ -131,6 +133,7 @@ Les extraits de code suivants montrent comment ajouter différents types de cham
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_radio_button(output_file_name):
     document = ap.Document()
     document.pages.add()
@@ -152,6 +155,7 @@ def add_radio_button(output_file_name):
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_combo_box(output_file_name):
     document = ap.Document()
@@ -176,6 +180,7 @@ def add_combo_box(output_file_name):
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_checkbox_field_to_pdf(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -195,6 +200,7 @@ def add_checkbox_field_to_pdf(output_file_name):
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_list_box_field_to_pdf(output_file_name):
     document = ap.Document()
@@ -218,6 +224,7 @@ def add_list_box_field_to_pdf(output_file_name):
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def add_signature_field(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -235,6 +242,7 @@ def add_signature_field(output_file_name):
 ```python
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def add_barcode_field(output_file_name):
     document = ap.Document()

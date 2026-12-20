@@ -24,6 +24,7 @@ Filtrez la collection `artifacts` de la première page par le type `PAGINATION`,
 from collections import Counter
 import aspose.pdf as ap
 
+
 def count_pdf_artifacts(infile):
     """Count and display artifacts of different types on the first page."""
     with ap.Document(infile) as document:

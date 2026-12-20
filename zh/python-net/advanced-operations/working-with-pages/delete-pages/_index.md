@@ -31,6 +31,7 @@ Aspose.PDF for Python via .NET 从输入 PDF 中删除第 2 页，并将更新�
 ```python
 import aspose.pdf as ap
 
+
 def delete_page(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.delete(2)
@@ -47,6 +48,7 @@ def delete_page(input_file_name: str, output_file_name: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def delete_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

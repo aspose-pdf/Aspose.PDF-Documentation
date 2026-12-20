@@ -39,6 +39,7 @@ The following code snippet shows how to change the PDF page dimensions to A4 siz
 ```python
 import aspose.pdf as ap
 
+
 def set_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
     # Get particular page
@@ -78,6 +79,7 @@ This snippet reads a PDF and retrieves the dimensions (width and height) of the 
 ```python
 import aspose.pdf as ap
 
+
 def get_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
 
@@ -100,6 +102,7 @@ Retrieve the dimensions of a PDF page before and after applying a 90° rotation.
 
 ```python
 import aspose.pdf as ap
+
 
 def get_page_size_rotation(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

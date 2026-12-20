@@ -28,6 +28,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def rotate_page(infile, outfile):
     document = ap.Document(infile)
     for page in document.pages:
