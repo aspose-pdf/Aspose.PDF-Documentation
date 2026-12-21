@@ -23,6 +23,7 @@ PythonでPDFの最初のページにある透かしアーティファクトの�
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

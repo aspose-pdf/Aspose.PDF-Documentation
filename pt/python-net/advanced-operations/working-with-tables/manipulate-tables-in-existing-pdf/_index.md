@@ -34,6 +34,7 @@ Este exemplo encontra a primeira tabela na página 1, acessa a primeira célula,
 ```python
 import aspose.pdf as ap
 
+
 def replace_cell_text(infile: str, outfile: str) -> None:
     """Replace text in the first cell of the first detected table."""
     # Open PDF document
@@ -67,6 +68,7 @@ O código abaixo abre um PDF, encontra a primeira tabela na página 1, cria uma 
 
 ```python
 import aspose.pdf as ap
+
 
 def replace_table(infile: str, outfile: str) -> None:
     """Replace an entire table with a new one."""

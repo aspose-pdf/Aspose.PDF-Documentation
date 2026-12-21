@@ -32,6 +32,7 @@ The following code snippet shows you how to move one page.
 ```python
 import aspose.pdf as ap
 
+
 def move_page_from_one_document_to_another(
     input_file_name: str, output_file_name: str
 ) -> None:
@@ -61,6 +62,7 @@ The following code snippet shows how to move multiple pages.
 ```python
 import aspose.pdf as ap
 
+
 def move_multiple_pages_from_one_document_to_another(
     input_file_name: str, output_file_name: str
 ) -> None:
@@ -88,6 +90,7 @@ It shows how to move a specific page to a different position within the same doc
 
 ```python
 import aspose.pdf as ap
+
 
 def move_page_in_new_location_in_same_document(
     input_file_name: str, output_file_name: str

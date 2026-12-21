@@ -26,6 +26,7 @@ The following code snippet demonstrates how to add a submit button to a PDF form
 ```python
 import aspose.pdf as ap
 
+
 def add_submit_button(input_file_name, output_file_name):
     editor = ap.facades.FormEditor(input_file_name, output_file_name)
     editor.add_submit_btn(
@@ -47,6 +48,7 @@ The following code snippet explains how to create a custom submit button in a PD
 
 ```python
 import aspose.pdf as ap
+
 
 def add_submit_action(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

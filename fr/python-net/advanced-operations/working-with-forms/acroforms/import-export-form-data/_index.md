@@ -27,6 +27,7 @@ Utilisez cette approche pour remplir un formulaire PDF à partir de données XML
 from io import FileIO
 import aspose.pdf as ap
 
+
 def import_data_from_xml(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -50,6 +51,7 @@ Cette méthode exporte les valeurs des champs de formulaire d'un document PDF ve
 from io import FileIO
 import aspose.pdf as ap
 
+
 def export_data_to_xml(input_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -69,6 +71,7 @@ Le `import_data_from_fdf` Cette méthode importe les données des champs de form
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def import_data_from_fdf(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
@@ -91,6 +94,7 @@ Cet exemple exporte les données de formulaire d'un document PDF vers un fichier
 from io import FileIO
 import aspose.pdf as ap
 
+
 def export_data_to_fdf(input_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -112,6 +116,7 @@ Utilisez cette méthode pour importer les données des champs de formulaire à p
 from io import FileIO
 import aspose.pdf as ap
 
+
 def import_data_from_xfdf(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -132,6 +137,7 @@ Ce code exporte les données des champs de formulaire d'un document PDF vers un 
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def export_data_to_xfdf(input_file_name, output_file_name):
     form = ap.facades.Form()
@@ -155,7 +161,10 @@ Cet exemple transfère les données de champs de formulaire d'un PDF source vers
 from io import StringIO
 import aspose.pdf as ap
 
-def import_data_from_another_pdf(source_pdf_name, destination_pdf_name, output_file_name):
+
+def import_data_from_another_pdf(
+    source_pdf_name, destination_pdf_name, output_file_name
+):
     form_source = ap.facades.Form()
     form_dest = ap.facades.Form()
 
@@ -182,6 +191,7 @@ Cette méthode exporte les champs de formulaire vers un fichier JSON en utilisan
 from io import FileIO
 import aspose.pdf as ap
 
+
 def extract_form_fields_to_json(input_file_name, output_file_name):
     form = ap.facades.Form(input_file_name)
     with FileIO(output_file_name, "w") as json_file:
@@ -201,6 +211,7 @@ Cet exemple crée un document JSON personnalisé à partir des noms et valeurs d
 ```python
 import json
 import aspose.pdf as ap
+
 
 def extract_form_fields_to_json_doc(input_file_name, output_file_name):
     form = ap.facades.Form(input_file_name)

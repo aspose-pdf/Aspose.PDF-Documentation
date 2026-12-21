@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /zh/python-net/extract-data-from-table-in-pdf/
 description: 了解如何使用 Aspose.PDF for Python 从 PDF 文件中提取表格数据，并导出结果以进行进一步处理。
-lastmod: "2026-06-08"
+lastmod: "2026-12-20"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -86,34 +86,33 @@ square_annotation = next(
 
 if square_annotation is None:
     print("No square annotation found.")
-    return
+else:
+    # Initialize the TableAbsorber
+    absorber = apdf.text.TableAbsorber()
+    absorber.visit(page)
 
-# Initialize the TableAbsorber
-absorber = apdf.text.TableAbsorber()
-absorber.visit(page)
+    # Iterate through tables on the page
+    for table in absorber.table_list:
+        table_rect = table.rectangle
+        annotation_rect = square_annotation.rect
 
-# Iterate through tables on the page
-for table in absorber.table_list:
-    table_rect = table.rectangle
-    annotation_rect = square_annotation.rect
+        # Check if the table is inside the annotation region
+        is_in_region = (
+            annotation_rect.llx < table_rect.llx
+            and annotation_rect.lly < table_rect.lly
+            and annotation_rect.urx > table_rect.urx
+            and annotation_rect.ury > table_rect.ury
+        )
 
-    # Check if the table is inside the annotation region
-    is_in_region = (
-        annotation_rect.llx < table_rect.llx
-        and annotation_rect.lly < table_rect.lly
-        and annotation_rect.urx > table_rect.urx
-        and annotation_rect.ury > table_rect.ury
-    )
-
-    if is_in_region:
-        for row in table.row_list:
-            row_text = []
-            for cell in row.cell_list:
-                cell_text = []
-                for fragment in cell.text_fragments:
-                    cell_text.append("".join(seg.text for seg in fragment.segments))
-                row_text.append("|".join(cell_text))
-            print("|".join(row_text))
+        if is_in_region:
+            for row in table.row_list:
+                row_text = []
+                for cell in row.cell_list:
+                    cell_text = []
+                    for fragment in cell.text_fragments:
+                        cell_text.append("".join(seg.text for seg in fragment.segments))
+                    row_text.append("|".join(cell_text))
+                print("|".join(row_text))
 ```
 
 ## 将 PDF 表格数据导出为 CSV

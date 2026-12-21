@@ -34,6 +34,7 @@ Abstract: 이 문서에서는.NET을 통해 Python용 Aspose.PDF 를 사용하�
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_rectangle(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -63,6 +64,7 @@ def add_rectangle(outfile: str):
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def create_rectangle_filled(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -89,6 +91,7 @@ def create_rectangle_filled(outfile: str):
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_drawing_with_gradient_fill(outfile: str):
     document = ap.Document()
@@ -119,6 +122,7 @@ def add_drawing_with_gradient_fill(outfile: str):
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def create_rectangle_with_alpha_color_channel(outfile: str):
     document = ap.Document()

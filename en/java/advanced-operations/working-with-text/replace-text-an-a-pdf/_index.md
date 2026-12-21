@@ -5,12 +5,12 @@ type: docs
 weight: 40
 url: /java/replace-text-in-pdf/
 description: Learn how to replace, rearrange, and remove text in PDF documents using Java.
-lastmod: "2026-06-09"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 aliases:
-    - /python-net/replace-text-in-a-pdf-document/
+    - /java/replace-text-in-a-pdf-document/
 TechArticle: true
 AlternativeHeadline: Replace, remove, and adjust text content in PDF using Java
 Abstract: This article explains text replacement workflows in PDF documents using Aspose.PDF for Java. It covers replacing text across all pages, limiting replacement to a selected region, adjusting replacement layout, using regex-based matching, replacing fonts, removing all text, and deleting hidden text.

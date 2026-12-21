@@ -23,6 +23,7 @@ The example removes only artifacts with the `PAGINATION` type and the `WATERMARK
 ```python
 import aspose.pdf as ap
 
+
 def delete_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         watermarks = [

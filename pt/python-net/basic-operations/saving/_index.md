@@ -16,13 +16,12 @@ sitemap:
 Você pode salvar o documento PDF criado ou manipulado no sistema de arquivos usando o método [save()](https://reference.aspose.com/pdf/python-net/aspose.pdf/document/#methods) da classe [Document](https://reference.aspose.com/pdf/python-net/aspose.pdf/document/).
 
 ```python
+import aspose.pdf as ap
 
-    import aspose.pdf as ap
-
-    document = ap.Document(input_pdf)
-    # fazer alguma manipulação, por exemplo, adicionar uma nova página vazia
-    document.pages.add()
-    document.save(output_pdf)
+document = ap.Document(input_pdf)
+# fazer alguma manipulação, por exemplo, adicionar uma nova página vazia
+document.pages.add()
+document.save(output_pdf)
 ```
 
 ## Salvar documento PDF em fluxo
@@ -30,13 +29,12 @@ Você pode salvar o documento PDF criado ou manipulado no sistema de arquivos us
 Você também pode salvar o documento PDF criado ou manipulado em fluxo usando sobrecargas dos métodos `Save`.
 
 ```python
+import aspose.pdf as ap
 
-    import aspose.pdf as ap
-
-    document = ap.Document(input_pdf)
-    # fazer alguma manipulação, por exemplo, adicionar uma nova página vazia
-    document.pages.add()
-    document.save(io.FileIO(output_pdf, 'w'))
+document = ap.Document(input_pdf)
+# fazer alguma manipulação, por exemplo, adicionar uma nova página vazia
+document.pages.add()
+document.save(io.FileIO(output_pdf, "w"))
 ```
 
 
@@ -49,11 +47,10 @@ PDF/X é um subconjunto do padrão ISO PDF. O propósito do PDF/X é facilitar a
 Em ambos os casos, o método [save()](https://reference.aspose.com/pdf/python-net/aspose.pdf/document/#methods) é usado para armazenar os documentos, enquanto os documentos devem ser preparados usando o método [convert](https://reference.aspose.com/pdf/python-net/aspose.pdf/document/#methods).
 
 ```python
+import aspose.pdf as ap
 
-    import aspose.pdf as ap
-
-    document = ap.Document(input_pdf)
-    document.pages.add()
-    document.convert(output_log, ap.PdfFormat.PDF_X_3, ap.ConvertErrorAction.DELETE)
-    document.save(output_pdf)
+document = ap.Document(input_pdf)
+document.pages.add()
+document.convert(output_log, ap.PdfFormat.PDF_X_3, ap.ConvertErrorAction.DELETE)
+document.save(output_pdf)
 ```

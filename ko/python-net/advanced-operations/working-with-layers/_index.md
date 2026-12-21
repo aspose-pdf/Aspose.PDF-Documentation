@@ -39,6 +39,7 @@ OCG (선택적 콘텐츠 그룹) 라고도 하는 PDF 레이어를 사용하면 
 ```python
 import aspose.pdf as ap
 
+
 def add_layers(outfile: str) -> None:
     document = ap.Document()
     page = document.pages.add()
@@ -94,6 +95,7 @@ PDF에 레이어가 포함된 경우 첫 번째 레이어가 잠기므로 사용
 ```python
 import aspose.pdf as ap
 
+
 def lock_layer(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     page = document.pages[1]
@@ -121,6 +123,7 @@ def lock_layer(infile: str, outfile: str) -> None:
 ```python
 import aspose.pdf as ap
 
+
 def extract_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     layers = document.pages[1].layers
@@ -142,6 +145,7 @@ PDF 레이어 요소를 추출하여 새 PDF 파일 스트림에 저장할 수 �
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def extract_layers_stream(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -169,6 +173,7 @@ def extract_layers_stream(infile: str, outfile: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def flatten_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -198,6 +203,7 @@ def flatten_layers(infile: str, outfile: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def merge_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)

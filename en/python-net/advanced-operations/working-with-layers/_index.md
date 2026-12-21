@@ -1,6 +1,6 @@
 ---
-title: Work with PDF Layers using Python
-linktitle: Work with PDF layers
+title: Working with PDF Layers using Python
+linktitle: Working with PDF layers
 type: docs
 weight: 50
 url: /python-net/working-with-pdf-layers/
@@ -38,6 +38,7 @@ The resulting PDF will contain three separate layers: a red line, a green line, 
 
 ```python
 import aspose.pdf as ap
+
 
 def add_layers(outfile: str) -> None:
     document = ap.Document()
@@ -94,6 +95,7 @@ If the PDF contains layers, the first layer will be locked, ensuring its visibil
 ```python
 import aspose.pdf as ap
 
+
 def lock_layer(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     page = document.pages[1]
@@ -121,6 +123,7 @@ To create a new PDF from a layer, the following code snippet can be used:
 ```python
 import aspose.pdf as ap
 
+
 def extract_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     layers = document.pages[1].layers
@@ -142,6 +145,7 @@ It is possible to extract PDF layer elements and save them into a new PDF file s
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def extract_layers_stream(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -169,6 +173,7 @@ This script uses Aspose.PDF for Python via .NET to flatten all layers on the fir
 
 ```python
 import aspose.pdf as ap
+
 
 def flatten_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -198,6 +203,7 @@ This code snippet uses Aspose.PDF to merge all layers on the first page of a PDF
 
 ```python
 import aspose.pdf as ap
+
 
 def merge_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)

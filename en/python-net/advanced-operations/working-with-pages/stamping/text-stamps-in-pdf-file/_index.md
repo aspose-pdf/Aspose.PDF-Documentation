@@ -32,6 +32,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def add_text_stamp(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
 

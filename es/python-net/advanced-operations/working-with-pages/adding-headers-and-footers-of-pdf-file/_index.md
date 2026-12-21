@@ -35,6 +35,7 @@ El siguiente fragmento de código muestra cómo agregar encabezados y pies de p�
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_text(input_file, output_file):
     # Create header text
     header_text = ap.text.TextFragment("Demo header")
@@ -86,6 +87,7 @@ Agregar numeración automática de páginas a los encabezados y pies de página 
 
 ```python
 import aspose.pdf as ap
+
 
 def using_header_and_footer_for_page_numbering(input_file, output_file):
     # Create header text
@@ -139,6 +141,7 @@ El siguiente fragmento de código demuestra cómo agregar encabezados y pies de 
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_html(input_file, output_file):
     # Create header HTML
@@ -197,6 +200,7 @@ Esta técnica es ideal para marcar documentos con logotipos o marcas de agua en 
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_image(input_file, image_file, output_file):
     # Create header image
     header_image = ap.Image()
@@ -250,6 +254,7 @@ Este fragmento de código agrega encabezados y pies de página (usando tablas) a
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_table(input_file, output_file):
     text_state_header = ap.text.TextState()
@@ -308,6 +313,7 @@ El siguiente fragmento de código muestra cómo usar [`TeXFragment`](https://ref
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_latex(input_file, output_file):
     # Open PDF document

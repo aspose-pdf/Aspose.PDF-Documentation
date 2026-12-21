@@ -23,6 +23,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def create_tagged_pdf_document_simple(outfile):
 
     # Create PDF Document
@@ -61,6 +62,7 @@ def create_tagged_pdf_document_simple(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_tagged_pdf_document_adv(outfile):
     # Create PDF Document
@@ -139,6 +141,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_style(outfile):
 
     # Create PDF Document
@@ -177,6 +180,7 @@ Tagged PDF는 접근성 규정 준수를 위해 필수적이며, 화면 리더 �
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def illustrate_structure_elements(imagefile, outfile):
     # Create PDF Document
@@ -221,6 +225,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def validate_tagged_pdf(infile, logfile):
     # Open PDF document
     with ap.Document(infile) as document:
@@ -236,6 +241,7 @@ def validate_tagged_pdf(infile, logfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def adjust_position(outfile):
     # Create PDF Document
@@ -293,6 +299,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def convert_to_pdf_ua_with_automatic_tagging(infile, outfile, logfile):
     # Create PDF Document
     with ap.Document(infile) as document:
@@ -332,6 +339,7 @@ def convert_to_pdf_ua_with_automatic_tagging(infile, outfile, logfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_pdf_with_tagged_form_field(outfile):
     # Create PDF document
@@ -381,6 +389,7 @@ def create_pdf_with_tagged_form_field(outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_pdf_with_toc_page(outfile):
     # Create PDF document
@@ -433,6 +442,7 @@ Aspose.PDF for Python via .NET를 사용하면 구조화되고 계층적인 목�
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def create_pdf_with_toc_page_advanced(outfile):
     # Create PDF document

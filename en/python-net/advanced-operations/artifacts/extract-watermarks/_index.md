@@ -23,6 +23,7 @@ Print the text and bounding rectangle of each pagination artifact with the `WATE
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

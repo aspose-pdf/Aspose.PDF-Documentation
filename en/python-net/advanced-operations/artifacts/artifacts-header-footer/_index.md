@@ -23,6 +23,7 @@ Define this helper before running either add example. It applies the same font, 
 ```python
 import aspose.pdf as ap
 
+
 def _create_text_artifact(artifact_class, text):
     """Create a text artifact (header/footer) with common styling."""
     artifact = artifact_class()
@@ -41,6 +42,7 @@ Pass `HeaderArtifact` to the helper and append the result to the page.
 ```python
 import aspose.pdf as ap
 
+
 def add_header_artifact(infile, outfile):
     """Add a header artifact to the first page of a PDF document."""
     with ap.Document(infile) as document:
@@ -55,6 +57,7 @@ Pass `FooterArtifact` to the helper and append the result to the page.
 
 ```python
 import aspose.pdf as ap
+
 
 def add_footer_artifact(infile, outfile):
     """Add a footer artifact to the first page of a PDF document."""

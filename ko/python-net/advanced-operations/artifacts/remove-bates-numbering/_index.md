@@ -23,6 +23,7 @@ Python에서 PDF의 모든 페이지에서 베이츠 넘버링을 제거합니�
 ```python
 import aspose.pdf as ap
 
+
 def delete_bates_numbering(infile, outfile):
     """Delete Bates numbering from a PDF document."""
     with ap.Document(infile) as document:

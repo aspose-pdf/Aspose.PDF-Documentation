@@ -21,6 +21,7 @@ There are several ways to open a document. The easiest is to specify a file name
 ```python
 import aspose.pdf as ap
 
+
 def open_document_from_file(infile):
 
     # Open document
@@ -34,6 +35,7 @@ def open_document_from_file(infile):
 import aspose.pdf as ap
 import io
 
+
 def open_document_from_stream(infile):
     with io.FileIO(infile, "r") as stream:
         # Open document
@@ -45,6 +47,7 @@ def open_document_from_stream(infile):
 
 ```python
 import aspose.pdf as ap
+
 
 def open_document_encrypted(infile):
     password = "P@ssw0rd"

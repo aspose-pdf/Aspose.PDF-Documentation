@@ -24,6 +24,7 @@ PDF 페이지에서 페이지네이션 아티팩트를 카운트하여 워터마
 from collections import Counter
 import aspose.pdf as ap
 
+
 def count_pdf_artifacts(infile):
     """Count and display artifacts of different types on the first page."""
     with ap.Document(infile) as document:

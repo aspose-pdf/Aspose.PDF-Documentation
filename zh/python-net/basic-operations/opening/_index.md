@@ -21,6 +21,7 @@ Abstract: 本文提供了使用 Aspose.PDF 库在 Python 中打开现有 PDF 文
 ```python
 import aspose.pdf as ap
 
+
 def open_document_from_file(infile):
 
     # Open document
@@ -34,6 +35,7 @@ def open_document_from_file(infile):
 import aspose.pdf as ap
 import io
 
+
 def open_document_from_stream(infile):
     with io.FileIO(infile, "r") as stream:
         # Open document
@@ -45,6 +47,7 @@ def open_document_from_stream(infile):
 
 ```python
 import aspose.pdf as ap
+
 
 def open_document_encrypted(infile):
     password = "P@ssw0rd"

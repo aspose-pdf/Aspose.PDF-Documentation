@@ -35,6 +35,7 @@ Potongan kode berikut menunjukkan cara menambahkan header dan footer sebagai fra
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_text(input_file, output_file):
     # Create header text
     header_text = ap.text.TextFragment("Demo header")
@@ -86,6 +87,7 @@ Tambahkan penomoran halaman otomatis ke header dan footer dokumen PDF menggunaka
 
 ```python
 import aspose.pdf as ap
+
 
 def using_header_and_footer_for_page_numbering(input_file, output_file):
     # Create header text
@@ -139,6 +141,7 @@ Potongan kode berikut menunjukkan cara menambahkan header dan footer sebagai fra
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_html(input_file, output_file):
     # Create header HTML
@@ -197,6 +200,7 @@ Teknik ini ideal untuk menambahkan merek pada dokumen dengan logo atau watermark
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_image(input_file, image_file, output_file):
     # Create header image
     header_image = ap.Image()
@@ -250,6 +254,7 @@ Potongan kode ini menambahkan header dan footer (menggunakan tabel) ke setiap ha
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_table(input_file, output_file):
     text_state_header = ap.text.TextState()
@@ -308,6 +313,7 @@ Potongan kode berikut menunjukkan cara menggunakan [`TeXFragment`](https://refer
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_latex(input_file, output_file):
     # Open PDF document

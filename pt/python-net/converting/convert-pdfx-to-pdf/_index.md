@@ -31,6 +31,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDFA_to_PDF(infile, outfile):
     document = ap.Document(infile)
     document.remove_pdfa_compliance()
@@ -49,6 +50,7 @@ Este exemplo demonstra como remover a conformidade relacionada ao PDF/UA para qu
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDFUA_to_PDF(infile, outfile):
     document = ap.Document(infile)

@@ -31,6 +31,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_OFD_to_PDF(infile, outfile):
     load_options = ap.OfdLoadOptions()
     document = ap.Document(infile, load_options)
@@ -63,6 +64,7 @@ Aspose.PDF for Python via .NET представляет вам онлайн‑п
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_TEX_to_PDF(infile, outfile):
     load_options = ap.LatexLoadOptions()
@@ -100,6 +102,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_EPUB_to_PDF(infile, outfile):
     load_options = ap.EpubLoadOptions()
     document = ap.Document(infile, load_options)
@@ -128,6 +131,7 @@ Aspose.PDF for Python via .NET представляет вам онлайн‑п
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_MD_to_PDF(infile, outfile):
     load_options = ap.MdLoadOptions()
@@ -162,6 +166,7 @@ Aspose.PDF for for .NET представляет вам онлайн прило�
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_PCL_to_PDF(infile, outfile):
     load_options = ap.PclLoadOptions()
@@ -200,6 +205,7 @@ Aspose.PDF for Python via .NET представляет вам онлайн‑п
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_TXT_to_PDF(infile, outfile):
     with open(infile, "r") as file:
@@ -248,6 +254,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_PS_to_PDF(infile, outfile):
     load_options = ap.PsLoadOptions()
 
@@ -269,6 +276,7 @@ def convert_PS_to_PDF(infile, outfile):
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_XPS_to_PDF(infile, outfile):
     load_options = ap.XpsLoadOptions()
@@ -295,6 +303,7 @@ from os import path, remove
 import aspose.pdf as ap
 import sys
 
+
 def convert_XSLFO_to_PDF(xsltfile, xmlfile, outfile):
     load_options = ap.XslFoLoadOptions(xsltfile)
     load_options.parsing_errors_handling_type = (
@@ -319,6 +328,7 @@ def convert_XSLFO_to_PDF(xsltfile, xmlfile, outfile):
 from os import path, remove
 import aspose.pdf as ap
 import sys
+
 
 def convert_XSLFO_to_PDF(xsltfile, xmlfile, outfile):
     load_options = ap.XslFoLoadOptions(xsltfile)

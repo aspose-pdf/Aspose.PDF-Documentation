@@ -26,6 +26,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_properties(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -65,6 +66,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_text_elements(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -86,7 +88,6 @@ def set_text_elements(outfile):
 
         # Save Tagged PDF Document
         document.save(outfile)
-
 ```
 
 ## Définition du bloc de texte Structure Elements
@@ -108,6 +109,7 @@ L'extrait de code suivant montre comment définir les éléments de structure de
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_text_block_elements(outfile):
     # Create PDF Document
@@ -167,6 +169,7 @@ L'extrait de code suivant montre comment définir les éléments de structure en
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_inline_elements(outfile):
     # Create PDF Document
@@ -308,6 +311,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_tag_name(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -378,6 +382,7 @@ L'extrait de code suivant montre comment définir des éléments de structure da
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_elements(imagefile, outfile):
     # Create PDF document
@@ -469,6 +474,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_link_element(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -540,6 +546,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_note_element(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -593,6 +600,7 @@ Aspose.PDF for Python via .NET API permet également de définir la langue et le
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_language_and_title(outfile):
     # Create PDF Document

@@ -30,6 +30,7 @@ Abstract: この記事では、Python と Aspose.PDF ライブラリを使用し
 from os import path
 import aspose.pdf as ap
 
+
 def add_attachments(infile, attachment_path, outfile):
     with ap.Document(infile) as document:
         file_spec = ap.FileSpecification(attachment_path, "Sample text file")

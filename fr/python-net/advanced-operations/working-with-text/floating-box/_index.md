@@ -32,6 +32,7 @@ Utilisez cette page lorsque vous avez besoin de conteneurs de texte structurés,
 ```python
 import aspose.pdf as ap
 
+
 def create_and_add_floating_box(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -75,6 +76,7 @@ Si vous définissez cette propriété sur `True`, le texte se reformate sur les 
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout(outfile):
     # Create PDF document
@@ -129,6 +131,7 @@ Cet exemple utilise la même configuration multicolonnes, mais force chaque para
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def multi_column_layout_2(outfile):
     # Create PDF document
@@ -187,6 +190,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def background_support(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -220,6 +224,7 @@ L'emplacement est fixé par `left` et `top`; il ne dépend pas des éléments an
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def offset_support(outfile):
     # Create PDF document
@@ -255,6 +260,7 @@ Aligner `FloatingBox` éléments sur une page PDF en utilisant [`VerticalAlignme
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def align_text_to_float(outfile):
     # Create PDF document

@@ -27,6 +27,7 @@ Abstract: このコンピレーションでは、.NET 経由で Aspose.PDF for P
 from io import FileIO
 import aspose.pdf as ap
 
+
 def import_data_from_xml(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -50,6 +51,7 @@ def import_data_from_xml(input_file_name, data_file_name, output_file_name):
 from io import FileIO
 import aspose.pdf as ap
 
+
 def export_data_to_xml(input_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -69,6 +71,7 @@ def export_data_to_xml(input_file_name, output_file_name):
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def import_data_from_fdf(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
@@ -91,6 +94,7 @@ def import_data_from_fdf(input_file_name, data_file_name, output_file_name):
 from io import FileIO
 import aspose.pdf as ap
 
+
 def export_data_to_fdf(input_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -112,6 +116,7 @@ def export_data_to_fdf(input_file_name, output_file_name):
 from io import FileIO
 import aspose.pdf as ap
 
+
 def import_data_from_xfdf(input_file_name, data_file_name, output_file_name):
     form = ap.facades.Form()
     form.bind_pdf(input_file_name)
@@ -132,6 +137,7 @@ def import_data_from_xfdf(input_file_name, data_file_name, output_file_name):
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def export_data_to_xfdf(input_file_name, output_file_name):
     form = ap.facades.Form()
@@ -155,7 +161,10 @@ def export_data_to_xfdf(input_file_name, output_file_name):
 from io import StringIO
 import aspose.pdf as ap
 
-def import_data_from_another_pdf(source_pdf_name, destination_pdf_name, output_file_name):
+
+def import_data_from_another_pdf(
+    source_pdf_name, destination_pdf_name, output_file_name
+):
     form_source = ap.facades.Form()
     form_dest = ap.facades.Form()
 
@@ -182,6 +191,7 @@ def import_data_from_another_pdf(source_pdf_name, destination_pdf_name, output_f
 from io import FileIO
 import aspose.pdf as ap
 
+
 def extract_form_fields_to_json(input_file_name, output_file_name):
     form = ap.facades.Form(input_file_name)
     with FileIO(output_file_name, "w") as json_file:
@@ -201,6 +211,7 @@ def extract_form_fields_to_json(input_file_name, output_file_name):
 ```python
 import json
 import aspose.pdf as ap
+
 
 def extract_form_fields_to_json_doc(input_file_name, output_file_name):
     form = ap.facades.Form(input_file_name)

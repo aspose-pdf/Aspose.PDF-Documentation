@@ -44,6 +44,7 @@ from aspose.pdf.annotations import (
 from os import path
 import sys
 
+
 def add_launch_actions(infile, outfile):
     """Add JavaScript launch actions for document events.
 
@@ -101,6 +102,7 @@ from aspose.pdf.annotations import (
 from os import path
 import sys
 
+
 def remove_page_actions(infile, outfile):
     document = ap.Document(infile)
 
@@ -131,6 +133,7 @@ from aspose.pdf.annotations import (
 )
 from os import path
 import sys
+
 
 def add_page_actions(infile, outfile):
     document = ap.Document(infile)
@@ -176,6 +179,7 @@ from aspose.pdf.annotations import (
 )
 from os import path
 import sys
+
 
 def add_navigation_buttons(infile, outfile):
     # Configuration for each navigation button
@@ -233,6 +237,7 @@ from aspose.pdf.annotations import (
 from os import path
 import sys
 
+
 def add_named_action_print(infile, outfile):
     document = ap.Document(infile)
     page = document.pages[1]
@@ -275,6 +280,7 @@ from aspose.pdf.annotations import (
 )
 from os import path
 import sys
+
 
 def add_named_action_hide(infile, outfile):
     document = ap.Document(infile)
@@ -320,6 +326,7 @@ from aspose.pdf.annotations import (
 )
 from os import path
 import sys
+
 
 def add_submit_action(infile, outfile):
     document = ap.Document(infile)

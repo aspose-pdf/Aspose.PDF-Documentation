@@ -35,7 +35,7 @@ When the target is a Markdown file or directory of Markdown pages:
 ## Workflow
 
 1. Inspect the target path and locate formatter config files in or above the target directory.
-2. Run `scripts/python_format_fixer.py <target> --check` to detect tool availability and formatting status.
+2. Run `scripts/python_format_fixer.py <target> --check` to detect tool availability and formatting status. The script implements the formatter selection and Markdown extraction logic described above; the model does not need to replicate that logic manually - only invoke the script with the correct arguments. If `scripts/python_format_fixer.py` does not exist in the repository, report that the required helper script is missing and stop. Do not attempt to run formatters directly.
 3. If formatting issues are found, run the same script with `--write`.
 4. Re-run `--check` to confirm the path is clean.
 5. Report which formatter was used and whether any files or snippets changed.

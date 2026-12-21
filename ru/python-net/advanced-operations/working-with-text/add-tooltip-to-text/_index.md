@@ -36,6 +36,7 @@ import aspose.pydrawing as drawing
 import sys
 from os import path
 
+
 # region PDF Tooltip
 def add_tool_tip_to_searched_text(outfile):
     # Create PDF document
@@ -115,6 +116,7 @@ import aspose.pdf as ap
 import aspose.pydrawing as drawing
 import sys
 from os import path
+
 
 def create_hidden_text_block(outfile):
     # Create PDF document

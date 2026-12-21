@@ -26,6 +26,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_properties(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -65,6 +66,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_text_elements(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -86,7 +88,6 @@ def set_text_elements(outfile):
 
         # Save Tagged PDF Document
         document.save(outfile)
-
 ```
 
 ## Setting Text Block Structure Elements
@@ -108,6 +109,7 @@ Following code snippet shows how to set text block structure elements of a Tagge
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_text_block_elements(outfile):
     # Create PDF Document
@@ -167,6 +169,7 @@ Following code snippet shows how to set inline structure elements of a Tagged PD
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_inline_elements(outfile):
     # Create PDF Document
@@ -308,6 +311,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_tag_name(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -378,6 +382,7 @@ Following code snippet shows how to set structure elements in paragraph with tex
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_elements(imagefile, outfile):
     # Create PDF document
@@ -469,6 +474,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_link_element(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -540,6 +546,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def set_note_element(outfile):
     # Create PDF Document
     with ap.Document() as document:
@@ -593,6 +600,7 @@ Aspose.PDF for Python via .NET API also allows you to set language and title for
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def set_language_and_title(outfile):
     # Create PDF Document

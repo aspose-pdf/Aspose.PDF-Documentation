@@ -26,8 +26,8 @@ Para eliminar todos los archivos adjuntos asociados a un archivo PDF:
 El siguiente fragmento de código muestra cómo eliminar archivos adjuntos de un documento PDF.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ Para eliminar un adjunto específico:
 El siguiente fragmento de código elimina un adjunto por su nombre.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

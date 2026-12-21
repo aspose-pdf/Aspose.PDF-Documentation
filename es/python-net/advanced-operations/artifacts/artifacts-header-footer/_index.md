@@ -23,6 +23,7 @@ Defina la función auxiliar antes de ejecutar cualquiera de los ejemplos de adic
 ```python
 import aspose.pdf as ap
 
+
 def _create_text_artifact(artifact_class, text):
     """Create a text artifact (header/footer) with common styling."""
     artifact = artifact_class()
@@ -41,6 +42,7 @@ Pase `HeaderArtifact` a la función auxiliar y agregue el artefacto resultante a
 ```python
 import aspose.pdf as ap
 
+
 def add_header_artifact(infile, outfile):
     """Add a header artifact to the first page of a PDF document."""
     with ap.Document(infile) as document:
@@ -55,6 +57,7 @@ Pase `FooterArtifact` a la función auxiliar y agregue el artefacto resultante a
 
 ```python
 import aspose.pdf as ap
+
 
 def add_footer_artifact(infile, outfile):
     """Add a footer artifact to the first page of a PDF document."""

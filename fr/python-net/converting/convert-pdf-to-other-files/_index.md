@@ -35,6 +35,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_EPUB(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.EpubSaveOptions()
@@ -72,6 +73,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_TeX(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.LaTeXSaveOptions()
@@ -88,6 +90,7 @@ def convert_PDF_to_TeX(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_TXT(infile, outfile):
     document = ap.Document(infile)
@@ -128,6 +131,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_XPS(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.XpsSaveOptions()
@@ -151,6 +155,7 @@ Aspose.PDF possède la classe ‘MarkdownSaveOptions()’, qui convertit un docu
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_MD(infile, outfile):
     document = ap.Document(infile)
@@ -176,6 +181,7 @@ Cette méthode convertit un document PDF au format MOBI (MobiXML), qui est coura
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_MobiXML(infile, outfile):
     document = ap.Document(infile)

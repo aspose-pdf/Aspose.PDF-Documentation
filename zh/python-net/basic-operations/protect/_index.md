@@ -29,6 +29,7 @@ Abstract: 本页介绍了如何使用 Aspose.PDF for Python via .NET 设置文�
 ```python
 import aspose.pdf as ap
 
+
 def encrypt_password(infile, outfile):
     """
     Encrypt PDF with password and permissions.
@@ -75,6 +76,7 @@ def encrypt_password(infile, outfile):
 ```python
 import aspose.pdf as ap
 
+
 def encrypt_pdf_file(infile, outfile):
     """
     Encrypt PDF with full permissions.
@@ -114,6 +116,7 @@ def encrypt_pdf_file(infile, outfile):
 ```python
 import aspose.pdf as ap
 
+
 def decrypt_pdf_file(infile, outfile):
     """
     Decrypt password-protected PDF.
@@ -147,6 +150,7 @@ def decrypt_pdf_file(infile, outfile):
 ```python
 import aspose.pdf as ap
 
+
 def change_password(infile, outfile):
     """
     Change user and owner passwords.
@@ -167,7 +171,6 @@ def change_password(infile, outfile):
     document = ap.Document(infile, "ownerpassword")
     document.change_passwords("ownerpassword", "newuser", "newowner")
     document.save(outfile)
-
 ```
 
 ## 从数组中确定正确的密码
@@ -183,6 +186,7 @@ def change_password(infile, outfile):
 
 ```python
 import aspose.pdf as ap
+
 
 def determine_correct_password_from_list(infile):
     """

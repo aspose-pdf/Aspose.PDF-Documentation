@@ -31,6 +31,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def add_image_stamp(infile, input_image_file, outfile):
     document = ap.Document(infile)
     image_stamp = ap.ImageStamp(input_image_file)
@@ -62,6 +63,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def add_image_stamp_with_quality_control(infile, input_image_file, outfile):
     document = ap.Document(infile)
 
@@ -88,6 +90,7 @@ Buat sebuah [FloatingBox](https://reference.aspose.com/pdf/python-net/aspose.pdf
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def add_image_as_background_in_floating_box(infile, input_image_file, outfile):
     document = ap.Document(infile)

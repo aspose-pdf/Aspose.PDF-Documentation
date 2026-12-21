@@ -35,6 +35,7 @@ Aspose.PDF for Python via .NET 允许使用 [文档](https://reference.aspose.c
 ```python
 import aspose.pdf as ap
 
+
 def create_pdf_portfolio(input_files, outfile):
     # Instantiate Document Object
     document = ap.Document()
@@ -67,6 +68,7 @@ def create_pdf_portfolio(input_files, outfile):
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_files_from_pdf_portfolio(infile, outfile):
     # Open document

@@ -23,6 +23,7 @@ Kumpulkan artefak paginasi dengan subtipe `BACKGROUND` sebelum menghapusnya.
 ```python
 import aspose.pdf as ap
 
+
 def remove_background(infile, outfile):
     with ap.Document(infile) as document:
         backgrounds = [

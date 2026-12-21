@@ -26,6 +26,7 @@ Este código elimina todos los objetos de formulario de la página especificada 
 ```python
 import aspose.pdf as ap
 
+
 def remove_all_forms(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)
     forms = document.pages[page_num].resources.forms
@@ -46,6 +47,7 @@ El siguiente ejemplo recorre los objetos de formulario en una página PDF dada, 
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_specified_form(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)

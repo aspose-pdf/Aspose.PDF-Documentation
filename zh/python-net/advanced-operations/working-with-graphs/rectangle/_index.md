@@ -34,6 +34,7 @@ Aspose.PDF for Python via .NET 允许您添加 [矩形](https://reference.aspose
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_rectangle(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -63,6 +64,7 @@ Aspose.PDF for Python via .NET 还提供了用特定颜色填充矩形对象的�
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def create_rectangle_filled(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -89,6 +91,7 @@ Aspose.PDF for Python via .NET 支持向 PDF 文档添加图形对象的功能�
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_drawing_with_gradient_fill(outfile: str):
     document = ap.Document()
@@ -119,6 +122,7 @@ Aspose.PDF for Python via .NET 也支持通过 Alpha 颜色通道实现透明度
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def create_rectangle_with_alpha_color_channel(outfile: str):
     document = ap.Document()

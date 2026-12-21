@@ -34,6 +34,7 @@ The following code snippet shows how to add a [Arc](https://reference.aspose.com
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_arc(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -63,6 +64,7 @@ This example shows how to add an arc segment filled with color.
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_arc_filled(outfile: str):
     document = ap.Document()

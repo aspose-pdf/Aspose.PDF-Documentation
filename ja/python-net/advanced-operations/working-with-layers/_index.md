@@ -39,6 +39,7 @@ PDF レイヤーはオプションコンテンツグループ（OCG）とも呼�
 ```python
 import aspose.pdf as ap
 
+
 def add_layers(outfile: str) -> None:
     document = ap.Document()
     page = document.pages.add()
@@ -94,6 +95,7 @@ PDF にレイヤーが含まれている場合、最初のレイヤーはロッ�
 ```python
 import aspose.pdf as ap
 
+
 def lock_layer(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     page = document.pages[1]
@@ -121,6 +123,7 @@ def lock_layer(infile: str, outfile: str) -> None:
 ```python
 import aspose.pdf as ap
 
+
 def extract_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
     layers = document.pages[1].layers
@@ -142,6 +145,7 @@ PDF レイヤー要素を抽出して、新しい PDF ファイルストリー�
 ```python
 from io import FileIO
 import aspose.pdf as ap
+
 
 def extract_layers_stream(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -169,6 +173,7 @@ def extract_layers_stream(infile: str, outfile: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def flatten_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)
@@ -198,6 +203,7 @@ def flatten_layers(infile: str, outfile: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def merge_layers(infile: str, outfile: str) -> None:
     document = ap.Document(infile)

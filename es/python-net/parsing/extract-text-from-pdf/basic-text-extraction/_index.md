@@ -90,6 +90,7 @@ Usar [ParagraphAbsorber](https://reference.aspose.com/pdf/python-net/aspose.pdf.
 ```python
 import aspose.pdf as ap
 
+
 def extract_paragraphs_from_pdf(infile, outfile):
     """
     Extract all paragraphs from a PDF document, and write each paragraph’s text into an output file.

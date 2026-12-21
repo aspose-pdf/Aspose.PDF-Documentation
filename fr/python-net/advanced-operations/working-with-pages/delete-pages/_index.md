@@ -31,6 +31,7 @@ L'extrait de code suivant montre comment supprimer une page particulière du fic
 ```python
 import aspose.pdf as ap
 
+
 def delete_page(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.delete(2)
@@ -47,6 +48,7 @@ Supprimer plusieurs pages vous permet de retirer un ensemble de pages spécifié
 
 ```python
 import aspose.pdf as ap
+
 
 def delete_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

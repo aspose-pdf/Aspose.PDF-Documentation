@@ -34,6 +34,7 @@ Abstract: この記事では、.NET 経由で Aspose.PDF for Python を使用し
 ```python
 import aspose.pdf as ap
 
+
 def replace_cell_text(infile: str, outfile: str) -> None:
     """Replace text in the first cell of the first detected table."""
     # Open PDF document
@@ -67,6 +68,7 @@ def replace_cell_text(infile: str, outfile: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def replace_table(infile: str, outfile: str) -> None:
     """Replace an entire table with a new one."""

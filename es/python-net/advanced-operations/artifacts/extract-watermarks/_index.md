@@ -23,6 +23,7 @@ Imprima el texto y el rectángulo delimitador de cada artefacto de paginación d
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

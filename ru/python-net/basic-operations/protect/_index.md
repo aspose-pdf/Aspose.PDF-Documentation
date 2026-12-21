@@ -31,6 +31,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def encrypt_password(infile, outfile):
     """
     Encrypt PDF with password and permissions.
@@ -79,6 +80,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def encrypt_pdf_file(infile, outfile):
     """
     Encrypt PDF with full permissions.
@@ -120,6 +122,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def decrypt_pdf_file(infile, outfile):
     """
     Decrypt password-protected PDF.
@@ -155,6 +158,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def change_password(infile, outfile):
     """
     Change user and owner passwords.
@@ -175,7 +179,6 @@ def change_password(infile, outfile):
     document = ap.Document(infile, "ownerpassword")
     document.change_passwords("ownerpassword", "newuser", "newowner")
     document.save(outfile)
-
 ```
 
 ## Определить правильный пароль из массива
@@ -193,6 +196,7 @@ def change_password(infile, outfile):
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def determine_correct_password_from_list(infile):
     """

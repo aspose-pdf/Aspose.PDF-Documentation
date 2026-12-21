@@ -24,6 +24,7 @@ Abstract: PythonでPDFページに画像や単色の背景を追加し、背景�
 from io import FileIO
 import aspose.pdf as ap
 
+
 def add_background_image_to_pdf(infile, imagefile, outfile, opacity=1.0):
     """Add a background image to a PDF document as an artifact."""
     with ap.Document(infile) as document:
@@ -48,6 +49,7 @@ add_background_image_to_pdf("input.pdf", "background.png", "output.pdf", opacity
 
 ```python
 import aspose.pdf as ap
+
 
 def add_background_color_to_pdf(infile, outfile):
     """Add a solid color background to a PDF document as an artifact."""

@@ -35,6 +35,7 @@ Crée un fichier PDF nommé `rotated_fragments.pdf` contenant trois fragments de
 ```python
 import aspose.pdf as ap
 
+
 def rotate_text_inside_pdf_1(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -99,6 +100,7 @@ Crée un PDF nommé `rotated_paragraph_fragments.pdf` contenant un paragraphe av
 
 ```python
 import aspose.pdf as ap
+
 
 def rotate_text_inside_pdf_2(outfile):
     # Create PDF document
@@ -167,6 +169,7 @@ Génère un fichier nommé `simple_rotated_text.pdf` contenant :
 ```python
 import aspose.pdf as ap
 
+
 def rotate_text_inside_pdf_3(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -229,6 +232,7 @@ Crée `rotated_paragraphs.pdf`, contenant quatre paragraphes entièrement stylis
 
 ```python
 import aspose.pdf as ap
+
 
 def rotate_text_inside_pdf_4(outfile):
     # Create PDF document

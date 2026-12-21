@@ -40,6 +40,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def sign_with_smart_card(infile: str, outfile: str, pngfile: str) -> None:
     """Sign a PDF document using a smart-card certificate."""
     with ap.Document(infile) as document:
@@ -75,6 +76,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def verify_external_signature(infile: str) -> None:
     """Verify an external signature in a PDF document."""
     with ap.Document(infile) as document:
@@ -102,6 +104,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def get_signature_info_using_signature_field(infile: str, outfile: str) -> None:
     """Create a signature field and sign it with an external certificate."""

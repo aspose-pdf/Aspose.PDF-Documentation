@@ -26,6 +26,7 @@ Abstract: 이 문서에서는.NET을 통해 Python용 Aspose.PDF 를 사용하�
 ```python
 import aspose.pdf as ap
 
+
 def remove_all_forms(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)
     forms = document.pages[page_num].resources.forms
@@ -46,6 +47,7 @@ def remove_all_forms(input_file_name, page_num, output_file_name):
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_specified_form(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)

@@ -39,6 +39,7 @@ El siguiente fragmento de código muestra cómo cambiar las dimensiones de la p�
 ```python
 import aspose.pdf as ap
 
+
 def set_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
     # Get particular page
@@ -78,6 +79,7 @@ Este fragmento lee un PDF y recupera las dimensiones (ancho y alto) de la primer
 ```python
 import aspose.pdf as ap
 
+
 def get_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
 
@@ -100,6 +102,7 @@ Recupere las dimensiones de una página PDF antes y después de aplicar una rota
 
 ```python
 import aspose.pdf as ap
+
 
 def get_page_size_rotation(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

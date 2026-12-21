@@ -33,6 +33,7 @@ from aspose.pycore import cast
 import sys
 from os import path
 
+
 # region Extract Tagged Content from PDF
 def get_tagged_content(outfile):
     # Create PDF Document
@@ -65,6 +66,7 @@ import aspose.pdf as ap
 from aspose.pycore import cast
 import sys
 from os import path
+
 
 def get_root_structure(outfile):
 
@@ -104,6 +106,7 @@ import aspose.pdf as ap
 from aspose.pycore import cast
 import sys
 from os import path
+
 
 def access_child_elements(infile, outfile):
 

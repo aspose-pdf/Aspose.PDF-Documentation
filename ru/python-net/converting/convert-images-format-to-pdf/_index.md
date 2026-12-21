@@ -46,6 +46,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_BMP_to_PDF(infile, outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -84,6 +85,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_CGM_to_PDF(infile, outfile):
     options = ap.CgmLoadOptions()
     document = ap.Document(infile, options)
@@ -114,6 +116,7 @@ def convert_CGM_to_PDF(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_DICOM_to_PDF(infile, outfile):
     # Load the DICOM file
@@ -163,10 +166,10 @@ Aspose представляет вам онлайн‑приложение ["DIC
 В следующем фрагменте кода показано, как преобразовать EMF в PDF с помощью Python:
 
 ```python
-
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_EMF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -197,10 +200,10 @@ Aspose представляет вам онлайн‑приложение ["EMF
 Следующий фрагмент кода выполнит эти шаги и покажет, как преобразовать BMP в PDF с помощью Python:
 
 ```python
-
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_GIF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -239,6 +242,7 @@ Aspose представляет вам онлайн‑приложение ["GIF
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PNG_to_PDF(infile, outfile):
     document = ap.Document()
@@ -281,6 +285,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_SVG_to_PDF(infile, outfile):
     load_options = ap.SvgLoadOptions()
     document = ap.Document(infile, load_options)
@@ -301,6 +306,7 @@ TIFF или TIF, Tagged Image File Format, представляет растро
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_TIFF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -325,6 +331,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_CDR_to_PDF(infile, outfile):
     load_options = ap.CdrLoadOptions()
     document = ap.Document(infile, load_options)
@@ -347,6 +354,7 @@ def convert_CDR_to_PDF(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_JPEG_to_PDF(infile, outfile):
     document = ap.Document()

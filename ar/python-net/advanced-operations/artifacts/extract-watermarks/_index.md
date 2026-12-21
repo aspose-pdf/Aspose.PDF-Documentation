@@ -23,6 +23,7 @@ Abstract: قراءة النص والمستطيل المحيط بكل عنصر ع
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

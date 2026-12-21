@@ -30,6 +30,7 @@ import aspose.pdf as ap
 from aspose.pycore import cast, is_assignable
 import aspose.pydrawing as drawing
 
+
 def extract_image_params(infile):
     document = ap.Document(infile)
     absorber = ap.ImagePlacementAbsorber()
@@ -62,6 +63,7 @@ import math
 import aspose.pdf as ap
 from aspose.pycore import cast, is_assignable
 import aspose.pydrawing as drawing
+
 
 def extract_image_types_from_pdf(infile):
     """
@@ -128,6 +130,7 @@ import aspose.pdf as ap
 from aspose.pycore import cast, is_assignable
 import aspose.pydrawing as drawing
 
+
 def extract_image_information_from_pdf(infile):
     with ap.Document(infile) as document:
         default_resolution = 72
@@ -181,12 +184,8 @@ def extract_image_information_from_pdf(infile):
                     original_width = image.width
                     original_height = image.height
 
-                    res_horizontal = (
-                        original_width * default_resolution / scaled_width
-                    )
-                    res_vertical = (
-                        original_height * default_resolution / scaled_height
-                    )
+                    res_horizontal = original_width * default_resolution / scaled_width
+                    res_vertical = original_height * default_resolution / scaled_height
 
                     info = (
                         f"{infile} image {op_do.name} "
@@ -213,6 +212,7 @@ import math
 import aspose.pdf as ap
 from aspose.pycore import cast, is_assignable
 import aspose.pydrawing as drawing
+
 
 def extract_image_alt_text(infile):
     document = ap.Document(infile)

@@ -26,6 +26,7 @@ O trecho de código a seguir demonstra como adicionar um botão de envio a um fo
 ```python
 import aspose.pdf as ap
 
+
 def add_submit_button(input_file_name, output_file_name):
     editor = ap.facades.FormEditor(input_file_name, output_file_name)
     editor.add_submit_btn(
@@ -47,6 +48,7 @@ O trecho de código a seguir explica como criar um botão de envio personalizado
 
 ```python
 import aspose.pdf as ap
+
 
 def add_submit_action(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

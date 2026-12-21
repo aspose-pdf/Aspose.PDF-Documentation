@@ -41,6 +41,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def set_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
     # Get particular page
@@ -82,6 +83,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def get_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
 
@@ -106,6 +108,7 @@ def get_page_size(input_file_name, output_file_name):
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def get_page_size_rotation(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

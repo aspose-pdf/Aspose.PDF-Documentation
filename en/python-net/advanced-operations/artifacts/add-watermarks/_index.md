@@ -23,6 +23,7 @@ Set the text and style, then configure alignment, rotation, and opacity. Set `is
 ```python
 import aspose.pdf as ap
 
+
 def add_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         text_state = ap.text.TextState()

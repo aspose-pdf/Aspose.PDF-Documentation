@@ -51,6 +51,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def comparing_specific_pages(infile1, infile2, outfile):
     # Open PDF documents
     document_1 = ap.Document(infile1)
@@ -75,6 +76,7 @@ The second code snippet expands the scope to compare the entire content of two P
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def comparing_entire_documents(infile1, infile2, outfile):
     # Open PDF documents
@@ -129,6 +131,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def compare_pdf_with_get_difference_method(infile1, infile2, outfile1, outfile2):
     # Open PDF documents
     document1 = ap.Document(infile1)
@@ -157,6 +160,7 @@ The provided code snippet uses the `compare_documents_to_pdf` method, which comp
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def compare_pdf_with_compare_documents_to_pdf_method(infile1, infile2, outfile):
     # Open PDF documents

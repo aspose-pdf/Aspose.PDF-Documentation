@@ -46,6 +46,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_BMP_to_PDF(infile, outfile):
     document = ap.Document()
     page = document.pages.add()
@@ -84,6 +85,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_CGM_to_PDF(infile, outfile):
     options = ap.CgmLoadOptions()
     document = ap.Document(infile, options)
@@ -114,6 +116,7 @@ def convert_CGM_to_PDF(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_DICOM_to_PDF(infile, outfile):
     # Load the DICOM file
@@ -163,10 +166,10 @@ def convert_DICOM_to_PDF(infile, outfile):
 يوضح مقتطف الشفرة التالي كيفية تحويل EMF إلى PDF باستخدام Python:
 
 ```python
-
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_EMF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -197,10 +200,10 @@ def convert_EMF_to_PDF(infile, outfile):
 لذلك يتبع مقتطف الشفرة التالي هذه الخطوات ويوضح كيفية تحويل BMP إلى PDF باستخدام Python:
 
 ```python
-
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_GIF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -239,6 +242,7 @@ def convert_GIF_to_PDF(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PNG_to_PDF(infile, outfile):
     document = ap.Document()
@@ -281,6 +285,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_SVG_to_PDF(infile, outfile):
     load_options = ap.SvgLoadOptions()
     document = ap.Document(infile, load_options)
@@ -301,6 +306,7 @@ def convert_SVG_to_PDF(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_TIFF_to_PDF(infile, outfile):
     document = ap.Document()
@@ -325,6 +331,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_CDR_to_PDF(infile, outfile):
     load_options = ap.CdrLoadOptions()
     document = ap.Document(infile, load_options)
@@ -347,6 +354,7 @@ def convert_CDR_to_PDF(infile, outfile):
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_JPEG_to_PDF(infile, outfile):
     document = ap.Document()

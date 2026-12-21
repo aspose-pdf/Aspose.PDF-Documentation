@@ -37,6 +37,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def create_link_annotation_launch_action(infile, outfile):
     document = ap.Document(infile)
     page = document.pages[1]
@@ -73,6 +74,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def create_link_annotation_go_to_remote_action(infile, outfile):
     document = ap.Document(infile)
     page = document.pages[1]
@@ -92,6 +94,7 @@ Ce code montre comment ajouter une annotation de lien à une page spécifique d'
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def create_link_annotation_go_to_action(infile, outfile):
     document = ap.Document(infile)
@@ -128,7 +131,8 @@ Cette fonctionnalité est utile pour intégrer des références externes utiles,
 import aspose.pdf as ap
 from os import path
 import sys
-    
+
+
 def create_link_annotation_go_to_URI_action(infile, outfile):
     document = ap.Document(infile)
     page = document.pages[1]

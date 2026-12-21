@@ -26,8 +26,8 @@ Aspose.PDF for Python может удалять вложения из PDF‑фа
 Следующий фрагмент кода показывает, как удалить вложения из PDF‑документа.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ def remove_attachment(infile, outfile):
 Следующий фрагмент кода удаляет одно вложение по его имени.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

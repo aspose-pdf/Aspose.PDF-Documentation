@@ -54,6 +54,7 @@ def add_line(outfile: str):
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_dotted_dashed_line(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -80,6 +81,7 @@ Anda juga dapat menggambar garis melintasi halaman untuk membentuk sebuah salib.
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def draw_line_across_page(outfile: str):
     document = ap.Document()

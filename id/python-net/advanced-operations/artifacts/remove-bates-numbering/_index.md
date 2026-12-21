@@ -23,6 +23,7 @@ Teruskan halaman dokumen ke `PageCollectionExtensions.delete_bates_numbering`, l
 ```python
 import aspose.pdf as ap
 
+
 def delete_bates_numbering(infile, outfile):
     """Delete Bates numbering from a PDF document."""
     with ap.Document(infile) as document:

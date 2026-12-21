@@ -35,6 +35,7 @@ Membuat file PDF bernama `rotated_fragments.pdf` mengandung tiga fragmen teks ya
 ```python
 import aspose.pdf as ap
 
+
 def rotate_text_inside_pdf_1(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -99,6 +100,7 @@ Membuat PDF bernama `rotated_paragraph_fragments.pdf` berisi paragraf dengan tig
 
 ```python
 import aspose.pdf as ap
+
 
 def rotate_text_inside_pdf_2(outfile):
     # Create PDF document
@@ -167,6 +169,7 @@ Menghasilkan file bernama `simple_rotated_text.pdf` mengandung:
 ```python
 import aspose.pdf as ap
 
+
 def rotate_text_inside_pdf_3(outfile):
     # Create PDF document
     with ap.Document() as document:
@@ -229,6 +232,7 @@ Membuat `rotated_paragraphs.pdf`, berisi empat paragraf yang sepenuhnya bergaya 
 
 ```python
 import aspose.pdf as ap
+
 
 def rotate_text_inside_pdf_4(outfile):
     # Create PDF document

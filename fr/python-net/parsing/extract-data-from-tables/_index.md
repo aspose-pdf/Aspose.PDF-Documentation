@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /fr/python-net/extract-data-from-table-in-pdf/
 description: Apprenez comment extraire les données d'un tableau à partir de fichiers PDF avec Aspose.PDF for Python et exporter les résultats pour un traitement ultérieur.
-lastmod: "2026-05-22"
+lastmod: "2026-12-20"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -86,34 +86,33 @@ square_annotation = next(
 
 if square_annotation is None:
     print("No square annotation found.")
-    return
+else:
+    # Initialize the TableAbsorber
+    absorber = apdf.text.TableAbsorber()
+    absorber.visit(page)
 
-# Initialize the TableAbsorber
-absorber = apdf.text.TableAbsorber()
-absorber.visit(page)
+    # Iterate through tables on the page
+    for table in absorber.table_list:
+        table_rect = table.rectangle
+        annotation_rect = square_annotation.rect
 
-# Iterate through tables on the page
-for table in absorber.table_list:
-    table_rect = table.rectangle
-    annotation_rect = square_annotation.rect
+        # Check if the table is inside the annotation region
+        is_in_region = (
+            annotation_rect.llx < table_rect.llx
+            and annotation_rect.lly < table_rect.lly
+            and annotation_rect.urx > table_rect.urx
+            and annotation_rect.ury > table_rect.ury
+        )
 
-    # Check if the table is inside the annotation region
-    is_in_region = (
-        annotation_rect.llx < table_rect.llx
-        and annotation_rect.lly < table_rect.lly
-        and annotation_rect.urx > table_rect.urx
-        and annotation_rect.ury > table_rect.ury
-    )
-
-    if is_in_region:
-        for row in table.row_list:
-            row_text = []
-            for cell in row.cell_list:
-                cell_text = []
-                for fragment in cell.text_fragments:
-                    cell_text.append("".join(seg.text for seg in fragment.segments))
-                row_text.append("|".join(cell_text))
-            print("|".join(row_text))
+        if is_in_region:
+            for row in table.row_list:
+                row_text = []
+                for cell in row.cell_list:
+                    cell_text = []
+                    for fragment in cell.text_fragments:
+                        cell_text.append("".join(seg.text for seg in fragment.segments))
+                    row_text.append("|".join(cell_text))
+                print("|".join(row_text))
 ```
 
 ## Exporter les données du tableau du PDF en CSV

@@ -34,6 +34,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def get_page_count(input_file_name):
     # Open document
     document = ap.Document(input_file_name)
@@ -50,6 +51,7 @@ Kadang-kadang kami menghasilkan file PDF secara instan dan selama pembuatan file
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def get_page_count_without_saving(input_file_name):
     # Instantiate Document instance
@@ -93,6 +95,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def get_page_properties(input_file_name):
     # Open document
     document = ap.Document(input_file_name)
@@ -132,6 +135,7 @@ Potongan kode berikut menunjukkan cara mengiterasi setiap halaman file PDF untuk
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def get_page_color_type(input_file_name):
     # Open source PDF file

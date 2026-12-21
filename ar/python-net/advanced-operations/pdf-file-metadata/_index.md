@@ -30,6 +30,7 @@ import datetime
 import sys
 from os import path
 
+
 def get_pdf_file_information(infile):
     # Open PDF document
     document = ap.Document(infile)
@@ -61,6 +62,7 @@ import aspose.pdf as ap
 import datetime
 import sys
 from os import path
+
 
 def set_file_information(infile, outfile):
 
@@ -100,6 +102,7 @@ import datetime
 import sys
 from os import path
 
+
 def set_xmp_metadata(infile, outfile):
     # Open PDF document
     document = ap.Document(infile)
@@ -122,6 +125,7 @@ import aspose.pdf as ap
 import datetime
 import sys
 from os import path
+
 
 def set_prefix_metadata(infile, outfile):
     # Open PDF document

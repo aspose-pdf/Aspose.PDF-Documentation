@@ -4,17 +4,21 @@ linktitle: Convert other file formats to PDF
 type: docs
 weight: 80
 url: /cpp/convert-other-files-to-pdf/
-description: Convert text, LaTeX, Markdown, PostScript, XPS, and XML with XSL-FO stylesheets to PDF using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+aliases:
+    - /cpp/convert-additional-files-to-pdf/
+description: Convert text, LaTeX, Markdown, PostScript, XPS, XML, OFD, EPS, and PCL files to PDF with Aspose.PDF for C++.
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
-AlternativeHeadline: Generate PDFs from Text, LaTeX, Markdown, and XPS in C++
-Abstract: Learn how to create PDFs from plain or preformatted text, LaTeX, Markdown, PostScript, XPS, and XML with Aspose.PDF for C++. The examples cover page breaks, custom PostScript font folders, and XML conversion with an XSL-FO stylesheet.
+AlternativeHeadline: Convert Text, Markup, and Page Description Files to PDF in C++
+Abstract: Create PDFs from plain or preformatted text and convert LaTeX, Markdown, PostScript, XPS, and XML files. The examples also show how to load OFD, EPS, and PCL files with format-specific options.
 ---
 
-Create PDF documents from text, markup, and page-description formats with Aspose.PDF for C++. Use format-specific load options for LaTeX, Markdown, PostScript, XPS, and XML with an XSL-FO stylesheet, or build PDF paragraphs from text files.
+Use Aspose.PDF for C++ to create PDF paragraphs from text files or load source documents with format-specific options. For XML input, provide an XSL-FO stylesheet.
+
+Configure the Aspose.PDF for C++ SDK and create the output directory before running an example. Each function takes an existing input file and a writable output path.
 
 ## Convert plain text to PDF
 
@@ -317,3 +321,88 @@ namespace ConvertingExamples
 	}
 }
 ```
+
+## Convert OFD to PDF
+
+Use OfdLoadOptions to load the OFD document.
+
+1. Create [OfdLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/ofdloadoptions/).
+1. Load `inputFile` into a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) using the load options.
+1. Save the result with [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/OFD/OfdLoadOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertOfdToPdf(String inputFile, String outputFile)
+	{
+		auto options = MakeObject<OfdLoadOptions>();
+		auto document = MakeObject<Document>(inputFile, options);
+		document->Save(outputFile);
+	}
+}
+```
+
+## Convert EPS to PDF
+
+Use PsLoadOptions to load the Encapsulated PostScript document.
+
+1. Create [PsLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/psloadoptions/).
+1. Load `inputFile` into a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) using the load options.
+1. Save the result with [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PsLoadOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertEpsToPdf(String inputFile, String outputFile)
+	{
+		auto options = MakeObject<PsLoadOptions>();
+		auto document = MakeObject<Document>(inputFile, options);
+		document->Save(outputFile);
+	}
+}
+```
+
+## Convert PCL to PDF
+
+Set PclLoadOptions::SupressErrors to true before loading the PCL file. The supplied example suppresses PCL conversion errors.
+
+1. Create [PclLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pclloadoptions/).
+1. Set `SupressErrors` to `true` in [PclLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/pclloadoptions/).
+1. Load `inputFile` into a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) using the load options.
+1. Save the result with [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
+
+```cpp
+#include <Aspose.PDF.Cpp/Document.h>
+#include <Aspose.PDF.Cpp/PclLoadOptions.h>
+
+namespace ConvertingExamples
+{
+	using namespace System;
+	using namespace Aspose::Pdf;
+
+	void ConvertPclToPdf(String inputFile, String outputFile)
+	{
+		auto options = MakeObject<PclLoadOptions>();
+		options->SupressErrors = true;
+		auto document = MakeObject<Document>(inputFile, options);
+		document->Save(outputFile);
+	}
+}
+```
+
+## Related conversion guides
+
+- [PDF Conversion](/pdf/cpp/converting/)

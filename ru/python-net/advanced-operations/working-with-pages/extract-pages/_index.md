@@ -27,6 +27,7 @@ Abstract: В этой статье объясняется, как извлека
 ```python
 import aspose.pdf as ap
 
+
 def extract_page(input_file_name: str, output_file_name: str) -> None:
     src_document = ap.Document(input_file_name)
     dst_document = ap.Document()
@@ -46,6 +47,7 @@ def extract_page(input_file_name: str, output_file_name: str) -> None:
 
 ```python
 import aspose.pdf as ap
+
 
 def extract_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

@@ -3,9 +3,9 @@ title: Extract Links
 linktitle: Extract Links
 type: docs
 weight: 70
-url: /python-net/extract-links/
+url: /python-net/extract-links-facades/
 description: This example binds an input PDF, extracts all links, and prints their coordinates and URIs (if available).
-lastmod: "2026-03-20"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "weekly"
     priority: 0.7

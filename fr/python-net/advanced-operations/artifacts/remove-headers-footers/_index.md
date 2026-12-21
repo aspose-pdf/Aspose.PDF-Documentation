@@ -23,6 +23,7 @@ Recueillez les artefacts de pagination de sous-type `HEADER` ou `FOOTER` avant d
 ```python
 import aspose.pdf as ap
 
+
 def delete_header_footer_artifact(infile, outfile):
     with ap.Document(infile) as document:
         header_footers = [

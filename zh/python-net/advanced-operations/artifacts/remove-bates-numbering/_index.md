@@ -23,6 +23,7 @@ Abstract: 在 Python 中从 PDF 的所有页面移除 Bates 编号。
 ```python
 import aspose.pdf as ap
 
+
 def delete_bates_numbering(infile, outfile):
     """Delete Bates numbering from a PDF document."""
     with ap.Document(infile) as document:

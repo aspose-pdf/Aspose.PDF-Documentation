@@ -30,6 +30,7 @@ Aspose.PDF for Python via .NET 允许您添加 [圆形](https://reference.aspose
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_circle(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -55,6 +56,7 @@ def add_circle(outfile: str):
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_circle_filled(outfile: str):
     document = ap.Document()

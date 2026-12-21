@@ -23,6 +23,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def sign_document(infile: str, outfile: str, pfxfile: str) -> None:
     """Sign a PDF document with a PKCS#7 certificate."""
     with ap.Document(infile) as document:
@@ -43,6 +44,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def sign_document_PKCS7_detached(
     infile: str,
@@ -74,6 +76,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def verify(infile: str) -> None:
     """Verify all digital signatures in a PDF document."""
     with ap.Document(infile) as document:
@@ -91,6 +94,7 @@ from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
 
+
 def verify_with_public_key_certificate1(certificate: str, infile: str) -> None:
     """Verify a signature with a public key certificate file."""
     with ap.facades.PdfFileSignature(infile) as file_sign:
@@ -107,6 +111,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def verify_with_public_key_certificate_from_signature(infile: str) -> None:
     """Verify a signature with the certificate extracted from the file."""
@@ -126,6 +131,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def verify_signature_with_certificate_check(infile: str) -> None:
     """Verify signatures with certificate-chain validation enabled."""
@@ -160,6 +166,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def sign_with_time_stamp_server(
     infile: str,
@@ -196,6 +203,7 @@ import sys
 from os import path
 import aspose.pdf as ap
 import aspose.pydrawing as drawing
+
 
 def sign_ecdsa(infile: str, outfile: str, pfxfile: str, password: str) -> None:
     """Sign a PDF document with an ECDSA signature."""

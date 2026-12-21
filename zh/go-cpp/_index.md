@@ -32,14 +32,14 @@ SoftwareApplication: go-cpp
 - [概述](/pdf/zh/go-cpp/overview/)
 - [开始使用](/pdf/zh/go-cpp/get-started/)
 - [基本操作](/pdf/zh/go-cpp/basic-operations/)
-- [发行说明](https://releases.aspose.com/pdf/gocpp/)
+- [发行说明](https://releases.aspose.com/pdf/go-cpp/)
 
 ## Aspose.PDF for Go 资源
 
 以下是您可能需要完成任务的一些有用资源的链接。
 
 - [Aspose.PDF for Go 功能](/pdf/zh/go-cpp/key-features/)
-- [Aspose.PDF for Go 发布说明](https://releases.aspose.com/pdf/gocpp/)
+- [Aspose.PDF for Go 发布说明](https://releases.aspose.com/pdf/go-cpp/)
 - [下载 Aspose.PDF for Go](https://github.com/aspose-pdf/aspose-pdf-go-cpp)
 - [Aspose.PDF for Go 产品页面](https://products.aspose.com/pdf/go-cpp/)
 - [Aspose.PDF for Go API 参考指南](https://reference.aspose.com/pdf/go-cpp/)

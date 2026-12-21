@@ -34,6 +34,7 @@ Follow the steps below:
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_rectangle(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -63,6 +64,7 @@ The following code snippet shows how to add a [Rectangle](https://reference.aspo
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def create_rectangle_filled(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -89,6 +91,7 @@ The following code snippet shows how to add a [Rectangle](https://reference.aspo
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_drawing_with_gradient_fill(outfile: str):
     document = ap.Document()
@@ -119,6 +122,7 @@ The following code snippet shows how to add a [Rectangle](https://reference.aspo
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def create_rectangle_with_alpha_color_channel(outfile: str):
     document = ap.Document()

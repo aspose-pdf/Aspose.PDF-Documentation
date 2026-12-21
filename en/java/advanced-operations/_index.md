@@ -5,7 +5,7 @@ type: docs
 weight: 90
 url: /java/advanced-operations/
 description: Learn how to work with advanced PDF features in Java, including annotations, forms, pages, tables, text, images, layers, vector graphics, signatures, and metadata.
-lastmod: "2026-06-09"
+lastmod: "2026-12-17"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -22,13 +22,13 @@ The advanced operations section groups the Java workflows used for editing, insp
 - [Navigation and Interaction](/pdf/java/navigation-and-interaction/) - deal with actions, bookmarks, navigate pages.
 - [Annotations](/pdf/java/annotations/) - annotations allow users to add custom content on PDF pages. You can add, delete and modify the annotation from the PDF documents.
 - [Working with Tables](/pdf/java/working-with-tables/) - insert, decorate table in PDF, extract tabular data.
+- [Working with PDF layers](/pdf/java/working-with-pdf-layers/) - add, lock, extract, flatten, and merge PDF layers.
 - [Working with Forms](/pdf/java/working-with-forms/) - deal with interact PDF documents, add formfields, extract data.
 - [Working with Text](/pdf/java/working-with-text/) - add, format, search and replace text in PDF.
 - [Compare PDF documents](/pdf/java/compare-pdf-documents/) - possible to compare PDF documents content.
 - [Metadata in PDFs](/pdf/java/pdf-file-metadata/) - get or set meta data in documents, dealing with XMP data.
 - [Working with Graphs](/pdf/java/working-with-graphs/) - manipulate with shapes on the page.
 - [Artifacts](/pdf/java/artifacts/) - deal with watermarks and other special objects in PDF.
-- [Working with PDF layers](/pdf/working-with-pdf-layers/) - lock layers, extract elements, flatten, and merge PDF layers.
 - [Securing and Signing](/pdf/java/securing-and-signing/) - protect and sign your PDF document programmatically
 - [Working with Vector Graphics](/pdf/java/working-with-vector-graphics/) - manipulate vector graphics in PDF documents.
 - [Working with ZUGFeRD](/pdf/java/working-with-zugferd/) - work with ZUGFeRD-compliant PDF documents.

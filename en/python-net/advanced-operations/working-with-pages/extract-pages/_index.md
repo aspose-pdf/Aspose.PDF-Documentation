@@ -27,6 +27,7 @@ Extract a specific page from a PDF document and save it as a new file. Using the
 ```python
 import aspose.pdf as ap
 
+
 def extract_page(input_file_name: str, output_file_name: str) -> None:
     src_document = ap.Document(input_file_name)
     dst_document = ap.Document()
@@ -46,6 +47,7 @@ Extract multiple specific pages from a PDF document and save them into a new fil
 
 ```python
 import aspose.pdf as ap
+
 
 def extract_multiple_pages(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)

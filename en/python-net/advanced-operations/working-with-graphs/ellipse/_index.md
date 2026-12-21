@@ -22,6 +22,7 @@ Aspose.PDF for Python via .NET lets you add [Ellipse](https://reference.aspose.c
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def add_ellipse(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -51,6 +52,7 @@ The following code snippet shows how to add a [Ellipse](https://reference.aspose
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
 
+
 def create_ellipse_filled(outfile: str):
     document = ap.Document()
     page = document.pages.add()
@@ -78,6 +80,7 @@ Aspose.PDF for Python via .NET also lets you place text inside shape objects. Th
 ```python
 import aspose.pdf as ap
 import aspose.pdf.drawing as drawing
+
 
 def add_text_inside_ellipse(outfile: str):
     document = ap.Document()

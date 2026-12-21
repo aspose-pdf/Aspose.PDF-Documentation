@@ -25,6 +25,7 @@ from os import path
 import sys
 import aspose.pdf as ap
 
+
 def get_bookmarks(input_pdf):
     document = ap.Document(input_pdf)
     for i in range(len(document.outlines)):
@@ -43,6 +44,7 @@ def get_bookmarks(input_pdf):
 from os import path
 import sys
 import aspose.pdf as ap
+
 
 def get_bookmark_page_number(input_pdf):
     # Create PdfBookmarkEditor
@@ -69,6 +71,7 @@ def get_bookmark_page_number(input_pdf):
 from os import path
 import sys
 import aspose.pdf as ap
+
 
 def get_child_bookmarks(input_pdf):
     document = ap.Document(input_pdf)
@@ -99,6 +102,7 @@ from os import path
 import sys
 import aspose.pdf as ap
 
+
 def update_bookmarks(input_pdf, output_pdf):
     # Open document
     document = ap.Document(input_pdf)
@@ -126,6 +130,7 @@ def update_bookmarks(input_pdf, output_pdf):
 from os import path
 import sys
 import aspose.pdf as ap
+
 
 def expanded_bookmarks(input_pdf, output_pdf):
     document = ap.Document(input_pdf)

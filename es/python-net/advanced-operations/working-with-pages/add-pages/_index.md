@@ -35,6 +35,7 @@ Inserte una página en blanco en un archivo PDF existente en una posición espec
 ```python
 import aspose.pdf as ap
 
+
 def insert_empty_page(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.insert(2)
@@ -56,6 +57,7 @@ El siguiente fragmento de código le muestra cómo insertar una página vacía a
 ```python
 import aspose.pdf as ap
 
+
 def add_empty_page_to_end(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.add()
@@ -75,6 +77,7 @@ Con Aspose.PDF for Python via .NET, puedes crear un nuevo [`Document`](https://r
 
 ```python
 import aspose.pdf as ap
+
 
 def add_page_from_another_document(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document()

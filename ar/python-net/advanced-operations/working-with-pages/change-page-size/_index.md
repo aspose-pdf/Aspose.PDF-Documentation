@@ -39,6 +39,7 @@ Abstract: توضح هذه المقالة كيفية قراءة وتعديل أب
 ```python
 import aspose.pdf as ap
 
+
 def set_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
     # Get particular page
@@ -78,6 +79,7 @@ def set_page_size(input_file_name, output_file_name):
 ```python
 import aspose.pdf as ap
 
+
 def get_page_size(input_file_name, output_file_name):
     document = ap.Document(input_file_name)
 
@@ -100,6 +102,7 @@ def get_page_size(input_file_name, output_file_name):
 
 ```python
 import aspose.pdf as ap
+
 
 def get_page_size_rotation(input_file_name, output_file_name):
     document = ap.Document(input_file_name)

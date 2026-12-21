@@ -33,6 +33,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def attach_invoice_zugferd_format(infile, invoice, outfile):
     document = ap.Document(infile)
 

@@ -35,6 +35,7 @@ Le code ci-dessous produit le portefeuille suivant.
 ```python
 import aspose.pdf as ap
 
+
 def create_pdf_portfolio(input_files, outfile):
     # Instantiate Document Object
     document = ap.Document()
@@ -67,6 +68,7 @@ Afin de supprimer/ôter des fichiers du portefeuille PDF, essayez d'utiliser les
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_files_from_pdf_portfolio(infile, outfile):
     # Open document

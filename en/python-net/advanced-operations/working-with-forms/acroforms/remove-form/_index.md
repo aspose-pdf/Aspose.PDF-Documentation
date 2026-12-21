@@ -26,6 +26,7 @@ This code removes all form objects from the page specified by `page_num` and sav
 ```python
 import aspose.pdf as ap
 
+
 def remove_all_forms(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)
     forms = document.pages[page_num].resources.forms
@@ -46,6 +47,7 @@ Next example iterates through the form objects on a given PDF page, identifies t
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_specified_form(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)

@@ -26,6 +26,7 @@ Kode ini menghapus semua objek form dari halaman yang ditentukan oleh `page_num`
 ```python
 import aspose.pdf as ap
 
+
 def remove_all_forms(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)
     forms = document.pages[page_num].resources.forms
@@ -46,6 +47,7 @@ Contoh berikut mengulangi objek form pada halaman PDF tertentu, mengidentifikasi
 
 ```python
 import aspose.pdf as ap
+
 
 def remove_specified_form(input_file_name, page_num, output_file_name):
     document = ap.Document(input_file_name)

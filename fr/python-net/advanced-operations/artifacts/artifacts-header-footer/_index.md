@@ -23,6 +23,7 @@ Définissez cette fonction utilitaire avant d’exécuter un exemple d’ajout. 
 ```python
 import aspose.pdf as ap
 
+
 def _create_text_artifact(artifact_class, text):
     """Create a text artifact (header/footer) with common styling."""
     artifact = artifact_class()
@@ -41,6 +42,7 @@ Passez `HeaderArtifact` à la fonction utilitaire et ajoutez l’artefact obtenu
 ```python
 import aspose.pdf as ap
 
+
 def add_header_artifact(infile, outfile):
     """Add a header artifact to the first page of a PDF document."""
     with ap.Document(infile) as document:
@@ -55,6 +57,7 @@ Passez `FooterArtifact` à la fonction utilitaire et ajoutez l’artefact obtenu
 
 ```python
 import aspose.pdf as ap
+
 
 def add_footer_artifact(infile, outfile):
     """Add a footer artifact to the first page of a PDF document."""

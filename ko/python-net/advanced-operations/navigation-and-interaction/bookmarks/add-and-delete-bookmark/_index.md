@@ -31,6 +31,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def add_bookmark(infile, outfile):
     # Open PDF document
     document = ap.Document(infile)
@@ -70,6 +71,7 @@ PDF 파일에 하위 북마크를 추가하려면 먼저 상위 북마크를 추
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def add_child_bookmark(infile, outfile):
     # Open PDF document
@@ -113,6 +115,7 @@ import aspose.pdf as ap
 import sys
 from os import path
 
+
 def delete_bookmarks(infile, outfile):
     # Open PDF document
     document = ap.Document(infile)
@@ -139,6 +142,7 @@ PDF 파일에서 특정 북마크를 삭제하려면:
 import aspose.pdf as ap
 import sys
 from os import path
+
 
 def delete_bookmark(infile, outfile):
     # Open PDF document

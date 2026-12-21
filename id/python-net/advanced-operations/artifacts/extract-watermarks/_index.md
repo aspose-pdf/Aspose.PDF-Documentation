@@ -23,6 +23,7 @@ Cetak teks dan persegi panjang pembatas setiap artefak paginasi dengan subtipe `
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

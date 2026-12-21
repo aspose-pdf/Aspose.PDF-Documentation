@@ -48,6 +48,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def replace_text_on_all_pages(infile, outfile):
     search_phrase = "PDF"
     replace_phrase = "pdf"
@@ -83,6 +84,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def replace_text_in_particular_page_region(infile, outfile):
     search_phrase = "doc"
     replace_phrase = "DOC"
@@ -116,6 +118,7 @@ Aspose.PDF for Python via .NET menyediakan opsi untuk menyesuaikan tata letak te
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def replace_text_and_resize_and_shift_without_changing_font_size(infile, outfile):
     with ap.Document(infile) as document:
@@ -151,6 +154,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def replace_text_and_resize_and_shift_paragraph(infile, outfile):
     with ap.Document(infile) as document:
         absorber = ap.text.TextFragmentAbsorber()
@@ -185,6 +189,7 @@ Ganti teks dalam PDF sambil secara otomatis mengubah ukuran dan memperluas font 
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def replace_text_and_resize_and_expand_font(infile, outfile):
     with ap.Document(infile) as document:
@@ -223,6 +228,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def replace_text_and_fit_text_into_rectangle(infile, outfile):
     with ap.Document(infile) as document:
         absorber = ap.text.TextFragmentAbsorber()
@@ -256,6 +262,7 @@ Ia secara otomatis menyesuaikan tata letak halaman untuk menampung teks baru sam
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def automatically_rearrange_page_contents(input_file, output_file):
     document = ap.Document(input_file)
@@ -296,6 +303,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def replace_text_based_on_regex(infile, outfile):
     with ap.Document(infile) as document:
         absorber = ap.text.TextFragmentAbsorber(r"\d{4}-\d{4}")
@@ -333,6 +341,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def replace_fonts(infile, outfile):
     with ap.Document(infile) as document:
         absorber = ap.text.TextFragmentAbsorber()
@@ -369,6 +378,7 @@ Contoh ini menunjukkan cara:
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def remove_unused_fonts(input_file, output_file):
     # Open PDF document
@@ -410,6 +420,7 @@ import sys
 import aspose.pdf as ap
 from os import path
 
+
 def remove_all_text_using_absorber1(infile, outfile):
     with ap.Document(infile) as document:
         absorber = ap.text.TextFragmentAbsorber()
@@ -431,6 +442,7 @@ Tidak seperti penghapusan seluruh dokumen, metode ini melakukan pembersihan teks
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def remove_all_text_using_absorber2(infile, outfile):
     with ap.Document(infile) as document:
@@ -455,6 +467,7 @@ Alih-alih menghapus seluruh halaman, metode ini melakukan penghapusan teks yang 
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def remove_all_text_using_absorber3(infile, outfile):
     with ap.Document(infile) as document:
@@ -481,6 +494,7 @@ Alih-alih menghapus seluruh halaman, metode ini melakukan penghapusan teks yang 
 import sys
 import aspose.pdf as ap
 from os import path
+
 
 def remove_hidden_text(infile, outfile):
     # Open PDF document

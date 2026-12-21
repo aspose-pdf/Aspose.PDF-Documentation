@@ -23,6 +23,7 @@ Abstract: 在 Python 中读取 PDF 首页水印工件的文本和边界矩形。
 ```python
 import aspose.pdf as ap
 
+
 def extract_watermark_from_pdf(infile):
     with ap.Document(infile) as document:
         watermarks = [

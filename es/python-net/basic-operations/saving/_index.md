@@ -21,6 +21,7 @@ Puede guardar el documento PDF creado o manipulado en el sistema de archivos usa
 ```python
 import aspose.pdf as ap
 
+
 def save_document_to_file(infile, outfile):
     document = ap.Document(infile)
     # make some manipulation, e.g. add new empty page
@@ -36,11 +37,12 @@ También puede guardar el documento PDF creado o manipulado en un flujo usando l
 import aspose.pdf as ap
 import io
 
+
 def save_document_to_stream(infile, outfile):
     document = ap.Document(infile)
     # make some manipulation, e.g. add new empty page
     document.pages.add()
-    with io.FileIO(outfile, 'w') as stream:
+    with io.FileIO(outfile, "w") as stream:
         document.save(stream)
 ```
 

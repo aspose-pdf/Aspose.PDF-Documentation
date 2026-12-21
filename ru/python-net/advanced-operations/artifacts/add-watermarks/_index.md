@@ -23,6 +23,7 @@ Abstract: Добавить стилизованные текстовые арт�
 ```python
 import aspose.pdf as ap
 
+
 def add_watermark_artifact(infile, outfile):
     with ap.Document(infile) as document:
         text_state = ap.text.TextState()

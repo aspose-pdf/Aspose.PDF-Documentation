@@ -43,6 +43,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_spread_sheet2003(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -65,6 +66,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -82,6 +84,7 @@ PDF를 Excel 형식으로 변환할 때 출력 파일의 첫 번째 열로 빈 �
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_control_column(infile, outfile):
     document = ap.Document(infile)
@@ -109,6 +112,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_single_excel_worksheet(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -127,6 +131,7 @@ def convert_pdf_to_excel_2007_single_excel_worksheet(infile, outfile):
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_excel_2007_macro(infile, outfile):
     document = ap.Document(infile)
@@ -154,6 +159,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_pdf_to_excel_2007_csv(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.ExcelSaveOptions()
@@ -177,6 +183,7 @@ ODS 형식으로의 변환은 다른 모든 형식과 동일한 방식으로 수
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_pdf_to_ods(infile, outfile):
     document = ap.Document(infile)

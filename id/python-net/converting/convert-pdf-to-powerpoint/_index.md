@@ -37,6 +37,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PPTX(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.PptxSaveOptions()
@@ -61,6 +62,7 @@ import aspose.pdf as ap
 from os import path
 import sys
 
+
 def convert_PDF_to_PPTX_slides_as_images(infile, outfile):
 
     document = ap.Document(infile)
@@ -83,6 +85,7 @@ Metode ini mengonversi dokumen PDF menjadi file PowerPoint (PPTX) sambil menetap
 import aspose.pdf as ap
 from os import path
 import sys
+
 
 def convert_PDF_to_PPTX_image_resolution(infile, outfile):
     document = ap.Document(infile)

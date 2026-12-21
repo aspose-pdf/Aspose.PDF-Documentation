@@ -35,6 +35,7 @@ PDF의 모든 페이지에 간단한 텍스트 머리말과 꼬리말을 추가�
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_text(input_file, output_file):
     # Create header text
     header_text = ap.text.TextFragment("Demo header")
@@ -86,6 +87,7 @@ Python용 Aspose.PDF 를 사용하여 PDF 문서의 머리글과 바닥글에 �
 
 ```python
 import aspose.pdf as ap
+
 
 def using_header_and_footer_for_page_numbering(input_file, output_file):
     # Create header text
@@ -139,6 +141,7 @@ def using_header_and_footer_for_page_numbering(input_file, output_file):
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_html(input_file, output_file):
     # Create header HTML
@@ -197,6 +200,7 @@ Python용 Aspose.PDF 를 사용하여 PDF 문서의 각 페이지에 이미지 �
 ```python
 import aspose.pdf as ap
 
+
 def add_header_and_footer_as_image(input_file, image_file, output_file):
     # Create header image
     header_image = ap.Image()
@@ -250,6 +254,7 @@ Python용 Aspose.PDF 를 사용하여 PDF 문서의 모든 페이지에 구조�
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_table(input_file, output_file):
     text_state_header = ap.text.TextState()
@@ -308,6 +313,7 @@ Python용 Aspose.PDF 를 사용하여 라텍스 형식의 내용이 포함된 �
 
 ```python
 import aspose.pdf as ap
+
 
 def add_header_and_footer_as_latex(input_file, output_file):
     # Open PDF document

@@ -34,6 +34,7 @@ from os import path
 import aspose.pdf as ap
 import sys
 
+
 def convert_PDF_to_DOCX(infile, outfile):
     document = ap.Document(infile)
     save_options = ap.DocSaveOptions()
@@ -49,6 +50,7 @@ def convert_PDF_to_DOCX(infile, outfile):
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_PDF_to_DOCX_advanced(infile, outfile):
     document = ap.Document(infile)
@@ -89,6 +91,7 @@ Aspose.PDF for Python 为您呈现在线应用 ["PDF 转 Word"](https://products
 from os import path
 import aspose.pdf as ap
 import sys
+
 
 def convert_PDF_to_DOC(infile, outfile):
     document = ap.Document(infile)

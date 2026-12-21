@@ -43,6 +43,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 # region Basic text insertion
 def add_text_simple_case(output_file_name):
     # Create a new document
@@ -82,6 +83,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def add_paragraph(output_file_name):
     document = ap.Document()
@@ -130,6 +132,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def add_paragraphs_indents(output_file_name):
     document = ap.Document()
@@ -187,6 +190,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_new_line(output_file):
     """Add a new line of text to a PDF document."""
     # Create PDF document
@@ -238,6 +242,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def determine_line_break(output_file):
     """Create a PDF document with multiple text fragments and log notifications."""
     # Create PDF document
@@ -284,6 +289,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def get_text_width_dynamically(output_file):
     font = ap.text.FontRepository.find_font("Arial")
     ts = ap.text.TextState()
@@ -327,6 +333,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_text_with_hyperlink(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -369,6 +376,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_text_with_rtl_text(output_file_name):
     document = ap.Document()
     page = document.pages.add()
@@ -410,6 +418,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def add_text_with_font_styling(output_file_name):
     document = ap.Document()
@@ -485,6 +494,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_text_transparent(output_file_name):
     # Create PDF document
     document = ap.Document()
@@ -529,6 +539,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_text_invisible(output_file_name):
     # Create PDF document
     document = ap.Document()
@@ -568,6 +579,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def add_text_border(output_file_name):
     # Create PDF document
@@ -613,6 +625,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_strikeout_text(output_file_name):
     # Create PDF document
     document = ap.Document()
@@ -656,6 +669,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def apply_gradient_axial_shading_to_text(output_file_name):
     # Create PDF document
     document = ap.Document()
@@ -692,6 +706,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def apply_gradient_radial_shading_to_text(output_file_name):
     # Create PDF document
@@ -733,6 +748,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_text_html_fragment(output_file_name):
     # Create a new document
     document = ap.Document()
@@ -763,6 +779,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def add_html_fragment(output_file_name):
     document = ap.Document()
@@ -797,6 +814,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def add_html_fragment_override_text_state(output_file_name):
     document = ap.Document()
@@ -835,6 +853,7 @@ import sys
 import os
 import aspose.pdf as ap
 
+
 def add_text_latex_fragment(output_file_name):
     # Create a new document
     document = ap.Document()
@@ -870,6 +889,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def use_custom_font_from_file(output_file_name):
     font_path = os.path.join(FONT_DIR, "BriosoPro Italic.otf")
@@ -907,6 +927,7 @@ import math
 import sys
 import os
 import aspose.pdf as ap
+
 
 def use_custom_font_from_stream(output_file_name):
     font_path = os.path.join(FONT_DIR, "BriosoPro Italic.otf")

@@ -35,6 +35,7 @@ Insérez une page vierge dans un fichier PDF existant à une position spécifié
 ```python
 import aspose.pdf as ap
 
+
 def insert_empty_page(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.insert(2)
@@ -56,6 +57,7 @@ Le fragment de code suivant vous montre comment insérer une page vide à la fin
 ```python
 import aspose.pdf as ap
 
+
 def add_empty_page_to_end(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document(input_file_name)
     document.pages.add()
@@ -75,6 +77,7 @@ Avec Aspose.PDF for Python via .NET, vous pouvez créer un nouveau [`Document`](
 
 ```python
 import aspose.pdf as ap
+
 
 def add_page_from_another_document(input_file_name: str, output_file_name: str) -> None:
     document = ap.Document()

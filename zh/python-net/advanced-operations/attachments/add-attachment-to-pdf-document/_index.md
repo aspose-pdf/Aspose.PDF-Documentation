@@ -30,6 +30,7 @@ Abstract: 本文提供了使用 Python 和 Aspose.PDF 库向 PDF 文件添加附
 from os import path
 import aspose.pdf as ap
 
+
 def add_attachments(infile, attachment_path, outfile):
     with ap.Document(infile) as document:
         file_spec = ap.FileSpecification(attachment_path, "Sample text file")

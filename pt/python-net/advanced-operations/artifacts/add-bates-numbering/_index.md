@@ -23,6 +23,7 @@ Passe o artefato configurado e as páginas do documento para `PageCollectionExte
 ```python
 import aspose.pdf as ap
 
+
 def _create_bates_artifact():
     """Create a Bates numbering artifact with default settings."""
     artifact = ap.BatesNArtifact()
@@ -56,6 +57,7 @@ Para aplicar a numeração Bates pela API de paginação, reutilize `_create_bat
 
 ```python
 import aspose.pdf as ap
+
 
 def add_bates_n_artifact_pagination(infile, outfile):
     """Add Bates numbering using pagination artifacts collection."""

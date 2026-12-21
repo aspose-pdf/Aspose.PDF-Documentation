@@ -26,8 +26,8 @@ Pour supprimer toutes les pièces jointes associées à un fichier PDF :
 Le fragment de code suivant montre comment supprimer les pièces jointes d'un document PDF.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, outfile):
     # Open PDF document
@@ -49,8 +49,8 @@ Pour supprimer une pièce jointe spécifique :
 Le fragment de code suivant supprime une pièce jointe par son nom.
 
 ```python
-
 import aspose.pdf as ap
+
 
 def remove_attachment(infile, attachment_name, outfile):
     # Open PDF document

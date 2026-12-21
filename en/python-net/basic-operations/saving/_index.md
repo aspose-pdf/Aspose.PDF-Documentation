@@ -21,6 +21,7 @@ You can save the created or manipulated PDF document to file system using [save(
 ```python
 import aspose.pdf as ap
 
+
 def save_document_to_file(infile, outfile):
     document = ap.Document(infile)
     # make some manipulation, e.g. add new empty page
@@ -36,11 +37,12 @@ You can also save the created or manipulated PDF document to stream by using ove
 import aspose.pdf as ap
 import io
 
+
 def save_document_to_stream(infile, outfile):
     document = ap.Document(infile)
     # make some manipulation, e.g. add new empty page
     document.pages.add()
-    with io.FileIO(outfile, 'w') as stream:
+    with io.FileIO(outfile, "w") as stream:
         document.save(stream)
 ```
 
