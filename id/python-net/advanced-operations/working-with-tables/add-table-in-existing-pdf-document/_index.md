@@ -4,6 +4,8 @@ linktitle: Menambahkan Tabel
 type: docs
 weight: 10
 url: /id/python-net/adding-tables/
+aliases:
+    - /id/python-net/add-table-in-existing-pdf-document/
 description: Pelajari cara menambahkan dan mengonfigurasi tabel dalam dokumen PDF yang ada menggunakan Python.
 lastmod: "2026-06-12"
 sitemap:

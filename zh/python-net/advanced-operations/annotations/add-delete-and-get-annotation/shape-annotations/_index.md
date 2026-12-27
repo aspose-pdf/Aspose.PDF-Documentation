@@ -4,6 +4,8 @@ linktitle: 形状注释
 type: docs
 weight: 20
 url: /zh/python-net/shape-annotations/
+aliases:
+    - /zh/python-net/figures-annotation/
 description: 了解如何使用 Aspose.PDF for Python via .NET 在 PDF 文档中添加、检查和删除直线、正方形、圆形、多边形和折线注释。
 lastmod: "2026-06-08"
 sitemap:

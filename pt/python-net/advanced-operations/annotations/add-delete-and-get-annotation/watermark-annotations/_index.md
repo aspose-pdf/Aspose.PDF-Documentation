@@ -4,6 +4,8 @@ linktitle: Anotações de Marca d'Água
 type: docs
 weight: 70
 url: /pt/python-net/watermark-annotations/
+aliases:
+    - /pt/python-net/sticky-annotations/
 description: Aprenda como adicionar, inspecionar e excluir anotações de marca d'água em documentos PDF usando Aspose.PDF for Python via .NET.
 lastmod: "2026-05-18"
 sitemap:

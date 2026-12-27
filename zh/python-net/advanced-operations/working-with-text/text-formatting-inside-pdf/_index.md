@@ -4,6 +4,8 @@ linktitle: PDF 中的文本格式
 type: docs
 weight: 70
 url: /zh/python-net/text-formatting-inside-pdf/
+aliases:
+    - /zh/python-net/determine-line-break/
 description: 学习如何在 Python 中使用间距、边框、缩进和样式选项对 PDF 文档中的文本进行格式化。
 lastmod: "2026-06-08"
 sitemap:

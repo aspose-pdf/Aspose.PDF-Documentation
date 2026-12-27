@@ -4,6 +4,8 @@ linktitle: 提取表格
 type: docs
 weight: 20
 url: /zh/python-net/extracting-table/
+aliases:
+    - /zh/python-net/extract-table-from-existing-pdf-document/
 description: 了解如何在 Python 中从现有的 PDF 文档中提取表格数据。
 lastmod: "2026-06-08"
 sitemap:

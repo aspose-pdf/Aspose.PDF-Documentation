@@ -4,6 +4,8 @@ linktitle: Pemformatan Teks dalam PDF
 type: docs
 weight: 70
 url: /id/python-net/text-formatting-inside-pdf/
+aliases:
+    - /id/python-net/determine-line-break/
 description: Pelajari cara memformat teks di dalam dokumen PDF menggunakan Python dengan opsi spasi, batas, indentasi, dan gaya.
 lastmod: "2026-06-12"
 sitemap:

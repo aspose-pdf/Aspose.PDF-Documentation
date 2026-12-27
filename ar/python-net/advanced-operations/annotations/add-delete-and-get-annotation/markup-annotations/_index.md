@@ -4,6 +4,9 @@ linktitle: التعليقات التوضيحية للتوصيف
 type: docs
 weight: 30
 url: /ar/python-net/markup-annotations/
+aliases:
+    - /ar/python-net/extra-annotations/
+    - /ar/python-net/highlights-annotation/
 description: تعرف على كيفية إضافة نص وقراءته وحذفه، ووضع علامة، واستبدال التعليقات التوضيحية في مستندات PDF باستخدام Aspose.PDF لـ Python عبر .NET.
 lastmod: "2026-06-11"
 sitemap:

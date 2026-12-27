@@ -4,6 +4,8 @@ linktitle: Annotations de filigrane
 type: docs
 weight: 70
 url: /fr/python-net/watermark-annotations/
+aliases:
+    - /fr/python-net/sticky-annotations/
 description: Découvrez comment ajouter, inspecter et supprimer des annotations de filigrane dans des documents PDF en utilisant Aspose.PDF for Python via .NET.
 lastmod: "2026-05-22"
 sitemap:

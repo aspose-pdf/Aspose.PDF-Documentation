@@ -4,6 +4,8 @@ linktitle: PDF 内のテキストフォーマット
 type: docs
 weight: 70
 url: /ja/python-net/text-formatting-inside-pdf/
+aliases:
+    - /ja/python-net/determine-line-break/
 description: Python でスペース、境界線、インデント、スタイルオプションを使用して PDF ドキュメント内のテキストをフォーマットする方法を学びましょう。
 lastmod: "2026-06-09"
 sitemap:

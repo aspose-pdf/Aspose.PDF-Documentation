@@ -4,6 +4,8 @@ linktitle: Text Formatting inside PDF
 type: docs
 weight: 70
 url: /python-net/text-formatting-inside-pdf/
+aliases:
+    - /python-net/determine-line-break/
 description: Learn how to format text inside PDF documents in Python using spacing, borders, indentation, and styling options.
 lastmod: "2026-05-05"
 sitemap:

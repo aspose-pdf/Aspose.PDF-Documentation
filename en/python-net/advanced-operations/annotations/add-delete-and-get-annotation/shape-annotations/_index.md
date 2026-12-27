@@ -4,6 +4,8 @@ linktitle: Shape Annotations
 type: docs
 weight: 20
 url: /python-net/shape-annotations/
+aliases:
+    - /python-net/figures-annotation/
 description: Learn how to add, inspect, and delete line, square, circle, polygon, and polyline annotations in PDF documents using Aspose.PDF for Python via .NET.
 lastmod: "2026-04-21"
 sitemap:

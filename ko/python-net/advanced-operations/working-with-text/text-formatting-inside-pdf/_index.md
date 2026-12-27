@@ -4,6 +4,8 @@ linktitle: PDF 내 텍스트 서식
 type: docs
 weight: 70
 url: /ko/python-net/text-formatting-inside-pdf/
+aliases:
+    - /ko/python-net/determine-line-break/
 description: 간격, 테두리, 들여쓰기 및 스타일 지정 옵션을 사용하여 Python에서 PDF 문서 내의 텍스트 서식을 지정하는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

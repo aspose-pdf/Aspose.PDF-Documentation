@@ -4,6 +4,8 @@ linktitle: PDF を PDF/A、PDF/E、および PDF/X に変換
 type: docs
 weight: 120
 url: /ja/python-net/convert-pdf-to-pdf_x/
+aliases:
+    - /ja/python-net/convert-pdf-to-pdfa/
 lastmod: "2026-06-09"
 description: アーカイブ、アクセシビリティ、印刷のワークフローを実現するために、.NET 経由の Aspose.PDF for Python を使用して PDF ファイルを Python で PDF/A、PDF/E、および PDF/X に変換する方法を学びましょう。
 sitemap:

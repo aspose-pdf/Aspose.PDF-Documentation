@@ -6,6 +6,8 @@ lastmod: "2026-05-05"
 type: docs
 weight: 50
 url: /es/python-net/removing-tables/
+aliases:
+    - /es/python-net/remove-tables-from-existing-pdf/
 sitemap:
     changefreq: "monthly"
     priority: 0.7

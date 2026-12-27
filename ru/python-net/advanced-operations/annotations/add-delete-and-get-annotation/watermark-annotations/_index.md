@@ -4,6 +4,8 @@ linktitle: Аннотации водяного знака
 type: docs
 weight: 70
 url: /ru/python-net/watermark-annotations/
+aliases:
+    - /ru/python-net/sticky-annotations/
 description: Узнайте, как добавлять, проверять и удалять аннотации водяных знаков в PDF‑документах с помощью Aspose.PDF for Python via .NET.
 lastmod: "2026-04-21"
 sitemap:

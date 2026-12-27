@@ -4,6 +4,8 @@ linktitle: معالجة الجداول
 type: docs
 weight: 40
 url: /ar/python-net/manipulating-tables/
+aliases:
+    - /ar/python-net/manipulate-tables-in-existing-pdf/
 description: تعرف على كيفية فحص وتعديل الجداول في مستندات PDF الحالية باستخدام Python.
 lastmod: "2026-06-11"
 sitemap:

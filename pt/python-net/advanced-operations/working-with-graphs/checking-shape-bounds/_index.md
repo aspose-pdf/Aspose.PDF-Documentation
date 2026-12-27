@@ -4,6 +4,8 @@ linktitle: Verificar limites de forma
 type: docs
 weight: 70
 url: /pt/python-net/checking-shape-bounds/
+aliases:
+    - /pt/python-net/aspose-pdf-drawing-graph-shapes-bounds-check/
 description: Saiba como validar os limites de forma em coleções de gráficos PDF em Python.
 lastmod: "2026-05-18"
 sitemap:

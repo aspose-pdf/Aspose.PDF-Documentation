@@ -4,6 +4,8 @@ linktitle: Ekstrak Tabel
 type: docs
 weight: 20
 url: /id/python-net/extracting-table/
+aliases:
+    - /id/python-net/extract-table-from-existing-pdf-document/
 description: Pelajari cara mengekstrak data tabel dari dokumen PDF yang ada menggunakan Python.
 lastmod: "2026-06-12"
 sitemap:

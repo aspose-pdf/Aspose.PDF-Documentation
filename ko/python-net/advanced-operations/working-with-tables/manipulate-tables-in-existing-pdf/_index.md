@@ -4,6 +4,8 @@ linktitle: 테이블 조작
 type: docs
 weight: 40
 url: /ko/python-net/manipulating-tables/
+aliases:
+    - /ko/python-net/manipulate-tables-in-existing-pdf/
 description: Python을 사용하여 기존 PDF 문서의 테이블을 검사하고 수정하는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

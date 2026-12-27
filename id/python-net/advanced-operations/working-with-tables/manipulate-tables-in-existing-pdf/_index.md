@@ -4,6 +4,8 @@ linktitle: Manipulasi Tabel
 type: docs
 weight: 40
 url: /id/python-net/manipulating-tables/
+aliases:
+    - /id/python-net/manipulate-tables-in-existing-pdf/
 description: Pelajari cara memeriksa dan memodifikasi tabel dalam dokumen PDF yang ada menggunakan Python.
 lastmod: "2026-06-12"
 sitemap:

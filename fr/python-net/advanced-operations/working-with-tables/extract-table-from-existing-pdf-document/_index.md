@@ -4,6 +4,8 @@ linktitle: Extraire une table
 type: docs
 weight: 20
 url: /fr/python-net/extracting-table/
+aliases:
+    - /fr/python-net/extract-table-from-existing-pdf-document/
 description: Apprenez comment extraire les données d'une table à partir de documents PDF existants en Python.
 lastmod: "2026-05-22"
 sitemap:

@@ -4,6 +4,9 @@ linktitle: 标记注释
 type: docs
 weight: 30
 url: /zh/python-net/markup-annotations/
+aliases:
+    - /zh/python-net/extra-annotations/
+    - /zh/python-net/highlights-annotation/
 description: 了解如何使用 Aspose.PDF for Python via .NET 在 PDF 文档中添加、读取和删除文本、插入符号以及替换批注。
 lastmod: "2026-06-08"
 sitemap:

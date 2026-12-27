@@ -4,6 +4,8 @@ linktitle: 添加表格
 type: docs
 weight: 10
 url: /zh/python-net/adding-tables/
+aliases:
+    - /zh/python-net/add-table-in-existing-pdf-document/
 description: 了解如何在 Python 中向现有 PDF 文档添加和配置表格。
 lastmod: "2026-06-08"
 sitemap:

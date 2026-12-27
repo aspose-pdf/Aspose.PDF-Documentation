@@ -4,6 +4,8 @@ linktitle: جدول الاستخراج
 type: docs
 weight: 20
 url: /ar/python-net/extracting-table/
+aliases:
+    - /ar/python-net/extract-table-from-existing-pdf-document/
 description: تعرف على كيفية استخراج بيانات الجدول من مستندات PDF الموجودة في Python.
 lastmod: "2026-06-11"
 sitemap:

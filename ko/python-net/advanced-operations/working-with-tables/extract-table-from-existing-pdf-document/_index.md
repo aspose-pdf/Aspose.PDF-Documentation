@@ -4,6 +4,8 @@ linktitle: 추출 테이블
 type: docs
 weight: 20
 url: /ko/python-net/extracting-table/
+aliases:
+    - /ko/python-net/extract-table-from-existing-pdf-document/
 description: Python으로 기존 PDF 문서에서 테이블 데이터를 추출하는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

@@ -4,6 +4,9 @@ linktitle: Markup Annotations
 type: docs
 weight: 30
 url: /python-net/markup-annotations/
+aliases:
+    - /python-net/extra-annotations/
+    - /python-net/highlights-annotation/
 description: Learn how to add, read, and delete text, caret, and replace annotations in PDF documents using Aspose.PDF for Python via .NET.
 lastmod: "2026-04-21"
 sitemap:

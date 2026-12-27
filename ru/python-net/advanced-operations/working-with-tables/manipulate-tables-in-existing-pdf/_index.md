@@ -4,6 +4,8 @@ linktitle: Управление таблицами
 type: docs
 weight: 40
 url: /ru/python-net/manipulating-tables/
+aliases:
+    - /ru/python-net/manipulate-tables-in-existing-pdf/
 description: Узнайте, как просматривать и изменять таблицы в существующих PDF‑документах с помощью Python.
 lastmod: "2026-04-27"
 sitemap:

@@ -4,6 +4,8 @@ linktitle: التعليقات التوضيحية للشكل
 type: docs
 weight: 20
 url: /ar/python-net/shape-annotations/
+aliases:
+    - /ar/python-net/figures-annotation/
 description: تعرف على كيفية إضافة التعليقات التوضيحية الخطية والمربعة والدائرة والمضلع والمتعددة الأسطر وفحصها وحذفها في مستندات PDF باستخدام Aspose.PDF لـ Python عبر .NET.
 lastmod: "2026-06-11"
 sitemap:

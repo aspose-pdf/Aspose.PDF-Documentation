@@ -4,6 +4,8 @@ linktitle: Manipuler des tables
 type: docs
 weight: 40
 url: /fr/python-net/manipulating-tables/
+aliases:
+    - /fr/python-net/manipulate-tables-in-existing-pdf/
 description: Apprenez comment inspecter et modifier les tables dans les documents PDF existants à l'aide de Python.
 lastmod: "2026-05-22"
 sitemap:

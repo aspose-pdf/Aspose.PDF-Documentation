@@ -4,6 +4,8 @@ linktitle: テーブルを抽出
 type: docs
 weight: 20
 url: /ja/python-net/extracting-table/
+aliases:
+    - /ja/python-net/extract-table-from-existing-pdf-document/
 description: Python で既存の PDF ドキュメントからテーブルデータを抽出する方法を学びます。
 lastmod: "2026-06-09"
 sitemap:

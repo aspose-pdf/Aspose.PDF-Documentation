@@ -4,6 +4,8 @@ linktitle: Форматирование текста внутри PDF
 type: docs
 weight: 70
 url: /ru/python-net/text-formatting-inside-pdf/
+aliases:
+    - /ru/python-net/determine-line-break/
 description: Узнайте, как форматировать текст внутри PDF-документов на Python с помощью настройки межстрочного и межсимвольного интервала, отступов, границ и стилей.
 lastmod: "2026-04-17"
 sitemap:

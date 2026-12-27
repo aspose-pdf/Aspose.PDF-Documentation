@@ -4,6 +4,8 @@ linktitle: Аннотации фигур
 type: docs
 weight: 20
 url: /ru/python-net/shape-annotations/
+aliases:
+    - /ru/python-net/figures-annotation/
 description: Узнайте, как добавлять, проверять и удалять аннотации линий, квадратов, кругов, полигонов и полилиний в PDF‑документах с помощью Aspose.PDF for Python via .NET.
 lastmod: "2026-04-21"
 sitemap:

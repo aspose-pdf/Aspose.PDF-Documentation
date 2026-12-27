@@ -4,6 +4,8 @@ linktitle: إضافة جداول
 type: docs
 weight: 10
 url: /ar/python-net/adding-tables/
+aliases:
+    - /ar/python-net/add-table-in-existing-pdf-document/
 description: تعرف على كيفية إضافة الجداول وتكوينها في مستندات PDF الموجودة في Python.
 lastmod: "2026-06-11"
 sitemap:

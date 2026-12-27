@@ -4,6 +4,8 @@ linktitle: Anotasi Bentuk
 type: docs
 weight: 20
 url: /id/python-net/shape-annotations/
+aliases:
+    - /id/python-net/figures-annotation/
 description: Pelajari cara menambahkan, memeriksa, dan menghapus anotasi garis, kotak, lingkaran, poligon, dan polilin dalam dokumen PDF menggunakan Aspose.PDF for Python via .NET.
 lastmod: "2026-06-12"
 sitemap:

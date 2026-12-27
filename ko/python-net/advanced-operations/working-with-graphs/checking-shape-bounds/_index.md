@@ -4,6 +4,8 @@ linktitle: 쉐이프 바운드 확인
 type: docs
 weight: 70
 url: /ko/python-net/checking-shape-bounds/
+aliases:
+    - /ko/python-net/aspose-pdf-drawing-graph-shapes-bounds-check/
 description: Python에서 PDF 그래프 컬렉션의 형상 경계를 검증하는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

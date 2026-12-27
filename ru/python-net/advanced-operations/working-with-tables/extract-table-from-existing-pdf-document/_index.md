@@ -4,6 +4,8 @@ linktitle: Извлечь таблицу
 type: docs
 weight: 20
 url: /ru/python-net/extracting-table/
+aliases:
+    - /ru/python-net/extract-table-from-existing-pdf-document/
 description: Узнайте, как извлекать данные таблиц из существующих PDF-документов на Python.
 lastmod: "2026-04-17"
 sitemap:

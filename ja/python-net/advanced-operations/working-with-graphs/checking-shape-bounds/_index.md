@@ -4,6 +4,8 @@ linktitle: シェイプの境界をチェック
 type: docs
 weight: 70
 url: /ja/python-net/checking-shape-bounds/
+aliases:
+    - /ja/python-net/aspose-pdf-drawing-graph-shapes-bounds-check/
 description: Python で PDF グラフコレクションの形状境界を検証する方法を学びましょう。
 lastmod: "2026-06-09"
 sitemap:

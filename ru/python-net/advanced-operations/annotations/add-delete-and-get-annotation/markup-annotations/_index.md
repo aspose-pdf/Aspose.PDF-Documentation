@@ -4,6 +4,9 @@ linktitle: Разметка аннотаций
 type: docs
 weight: 30
 url: /ru/python-net/markup-annotations/
+aliases:
+    - /ru/python-net/extra-annotations/
+    - /ru/python-net/highlights-annotation/
 description: Узнайте, как добавлять, считывать и удалять текст, каретку и заменять аннотации в PDF‑документах с помощью Aspose.PDF for Python via .NET.
 lastmod: "2026-04-21"
 sitemap:

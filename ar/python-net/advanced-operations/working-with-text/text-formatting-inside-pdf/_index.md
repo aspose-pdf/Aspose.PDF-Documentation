@@ -4,6 +4,8 @@ linktitle: تنسيق النص داخل PDF
 type: docs
 weight: 70
 url: /ar/python-net/text-formatting-inside-pdf/
+aliases:
+    - /ar/python-net/determine-line-break/
 description: تعرف على كيفية تنسيق النص داخل مستندات PDF في Python باستخدام خيارات المسافات والحدود والمسافات البادئة والتصميم.
 lastmod: "2026-06-11"
 sitemap:

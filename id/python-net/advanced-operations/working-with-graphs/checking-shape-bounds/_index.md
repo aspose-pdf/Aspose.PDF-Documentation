@@ -4,6 +4,8 @@ linktitle: Periksa Batas Bentuk
 type: docs
 weight: 70
 url: /id/python-net/checking-shape-bounds/
+aliases:
+    - /id/python-net/aspose-pdf-drawing-graph-shapes-bounds-check/
 description: Pelajari cara memvalidasi batas bentuk dalam kumpulan grafik PDF menggunakan Python.
 lastmod: "2026-06-12"
 sitemap:

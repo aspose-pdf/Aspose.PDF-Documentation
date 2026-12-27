@@ -4,6 +4,8 @@ linktitle: Добавление таблиц
 type: docs
 weight: 10
 url: /ru/python-net/adding-tables/
+aliases:
+    - /ru/python-net/add-table-in-existing-pdf-document/
 description: Узнайте, как добавлять и настраивать таблицы в существующих PDF‑документах с помощью Python.
 lastmod: "2026-04-17"
 sitemap:

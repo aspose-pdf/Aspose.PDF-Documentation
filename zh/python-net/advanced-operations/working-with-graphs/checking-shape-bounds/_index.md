@@ -4,6 +4,8 @@ linktitle: 检查形状边界
 type: docs
 weight: 70
 url: /zh/python-net/checking-shape-bounds/
+aliases:
+    - /zh/python-net/aspose-pdf-drawing-graph-shapes-bounds-check/
 description: 了解如何在 Python 中验证 PDF 图形集合中的形状边界。
 lastmod: "2026-06-08"
 sitemap:

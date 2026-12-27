@@ -4,6 +4,8 @@ linktitle: Конвертировать PDF в PDF/A, PDF/E и PDF/X
 type: docs
 weight: 120
 url: /ru/python-net/convert-pdf-to-pdf_x/
+aliases:
+    - /ru/python-net/convert-pdf-to-pdfa/
 lastmod: "2026-04-14"
 description: Узнайте, как конвертировать файлы PDF в PDF/A, PDF/E и PDF/X на Python с помощью Aspose.PDF for Python via .NET для архивных, доступных и печатных рабочих процессов.
 sitemap:

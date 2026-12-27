@@ -4,6 +4,8 @@ linktitle: Annotations de forme
 type: docs
 weight: 20
 url: /fr/python-net/shape-annotations/
+aliases:
+    - /fr/python-net/figures-annotation/
 description: Découvrez comment ajouter, inspecter et supprimer les annotations de ligne, carré, cercle, polygone et polyligne dans les documents PDF en utilisant Aspose.PDF for Python via .NET.
 lastmod: "2026-05-22"
 sitemap:

@@ -4,6 +4,8 @@ linktitle: تحقق من حدود الشكل
 type: docs
 weight: 70
 url: /ar/python-net/checking-shape-bounds/
+aliases:
+    - /ar/python-net/aspose-pdf-drawing-graph-shapes-bounds-check/
 description: تعرف على كيفية التحقق من حدود الشكل في مجموعات رسومات PDF في Python.
 lastmod: "2026-06-11"
 sitemap:

@@ -4,6 +4,8 @@ linktitle: Watermark Annotations
 type: docs
 weight: 70
 url: /python-net/watermark-annotations/
+aliases:
+    - /python-net/sticky-annotations/
 description: Learn how to add, inspect, and delete watermark annotations in PDF documents using Aspose.PDF for Python via .NET.
 lastmod: "2026-04-21"
 sitemap:

@@ -4,6 +4,9 @@ linktitle: 마크업 주석
 type: docs
 weight: 30
 url: /ko/python-net/markup-annotations/
+aliases:
+    - /ko/python-net/extra-annotations/
+    - /ko/python-net/highlights-annotation/
 description: .NET을 통해 Aspose.PDF for Python을 사용하여 PDF 문서에서 텍스트, 캐럿 및 주석을 추가, 읽고, 삭제하고, 주석을 바꾸는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

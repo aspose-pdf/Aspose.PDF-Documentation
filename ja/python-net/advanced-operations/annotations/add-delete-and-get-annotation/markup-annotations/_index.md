@@ -4,6 +4,9 @@ linktitle: マークアップ注釈
 type: docs
 weight: 30
 url: /ja/python-net/markup-annotations/
+aliases:
+    - /ja/python-net/extra-annotations/
+    - /ja/python-net/highlights-annotation/
 description: .NET 経由で Aspose.PDF for Python を使用して、PDF ドキュメント内のテキスト、キャレット、注釈を追加、読み取り、削除する方法、および注釈を置換する方法について説明します。
 lastmod: "2026-06-09"
 sitemap:

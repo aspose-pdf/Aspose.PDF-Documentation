@@ -4,6 +4,8 @@ linktitle: 表の追加
 type: docs
 weight: 10
 url: /ja/python-net/adding-tables/
+aliases:
+    - /ja/python-net/add-table-in-existing-pdf-document/
 description: Python で既存の PDF 文書に表を追加して設定する方法を学びましょう。
 lastmod: "2026-06-09"
 sitemap:

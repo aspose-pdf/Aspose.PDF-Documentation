@@ -4,6 +4,8 @@ linktitle: 셰이프 주석
 type: docs
 weight: 20
 url: /ko/python-net/shape-annotations/
+aliases:
+    - /ko/python-net/figures-annotation/
 description: .NET을 통해 Aspose.PDF for Python을 사용하여 PDF 문서에서 선, 사각형, 원, 다각형 및 폴리라인 주석을 추가, 검사 및 삭제하는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

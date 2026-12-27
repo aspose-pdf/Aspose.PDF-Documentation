@@ -4,6 +4,8 @@ linktitle: 테이블 추가
 type: docs
 weight: 10
 url: /ko/python-net/adding-tables/
+aliases:
+    - /ko/python-net/add-table-in-existing-pdf-document/
 description: Python에서 기존 PDF 문서에 테이블을 추가하고 구성하는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

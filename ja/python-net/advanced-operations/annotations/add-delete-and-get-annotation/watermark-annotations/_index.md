@@ -4,6 +4,8 @@ linktitle: ウォーターマーク注釈
 type: docs
 weight: 70
 url: /ja/python-net/watermark-annotations/
+aliases:
+    - /ja/python-net/sticky-annotations/
 description: .NET 経由で Aspose.PDF for Python を使用して PDF ドキュメント内のウォーターマーク注釈を追加、確認、削除する方法について説明します。
 lastmod: "2026-06-09"
 sitemap:

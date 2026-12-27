@@ -4,6 +4,8 @@ linktitle: Check Shape Bounds
 type: docs
 weight: 70
 url: /python-net/checking-shape-bounds/
+aliases:
+    - /python-net/aspose-pdf-drawing-graph-shapes-bounds-check/
 description: Learn how to validate shape bounds in PDF graph collections in Python.
 lastmod: "2026-04-16"
 sitemap:

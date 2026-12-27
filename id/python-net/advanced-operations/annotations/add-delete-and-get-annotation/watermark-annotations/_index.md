@@ -4,6 +4,8 @@ linktitle: Anotasi Watermark
 type: docs
 weight: 70
 url: /id/python-net/watermark-annotations/
+aliases:
+    - /id/python-net/sticky-annotations/
 description: Pelajari cara menambahkan, memeriksa, dan menghapus anotasi watermark pada dokumen PDF menggunakan Aspose.PDF for Python via .NET.
 lastmod: "2026-06-12"
 sitemap:

@@ -4,6 +4,8 @@ linktitle: Working with PDF layers
 type: docs
 weight: 50
 url: /python-net/working-with-pdf-layers/
+aliases:
+    - python-net/work-with-pdf-layers/
 description: Learn how to add, lock, extract, flatten, and merge PDF layers in Python.
 lastmod: "2026-04-27"
 sitemap:

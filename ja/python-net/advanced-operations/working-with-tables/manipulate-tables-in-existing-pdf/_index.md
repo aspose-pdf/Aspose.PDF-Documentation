@@ -4,6 +4,8 @@ linktitle: テーブルを操作
 type: docs
 weight: 40
 url: /ja/python-net/manipulating-tables/
+aliases:
+    - /ja/python-net/manipulate-tables-in-existing-pdf/
 description: Python を使用して既存の PDF ドキュメント内のテーブルを検査および変更する方法を学びます。
 lastmod: "2026-06-09"
 sitemap:

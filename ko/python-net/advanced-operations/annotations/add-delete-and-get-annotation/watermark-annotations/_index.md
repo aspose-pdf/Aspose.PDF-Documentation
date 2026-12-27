@@ -4,6 +4,8 @@ linktitle: 워터마크 주석
 type: docs
 weight: 70
 url: /ko/python-net/watermark-annotations/
+aliases:
+    - /ko/python-net/sticky-annotations/
 description: .NET을 통해 Python용 Aspose.PDF 를 사용하여 PDF 문서에서 워터마크 주석을 추가, 검사 및 삭제하는 방법을 알아봅니다.
 lastmod: "2026-06-10"
 sitemap:

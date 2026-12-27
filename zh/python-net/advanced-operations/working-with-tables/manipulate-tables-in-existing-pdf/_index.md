@@ -4,6 +4,8 @@ linktitle: 操作表格
 type: docs
 weight: 40
 url: /zh/python-net/manipulating-tables/
+aliases:
+    - /zh/python-net/manipulate-tables-in-existing-pdf/
 description: 学习如何使用 Python 检查和修改现有 PDF 文档中的表格。
 lastmod: "2026-06-08"
 sitemap:

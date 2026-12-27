@@ -4,6 +4,8 @@ linktitle: Mise en forme du texte dans PDF
 type: docs
 weight: 70
 url: /fr/python-net/text-formatting-inside-pdf/
+aliases:
+    - /fr/python-net/determine-line-break/
 description: Découvrez comment mettre en forme le texte dans des documents PDF en Python à l'aide des espacements, bordures, retraits et options de style.
 lastmod: "2026-05-25"
 sitemap:

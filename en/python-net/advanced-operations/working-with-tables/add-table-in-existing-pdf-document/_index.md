@@ -4,6 +4,8 @@ linktitle: Adding Tables
 type: docs
 weight: 10
 url: /python-net/adding-tables/
+aliases:
+    - /python-net/add-table-in-existing-pdf-document/
 description: Learn how to add and configure tables in existing PDF documents in Python.
 lastmod: "2026-05-05"
 sitemap:

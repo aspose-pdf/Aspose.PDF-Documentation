@@ -4,6 +4,8 @@ linktitle: シェイプ注釈
 type: docs
 weight: 20
 url: /ja/python-net/shape-annotations/
+aliases:
+    - /ja/python-net/figures-annotation/
 description: .NET 経由の Aspose.PDF for Python を使用して、PDF ドキュメント内の線、四角形、円、多角形、およびポリラインの注釈を追加、検査、削除する方法を学習します。
 lastmod: "2026-06-09"
 sitemap:

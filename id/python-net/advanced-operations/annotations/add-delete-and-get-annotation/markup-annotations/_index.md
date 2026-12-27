@@ -4,6 +4,9 @@ linktitle: Anotasi Penandaan
 type: docs
 weight: 30
 url: /id/python-net/markup-annotations/
+aliases:
+    - /id/python-net/extra-annotations/
+    - /id/python-net/highlights-annotation/
 description: Pelajari cara menambah, membaca, dan menghapus teks, caret, serta mengganti anotasi dalam dokumen PDF menggunakan Aspose.PDF for Python via .NET.
 lastmod: "2026-06-12"
 sitemap:

@@ -4,6 +4,8 @@ linktitle: 水印注释
 type: docs
 weight: 70
 url: /zh/python-net/watermark-annotations/
+aliases:
+    - /zh/python-net/sticky-annotations/
 description: 了解如何使用 Aspose.PDF for Python via .NET 在 PDF 文档中添加、检查和删除水印注释。
 lastmod: "2026-06-08"
 sitemap:

@@ -4,6 +4,9 @@ linktitle: Annotations de balisage
 type: docs
 weight: 30
 url: /fr/python-net/markup-annotations/
+aliases:
+    - /fr/python-net/extra-annotations/
+    - /fr/python-net/highlights-annotation/
 description: Apprenez comment ajouter, lire et supprimer du texte, du caret, et remplacer les annotations dans les documents PDF à l’aide d’Aspose.PDF for Python via .NET.
 lastmod: "2026-05-22"
 sitemap:

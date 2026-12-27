@@ -4,6 +4,8 @@ linktitle: التعليقات التوضيحية للعلامة المائية
 type: docs
 weight: 70
 url: /ar/python-net/watermark-annotations/
+aliases:
+    - /ar/python-net/sticky-annotations/
 description: تعرف على كيفية إضافة التعليقات التوضيحية للعلامة المائية وفحصها وحذفها في مستندات PDF باستخدام Aspose.PDF لـ Python عبر .NET.
 lastmod: "2026-06-11"
 sitemap:

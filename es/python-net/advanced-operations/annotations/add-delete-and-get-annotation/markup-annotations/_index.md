@@ -4,6 +4,9 @@ linktitle: Anotaciones de marcado
 type: docs
 weight: 30
 url: /es/python-net/markup-annotations/
+aliases:
+    - /es/python-net/extra-annotations/
+    - /es/python-net/highlights-annotation/
 description: Aprende cómo agregar, leer y eliminar texto, cursor y reemplazar anotaciones en documentos PDF usando Aspose.PDF for Python via .NET.
 lastmod: "2026-04-21"
 sitemap:
