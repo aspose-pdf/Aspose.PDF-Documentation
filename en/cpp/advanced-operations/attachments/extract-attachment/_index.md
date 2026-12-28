@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /cpp/extract-attachment/
 description: Extract embedded files by name, inspect file metadata, and save a file from a PDF attachment annotation in C++.
-lastmod: "2026-12-16"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -112,12 +112,12 @@ void ExtractAll(String inputFile, String outputDir)
 
 A [FileAttachmentAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/fileattachmentannotation/) associates a file with a location on a PDF page. To retrieve the file, read the annotations on that page.
 
-This example checks only page 1. For pages with mixed annotation types, check the annotation type before calling `ExplicitCast`.
+This example checks only page 1. It skips annotations that do not contain file attachments.
 
 1. Open `inputFile` with [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Access the pages with [get_Pages()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/get_pages/) and select page 1 with [PageCollection::idx_get(1)](https://reference.aspose.com/pdf/cpp/aspose.pdf/pagecollection/idx_get/).
 1. Call [Page::get_Annotations()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/) and iterate over the [AnnotationCollection](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationcollection/).
-1. Cast the annotation to [FileAttachmentAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/fileattachmentannotation/) with `ExplicitCast`. Skip a null result.
+1. Cast the annotation to [FileAttachmentAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/fileattachmentannotation/) with `System::AsCast`. Skip a null result.
 1. Call [get_File()](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/fileattachmentannotation/get_file/) to retrieve the [FileSpecification](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/). Extract the base name from [get_Name()](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/get_name/) with [Path::GetFileName()](https://reference.aspose.com/pdf/cpp/system.io/path/getfilename/).
 1. Prefix the name with `extracted-` and use [Path::Combine()](https://reference.aspose.com/pdf/cpp/system.io/path/combine/) to build the path in `outputDir`.
 1. Create the output file with [File::Create()](https://reference.aspose.com/pdf/cpp/system.io/file/create/). Copy the stream returned by [get_Contents()](https://reference.aspose.com/pdf/cpp/aspose.pdf/filespecification/get_contents/) to the file with [CopyTo()](https://reference.aspose.com/pdf/cpp/system.io/stream/copyto/), then call [Close()](https://reference.aspose.com/pdf/cpp/system.io/stream/close/) on the output stream.
@@ -143,7 +143,8 @@ void ExtractAnnotation(String inputFile, String outputDir)
 {
     auto document = MakeObject<Document>(inputFile);
     for (auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
-        auto attachment = ExplicitCast<FileAttachmentAnnotation>(annotation);
+        // AsCast returns null for annotations of other types.
+        auto attachment = System::AsCast<FileAttachmentAnnotation>(annotation);
         if (!attachment) continue;
         auto file = attachment->get_File();
         auto name = u"extracted-" + System::IO::Path::GetFileName(file->get_Name());

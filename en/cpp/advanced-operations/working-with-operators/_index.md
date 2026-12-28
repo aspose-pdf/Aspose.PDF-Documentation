@@ -5,7 +5,7 @@ type: docs
 weight: 80
 url: /cpp/working-with-operators/
 description: Use PDF operators to add images, remove selected graphics instructions, and draw reusable XForms with Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -107,9 +107,10 @@ void RemoveGraphics(String inputFile, String outputFile)
     auto removed = MakeObject<System::Collections::Generic::List<SharedPtr<Operator>>>();
     for (auto& item : contents)
     {
-        if (System::ExplicitCast<Stroke>(item)
-            || System::ExplicitCast<ClosePathStroke>(item)
-            || System::ExplicitCast<Fill>(item))
+        // AsCast returns null when the operator has another type.
+        if (System::AsCast<Stroke>(item)
+            || System::AsCast<ClosePathStroke>(item)
+            || System::AsCast<Fill>(item))
             removed->Add(item);
     }
     contents->Delete(removed);

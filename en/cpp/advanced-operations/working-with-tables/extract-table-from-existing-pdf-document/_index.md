@@ -5,22 +5,23 @@ type: docs
 weight: 20
 url: /cpp/extracting-table/
 description: Read table rows, cells, and text segments from an existing PDF in C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: monthly
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Read PDF Table Content with TableAbsorber in C++
-Abstract: Scan each PDF page for tables with TableAbsorber. Read each detected cell's text segments and print the rows to the console.
+Abstract: Scan each PDF page for tables with TableAbsorber. Print the extracted rows to the console and save them to a text file.
 ---
 
 ## Extract tables from every page
 
-Scanning every page of an existing PDF yields the text of detected tables, which the code prints to the console one row per line.
+Extract table text from every page of a PDF, with one line per row and a vertical bar before each cell.
 
 1. Open the input PDF as a [`Document`](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) and iterate over its pages.
 2. Create a fresh [`TableAbsorber`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/) for each page and call [`TableAbsorber::Visit()`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/tableabsorber/visit/).
-3. Traverse the [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) rows and [`AbsorbedCell`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedcell/) objects. Print each cell's text segments and end each row with a newline.
+3. Traverse the [`AbsorbedTable`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedtable/) rows and [`AbsorbedCell`](https://reference.aspose.com/pdf/cpp/aspose.pdf.text/absorbedcell/) objects. Append each cell's text segments to a `StringBuilder` and add a newline after each row.
+4. Print the collected text to the console and save it to `outputFile` with `System::IO::File::WriteAllText()`.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
@@ -35,7 +36,9 @@ Scanning every page of an existing PDF yields the text of detected tables, which
 #include <Aspose.PDF.Cpp/Text/TextSegment.h>
 #include <Aspose.PDF.Cpp/Text/TextSegmentCollection.h>
 #include <system/collections/list.h>
-#include <iostream>
+#include <system/io/file.h>
+#include <system/text/string_builder.h>
+#include <system/console.h>
 
 using namespace System;
 using namespace Aspose::Pdf;
@@ -44,26 +47,29 @@ using namespace Aspose::Pdf::Text;
 void Extract(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>(inputFile);
-    for (auto page : document->get_Pages())
+    auto sb = MakeObject<System::Text::StringBuilder>();
+    for (auto& page : document->get_Pages())
     {
         auto absorber = MakeObject<TableAbsorber>();
         absorber->Visit(page);
-        for (auto table : absorber->get_TableList())
+        for (auto& table : absorber->get_TableList())
         {
-            std::cout << "Table ----" << std::endl;
-            for (auto row : table->get_RowList())
+            sb->AppendLine(String(u"Table ----"));
+            for (auto& row : table->get_RowList())
             {
-                for (auto cell : row->get_CellList())
+                for (auto& cell : row->get_CellList())
                 {
-                    std::cout << " | ";
-                    for (auto fragment : cell->get_TextFragments())
-                        for (auto segment : fragment->get_Segments())
-                            std::cout << segment->get_Text();
+                    sb->Append(String(u" | "));
+                    for (auto& fragment : cell->get_TextFragments())
+                        for (auto& segment : fragment->get_Segments())
+                            sb->Append(segment->get_Text());
                 }
-                std::cout << std::endl;
+                sb->AppendLine();
             }
         }
     }
+    System::Console::WriteLine(sb->ToString());
+    System::IO::File::WriteAllText(outputFile, sb->ToString());
 }
 ```
 

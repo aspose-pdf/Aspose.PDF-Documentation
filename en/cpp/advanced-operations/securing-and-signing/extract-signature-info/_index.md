@@ -5,7 +5,7 @@ type: docs
 weight: 40
 url: /cpp/extract-image-and-signature-information/
 description: Read signature algorithm details, extract a certificate or signature appearance image, and check certificate extraction using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -82,11 +82,12 @@ namespace SecuringAndSigningExamples {
 		auto document = MakeObject<Document>(inputFile, String(u"owner"));
 
 		for (const auto& field : document->get_Form()) {
-			if (!System::ExplicitCast<SignatureField>(field)) {
+			// AsCast returns null for fields that are not signatures.
+			auto signatureField = System::AsCast<SignatureField>(field);
+			if (signatureField == nullptr) {
 				continue;
 			}
 
-			auto signatureField = System::ExplicitCast<SignatureField>(field);
 			{
 				auto certificateStream = signatureField->ExtractCertificate();
 
@@ -183,11 +184,12 @@ namespace SecuringAndSigningExamples {
 		auto document = MakeObject<Document>(inputFile);
 
 		for (const auto& field : document->get_Form()) {
-			if (!System::ExplicitCast<SignatureField>(field)) {
+			// AsCast returns null for fields that are not signatures.
+			auto signatureField = System::AsCast<SignatureField>(field);
+			if (signatureField == nullptr) {
 				continue;
 			}
 
-			auto signatureField = System::ExplicitCast<SignatureField>(field);
 			{
 				auto imageStream = signatureField->ExtractImage(System::Drawing::Imaging::ImageFormat::get_Jpeg());
 

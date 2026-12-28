@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /cpp/modifying-form/
 description: Read and set text-field limits, change field appearance, delete a named field, and clear text in selected Form XObjects using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -40,7 +40,8 @@ void GetFieldLimit(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>(inputFile);
     auto field = document->get_Form()->get_Fields()->idx_get(0);
-    if (auto textBoxField = System::ExplicitCast<TextBoxField>(field))
+    // AsCast returns null when the field is not a text box.
+    if (auto textBoxField = System::AsCast<TextBoxField>(field))
     {
         std::cout << (String::Format(u"Limit: {0}", textBoxField->get_MaxLen())) << std::endl;
     }
@@ -96,7 +97,8 @@ void SetFormFieldFont(String inputFile, String outputFile)
 {
     auto document = MakeObject<Document>(inputFile);
     auto field = document->get_Form()->get_Fields()->idx_get(0);
-    if (auto textBoxField = System::ExplicitCast<TextBoxField>(field))
+    // AsCast returns null when the field is not a text box.
+    if (auto textBoxField = System::AsCast<TextBoxField>(field))
     {
         textBoxField->set_DefaultAppearance(MakeObject<DefaultAppearance>(
             FontRepository::FindFont(String(u"Calibri")), 10, Color::get_Black()->ToRgb()));

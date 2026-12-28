@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /cpp/whatsnew/
 description: Review selected Aspose.PDF for C++ release highlights, including new conversion formats, image handling, forms, and runtime improvements.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.8
@@ -436,11 +436,11 @@ RTF to PDF Conversion
 
 Convert RTF documents directly to PDF using `RtfLoadOptions`.
 
-The Aspose.PDF for C++ 26.10.0 NuGet package lacks a header required by these examples, so both are disabled in the sample project.
+Both examples work with Aspose.PDF for C++ 26.12.0 using the `RTF/RtfLoadOptions.h` header.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
-#include <Aspose.PDF.Cpp/RTF/RtfConverter.h>
+#include <Aspose.PDF.Cpp/RTF/RtfLoadOptions.h>
 #include <system/string.h>
 
 namespace RtfToPdfConversionExamples
@@ -462,7 +462,7 @@ namespace RtfToPdfConversionExamples
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
-#include <Aspose.PDF.Cpp/RTF/RtfConverter.h>
+#include <Aspose.PDF.Cpp/RTF/RtfLoadOptions.h>
 #include <system/io/file.h>
 #include <system/io/file_stream.h>
 #include <system/string.h>
@@ -626,48 +626,11 @@ namespace InvisibleTextObjectDeletionExamples
 
 RTF Loading and Conversion APIs
 
-The `RtfLoadOptions` and `RtfConverter` APIs were added ahead of the RTF conversion feature announcement in 26.2.
-
-In Aspose.PDF for C++ 26.10.0, `RtfConverter::ToPdf` is internal and unexported. The sample project also disables the `RtfLoadOptions` example because the NuGet package lacks a required header.
-
-```cpp
-//#include <Aspose.PDF.Cpp/Document.h>
-//#include <Aspose.PDF.Cpp/RTF/RtfConverter.h>
-//#include <system/io/file.h>
-//#include <system/io/file_stream.h>
-//#include <system/string.h>
-//
-//namespace RtfLoadingAndConversionExamples
-//{
-//    using namespace System;
-//    using namespace Aspose::Pdf;
-//
-//    void ConvertRtfStreamToPdf(String inputFile, String outputFile)
-//    {
-//        auto input = System::IO::File::OpenRead(inputFile);
-//        auto options = MakeObject<RtfLoadOptions>();
-//        auto document = MakeObject<Document>();
-//
-//        try
-//        {
-//            // Populate the destination document from the RTF input stream.
-//            RtfConverter::ToPdf(document, input, options);
-//            document->Save(outputFile);
-//        }
-//        catch (...)
-//        {
-//            input->Close();
-//            throw;
-//        }
-//
-//        input->Close();
-//    }
-//}
-```
+Use `RtfLoadOptions` to load an RTF file into a `Document` and save it as PDF. In Aspose.PDF for C++ 26.12.0, `RtfConverter::ToPdf` is unavailable to application code.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
-#include <Aspose.PDF.Cpp/RTF/RtfConverter.h>
+#include <Aspose.PDF.Cpp/RTF/RtfLoadOptions.h>
 #include <system/string.h>
 
 namespace RtfLoadingAndConversionExamples
@@ -2433,7 +2396,7 @@ Inspect Explicit Text State Settings
 
 Use the new `TextState::Is...Set` properties to inspect configured text attributes.
 
-The `TextState::Is...Set` accessors are protected in Aspose.PDF for C++ 26.10.0. The sample project excludes these snippets from its build.
+The `TextState::Is...Set` accessors remain protected in Aspose.PDF for C++ 26.12.0. The sample project excludes these snippets from its build.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Color.h>

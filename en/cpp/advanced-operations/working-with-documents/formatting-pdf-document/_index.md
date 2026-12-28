@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /cpp/formatting-pdf-document/
 description: Inspect and configure PDF viewer preferences, font embedding, font subsets, and opening zoom with Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -326,13 +326,14 @@ using namespace Aspose::Pdf::Annotations;
 
 void GetZoomFactor(String inputFile) {
     auto document = MakeObject<Document>(inputFile);
-    auto action = System::ExplicitCast<GoToAction>(document->get_OpenAction());
+    // AsCast returns null for other action and destination types.
+    auto action = System::AsCast<GoToAction>(document->get_OpenAction());
     if (action == nullptr) {
         System::Console::WriteLine(u"Zoom: not set");
         return;
     }
     if (action != nullptr) {
-        auto destination = System::ExplicitCast<XYZExplicitDestination>(action->get_Destination());
+        auto destination = System::AsCast<XYZExplicitDestination>(action->get_Destination());
         if (destination != nullptr) {
             System::Console::WriteLine(u"Zoom: {0}", destination->get_Zoom());
         }
