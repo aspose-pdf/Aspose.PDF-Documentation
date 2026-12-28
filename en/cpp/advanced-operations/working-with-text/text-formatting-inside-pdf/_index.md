@@ -5,7 +5,7 @@ type: docs
 weight: 70
 url: /cpp/text-formatting-inside-pdf/
 description: Control PDF text spacing, create lists, add footnotes and endnotes, and configure page layout and tabs using C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -336,6 +336,8 @@ void CreateBulletList(String inputFile, String outputFile)
 ```
 
 ### Create a numbered HTML list
+
+**SDK limitation.** In Aspose.PDF for C++ 26.12.0, this example throws an exception in `HtmlFragment::ConvertToPages` when saving the PDF.
 
 Render an ordered list containing four items using HtmlFragment.
 
@@ -940,7 +942,7 @@ void CreateMultiColumnPdf(String inputFile, String outputFile)
     box->get_ColumnInfo()->set_ColumnCount(2);
     box->get_ColumnInfo()->set_ColumnSpacing(u"5");
     box->get_ColumnInfo()->set_ColumnWidths(u"230 230");
-    auto caption = MakeObject<TextFragment>(u"By A Googler (The Official Google Blog)");
+    auto caption = MakeObject<TextFragment>(u"By Example Author");
     caption->get_TextState()->set_FontSize(8);
     caption->get_TextState()->set_LineSpacing(2);
     box->get_Paragraphs()->Add(caption);

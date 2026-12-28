@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /cpp/actions/
 description: Add document and page actions, navigation buttons, print and hide buttons, and form submission actions using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -300,8 +300,9 @@ void AddNamedActionHide(System::String inputFile, System::String outputFile)
     auto document = MakeObject<Document>(inputFile);
     auto checkboxes = MakeObject<System::Collections::Generic::List<SharedPtr<Annotation>>>();
     for (const auto& field : document->get_Form()) {
-        if (System::ExplicitCast<CheckboxField>(field)) {
-            checkboxes->Add(System::ExplicitCast<WidgetAnnotation>(field));
+        // AsCast returns null for fields that are not checkboxes.
+        if (auto checkbox = System::AsCast<CheckboxField>(field)) {
+            checkboxes->Add(checkbox);
         }
     }
 

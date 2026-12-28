@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /cpp/update-links/
 description: Change PDF link colors, recolor text in link regions, and update web destination URIs using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -23,8 +23,8 @@ Configure the Aspose.PDF for C++ SDK and create the output directory before runn
 Set each link annotation on page 1 to red. Despite the filename, the sample changes Color only; it does not change border width or dash settings.
 
 1. Open the input PDF with [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Filter page 1 annotations by [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/).
-1. Cast matching objects to [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. Iterate through the annotations on page 1.
+1. Use `System::AsCast` to select instances of [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
 1. Set the annotation [Color](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotation/set_color/) to red.
 1. Save the result with [Document::Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -46,8 +46,8 @@ void LinkAnnotationUpdateBorder(System::String inputFile, System::String outputF
 {
     auto document = MakeObject<Document>(inputFile);
     for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
-        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
-            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+        // AsCast returns null for annotations of other types.
+        if (auto linkAnnotation = System::AsCast<LinkAnnotation>(annotation)) {
             linkAnnotation->set_Color(Color::get_Red());
         }
     }
@@ -139,10 +139,9 @@ void LinkAnnotationUpdateWebDestination(System::String inputFile, System::String
 {
     auto document = MakeObject<Document>(inputFile);
     for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
-        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
-            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
-            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
-                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+        // AsCast returns null for annotations of other types.
+        if (auto linkAnnotation = System::AsCast<LinkAnnotation>(annotation)) {
+            if (auto action = System::AsCast<GoToURIAction>(linkAnnotation->get_Action())) {
                 action->set_URI(u"https://www.aspose.com");
             }
         }

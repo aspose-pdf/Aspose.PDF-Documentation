@@ -7,7 +7,7 @@ url: /cpp/convert-other-files-to-pdf/
 aliases:
     - /cpp/convert-additional-files-to-pdf/
 description: Convert text, LaTeX, Markdown, PostScript, XPS, XML, OFD, EPS, and PCL files to PDF with Aspose.PDF for C++.
-lastmod: "2026-12-17"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -174,7 +174,7 @@ namespace ConvertingExamples
 
 ## Convert Markdown to PDF
 
-Load the Markdown source with format-specific options and save it as PDF.
+**SDK limitation.** In Aspose.PDF for C++ 26.12.0, loading Markdown with `MdLoadOptions` throws `Unsupported load format!`. The example stops before saving the PDF.
 
 1. Create [MdLoadOptions](https://reference.aspose.com/pdf/cpp/aspose.pdf/mdloadoptions/).
 1. Construct a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) with the input file path and the load options.

@@ -4,25 +4,25 @@ linktitle: Check Shape Bounds
 type: docs
 weight: 70
 url: /cpp/checking-shape-bounds/
-description: Review the supplied disabled example for checking whether a shape fits inside its PDF graph using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+description: Check whether a rectangle fits inside a PDF graph and handle an out-of-bounds shape with Aspose.PDF for C++.
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Review Graph Shape Bounds Validation in C++
-Abstract: Inspect how the supplied source would enable bounds checking and catch an exception when adding a rectangle with Aspose.PDF for C++. The bounds-checking workflow is commented out and is not executed by the function as supplied.
+Abstract: Enable bounds checking before adding a rectangle to a PDF graph. Catch the exception when the rectangle extends past the left edge and save the graph without the rectangle.
 ---
 
-## Bounds checking: disabled source example
+## Check whether a rectangle fits inside a graph
 
-Page creation, graph setup, and bounds checking are inside a block comment. The active function does not perform a bounds check or explicitly add a page.
+The rectangle starts at x = -1, so its left edge falls outside the graph. The example prints `Bounds not fit. Container dimensions: 100x100` and saves a PDF showing only the graph border.
 
-1. Create a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Inspect the commented setup for a 100-by-100 [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/).
-1. Review the drawing [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/) positioned at x = -1.
-1. Inspect the call to UpdateBoundsCheckMode() with ThrowExceptionIfDoesNotFit.
-1. Review the shape addition and System::Exception handler.
+1. Create a PDF document and add a page.
+1. Add a 100-by-100 [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) with a black border to the page.
+1. Create a 50-by-50 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/) at (-1, 0).
+1. Call `UpdateBoundsCheckMode()` on the shapes collection with `BoundsCheckMode::ThrowExceptionIfDoesNotFit`.
+1. Try to add the rectangle. Catch `System::Exception` and print its message.
 1. Save the PDF with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -48,7 +48,7 @@ using namespace Aspose::Pdf::Drawing;
 void CheckShapeBounds(String outputFile)
 {
     auto document = MakeObject<Document>();
-    /*auto page = document->get_Pages()->Add();
+    auto page = document->get_Pages()->Add();
     auto graph = MakeObject<Graph>(100.0, 100.0);
     graph->set_Top(10);
     graph->set_Left(15);
@@ -65,7 +65,7 @@ void CheckShapeBounds(String outputFile)
     catch (const System::Exception &ex)
     {
         std::cout << ex->get_Message() << std::endl;
-    }*/
+    }
 
     document->Save(outputFile);
 }

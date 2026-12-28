@@ -5,7 +5,7 @@ type: docs
 weight: 10
 url: /cpp/adding-tables/
 description: Create PDF tables with cell spans, images, borders, padding, and repeating headers in C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: monthly
     priority: 0.7
@@ -867,7 +867,7 @@ void RotatedTextTable(String inputFile, String outputFile)
     {
         auto cell = row->get_Cells()->Add();
         auto textFragment =
-            MakeObject<TextFragment>(String(u"Cell 1 ") + String::Format(u"{0}", (cellCount - 1)));
+			MakeObject<TextFragment>(String(u"Cell ") + String::Format(u"{0}", (cellCount + 1)));
         textFragment->get_TextState()->set_Rotation(90 * cellCount);
         textFragment->set_HorizontalAlignment(HorizontalAlignment::Center);
         cell->get_Paragraphs()->Add(textFragment);

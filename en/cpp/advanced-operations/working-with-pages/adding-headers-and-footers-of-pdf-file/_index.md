@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /cpp/add-headers-and-footers-of-pdf-file/
 description: Add text, images, HTML, LaTeX, tables, and page-number placeholders to PDF headers and footers using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -112,7 +112,7 @@ void AddHeaderAndFooterAsImage(System::String inputFile, System::String imageFil
 
 ## Add HTML headers and footers
 
-The supplied README reports that this example compiled but threw from HtmlFragment::ConvertToPages during saving with SDK 26.7.0. The API usage is preserved; verify it with the SDK version you use.
+**SDK limitation.** In Aspose.PDF for C++ 26.12.0, this example throws an exception in `HtmlFragment::ConvertToPages` when saving the PDF.
 
 1. Create two [HeaderFooter](https://reference.aspose.com/pdf/cpp/aspose.pdf/headerfooter/) objects.
 1. Add [HtmlFragment](https://reference.aspose.com/pdf/cpp/aspose.pdf/htmlfragment/) content to each and set margins.
@@ -134,7 +134,7 @@ using namespace System;
 using namespace Aspose::Pdf;
 
 // Port of AddHeaderFooterExamples.addHeaderAndFooterAsHtml.
-// SDK 26.7.0 throws from HtmlFragment::ConvertToPages when saving this example.
+// SDK 26.12.0 throws from HtmlFragment::ConvertToPages when saving this example.
 void AddHeaderAndFooterAsHtml(System::String inputFile, System::String outputFile)
 {
     auto header = MakeObject<HeaderFooter>();

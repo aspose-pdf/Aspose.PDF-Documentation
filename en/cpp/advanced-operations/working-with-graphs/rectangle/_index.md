@@ -5,22 +5,23 @@ type: docs
 weight: 50
 url: /cpp/add-rectangle/
 description: Create filled rectangles, alpha colors, gradient fills, and graph stacking examples using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Fill PDF Rectangles and Control Transparency and Stacking in C++
-Abstract: Learn how to style rectangle drawings with solid, alpha-channel, and axial-gradient colors in Aspose.PDF for C++. The examples also set Graph ZIndex values and retain a disabled outline-rectangle sample.
+Abstract: Draw an outlined rectangle inside a graph with a red border. Use Aspose.PDF for C++ to apply solid, transparent, or gradient fills and control graph stacking with ZIndex.
 ---
 
-## Outline rectangle: disabled source example
+## Draw an outlined rectangle
 
-The drawing and page-creation statements are commented out. As supplied, the function does not draw a rectangle or explicitly add a page.
+Add a caption above a graph and draw a rectangle inside its red border.
 
-1. Create a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Inspect the commented page, text, [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/), and [Aspose::Pdf::Drawing::Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/) statements.
-1. Review the commented graph border and shape-addition calls.
+1. Create a PDF document and add a page.
+1. Add a `TextFragment` with the caption "Rectangle" to the page.
+1. Add a 400-by-300 [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) and set its border color to red.
+1. Create a 350-by-250 [Rectangle](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/rectangle/) at (20, 20) and add it to the graph's `Shapes` collection.
 1. Save the PDF with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp
@@ -44,17 +45,16 @@ using namespace Aspose::Pdf::Text;
 void AddRectangle(String outputFile)
 {
     auto document = MakeObject<Document>();
-    //auto page = document->get_Pages()->Add();
-    //auto textFragment = MakeObject<TextFragment>(u"Rectangle");
-    //page->get_Paragraphs()->Add(textFragment);
+    auto page = document->get_Pages()->Add();
+    auto textFragment = MakeObject<TextFragment>(u"Rectangle");
+    page->get_Paragraphs()->Add(textFragment);
 
-    //auto graph = MakeObject<Graph>(400.0, 300.0);
-    //page->get_Paragraphs()->Add(graph);
-    //graph->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
+    auto graph = MakeObject<Graph>(400.0, 300.0);
+    page->get_Paragraphs()->Add(graph);
+    graph->set_Border(MakeObject<BorderInfo>(BorderSide::All, Color::get_Red()));
 
-    //auto rectangle = MakeObject<Aspose::Pdf::Drawing::Rectangle>(20, 20, 350, 250);
-    //graph->get_Shapes()->Add(rectangle);
-    //page->get_Paragraphs()->Add(textFragment);
+    auto rectangle = MakeObject<Aspose::Pdf::Drawing::Rectangle>(20, 20, 350, 250);
+    graph->get_Shapes()->Add(rectangle);
 
     document->Save(outputFile);
 }

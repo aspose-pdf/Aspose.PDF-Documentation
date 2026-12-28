@@ -5,7 +5,7 @@ type: docs
 weight: 50
 url: /cpp/search-and-get-images-from-pdf-document/
 description: Inspect image placement dimensions, coordinates, resolution, color types, and drawing transformations on the first PDF page with Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -151,18 +151,19 @@ void ExtractInformation(String inputFile, String outputFile)
     std::vector<SharedPtr<Matrix>> states{MakeObject<Matrix>(1, 0, 0, 1, 0, 0)};
     for (auto& op : page->get_Contents())
     {
-        if (System::ExplicitCast<GSave>(op))
+        // AsCast returns null when the operator has another type.
+        if (System::AsCast<GSave>(op))
             states.push_back(MakeObject<Matrix>(states.back()));
-        else if (System::ExplicitCast<GRestore>(op))
+        else if (System::AsCast<GRestore>(op))
         {
             if (states.size() > 1)
                 states.pop_back();
         }
-        else if (auto concatenate = System::ExplicitCast<ConcatenateMatrix>(op))
+        else if (auto concatenate = System::AsCast<ConcatenateMatrix>(op))
         {
             states.back() = states.back()->Multiply(concatenate->get_Matrix());
         }
-        else if (auto draw = System::ExplicitCast<Do>(op))
+        else if (auto draw = System::AsCast<Do>(op))
         {
             const auto name = draw->get_Name();
             if (images->get_Names()->Contains(name))

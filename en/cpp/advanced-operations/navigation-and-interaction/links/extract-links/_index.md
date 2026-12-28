@@ -5,7 +5,7 @@ type: docs
 weight: 30
 url: /cpp/extract-links/
 description: Read link annotation locations and extract web destination URIs from the first PDF page using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -24,7 +24,7 @@ Inspect page 1 and print each link annotation's page index and rectangle. This e
 
 1. Open the input PDF with [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Iterate through the first page [Annotations](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/get_annotations/).
-1. Filter by [AnnotationType](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/annotationtype/) and cast matching objects to [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
+1. Use `System::AsCast` to keep only annotations that can be cast to [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
 1. Print the page index and rectangle from each [LinkAnnotation](https://reference.aspose.com/pdf/cpp/aspose.pdf.annotations/linkannotation/).
 
 ```cpp
@@ -46,8 +46,8 @@ void ExtractLinkAnnotation(System::String inputFile)
 {
     auto document = MakeObject<Document>(inputFile);
     for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
-        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
-            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
+        // AsCast returns null for annotations of other types.
+        if (auto linkAnnotation = System::AsCast<LinkAnnotation>(annotation)) {
             std::cout << "Page: " << linkAnnotation->get_PageIndex()
             << ", location: " << linkAnnotation->get_Rect()->ToString() << std::endl;
         }
@@ -83,10 +83,9 @@ void ExtractHyperlinks(System::String inputFile)
 {
     auto document = MakeObject<Document>(inputFile);
     for (const auto& annotation : document->get_Pages()->idx_get(1)->get_Annotations()) {
-        if (annotation->get_AnnotationType() == AnnotationType::Link && System::ExplicitCast<LinkAnnotation>(annotation)) {
-            auto linkAnnotation = System::ExplicitCast<LinkAnnotation>(annotation);
-            if (System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action())) {
-                auto action = System::ExplicitCast<GoToURIAction>(linkAnnotation->get_Action());
+        // AsCast returns null for annotations of other types.
+        if (auto linkAnnotation = System::AsCast<LinkAnnotation>(annotation)) {
+            if (auto action = System::AsCast<GoToURIAction>(linkAnnotation->get_Action())) {
                 std::cout << "Page " << linkAnnotation->get_PageIndex() << ", URI:" << action->get_URI() << std::endl;
             }
         }

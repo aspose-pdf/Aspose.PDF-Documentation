@@ -4,23 +4,24 @@ linktitle: Add Line
 type: docs
 weight: 40
 url: /cpp/add-line/
-description: Draw a dashed line and page-spanning diagonals, and inspect a disabled line example using Aspose.PDF for C++.
-lastmod: "2026-11-26"
+description: Draw horizontal lines, dashed lines, and page-spanning diagonals in a PDF with Aspose.PDF for C++.
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
 TechArticle: true
 AlternativeHeadline: Style PDF Lines and Draw Diagonals across a Page in C++
-Abstract: Learn how to configure a line dash pattern and draw diagonals across a PDF page with Aspose.PDF for C++. The supplied basic-line example is also included with its drawing statements left commented out.
+Abstract: Create a line from two endpoints and add it to a PDF graph. Configure dash patterns and draw diagonals across a page with Aspose.PDF for C++.
 ---
 
-## Basic line: disabled source example
+## Draw a horizontal line
 
-Page creation and all drawing statements are commented out. The active code only creates a document and calls Save(); it does not draw a line or explicitly add a page.
+Use the same y-coordinate for both endpoints to draw a horizontal line.
 
-1. Create a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
-1. Inspect the commented page, [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/), and [Line](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/line/) construction statements.
-1. Review the commented dash settings and the addition to Shapes.
+1. Create a PDF document and add a page.
+1. Add a 400-by-400 [Graph](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/graph/) to the page.
+1. Create a [Line](https://reference.aspose.com/pdf/cpp/aspose.pdf.drawing/line/) from (100, 100) to (200, 100).
+1. Set the dash array and phase, then add the line to the graph's `Shapes` collection.
 1. Save the PDF with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
 ```cpp

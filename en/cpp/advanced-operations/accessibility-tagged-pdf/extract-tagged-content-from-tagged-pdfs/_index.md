@@ -5,7 +5,7 @@ type: docs
 weight: 20
 url: /cpp/extract-tagged-content-from-tagged-pdfs/
 description: Access tagged PDF content in C++, inspect structure roots and child elements, and update accessibility metadata.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -91,12 +91,12 @@ void GetRootStructure(System::String outputFile)
 
 Read accessibility properties from an existing structure tree and update nested elements.
 
-The sample assumes that the root contains a child at index 1. Inspect the input structure before applying the same indexing to another document.
+The root must have at least one child. Check the structure tree before accessing the first child.
 
 1. Open the tagged input PDF as a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/) and get its [ITaggedContent](https://reference.aspose.com/pdf/cpp/aspose.pdf.tagged/itaggedcontent/).
 1. Read the structure-tree root children with [get_ChildElements()](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/element/).
 1. Cast each applicable child to [StructureElement](https://reference.aspose.com/pdf/cpp/aspose.pdf.logicalstructure/structureelement/) and print its title, language, actual text, expansion text, and alternative text.
-1. Select the root child at index 1 and iterate through its children.
+1. Select the root's first child at index 0 and iterate through its children.
 1. Update the metadata of each applicable child.
 1. Save the document with [Save()](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/save/).
 
@@ -108,6 +108,7 @@ The sample assumes that the root contains a child at index 1. Inspect the input 
 #include <Aspose.PDF.Cpp/Tagged/LogicalStructure/ElementList.h>
 #include <Aspose.PDF.Cpp/Tagged/LogicalStructure/StructTreeRootElement.h>
 #include <Aspose.PDF.Cpp/Tagged/LogicalStructure/StructureElement.h>
+#include <system/console.h>
 
 using namespace System;
 using namespace Aspose::Pdf;
@@ -121,7 +122,8 @@ void AccessChildElements(System::String inputFile, System::String outputFile)
 
     auto elementList = taggedContent->get_StructTreeRootElement()->get_ChildElements();
     for (const auto& element : elementList) {
-        if (auto structureElement = System::ExplicitCast<StructureElement>(element)) {
+        // AsCast returns null for elements of other types.
+        if (auto structureElement = System::AsCast<StructureElement>(element)) {
             std::cout << "StructureElement properties - "
             << "title: " << structureElement->get_Title()
             << ", language: " << structureElement->get_Language()
@@ -131,9 +133,10 @@ void AccessChildElements(System::String inputFile, System::String outputFile)
         }
     }
 
-    auto firstChild = taggedContent->get_RootElement()->get_ChildElements()->idx_get(1);
+    // ElementList indexes are zero-based.
+    auto firstChild = taggedContent->get_RootElement()->get_ChildElements()->idx_get(0);
     for (const auto& element : firstChild->get_ChildElements()) {
-        if (auto structureElement = System::ExplicitCast<StructureElement>(element)) {
+        if (auto structureElement = System::AsCast<StructureElement>(element)) {
             structureElement->set_Title(u"title");
             structureElement->set_Language(u"fr-FR");
             structureElement->set_ActualText(u"actual text");

@@ -5,7 +5,7 @@ type: docs
 weight: 80
 url: /cpp/extract-vector-data-from-pdf/
 description: Inspect vector graphics properties and export page or element graphics to SVG with Aspose.PDF for C++.
-lastmod: "2026-11-26"
+lastmod: "2026-12-27"
 sitemap:
     changefreq: "monthly"
     priority: 0.7
@@ -68,18 +68,21 @@ void ExtractGraphicsElements(System::String inputFile, System::String outputFile
 
 ## Save page vector graphics as SVG
 
-Attempt to export the vector graphics from page 1.
-
-The example does not inspect the method return value. Check whether export succeeded before using the output.
+Export all vector graphics from page 1 to a single SVG file.
 
 1. Open the input PDF as a [Document](https://reference.aspose.com/pdf/cpp/aspose.pdf/document/).
 1. Select the first [Page](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/).
-1. Call [TrySaveVectorGraphics()](https://reference.aspose.com/pdf/cpp/aspose.pdf/page/) with the output path.
+1. Call `GraphicsAbsorber::Visit()` on the page to collect its graphics elements.
+1. Pass the collected elements, the page, and the output path to `SvgExtractor::Extract()`.
 
 ```cpp
 #include <Aspose.PDF.Cpp/Document.h>
 #include <Aspose.PDF.Cpp/Page.h>
 #include <Aspose.PDF.Cpp/PageCollection.h>
+#include <Aspose.PDF.Cpp/Vector/Extraction/SvgExtractor.h>
+#include <Aspose.PDF.Cpp/Vector/GraphicsAbsorber.h>
+#include <Aspose.PDF.Cpp/Vector/Model/GraphicElement.h>
+#include <Aspose.PDF.Cpp/Vector/Model/GraphicElementCollection.h>
 
 using namespace Aspose::Pdf;
 using namespace Aspose::Pdf::Vector;
@@ -88,7 +91,13 @@ void SaveVectorGraphicsToSvg(System::String inputFile, System::String outputFile
 {
     auto document = MakeObject<Document>(inputFile);
     auto page = document->get_Pages()->idx_get(1);
-    page->TrySaveVectorGraphics(outputFile);
+
+    auto absorber = System::MakeObject<GraphicsAbsorber>();
+    absorber->Visit(page);
+
+    // Write all graphic elements of the page into a single SVG file.
+    auto extractor = System::MakeObject<SvgExtractor>();
+    extractor->Extract(absorber->get_Elements(), page, outputFile);
 }
 ```
 
